@@ -1,0 +1,158 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name Stage
+extends Node3D
+## Shows a timeline. Everything here is for the eye: it reads events and
+## positions and can never change them (docs/DESIGN.md §6.1). A live siege
+## and a replay take exactly the same path through this code.
+
+## Something in the timeline has just been shown.
+signal shown(event: Dictionary)
+
+var castle: CastleData
+var timeline: Timeline
+var tier: StageLight.Tier = StageLight.Tier.HIGH
+var light: StageLight
+var land: Diorama
+
+## Where the show is, in ticks (fractions between two ticks).
+var cursor: float = 0.0
+var things: Dictionary[int, Node3D] = {}
+var ropes: Dictionary[int, RopeView] = {}
+
+var _next_event: int = 0
+var _frame: int = -1
+var _pos: Dictionary[int, Vector3] = {}
+var _to: Dictionary[int, Vector3] = {}
+var _holding: Dictionary[int, int] = {}
+var _castle_root: Node3D
+
+
+func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
+	castle = data
+	timeline = line
+	tier = quality
+	# The stage blends between ticks itself.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	Forge.clear()
+	light = StageLight.new()
+	add_child(light)
+	light.setup(data.light, tier)
+	light.set_cloud_seed(float(hash(data.id) % 1000) * 0.37)
+	land = Diorama.new()
+	add_child(land)
+	land.setup(data, tier)
+	RenderingServer.global_shader_parameter_set(&"breeze", Vector2(data.wind * 0.3, 0.0))
+	_castle_root = Node3D.new()
+	_castle_root.name = "Castle"
+	add_child(_castle_root)
+
+
+## Move the show to `to_cursor` (never backwards; see `restart`). `dt` is the
+## time the audience experienced.
+func advance(to_cursor: float, dt: float) -> void:
+	var limit: float = minf(to_cursor, float(timeline.tick))
+	cursor = maxf(cursor, limit)
+	var whole: int = floori(cursor)
+	while _frame < whole:
+		_frame += 1
+		_play_events(_frame)
+		_read_frame(_frame, _pos)
+	_to.clear()
+	if whole + 1 <= timeline.tick:
+		_read_frame(whole + 1, _to)
+	_place(cursor - whole)
+	for id: int in things:
+		var v: PartView = things[id] as PartView
+		if v != null and v.burning:
+			v.age(dt)
+	for id: int in ropes:
+		ropes[id].show_frame(dt)
+
+
+func _play_events(t: int) -> void:
+	while _next_event < timeline.events.size():
+		var e: Dictionary = timeline.events[_next_event]
+		if int(e["t"]) > t:
+			break
+		_next_event += 1
+		_apply(e)
+		shown.emit(e)
+	for id: int in _holding.keys():
+		if t > _holding[id]:
+			_holding.erase(id)
+			_drop(id)
+
+
+func _read_frame(t: int, into: Dictionary[int, Vector3]) -> void:
+	var f: PackedFloat32Array = timeline.frames[t]
+	for i: int in range(0, f.size(), Timeline.STRIDE):
+		into[int(f[i])] = Vector3(f[i + 1], f[i + 2], f[i + 3])
+
+
+func _place(blend: float) -> void:
+	for id: int in _pos:
+		var n: Node3D = things.get(id)
+		if n == null:
+			continue
+		var p: Vector3 = _pos[id]
+		if _to.has(id):
+			var q: Vector3 = _to[id]
+			p = Vector3(lerpf(p.x, q.x, blend), lerpf(p.y, q.y, blend), lerp_angle(p.z, q.z, blend))
+		n.position.x = p.x
+		n.position.y = p.y
+		n.rotation.z = p.z
+
+
+func _apply(e: Dictionary) -> void:
+	match e["k"]:
+		&"part":
+			_add_part(e)
+		&"broken":
+			# Stay until the pieces take over.
+			_holding[int(e["id"])] = int(e["t"]) + 14
+		&"gone":
+			if not _holding.has(int(e["id"])):
+				_drop(int(e["id"]))
+		&"worn":
+			var v: PartView = things.get(int(e["id"])) as PartView
+			if v != null:
+				v.set_worn(float(e["d"]))
+		&"fire":
+			var v: PartView = things.get(int(e["id"])) as PartView
+			if v != null:
+				v.set_burning(bool(e["on"]))
+		&"frost":
+			var v: PartView = things.get(int(e["id"])) as PartView
+			if v != null:
+				v.set_frozen()
+		&"link":
+			var r := RopeView.new()
+			_castle_root.add_child(r)
+			r.setup(e, things.get(int(e["a"])), things.get(int(e["b"])))
+			ropes[int(e["id"])] = r
+		&"cut":
+			var r: RopeView = ropes.get(int(e["id"]))
+			if r != null:
+				r.cut_at(e["p"])
+
+
+func _add_part(e: Dictionary) -> void:
+	var v := PartView.new()
+	v.setup(e)
+	v.mesh = Forge.part_mesh(v.spec, v.material_id, e["uv"], v.eid)
+	_castle_root.add_child(v)
+	things[v.eid] = v
+	_pos[v.eid] = Vector3(v.position.x, v.position.y, v.rotation.z)
+	if v.from >= 0 and _holding.has(v.from):
+		_holding.erase(v.from)
+		_drop(v.from)
+
+
+func _drop(id: int) -> void:
+	var n: Node3D = things.get(id)
+	if n == null:
+		return
+	things.erase(id)
+	_pos.erase(id)
+	n.queue_free()

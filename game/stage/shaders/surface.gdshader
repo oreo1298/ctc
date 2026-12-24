@@ -1,0 +1,115 @@
+// SPDX-FileCopyrightText: 2026 Siegefall contributors
+// SPDX-License-Identifier: MIT
+//
+// Everything built by MeshKit: painted light and dark mapped onto three
+// palette colours, worn edges, damp, and what a siege does to it.
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D paint : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D relief : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec3 dark : source_color = vec3(0.3);
+uniform vec3 base : source_color = vec3(0.6);
+uniform vec3 light : source_color = vec3(0.9);
+uniform float scale = 0.5;
+uniform float rough = 0.9;
+uniform float metal = 0.0;
+uniform float relief_depth = 1.0;
+uniform float wear = 0.35;
+uniform float translucent = 0.0;
+
+// 0 = fresh, 1 = about to go.
+instance uniform float damage = 0.0;
+instance uniform float charred = 0.0;
+instance uniform float frost = 0.0;
+instance uniform float glow = 0.0;
+
+varying vec3 local;
+varying float up;
+varying float height;
+
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453);
+}
+
+vec2 hash2(vec2 p) {
+	return vec2(hash(p), hash(p + 17.7));
+}
+
+// Distance to the nearest crack: borders of jittered cells.
+float cracks(vec2 p) {
+	vec2 g = floor(p);
+	vec2 f = p - g;
+	float d1 = 9.0;
+	float d2 = 9.0;
+	for (int y = -1; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
+			vec2 o = vec2(float(x), float(y));
+			float d = length(o + hash2(g + o) - f);
+			if (d < d1) {
+				d2 = d1;
+				d1 = d;
+			} else if (d < d2) {
+				d2 = d;
+			}
+		}
+	}
+	return d2 - d1;
+}
+
+void vertex() {
+	local = VERTEX;
+	up = (MODEL_NORMAL_MATRIX * NORMAL).y;
+	height = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+}
+
+void fragment() {
+	vec4 p = texture(paint, UV * scale);
+	float v = p.r * 0.3 + p.g * 0.59 + p.b * 0.11;
+	vec3 c = v < 0.5 ? mix(dark, base, smoothstep(0.05, 0.5, v)) : mix(base, light, smoothstep(0.5, 0.98, v));
+	c *= mix(vec3(1.0), p.rgb / max(v, 0.05), 0.5);
+	c *= COLOR.rgb;
+	// Hand-worn edges.
+	float edge = COLOR.a * (0.55 + 0.6 * p.a);
+	c = mix(c, light * COLOR.rgb * 1.05, clamp(edge * wear, 0.0, 1.0));
+	// Moss and damp near the ground and on ledges.
+	float damp = clamp(UV2.x + smoothstep(1.1, -0.6, height) * 0.5, 0.0, 1.0);
+	float moss = damp * smoothstep(0.35, 0.75, p.a + up * 0.35 - 0.1) * (1.0 - metal);
+	c = mix(c, c * vec3(0.62, 0.72, 0.42), moss * 0.8);
+	c *= mix(1.0, 0.8, damp * 0.6);
+
+	float r = rough - (p.a - 0.5) * 0.15 - damp * 0.08;
+	vec3 n = texture(relief, UV * scale).rgb;
+	float depth = relief_depth;
+
+	if (damage > 0.02) {
+		vec2 q = local.xy * 2.1 + local.z * 0.7 + UV2.y * 5.0 * 0.0;
+		float near = cracks(q + p.rg * 0.35);
+		float wide = damage * 0.11;
+		float line = 1.0 - smoothstep(wide * 0.35, wide, near);
+		float fine = 1.0 - smoothstep(0.0, damage * 0.07, cracks(local.xy * 5.3 + local.z));
+		float k = max(line, fine * 0.55 * smoothstep(0.3, 0.8, damage));
+		c = mix(c, dark * 0.32, k);
+		c = mix(c, light * COLOR.rgb, smoothstep(wide, wide * 1.8, near) * (1.0 - smoothstep(wide * 1.8, wide * 3.2, near)) * damage * 0.45);
+	}
+	if (charred > 0.0) {
+		float k = smoothstep(0.0, 0.75, charred + (p.a - 0.5) * 0.4);
+		c = mix(c, vec3(0.028, 0.024, 0.022) + v * 0.04, k);
+		float ember = smoothstep(0.62, 0.9, p.a) * charred * (1.0 - charred) * 4.0;
+		EMISSION = vec3(1.0, 0.25, 0.04) * ember * glow * 2.5;
+	}
+	if (frost > 0.0) {
+		float k = frost * smoothstep(0.15, 0.7, p.a * 0.5 + up * 0.35 + 0.35);
+		c = mix(c, vec3(0.78, 0.9, 0.98), k);
+		r = mix(r, 0.22, k);
+	}
+	ALBEDO = c;
+	ROUGHNESS = clamp(r, 0.08, 1.0);
+	METALLIC = metal;
+	SPECULAR = 0.35;
+	NORMAL_MAP = n;
+	NORMAL_MAP_DEPTH = depth;
+	if (translucent > 0.0) {
+		BACKLIGHT = c * translucent;
+	}
+}

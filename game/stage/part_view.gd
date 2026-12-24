@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name PartView
+extends MeshInstance3D
+## One piece of castle on the stage. Follows the timeline, nothing else.
+
+var eid: int = -1
+var from: int = -1
+var material_id: String = "stone"
+var style: String = ""
+var tag: String = ""
+var generation: int = 0
+var size_m: float = 0.3
+var spec: Dictionary = {}
+## Where it stood when the siege began.
+var home: Vector3 = Vector3.ZERO
+var burning: bool = false
+var broken_at: int = -1
+
+var _worn: float = 0.0
+var _char: float = 0.0
+var _frost: float = 0.0
+
+
+func setup(e: Dictionary) -> void:
+	eid = int(e["id"])
+	from = int(e.get("from", -1))
+	spec = e["spec"]
+	var whole: Dictionary = spec.get("whole", spec)
+	material_id = str(e["material"])
+	style = str(whole.get("style", ""))
+	tag = str(whole.get("tag", ""))
+	generation = int(e["gen"])
+	size_m = sqrt(maxf(0.01, ShapeGeometry.area_m2(spec)))
+	var p: Vector2 = e["p"]
+	position = Vector3(p.x, p.y, 0.0)
+	rotation.z = float(e["rot"])
+	home = position
+	_worn = float(e.get("worn", 0.0))
+	_push()
+
+
+func set_worn(d: float) -> void:
+	_worn = d
+	_push()
+
+
+func set_burning(on: bool) -> void:
+	burning = on
+
+
+func set_frozen() -> void:
+	_frost = 1.0
+	burning = false
+	_push()
+
+
+## Slow changes; called once per shown frame while something is going on.
+func age(dt: float) -> void:
+	if burning and _char < 1.0:
+		_char = minf(1.0, _char + dt / 5.0)
+		_push()
+
+
+func _push() -> void:
+	set_instance_shader_parameter(&"damage", clampf(_worn, 0.0, 1.0))
+	set_instance_shader_parameter(&"charred", _char)
+	set_instance_shader_parameter(&"frost", _frost)
+	set_instance_shader_parameter(&"glow", 1.0 if burning else 0.0)

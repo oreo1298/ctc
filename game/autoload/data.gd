@@ -13,6 +13,8 @@ var enemies: Dictionary = {}
 var trebuchet: Dictionary = {}
 var time_of_day: Dictionary = {}
 var editor: Dictionary = {}
+## How the 2.0 stage paints things (surfaces, lights).
+var stage: Dictionary = {}
 ## Realms sorted by "order".
 var realms: Array[Dictionary] = []
 var realm_by_id: Dictionary = {}
@@ -32,6 +34,7 @@ func reload() -> void:
 	trebuchet = load_json("trebuchet.json")
 	time_of_day = _dict(load_json("time_of_day.json").get("grades", {}))
 	editor = load_json("editor.json")
+	stage = load_json("stage.json")
 	ammo.clear()
 	ammo_by_id.clear()
 	var raw_ammo: Variant = load_json("ammo.json").get("ammo", [])

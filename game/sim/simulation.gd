@@ -137,7 +137,9 @@ func _build_ground() -> void:
 	add_child(g)
 
 
-func _add_part(spec: Dictionary, mat: Dictionary, uv: Variant = null, gen: int = 0) -> SimPart:
+func _add_part(
+	spec: Dictionary, mat: Dictionary, uv: Variant = null, gen: int = 0, from: int = -1
+) -> SimPart:
 	var p := SimPart.new()
 	p.sim = self
 	p.setup(spec, mat, _take_id(), uv)
@@ -151,6 +153,7 @@ func _add_part(spec: Dictionary, mat: Dictionary, uv: Variant = null, gen: int =
 			"material": p.material_id,
 			"uv": p.uv,
 			"gen": gen,
+			"from": from,
 			"p": Units.to_m(p.position),
 			"rot": -p.rotation,
 			"worn": clampf(1.0 - p.hp / p.max_hp, 0.0, 1.0),
@@ -445,7 +448,7 @@ func _tick_links() -> void:
 		if k.cut:
 			continue
 		if k.b.gone or (k.a != null and k.a.gone):
-			_cut(k, &"broke", k.anchor_b() if not k.b.gone else k.local_a)
+			_cut(k, &"broke", k.anchor_a() if k.b.gone else k.anchor_b())
 			continue
 		if k.burning >= 0:
 			k.burning += 1
@@ -544,12 +547,16 @@ func _piece_job(p: SimPart, cells: Array[PackedVector2Array], impact_local: Vect
 			"points": pts,
 			"_c": c,
 		}
-		for keep: String in ["style", "depth", "z", "tone"]:
+		for keep: String in ["style", "depth", "z", "tone", "tag"]:
 			if p.spec.has(keep):
 				s[keep] = p.spec[keep]
+		# So that the stage can cut the piece out of what it was part of.
 		s["whole"] = p.spec.get("whole", p.spec)
+		s["whole_uv"] = p.spec.get("whole_uv", p.uv)
+		s["seed"] = p.spec.get("seed", p.eid)
 		specs.append(s)
 	return {
+		"from": p.eid,
 		"specs": specs,
 		"mat": p.mat,
 		"uv": p.uv,
@@ -577,7 +584,7 @@ func _spawn_piece(job: Dictionary, s: Dictionary) -> void:
 	if area < SimPart.MIN_PIECE_M2 or (bodies.size() >= MAX_BODIES and not _make_room()):
 		return
 	var uv: Transform2D = (job["uv"] as Transform2D) * Transform2D(0.0, s["_c"])
-	var p: SimPart = _add_part(s, job["mat"], uv, int(job["gen"]))
+	var p: SimPart = _add_part(s, job["mat"], uv, int(job["gen"]), int(job["from"]))
 	p.max_hp *= 0.7
 	p.hp = p.max_hp
 	var r: Vector2 = p.position - (job["at"] as Vector2)

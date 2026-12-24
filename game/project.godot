@@ -79,7 +79,14 @@ rapier/solver/num_threads=1
 
 [rendering]
 
-renderer/rendering_method="mobile"
+renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="mobile"
 rendering_device/fallback_to_opengl3=true
 textures/vram_compression/import_etc2_astc=true
+
+[shader_globals]
+
+breeze={
+"type": "vec2",
+"value": Vector2(0, 0)
+}

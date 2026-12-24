@@ -1,0 +1,214 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name MeshKit
+extends RefCounted
+## Collects bevelled shapes into one mesh surface. Metres, y up, z towards
+## the viewer.
+##
+## Vertex data the surface shader understands:
+##   COLOR.rgb  tint, COLOR.a  worn edge (1 on bevels)
+##   UV         surface texture, metres
+##   UV2        x = damp and moss, y = a random number per element
+
+var verts := PackedVector3Array()
+var norms := PackedVector3Array()
+var tans := PackedFloat32Array()
+var cols := PackedColorArray()
+var uvs := PackedVector2Array()
+var uv2s := PackedVector2Array()
+var idx := PackedInt32Array()
+
+var tint: Color = Color.WHITE
+var moss: float = 0.0
+var rnd: float = 0.0
+var uv_shift: Vector2 = Vector2.ZERO
+## Grain runs along local y instead of x.
+var turn_uv: bool = false
+## Applied to everything added.
+var xf: Transform3D = Transform3D.IDENTITY
+
+
+func commit(material: Material) -> ArrayMesh:
+	var m := ArrayMesh.new()
+	if verts.is_empty():
+		return m
+	var a: Array = []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = verts
+	a[Mesh.ARRAY_NORMAL] = norms
+	a[Mesh.ARRAY_TANGENT] = tans
+	a[Mesh.ARRAY_COLOR] = cols
+	a[Mesh.ARRAY_TEX_UV] = uvs
+	a[Mesh.ARRAY_TEX_UV2] = uv2s
+	a[Mesh.ARRAY_INDEX] = idx
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	m.surface_set_material(0, material)
+	return m
+
+
+func _v(p: Vector3, n: Vector3, t: Vector3, uv: Vector2, edge: float) -> void:
+	verts.append(xf * p)
+	norms.append((xf.basis * n).normalized())
+	var tt: Vector3 = (xf.basis * t).normalized()
+	tans.append_array([tt.x, tt.y, tt.z, 1.0])
+	cols.append(Color(tint.r, tint.g, tint.b, edge))
+	uvs.append((Vector2(uv.y, -uv.x) if turn_uv else uv) + uv_shift)
+	uv2s.append(Vector2(moss, rnd))
+
+
+## A quad a-b-c-d, counter-clockwise seen from outside.
+func quad(
+	a: Vector3, b: Vector3, c: Vector3, d: Vector3, edge_ab: float = 0.0, edge_cd: float = 0.0
+) -> void:
+	var t: Vector3 = (b - a).normalized()
+	var n: Vector3 = (b - a).cross(d - a).normalized()
+	if n == Vector3.ZERO:
+		n = (c - a).cross(d - a).normalized()
+	var u: Vector3 = n.cross(t)
+	var i: int = verts.size()
+	for k: int in 4:
+		var p: Vector3 = [a, b, c, d][k]
+		_v(p, n, t, Vector2((p - a).dot(t) + a.dot(t), a.dot(u) + (p - a).dot(u)),
+			edge_ab if k < 2 else edge_cd)
+	# Godot's front faces wind clockwise.
+	idx.append_array([i, i + 2, i + 1, i, i + 3, i + 2])
+
+
+## A convex outline (counter-clockwise, y up) pushed from z0 to z1 with a
+## bevel round its front edge, and optionally its back edge.
+func slab(
+	poly: PackedVector2Array, z0: float, z1: float, bevel: float, back: bool = false,
+	bulge: float = 0.0
+) -> void:
+	var n: int = poly.size()
+	if n < 3:
+		return
+	var b: float = minf(bevel, (z1 - z0) * 0.45)
+	var inner: PackedVector2Array = inset(poly, b)
+	var i0: int = verts.size()
+	for p: Vector2 in inner:
+		_v(Vector3(p.x, p.y, z1), Vector3(0, 0, 1), Vector3(1, 0, 0), p, 0.0)
+	if bulge > 0.0:
+		var c := Vector2.ZERO
+		for p: Vector2 in inner:
+			c += p
+		c /= n
+		_v(Vector3(c.x, c.y, z1 + bulge), Vector3(0, 0, 1), Vector3(1, 0, 0), c, 0.0)
+		for k: int in n:
+			idx.append_array([i0 + n, i0 + (k + 1) % n, i0 + k])
+	else:
+		for k: int in range(1, n - 1):
+			idx.append_array([i0, i0 + k + 1, i0 + k])
+	for k: int in n:
+		var j: int = (k + 1) % n
+		var o0 := Vector3(poly[k].x, poly[k].y, z1 - b)
+		var o1 := Vector3(poly[j].x, poly[j].y, z1 - b)
+		quad(
+			o0, o1, Vector3(inner[j].x, inner[j].y, z1), Vector3(inner[k].x, inner[k].y, z1),
+			1.0, 0.55
+		)
+		quad(Vector3(o0.x, o0.y, z0), Vector3(o1.x, o1.y, z0), o1, o0, 0.0, 0.8)
+	if back:
+		var i1: int = verts.size()
+		for p: Vector2 in poly:
+			_v(Vector3(p.x, p.y, z0), Vector3(0, 0, -1), Vector3(-1, 0, 0), p, 0.0)
+		for k: int in range(1, n - 1):
+			idx.append_array([i1, i1 + k, i1 + k + 1])
+
+
+## Box between two corners, bevelled on its front edges.
+func box(lo: Vector3, hi: Vector3, bevel: float = 0.02, back: bool = false) -> void:
+	slab(rect(lo.x, lo.y, hi.x, hi.y), lo.z, hi.z, bevel, back)
+
+
+## Rings of points joined into a skin; each ring has the same count.
+func skin(rings: Array[PackedVector3Array], closed: bool = true, edges: bool = false) -> void:
+	for r: int in rings.size() - 1:
+		var a: PackedVector3Array = rings[r]
+		var b: PackedVector3Array = rings[r + 1]
+		var n: int = a.size()
+		for k: int in n if closed else n - 1:
+			var j: int = (k + 1) % n
+			quad(a[k], a[j], b[j], b[k], 1.0 if edges else 0.0, 1.0 if edges else 0.0)
+
+
+## A turned shape: `profile` is (radius, height) from bottom to top.
+func lathe(profile: PackedVector2Array, at: Vector3, sides: int = 14, smooth: bool = true) -> void:
+	var i0: int = verts.size()
+	var m: int = profile.size()
+	for r: int in m:
+		var prev: Vector2 = profile[maxi(0, r - 1)]
+		var next: Vector2 = profile[mini(m - 1, r + 1)]
+		var d: Vector2 = (next - prev).normalized()
+		for k: int in sides + 1:
+			var a: float = TAU * k / sides
+			var dir := Vector3(sin(a), 0.0, cos(a))
+			var nrm: Vector3 = (dir * d.y - Vector3(0, d.x, 0)).normalized()
+			_v(
+				at + dir * profile[r].x + Vector3(0, profile[r].y, 0),
+				nrm,
+				Vector3(cos(a), 0.0, -sin(a)),
+				Vector2(a * maxf(0.12, profile[0].x), profile[r].y),
+				0.0
+			)
+	for r: int in m - 1:
+		for k: int in sides:
+			var a0: int = i0 + r * (sides + 1) + k
+			var b0: int = a0 + sides + 1
+			idx.append_array([a0, b0, a0 + 1, a0 + 1, b0, b0 + 1])
+	if not smooth:
+		pass
+
+
+static func rect(x0: float, y0: float, x1: float, y1: float) -> PackedVector2Array:
+	return PackedVector2Array(
+		[Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1)]
+	)
+
+
+## Shrink a convex counter-clockwise outline by `d` on every side.
+static func inset(poly: PackedVector2Array, d: float) -> PackedVector2Array:
+	var n: int = poly.size()
+	var out := PackedVector2Array()
+	out.resize(n)
+	var c := Vector2.ZERO
+	for p: Vector2 in poly:
+		c += p
+	c /= n
+	for k: int in n:
+		var p0: Vector2 = poly[(k + n - 1) % n]
+		var p1: Vector2 = poly[k]
+		var p2: Vector2 = poly[(k + 1) % n]
+		var e0: Vector2 = (p1 - p0).normalized()
+		var e1: Vector2 = (p2 - p1).normalized()
+		var n0 := Vector2(-e0.y, e0.x)
+		var n1 := Vector2(-e1.y, e1.x)
+		var bis: Vector2 = n0 + n1
+		var l: float = bis.length_squared()
+		var q: Vector2 = p1 + (bis * 2.0 / l * d if l > 0.2 else n0 * d)
+		# Never past the middle: thin slivers just get thinner.
+		var lim: float = (c - p1).length() * 0.7
+		if q.distance_to(p1) > lim:
+			q = p1 + (c - p1).normalized() * lim
+		out[k] = q
+	return out
+
+
+static func area(poly: PackedVector2Array) -> float:
+	var a: float = 0.0
+	for i: int in poly.size():
+		a += poly[i].cross(poly[(i + 1) % poly.size()])
+	return a * 0.5
+
+
+## Intersection of two convex counter-clockwise outlines.
+static func clip(subject: PackedVector2Array, window: PackedVector2Array) -> PackedVector2Array:
+	var out: PackedVector2Array = subject
+	var n: int = window.size()
+	for k: int in n:
+		var a: Vector2 = window[k]
+		var e: Vector2 = window[(k + 1) % n] - a
+		out = Fracture.clip_half_plane(out, a, Vector2(e.y, -e.x))
+		if out.size() < 3:
+			return PackedVector2Array()
+	return out
