@@ -74,7 +74,7 @@ static func _crown(b: Bundle, at: Vector3, r: float, surface: String, tint: Colo
 
 
 ## A head with the family nose. `r` is half its width.
-static func _head(b: Bundle, at: Vector3, r: float, beard: int) -> void:
+static func head(b: Bundle, at: Vector3, r: float, beard: int) -> void:
 	var k: MeshKit = b.on("stone", SAND, 0.0)
 	k.lump(at, Vector3(r, r * 1.22, r * 1.02), 18, 0.9)
 	k.lump(at + Vector3(0, -r * 0.08, r * 1.02), Vector3(r * 0.2, r * 0.36, r * 0.34), 9)
@@ -243,7 +243,7 @@ static func ancestor(b: Bundle, h: float, who: int) -> void:
 		16,
 		0.85
 	)
-	_head(b, head, r_head, who)
+	head(b, head, r_head, who)
 	_crown(
 		b,
 		head + Vector3(r_head * 0.12, r_head * 1.12, 0),
@@ -299,7 +299,7 @@ static func _block_figure(b: Bundle, s: Vector2) -> void:
 	b.on("stone", SAND, 0.0).tube(
 		PackedVector3Array([Vector3(0, y1 + s.y * 0.2, 0), head]), r * 0.6, 10
 	)
-	_head(b, head, r, 2)
+	head(b, head, r, 2)
 	_crown(b, head + Vector3(r * 0.12, r * 1.05, 0), r, "stone", SAND * 0.98)
 	# A string line, and a drawing it does not resemble.
 	b.on("linen", Color(0.9, 0.84, 0.7)).box(

@@ -348,6 +348,9 @@ func show_frame(dt: float, rest: bool) -> void:
 		)
 	if _vane != null and _worn.get("top", "") == "weathercock":
 		_vane.rotation.y = 0.5 + sin(t * 0.7) * 0.35 + sin(t * 1.9) * 0.12
+	elif _vane != null and _vane.has_node("Blown"):
+		var fish: Node3D = _vane.get_node("Blown")
+		fish.rotation = Vector3(sin(t * 3.1) * 0.1, sin(t * 0.9) * 0.3, -0.28 + sin(t * 2.3) * 0.09)
 	var shake: float = strain * 0.012
 	_frame.position = Vector3(sin(t * 61.0) * shake, absf(sin(t * 47.0)) * shake, 0.0)
 	_frame.rotation.z = sin(t * 31.0) * strain * 0.003

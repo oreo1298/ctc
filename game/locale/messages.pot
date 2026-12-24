@@ -83,6 +83,10 @@ msgstr ""
 msgid "A fresh hill. Pick a block on the left to start."
 msgstr ""
 
+#: data/workshop.json
+msgid "A great-great-uncle"
+msgstr ""
+
 #: data/lines.json
 msgid "A judgement! And about time!"
 msgstr ""
@@ -107,8 +111,16 @@ msgstr ""
 msgid "A little to the left, Zenobia! I am only pink!"
 msgstr ""
 
+#: data/workshop.json
+msgid "A market awning"
+msgstr ""
+
 #: classic/menu/settings_menu.gd
 msgid "A meter showing the arm's position and your last release."
+msgstr ""
+
+#: data/workshop.json
+msgid "A parasol"
 msgstr ""
 
 #: siege/title.gd
@@ -309,6 +321,10 @@ msgstr ""
 
 #: data/castles/burning-glass.json
 msgid "Aunt Zenobia has my second-best sceptre."
+msgstr ""
+
+#: data/workshop.json
+msgid "Aunt Zenobia's other mirror"
 msgstr ""
 
 #: classic/menu/settings_menu.gd
@@ -705,6 +721,10 @@ msgstr ""
 msgid "Count Orlo's palisade is so thick, he says nothing gets through. We'll see."
 msgstr ""
 
+#: data/lines.json
+msgid "Count the camels again. There were nine."
+msgstr ""
+
 #: ui/load_picker.gd
 msgid "Counterweight"
 msgstr ""
@@ -1067,6 +1087,10 @@ msgid "Fascinating. The ground is closer than I had it."
 msgstr ""
 
 #: data/lines.json
+msgid "Father always said sand gets into everything."
+msgstr ""
+
+#: data/lines.json
 msgid "Feel that. Go on. That is a thousand knots of NO."
 msgstr ""
 
@@ -1126,12 +1150,20 @@ msgstr ""
 msgid "For the engine that has nothing to hide."
 msgstr ""
 
+#: data/workshop.json
+msgid "For the engine. The crew may stand near it."
+msgstr ""
+
 #: data/lines.json
 msgid "For you, dear, twice the price!"
 msgstr ""
 
 #: data/lines.json
 msgid "Forgive me, that was a very short word."
+msgstr ""
+
+#: data/lines.json
+msgid "Forty leagues of it, and not one of my cushions in the shade."
 msgstr ""
 
 #: data/lines.json
@@ -1213,6 +1245,10 @@ msgstr ""
 
 #: data/workshop.json
 msgid "Gilded fittings"
+msgstr ""
+
+#: data/lines.json
+msgid "Give it a week. Nobody will know there was ever a house."
 msgstr ""
 
 #: data/lines.json
@@ -1411,6 +1447,10 @@ msgstr ""
 msgid "He also has my goat."
 msgstr ""
 
+#: data/workshop.json
+msgid "He always wanted to be the one who does the pushing."
+msgstr ""
+
 #: data/castles/star-shaft.json
 msgid "He has asked for the shaft to be filled in. It has been."
 msgstr ""
@@ -1437,6 +1477,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "He was leaning on it!"
+msgstr ""
+
+#: data/workshop.json
+msgid "He was looking for a star. We were looking for him."
 msgstr ""
 
 #: data/lines.json
@@ -1867,6 +1911,10 @@ msgid "I shall say this only forty times."
 msgstr ""
 
 #: data/lines.json
+msgid "I shall send them a card."
+msgstr ""
+
+#: data/lines.json
 msgid "I shall want that in advance!"
 msgstr ""
 
@@ -2218,6 +2266,10 @@ msgstr ""
 msgid "It is meant to sway. It says so here. In pencil."
 msgstr ""
 
+#: data/workshop.json
+msgid "It is only sand. So was the house."
+msgstr ""
+
 #: data/castles/rocket-festival.json
 msgid "It is the family fireworks tonight."
 msgstr ""
@@ -2228,6 +2280,10 @@ msgstr ""
 
 #: siege/war_table.gd
 msgid "It is waiting in the yard."
+msgstr ""
+
+#: data/workshop.json
+msgid "It knows which way. It has never said why."
 msgstr ""
 
 #: data/lines.json
@@ -2260,6 +2316,10 @@ msgstr ""
 
 #: data/castles/the-wedding.json
 msgid "It was a lovely service. Short."
+msgstr ""
+
+#: data/workshop.json
+msgid "It was holding up the kitchen."
 msgstr ""
 
 #: data/castles/avenue-of-ancestors.json
@@ -2865,6 +2925,7 @@ msgid "Not without my TOWEL!"
 msgstr ""
 
 #: data/lines.json
+#: ui/map_tabs.gd
 #: ui/orders_card.gd
 msgid "Not yet. One relative at a time."
 msgstr ""
@@ -2883,6 +2944,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Now THAT is a bath."
+msgstr ""
+
+#: data/workshop.json
+msgid "Now they can watch it coming."
 msgstr ""
 
 #: data/lines.json
@@ -3099,6 +3164,10 @@ msgstr ""
 #: ui/yard_card.gd
 #, c-format
 msgid "Pay %d groats"
+msgstr ""
+
+#: data/workshop.json
+msgid "Peacock blue"
 msgstr ""
 
 #: data/levels/frostfang/frostfang-11.json
@@ -3408,8 +3477,13 @@ msgstr ""
 msgid "Saffron"
 msgstr ""
 
+#: data/campaign.json
 #: data/realms/saffron.json
 msgid "Saffron Reach"
+msgstr ""
+
+#: data/workshop.json
+msgid "Saffron stain"
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -3937,6 +4011,10 @@ msgid "That is MY rope! They are all my rope!"
 msgstr ""
 
 #: data/lines.json
+msgid "That is Mother's side done. Now for Father's. Bring a hat."
+msgstr ""
+
+#: data/lines.json
 msgid "That is NOT a draught I ordered!"
 msgstr ""
 
@@ -4366,7 +4444,15 @@ msgid "The beard! Mind the beard, it is on a string!"
 msgstr ""
 
 #: data/workshop.json
+msgid "The bird was only asked for its opinion."
+msgstr ""
+
+#: data/workshop.json
 msgid "The brass scales"
+msgstr ""
+
+#: data/workshop.json
+msgid "The brass telescope"
 msgstr ""
 
 #: data/lines.json
@@ -4465,6 +4551,10 @@ msgstr ""
 msgid "The mill's canvas"
 msgstr ""
 
+#: siege/war_table.gd
+msgid "The next map"
+msgstr ""
+
 #: data/lines.json
 msgid "The release, usually, is the good part."
 msgstr ""
@@ -4473,12 +4563,20 @@ msgstr ""
 msgid "The replay code is incomplete or has a typo in it."
 msgstr ""
 
+#: data/workshop.json
+msgid "The rest of the foundations"
+msgstr ""
+
 #: data/castles/toll-bridge.json
 msgid "The river may now be crossed free of charge, by swimming."
 msgstr ""
 
 #: data/lines.json
 msgid "The rock is still theeere!"
+msgstr ""
+
+#: data/workshop.json
+msgid "The rockets that did not go off"
 msgstr ""
 
 #: data/lines.json
@@ -4499,6 +4597,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "The stars said Thursday."
+msgstr ""
+
+#: data/workshop.json
+msgid "The storm sock"
 msgstr ""
 
 #: ui/siege_hud.gd
@@ -4523,6 +4625,10 @@ msgstr ""
 
 #: data/castles/weigh-house.json
 msgid "The twins inherited everything equally."
+msgstr ""
+
+#: data/workshop.json
+msgid "The upstairs chandelier"
 msgstr ""
 
 #: data/workshop.json
@@ -4557,6 +4663,10 @@ msgstr ""
 msgid "There is a wedding today. Everybody was invited."
 msgstr ""
 
+#: data/lines.json
+msgid "There is sand on this map, Pip. Is it ours or theirs?"
+msgstr ""
+
 #: siege/verdict.gd
 msgid "There used to be a castle here"
 msgstr ""
@@ -4587,6 +4697,10 @@ msgstr ""
 
 #: data/workshop.json
 msgid "They have never agreed on anything."
+msgstr ""
+
+#: data/lines.json
+msgid "They moved away when I was six. They said it was the damp."
 msgstr ""
 
 #: data/lines.json
@@ -4765,6 +4879,10 @@ msgstr ""
 
 #: data/castles/toll-bridge.json
 msgid "Two pennies. Three for kings."
+msgstr ""
+
+#: data/workshop.json
+msgid "Two sieges for the price of one. No returns."
 msgstr ""
 
 #: data/castles/barnabys-brewery.json
@@ -5013,8 +5131,16 @@ msgstr ""
 msgid "Worth it for the view!"
 msgstr ""
 
+#: data/workshop.json
+msgid "Worth more than the engine. It does not wash out of Pip."
+msgstr ""
+
 #: data/lines.json
 msgid "Write that down, Pip!"
+msgstr ""
+
+#: data/workshop.json
+msgid "Yet."
 msgstr ""
 
 #: data/lines.json
@@ -5135,6 +5261,10 @@ msgstr ""
 
 #: classic/editor/editor.gd
 msgid "Your castles, and opening shared ones"
+msgstr ""
+
+#: data/campaign.json
+msgid "Your father's side. They moved here for the climate, and have been right about it ever since."
 msgstr ""
 
 #: data/campaign.json

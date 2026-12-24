@@ -24,6 +24,7 @@ var _burn: Array[float] = []
 var _t: float = 0.0
 var _act: float = 0.0
 var _puffs: Motes
+var _vellum: MeshInstance3D
 var _rng := RandomNumberGenerator.new()
 
 
@@ -33,7 +34,9 @@ func setup(map: Texture2D, tier: StageLight.Tier) -> void:
 	add_child(_canvas().instance())
 	add_child(_table().instance())
 	add_child(_clutter().instance())
-	_map(map)
+	_vellum = MeshInstance3D.new()
+	add_child(_vellum)
+	lay_map(map)
 	var chair := MeshInstance3D.new()
 	chair.mesh = Props.build("bench", {"size": Vector2(1.0, 1.7)}, 3)
 	chair.transform = Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(SEAT.x, 0.85, SEAT.z - 0.1))
@@ -273,38 +276,56 @@ func _clutter() -> Bundle:
 	return b
 
 
-## Vellum that would rather be a scroll.
-func _map(tex: Texture2D) -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var nx: int = 48
-	var nz: int = 30
-	for j: int in nz + 1:
-		for i: int in nx + 1:
-			var u: float = i / float(nx)
-			var v: float = j / float(nz)
-			var y: float = 0.0022 + 0.0016 * sin(u * 9.0 + v * 4.0) * sin(v * 7.0 + 1.0)
-			var edge: float = smoothstep(0.06, 0.0, minf(u, 1.0 - u))
-			y += edge * edge * 0.016 * (0.5 + 0.5 * sin(v * 5.0 + u * 3.0))
-			st.set_uv(Vector2(u, v))
-			st.add_vertex(Vector3((u - 0.5) * MAP.x, TOP + y, (v - 0.5) * MAP.y))
-	for j: int in nz:
-		for i: int in nx:
-			var a: int = j * (nx + 1) + i
-			for k: int in [a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1]:
-				st.add_index(k)
-	st.generate_normals()
-	st.generate_tangents()
+func lay_map(tex: Texture2D) -> void:
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = tex
+	# The lamp hangs right over it.
+	m.albedo_color = Color(0.74, 0.71, 0.68)
 	m.roughness = 0.88
 	m.metallic_specular = 0.25
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	var mi := MeshInstance3D.new()
-	mi.mesh = st.commit()
-	mi.material_override = m
-	add_child(mi)
+	_vellum.material_override = m
+	unroll(1.0)
+
+
+## Vellum that would rather be a scroll: `k` of it lies flat, 0-1, and the rest
+## is wound up at the right-hand end.
+func unroll(k: float) -> void:
+	_vellum.visible = k > 0.0
+	if k <= 0.0:
+		return
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nx: int = 48 if k >= 1.0 else 150
+	var nz: int = 30 if k >= 1.0 else 4
+	var flat: float = k * MAP.x
+	for j: int in nz + 1:
+		for i: int in nx + 1:
+			var u: float = i / float(nx)
+			var v: float = j / float(nz)
+			var x: float = u * MAP.x
+			var y: float = 0.0022 + 0.0016 * sin(u * 9.0 + v * 4.0) * sin(v * 7.0 + 1.0)
+			if x > flat:
+				# Round and round, each turn lying on the one before.
+				var wide: float = 0.05
+				var a: float = (x - flat) / wide
+				var r: float = wide - a * 0.0009
+				x = flat + sin(a) * r
+				y = 0.003 + wide - cos(a) * r
+			elif k >= 1.0:
+				var edge: float = smoothstep(0.06, 0.0, minf(u, 1.0 - u))
+				y += edge * edge * 0.016 * (0.5 + 0.5 * sin(v * 5.0 + u * 3.0))
+			st.set_uv(Vector2(u, v))
+			st.add_vertex(Vector3(x - MAP.x * 0.5, TOP + y, (v - 0.5) * MAP.y))
+	for j: int in nz:
+		for i: int in nx:
+			var a: int = j * (nx + 1) + i
+			for n: int in [a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1]:
+				st.add_index(n)
+	st.generate_normals()
+	st.generate_tangents()
+	_vellum.mesh = st.commit()
 
 
 # ----------------------------------------------------------------- people ---

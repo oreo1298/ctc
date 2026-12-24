@@ -173,6 +173,47 @@
 								"type": "number",
 								"minimum": 0,
 								"maximum": 1
+							},
+							"land": {
+								"type": "string",
+								"enum": [
+									"desert"
+								],
+								"description": "What the hills, trees and houses are drawn as; green country if left out"
+							},
+							"mesas": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"pools": {
+								"type": "array",
+								"description": "Across, down, and how wide in pixels; palms gather round",
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 3,
+									"maxItems": 3
+								}
+							},
+							"caravans": {
+								"type": "array",
+								"description": "Across, down, and how many camels",
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 3,
+									"maxItems": 3
+								}
+							},
+							"strong": {
+								"type": "number",
+								"minimum": 0.2,
+								"maximum": 2,
+								"description": "How thickly the colours were laid on"
 							}
 						},
 						"required": [

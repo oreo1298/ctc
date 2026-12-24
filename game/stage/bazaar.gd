@@ -55,9 +55,9 @@ static func build(b: Bundle, spec: Dictionary) -> void:
 		"throne":
 			throne(b, s)
 		"rocket":
-			_rocket(b, s, false)
+			rocket(b, s, false)
 		"rocket_big":
-			_rocket(b, s, true)
+			rocket(b, s, true)
 		"rocket_rack":
 			_rack(b, s)
 		"rocket_trough":
@@ -562,7 +562,7 @@ static func _wind_wheel(b: Bundle, s: Vector2, blade: float) -> void:
 
 
 ## A paper tube, a stick, a fuse, and a face, because Florian names them.
-static func _rocket(b: Bundle, s: Vector2, big: bool) -> void:
+static func rocket(b: Bundle, s: Vector2, big: bool) -> void:
 	var r: float = s.x * 0.5
 	var hh: float = s.y * 0.5
 	var dye: Color = [MADDER, INDIGO, OCHRE][b.rng.randi() % 3] if not big else MADDER

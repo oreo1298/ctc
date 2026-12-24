@@ -104,6 +104,101 @@ class Sheet:
             z = y - s * r.uniform(0.45, 0.8)
             self.stroke([(x + s * 0.06, z), (x + s * 0.27, z + s * 0.06)], 1.0, 0.7, 0.2)
 
+    # The dry countries.
+    def dune(self, x, y, s):
+        """Long on the windward side, short and sharp on the other, and dotted."""
+        r = self.rng
+        n = 30
+        t = np.linspace(0, 1, n)
+        crest = r.uniform(0.6, 0.7)
+        up = np.where(t < crest, np.sin(np.clip(t / crest, 0, 1) * math.pi / 2) ** 1.7, np.cos(np.clip((t - crest) / (1 - crest), 0, 1) * math.pi / 2).clip(0) ** 0.8) * s * r.uniform(0.34, 0.46)
+        xs = x + (t - 0.5) * s * 2.3
+        top = np.stack([xs, y - up + 5 * np.sin(t * math.pi) ** 2], 1)
+        self.blank(top)
+        self.fill(top, (*self.wash["hill"], 110))
+        self.stroke(top, 2.1)
+        i = int(crest * n)
+        # The slip face, and the ridge running down out of the crest.
+        ridge = np.stack([np.linspace(xs[i], xs[i] - s * 0.34, 12), np.linspace(top[i, 1], y + 3, 12)], 1)
+        ridge[:, 0] += np.sin(np.linspace(0, math.pi * 1.4, 12)) * s * 0.12
+        self.stroke(ridge, 1.5, 0.85, 0.3)
+        for k in range(int(s * 0.7)):
+            u, v = r.random() ** 0.7, r.random()
+            px = np.interp(u, np.linspace(0, 1, 12), ridge[:, 0])
+            py = np.interp(u, np.linspace(0, 1, 12), ridge[:, 1])
+            far = np.interp(py, top[i:, 1], xs[i:])
+            q = px + (far - px) * v ** 1.6 * 0.9
+            self.pen.ellipse([q * UP - 1.6, py * UP - 1.6, q * UP + 1.6, py * UP + 1.6], fill=int(230 * (1 - 0.5 * v)))
+        for k in range(3):
+            z = y - s * (0.05 + 0.06 * k)
+            self.stroke([(x - s * (0.8 - 0.16 * k), z), (x - s * (0.35 - 0.05 * k), z - s * 0.05)], 0.9, 0.45, 0.6)
+
+    def mesa(self, x, y, s):
+        r = self.rng
+        w, h = s * r.uniform(0.6, 0.9), s * r.uniform(0.6, 0.85)
+        lip = [(x - w * 0.72, y - h * 0.9), (x - w * 0.3, y - h), (x + w * 0.35, y - h * 0.97), (x + w * 0.74, y - h * 0.86)]
+        edge = [(x - w, y), (x - w * 0.8, y - h * 0.42), *lip, (x + w * 0.82, y - h * 0.4), (x + w * 1.05, y)]
+        self.blank(edge)
+        self.fill(edge, (*self.wash["rock"], 130))
+        self.stroke(edge, 2.3, 1.0, 0.7)
+        self.stroke([(x - w * 0.78, y - h * 0.62), (x - w * 0.1, y - h * 0.7), (x + w * 0.78, y - h * 0.6)], 1.2, 0.6, 0.7)
+        self.stroke([(x - w * 0.86, y - h * 0.34), (x + w * 0.1, y - h * 0.42), (x + w * 0.86, y - h * 0.32)], 1.2, 0.6, 0.7)
+        for k in np.linspace(0.1, 0.95, 9):
+            px = x + w * k * 0.86
+            self.stroke([(px, y - h * r.uniform(0.55, 0.8)), (px + w * 0.05, y - h * r.uniform(0.1, 0.3))], 1.3, 0.75, 0.4)
+
+    def palm(self, x, y, s):
+        r = self.rng
+        lean = r.uniform(-0.3, 0.3) * s
+        t = np.linspace(0, 1, 8)
+        trunk = np.stack([x + lean * t ** 2, y - s * 0.72 * t], 1)
+        self.stroke(trunk, 2.4, 0.95, 0.2)
+        cx, cy = trunk[-1]
+        for a in np.linspace(-2.9, -0.25, 7) + r.normal(0, 0.1, 7):
+            u = np.linspace(0, 1, 9)
+            fx = cx + math.cos(a) * s * 0.46 * u
+            fy = cy + math.sin(a) * s * 0.3 * u + s * 0.34 * u ** 2.3
+            self.fill([(cx, cy), *zip(fx, fy), (fx[-1], fy[-1] + 4), (cx, cy + 5)], (*self.wash["wood"], 170))
+            self.stroke(np.stack([fx, fy], 1), 1.6, 0.95, 0.2)
+            for k in (4, 6):
+                self.stroke([(fx[k], fy[k]), (fx[k] - 1, fy[k] + s * 0.1)], 1.0, 0.8, 0.1)
+
+    def dome(self, x, y, s, spire=False):
+        w, h = s * 0.5, s * 0.5
+        wall = [(x - w, y), (x - w, y - h), (x + w, y - h), (x + w, y)]
+        self.blank(wall)
+        self.stroke([*wall, wall[0]], 1.5, 0.95, 0.15)
+        self.pen.rectangle([(x - 2) * UP, (y - h * 0.62) * UP, (x + 2) * UP, y * UP], fill=220)
+        a = np.linspace(math.pi, math.tau, 14)
+        cap = np.stack([x + np.cos(a) * w * 0.86, y - h + np.sin(a) * h * 0.95], 1)
+        if spire or self.rng.random() < 0.45:
+            self.blank(cap)
+            self.fill(cap, (*self.wash["rose"], 130))
+            self.stroke(cap, 1.6, 0.95, 0.1)
+        if spire:
+            q = [(x + w * 1.25, y), (x + w * 1.25, y - h * 2.6), (x + w * 1.6, y - h * 2.6), (x + w * 1.6, y)]
+            self.blank(q)
+            self.stroke([*q, q[0]], 1.5, 0.95, 0.1)
+            a = np.linspace(math.pi, math.tau, 9)
+            top = np.stack([x + w * 1.425 + np.cos(a) * w * 0.26, y - h * 2.6 + np.sin(a) * h * 0.7], 1)
+            self.blank(top)
+            self.fill(top, (*self.wash["rose"], 130))
+            self.stroke(top, 1.4, 0.95, 0.1)
+
+    def camel(self, x, y, s, way=1):
+        """Side on, unimpressed."""
+        p = lambda u, v: (x + u * s * way, y - v * s)
+        body = [p(-0.52, 0.52), p(-0.44, 0.72), p(-0.2, 0.78), p(-0.02, 1.02), p(0.16, 0.78), p(0.34, 0.68), p(0.52, 0.66),
+                p(0.66, 1.0), p(0.7, 1.08), p(0.92, 1.0), p(0.9, 0.93), p(0.76, 0.93), p(0.6, 0.5), p(0.36, 0.46), p(-0.4, 0.44)]
+        for u, d in ((-0.42, -0.06), (-0.34, 0.06), (0.36, -0.05), (0.44, 0.06)):
+            self.stroke([p(u, 0.5), p(u + d * 0.4, 0.24), p(u + d, 0.0)], 1.7, 0.95, 0.1)
+        self.blank(body)
+        self.fill(body, (*self.wash["road"], 190))
+        self.stroke([*body, body[0]], 1.5, 0.95, 0.1)
+        load = [p(-0.26, 0.5), p(-0.24, 0.84), p(0.2, 0.84), p(0.24, 0.5)]
+        self.fill(load, (*self.wash["rose"], 200))
+        self.stroke([*load, load[0]], 1.2, 0.9, 0.1)
+
     def field(self, x, y, s, turn):
         c, d = math.cos(turn), math.sin(turn)
         at = lambda u, v: (x + (u * c - v * d) * s, y + (u * d + v * c) * s * 0.55)
@@ -199,7 +294,7 @@ class Sheet:
                     self.pen.rectangle([x * UP, y * UP, (x + 22) * UP, min(y + 48, H - 78) * UP], fill=205)
 
     # -------------------------------------------------------------- finish ---
-    def finish(self, folds=(3, 2)):
+    def finish(self, strong=1.0, folds=(3, 2)):
         ink = np.asarray(self.ink.resize((W, H), Image.LANCZOS), float) / 255
         col = np.asarray(self.colour.filter(ImageFilter.GaussianBlur(3 * UP)).resize((W, H), Image.LANCZOS), float) / 255
         blot = 0.5 * self.noise(170) + 0.32 * self.noise(52) + 0.2 * self.noise(13)
@@ -221,7 +316,7 @@ class Sheet:
         for cx, cy, r in ((0.63 * W, 0.12 * H, 74), (0.085 * W, 0.42 * H, 58)):
             d = np.abs(np.hypot(x - cx, y - cy) - r) + 2.5 * self.noise(24)
             rgb *= 1 - (0.34 * np.exp(-((d / 4.5) ** 2)) * (0.65 + 0.35 * self.noise(70)))[..., None]
-        a = (col[..., 3] * (0.62 + 0.3 * self.noise(30)))[..., None]
+        a = np.clip(col[..., 3] * (0.62 + 0.3 * self.noise(30)) * strong, 0, 0.95)[..., None]
         rgb = rgb * (1 - a) + rgb * (col[..., :3] ** 0.8) * 1.35 * a
         k = np.clip(ink * (0.86 + 0.24 * self.noise(6) + 0.10 * self.noise(60)), 0, 1)[..., None]
         rgb = rgb * (1 - k) + (np.array(INK) / 255) * k
@@ -230,6 +325,7 @@ class Sheet:
 
 def draw(realm):
     m = realm["map"]
+    dry = m.get("land") == "desert"
     s = Sheet(m["seed"], tuple(m["vellum"]), {k: tuple(v) for k, v in m["wash"].items()})
     sites = [(c["at"][0] * W, c["at"][1] * H) for c in realm["castles"]]
     for x, y in sites:
@@ -238,6 +334,15 @@ def draw(realm):
         s.sea(m["sea"])
     for r in m.get("rivers", []):
         s.river(r["path"], r["wide"])
+    for x, y, r in m.get("pools", []):
+        a = np.linspace(0, math.tau, 40)
+        rad = r * (1 + 0.16 * np.sin(a * 2 + x * 9) + 0.07 * np.sin(a * 5 + y * 9))
+        q = np.stack([x * W + np.cos(a) * rad, y * H + np.sin(a) * rad * 0.5], 1)
+        s.blank(q)
+        s.fill(q, (*s.wash["water"], 180))
+        s.stroke(q, 2.2)
+        s.stroke(q * (1, 1) * 0.72 + np.array([x * W, y * H]) * 0.28, 1.0, 0.5)
+        s.taken.append((x * W, y * H, r * 0.9))
     s.rose(m["rose"][0] * W, m["rose"][1] * H, 92)
     # The road, before the hills so that hills stand in front of it.
     road = s.spline(m["road"])
@@ -254,8 +359,20 @@ def draw(realm):
         s.taken.append((x, y, 15))
     things = []
     rng = s.rng
+    for x, y, n in m.get("caravans", []):
+        for k in range(n):
+            things.append((y * H + 7 * math.sin(k * 1.7), "camel", x * W + k * 50, 28 if k else 31))
+            s.taken.append((x * W + k * 50, y * H - 14, 32))
+    # Palms only grow where there is something to drink.
+    for x, y, r in m.get("pools", []):
+        for k in range(int(r / 3.4)):
+            a = rng.uniform(0, math.tau)
+            px, py = x * W + math.cos(a) * r * rng.uniform(1.1, 1.5), y * H + math.sin(a) * r * rng.uniform(0.62, 1.0)
+            if all(math.hypot(px - i, py - j) > 78 for i, j in sites):
+                things.append((py, "palm", px, rng.uniform(34, 52)))
+                s.taken.append((px, py - 14, 13))
     lump = zoom(rng.normal(size=(9, 14)), 30, order=3)
-    for kind, count, size, gap in (("hill", m["hills"], (46, 104), 0.58), ("field", m["fields"], (44, 66), 1.0), ("tree", m["trees"], (24, 40), 0.30)):
+    for kind, count, size, gap in (("hill", m["hills"], (58, 120) if dry else (46, 104), 0.62 if dry else 0.58), ("mesa", m.get("mesas", 0), (58, 104), 0.9), ("field", m["fields"], (44, 66), 1.0), ("tree", m["trees"], (24, 40), 0.30)):
         for _ in range(count * 40):
             if count <= 0:
                 break
@@ -264,9 +381,11 @@ def draw(realm):
             if kind == "hill" and here < 0.05 or kind == "tree" and here > -0.15:
                 continue
             z = rng.uniform(*size)
+            if dry and not 88 + z * 1.2 < x < W - 88 - z * 1.2:
+                continue
             if not s.free(x, y - z * 0.3, z * gap):
                 continue
-            s.taken.append((x, y - z * 0.3, z * (0.44 if kind == "hill" else 0.95 if kind == "field" else 0.16)))
+            s.taken.append((x, y - z * 0.3, z * (0.44 if kind == "hill" else 0.8 if kind == "mesa" else 0.95 if kind == "field" else 0.16)))
             things.append((y, kind, x, z))
             count -= 1
     for _ in range(m["villages"] * 60):
@@ -281,9 +400,15 @@ def draw(realm):
                 things.append((y + math.sin(a) * 20, "church" if k == 0 else "house", x + math.cos(a) * 34, rng.uniform(20, 26)))
     for y, kind, x, z in sorted(things):
         if kind == "hill":
-            s.hill(x, y, z)
+            (s.dune if dry else s.hill)(x, y, z)
+        elif kind == "mesa":
+            s.mesa(x, y, z)
+        elif kind == "camel":
+            s.camel(x, y, z)
+        elif kind == "palm" or kind == "tree" and dry:
+            s.palm(x, y, z)
         elif kind in ("house", "church"):
-            s.house(x, y, z, kind == "church")
+            (s.dome if dry else s.house)(x, y, z, kind == "church")
         elif kind == "village":
             pass
         elif kind == "tree":
@@ -291,7 +416,7 @@ def draw(realm):
         else:
             s.field(x, y, z, rng.uniform(-0.4, 0.4))
     s.frame()
-    return s.finish()
+    return s.finish(m.get("strong", 1.0))
 
 
 def main(data: Path, out: Path, only) -> None:

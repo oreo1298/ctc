@@ -19,7 +19,8 @@ static func banner(id: String, h: float) -> Node3D:
 		"portrait":
 			return _portrait(b, h)
 		_:
-			_colours(b, h)
+			if not TrimmingsSaffron.banner(id, b, h):
+				_colours(b, h)
 	return b.instance()
 
 
@@ -144,7 +145,7 @@ static func top(id: String) -> Node3D:
 		"golden-goat":
 			return _golden_goat(b)
 		_:
-			return null
+			return TrimmingsSaffron.top(id)
 	return b.instance()
 
 
@@ -244,7 +245,7 @@ static func arm(id: String, m: TrebuchetModel) -> Array[Node3D]:
 			return [_brass_pans()]
 		"tin-pots":
 			return _tin_pots()
-	return []
+	return TrimmingsSaffron.arm(id, m)
 
 
 static func _hang(b: Bundle, x: float, z: float, loose: float) -> Node3D:
@@ -377,7 +378,7 @@ static func stone_at(id: String, k: int) -> Vector3:
 
 ## `b` already has the coat of paint. Null for the plain basket.
 static func weight(id: String, b: Bundle, s: Vector2) -> Bundle:
-	if not id in ["beer-tub", "foundation-stone"]:
+	if not id in ["beer-tub", "foundation-stone"] and not TrimmingsSaffron.holds(id):
 		return null
 	var low: float = -0.12 - s.y * 0.92
 	var rim: float = -0.72
@@ -391,6 +392,8 @@ static func weight(id: String, b: Bundle, s: Vector2) -> Bundle:
 		b.move(Transform3D.IDENTITY)
 	if id == "beer-tub":
 		_tub(b, low, rim)
+	elif TrimmingsSaffron.holds(id):
+		TrimmingsSaffron.weight(id, b, low, rim)
 	else:
 		_foundation(b, low, rim)
 	return b

@@ -66,6 +66,14 @@ static func finished(save: SaveGame) -> bool:
 	return true
 
 
+## Whether its map may be unrolled.
+static func reached(realm: String, save: SaveGame) -> bool:
+	for r: Dictionary in realms():
+		if str(r["id"]) == realm:
+			return is_open(str(r["castles"][0]["id"]), save)
+	return false
+
+
 static func _reached(realm: String, save: SaveGame) -> bool:
 	var before: Array = []
 	for r: Dictionary in Data.realms:

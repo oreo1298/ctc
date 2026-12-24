@@ -24,6 +24,7 @@ var _band: Band
 var _voice: Voicebox
 var _engine: EngineView
 var _ring: MeshInstance3D
+var _tabs: MapTabs
 var _castles: Dictionary[String, CastleData] = {}
 var _models: Dictionary[String, Node3D] = {}
 var _threads: Array[Node3D] = []
@@ -40,7 +41,9 @@ func _ready() -> void:
 	var fresh: String = Game.first_win
 	Game.first_win = ""
 	selected = str(Game.cli.get("castle", Game.castle_id))
-	if Campaign.realm_of(selected).is_empty() or fresh != "":
+	if fresh != "":
+		selected = fresh
+	elif Campaign.realm_of(selected).is_empty():
 		selected = Campaign.next_up(Game.save)
 	realm = Campaign.realm_of(selected)
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -49,7 +52,7 @@ func _ready() -> void:
 	Quality.apply(get_viewport())
 	_tent = Tent.new()
 	add_child(_tent)
-	_tent.setup(load("res://art/ui/map_%s.webp" % realm["id"]) as Texture2D, Quality.tier())
+	_tent.setup(_sheet(), Quality.tier())
 	_tent.crowned(Campaign.finished(Game.save))
 	_camera = Camera3D.new()
 	_camera.near = 0.05
@@ -57,8 +60,7 @@ func _ready() -> void:
 	_camera.fov = LENS
 	add_child(_camera)
 	_camera.make_current()
-	for c: Dictionary in realm["castles"]:
-		var id: String = str(c["id"])
+	for id: String in _ids():
 		_castles[id] = CastleData.load_file("res://data/castles/%s.json" % id)
 		_put(id, Game.save.castles.has(id) and id != fresh)
 	_lay_threads(fresh)
@@ -67,8 +69,7 @@ func _ready() -> void:
 	_engine.set_payload(ShotView.model("boulder", 0.42))
 	_engine.scale = Vector3.ONE * SMALL * 1.5
 	add_child(_engine)
-	var here: bool = Campaign.is_open(selected, Game.save)
-	_engine.position = _camp_at(selected if here else Campaign.next_up(Game.save))
+	_engine.position = _camp_at(_front())
 	_engine.pose(0.0)
 	_interface()
 	_sounds()
@@ -106,6 +107,14 @@ func _interface() -> void:
 	_card.yard.connect(leave.bind(Game.goto_yard))
 	_card.turned.connect(step)
 	_card.add_child(ButtonScan.new())
+	_tabs = MapTabs.new()
+	_ui.add_child(_tabs)
+	_tabs.set_anchors_and_offsets_preset(
+		Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 36
+	)
+	_tabs.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_tabs.show_realms(str(realm["id"]))
+	_tabs.picked.connect(open_map)
 	_curtain = Curtain.new()
 	layer.add_child(_curtain)
 	_curtain.set_shut(true, true)
@@ -114,16 +123,45 @@ func _interface() -> void:
 func _sounds() -> void:
 	_foley = Foley.new()
 	add_child(_foley)
-	_band = Band.new()
-	add_child(_band)
-	_band.setup(str(realm.get("tunes", "greenmantle")))
+	_strike_up()
 	_voice = Voicebox.new()
 	add_child(_voice)
 	_foley.bed("blaze").volume_db = -27.0
 	_foley.bed("wind").volume_db = -30.0
 
 
+## Every realm has its own tunes.
+func _strike_up() -> void:
+	if _band != null:
+		_band.queue_free()
+	_band = Band.new()
+	add_child(_band)
+	_band.setup(str(realm.get("tunes", "greenmantle")))
+
+
 # ---------------------------------------------------------------- the map ---
+func _sheet() -> Texture2D:
+	return load("res://art/ui/map_%s.webp" % realm["id"]) as Texture2D
+
+
+func _ids() -> PackedStringArray:
+	var out := PackedStringArray()
+	for c: Dictionary in realm["castles"]:
+		out.append(str(c["id"]))
+	return out
+
+
+## The castle on this map that the engine stands in front of.
+func _front() -> String:
+	if Campaign.is_open(selected, Game.save) and _castles.has(selected):
+		return selected
+	var ids: PackedStringArray = _ids()
+	for i: int in range(ids.size() - 1, -1, -1):
+		if Campaign.is_open(ids[i], Game.save):
+			return ids[i]
+	return ids[0]
+
+
 func _spot(id: String) -> Dictionary:
 	for c: Dictionary in realm["castles"]:
 		if str(c["id"]) == id:
@@ -224,9 +262,7 @@ func _lay_threads(fresh: String) -> void:
 	for t: Node3D in _threads:
 		t.queue_free()
 	_threads.clear()
-	var ids: Array = (realm["castles"] as Array).map(
-		func(c: Dictionary) -> String: return str(c["id"])
-	)
+	var ids: PackedStringArray = _ids()
 	for i: int in ids.size() - 1:
 		if Game.save.castles.has(ids[i]) and ids[i] != fresh:
 			_threads.append(_thread(ids[i], ids[i + 1]))
@@ -321,45 +357,160 @@ func _fall(id: String) -> void:
 	if is_inside_tree() and not Workshop.trophy_of(id).is_empty():
 		await _spoils(Workshop.trophy_of(id))
 	var next: String = Campaign.after(id)
-	if next == "" or not _castles.has(next) or not is_inside_tree():
+	if next == "" or not is_inside_tree():
+		return
+	if not _castles.has(next):
+		await _wait(0.4)
+		await _change_map(next, true)
 		return
 	await _march(id, next)
 	selected = next
 
 
+## Another realm's map. Whatever stood on this one is swept into the box.
+func open_map(id: String) -> void:
+	if _busy or id == str(realm["id"]) or not Campaign.reached(id, Game.save):
+		_tabs.show_realms(str(realm["id"]))
+		return
+	var to: String = ""
+	for r: Dictionary in Campaign.realms():
+		if str(r["id"]) == id:
+			for c: Dictionary in r["castles"]:
+				if to == "" or Campaign.is_open(str(c["id"]), Game.save):
+					to = str(c["id"])
+	_busy = true
+	await _change_map(to, false)
+	if is_inside_tree():
+		_busy = false
+		_hurry = false
+		select(to)
+
+
+func _change_map(to: String, first: bool) -> void:
+	_card.visible = false
+	_goal = {"at": Vector3(0, 0.98, -0.42), "dist": 2.7, "yaw": 0.0, "pitch": -24.0, "side": 0.0}
+	_ease = 2.4
+	_tent.act("sitting-talking", &"alert", 1.6)
+	if _ring != null:
+		_ring.queue_free()
+		_ring = null
+	# Pip has clearing the table down to two sweeps and a clatter.
+	_foley._tap("wood_medium", -6.0)
+	for id: String in _models:
+		var gone: Node3D = _models[id]
+		var tw: Tween = create_tween()
+		tw.tween_property(gone, "position:y", gone.position.y + 0.5, 0.28).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(gone, "scale", Vector3.ONE * 0.0002, 0.28)
+		tw.tween_callback(gone.queue_free)
+	_models.clear()
+	_castles.clear()
+	for t: Node3D in _threads:
+		t.queue_free()
+	_threads.clear()
+	_engine.visible = false
+	await _wait(0.3)
+	if not is_inside_tree():
+		return
+	_foley._tap("curtain", -7.0)
+	await _roll(1.0, 0.0, 0.55)
+	if not is_inside_tree():
+		return
+	realm = Campaign.realm_of(to)
+	selected = to
+	_tabs.show_realms(str(realm["id"]))
+	_strike_up()
+	_band.start()
+	_tent.lay_map(_sheet())
+	_foley._tap("curtain", -7.0)
+	await _roll(0.0, 1.0, 0.75)
+	if not is_inside_tree():
+		return
+	_tent.dust(Vector3(1.1, Tent.TOP + 0.02, 0.0), 14, 0.05)
+	if first:
+		_title_slip()
+	for id: String in _ids():
+		_castles[id] = CastleData.load_file("res://data/castles/%s.json" % id)
+		_put(id, Game.save.castles.has(id))
+		_foley._tap("wood_small", -7.0)
+		_tent.dust(_place(id) + Vector3(0, 0.01, 0.03), 5, 0.1)
+		var root: Node3D = _models[id]
+		var y: float = root.position.y
+		root.position.y = y + 0.16
+		create_tween().tween_property(root, "position:y", y, 0.13).set_ease(Tween.EASE_IN)
+		await _wait(0.1)
+		if not is_inside_tree():
+			return
+	_lay_threads("")
+	_engine.visible = true
+	_engine.position = _camp_at(_front())
+	if first:
+		_say(&"king", StringName("map_" + str(realm["id"])))
+		await _wait(4.2)
+
+
+func _roll(from: float, to: float, secs: float) -> void:
+	var t: float = 0.0
+	while t < 1.0 and not _hurry and is_inside_tree():
+		_tent.unroll(lerpf(from, to, smoothstep(0.0, 1.0, t)))
+		await get_tree().process_frame
+		if is_inside_tree():
+			t += get_process_delta_time() / secs
+	if is_inside_tree():
+		_tent.unroll(to)
+
+
+func _title_slip() -> void:
+	var slip: Control = _slip(
+		tr("The next map"), tr(str(realm["name"])), tr(str(realm["blurb"])), ""
+	)
+	await get_tree().create_timer(5.6).timeout
+	if is_instance_valid(slip):
+		_take(slip)
+
+
 ## What the loser hands over, on a slip of paper.
 func _spoils(t: Dictionary) -> void:
+	var on: bool = str(Workshop.fitted(Game.save).get(str(t["slot"]), "")) == str(t["id"])
+	var where: String = (
+		tr("Pip has already nailed it on.") if on else tr("It is waiting in the yard.")
+	)
+	var slip: Control = _slip(tr("Spoils of war"), tr(str(t["name"])), tr(str(t["blurb"])), where)
+	await _wait(0.5)
+	_say(&"king", &"spoils")
+	_tent.act("sitting-talking", &"smug", 2.0)
+	await _wait(3.4)
+	if is_inside_tree():
+		_take(slip)
+
+
+func _slip(over: String, title: String, text: String, foot: String) -> Control:
 	var slip := PanelContainer.new()
 	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slip.add_theme_stylebox_override("panel", Paper.sheet(Vector2(34, 20)))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 0)
 	slip.add_child(v)
-	v.add_child(Paper.label(tr("Spoils of war"), 18, Paper.CRIMSON, true))
-	v.add_child(Paper.label(tr(str(t["name"])), 34, Paper.INK, true))
-	v.add_child(Paper.label(tr(str(t["blurb"])), 19, Paper.INK_SOFT))
-	var on: bool = str(Workshop.fitted(Game.save).get(str(t["slot"]), "")) == str(t["id"])
-	var where: String = (
-		tr("Pip has already nailed it on.") if on else tr("It is waiting in the yard.")
-	)
-	v.add_child(Paper.label(where, 17, Paper.INK_SOFT))
+	v.add_child(Paper.label(over, 18, Paper.CRIMSON, true))
+	v.add_child(Paper.label(title, 34, Paper.INK, true))
+	v.add_child(Paper.label(text, 19, Paper.INK_SOFT))
+	if foot != "":
+		v.add_child(Paper.label(foot, 17, Paper.INK_SOFT))
 	_ui.add_child(slip)
 	slip.reset_size()
 	var at := Vector2((_ui.size.x - slip.size.x) * 0.5, _ui.size.y - slip.size.y - 44.0)
 	slip.position = at + Vector2(0, 260)
-	var tw: Tween = create_tween()
-	tw.tween_property(slip, "position", at, 0.45).set_trans(Tween.TRANS_BACK).set_ease(
+	create_tween().tween_property(slip, "position", at, 0.45).set_trans(Tween.TRANS_BACK).set_ease(
 		Tween.EASE_OUT
 	)
 	_foley._tap("ui_open", 0.0)
-	await _wait(0.5)
-	_say(&"king", &"spoils")
-	_tent.act("sitting-talking", &"smug", 2.0)
-	await _wait(3.4)
-	if not is_inside_tree():
-		return
-	tw = create_tween()
-	tw.tween_property(slip, "position", at + Vector2(0, 300), 0.3).set_ease(Tween.EASE_IN)
+	return slip
+
+
+func _take(slip: Control) -> void:
+	var tw: Tween = create_tween()
+	tw.tween_property(slip, "position", slip.position + Vector2(0, 300), 0.3).set_ease(
+		Tween.EASE_IN
+	)
 	tw.tween_callback(slip.queue_free)
 
 
@@ -414,7 +565,7 @@ func select(id: String) -> void:
 	if moved:
 		_circle(id)
 		_card.visible = true
-		_card.show_castle(c, Campaign.order().find(id) + 1, open, had)
+		_card.show_castle(c, _ids().find(id) + 1, open, had)
 		_foley._tap("ui_open", -6.0)
 	if open:
 		_engine.position = _camp_at(id)
@@ -448,8 +599,17 @@ func step(by: int) -> void:
 	if _busy:
 		_hurry = true
 		return
-	var ids: Array = _castles.keys()
-	select(ids[posmod(ids.find(selected) + by, ids.size())])
+	var ids: PackedStringArray = _ids()
+	var i: int = ids.find(selected) + by
+	# Off the edge of this map lies the next, if anybody has been there.
+	if i < 0 or i >= ids.size():
+		var maps: Array = Campaign.realms().filter(
+			func(r: Dictionary) -> bool: return Campaign.reached(str(r["id"]), Game.save)
+		)
+		if maps.size() > 1:
+			open_map(str(maps[posmod(maps.find(realm) + by, maps.size())]["id"]))
+			return
+	select(ids[posmod(i, ids.size())])
 
 
 func besiege() -> void:
@@ -484,7 +644,10 @@ func leave(where: Callable = Game.goto_menu) -> void:
 
 
 func _say(who: StringName, line: StringName) -> void:
-	var choices: Array = (Data.lines["lines"][str(who)] as Dictionary).get(str(line), [])
+	var book: Dictionary = Data.lines["lines"][str(who)]
+	# Some things are only worth saying over one of the maps.
+	var here: String = "%s_%s" % [line, realm["id"]]
+	var choices: Array = (book.get(str(line), []) as Array) + (book.get(here, []) as Array)
 	if choices.is_empty():
 		return
 	var words: String = str(choices[randi() % choices.size()])
@@ -583,6 +746,7 @@ func _process(delta: float) -> void:
 	_foley.show_frame(delta)
 	_band.show_frame(delta)
 	_bubble.step(delta)
+	_tabs.modulate.a = move_toward(_tabs.modulate.a, 0.0 if _busy else 1.0, delta * 4.0)
 	if _speaker != null:
 		_bubble.target = _camera.unproject_position(_speaker.mouth())
 	_hush -= dt

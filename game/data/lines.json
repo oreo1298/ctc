@@ -444,8 +444,19 @@
 				"I always said that place wanted airing.",
 				"Put it on the map as a hill.",
 				"That is the trouble with family. They will build.",
-				"Lovely. You can see the river now.",
-				"Sweep it back under the desert."
+				"I shall send them a card."
+			],
+			"map_won_greenmantle": [
+				"Lovely. You can see the river now."
+			],
+			"map_won_saffron": [
+				"Sweep it back under the desert.",
+				"Give it a week. Nobody will know there was ever a house.",
+				"Father always said sand gets into everything."
+			],
+			"map_saffron": [
+				"That is Mother's side done. Now for Father's. Bring a hat.",
+				"They moved away when I was six. They said it was the damp."
 			],
 			"map_go": [
 				"To the wagon! Not with the good chairs.",
@@ -453,11 +464,18 @@
 				"Somebody wake the goat!"
 			],
 			"map_idle": [
-				"Who put a cup on Greenmantle?",
 				"Is that a hill, or is it gravy?",
 				"It looked bigger on the old map. I drew the old map.",
 				"Hold the lantern still, Pip. I am planning.",
 				"The yellow part is my father's side. They went for the climate. They got it."
+			],
+			"map_idle_greenmantle": [
+				"Who put a cup on Greenmantle?"
+			],
+			"map_idle_saffron": [
+				"There is sand on this map, Pip. Is it ours or theirs?",
+				"Count the camels again. There were nine.",
+				"Forty leagues of it, and not one of my cushions in the shade."
 			],
 			"map_shut": [
 				"Not yet. One relative at a time.",

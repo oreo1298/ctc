@@ -34,9 +34,23 @@ func _table() -> WarTable:
 	return t
 
 
-func test_every_castle_is_on_the_map_and_no_two_touch() -> void:
-	var t := _table()
-	assert_eq(t._models.size(), Campaign.order().size())
+## The castles of one realm's map.
+func _on(realm: int) -> Array:
+	return (Campaign.realms()[realm]["castles"] as Array).map(
+		func(c: Dictionary) -> String: return str(c["id"])
+	)
+
+
+func test_every_castle_is_on_its_map_and_no_two_touch() -> void:
+	for n: int in Campaign.realms().size():
+		Game.save = SaveGame.new()
+		_win(Campaign.order().find(_on(n)[0]))
+		var t := _table()
+		assert_eq(t._models.keys(), _on(n))
+		_apart(t)
+
+
+func _apart(t: WarTable) -> void:
 	var ids: Array = t._models.keys()
 	for i: int in ids.size():
 		var p: Vector3 = t._models[ids[i]].position
@@ -54,8 +68,8 @@ func test_it_opens_on_the_next_castle() -> void:
 func test_beaten_castles_carry_a_flag_and_a_seal() -> void:
 	_win(2)
 	var t := _table()
-	for i: int in Campaign.order().size():
-		var m: Node3D = t._models[Campaign.order()[i]]
+	for i: int in _on(0).size():
+		var m: Node3D = t._models[_on(0)[i]]
 		assert_eq(m.has_node("Flag"), i < 2)
 		assert_eq(m.has_node("Seal"), i < 2)
 		assert_eq(m.has_node("Pawns"), i >= 2)
@@ -66,12 +80,12 @@ func test_every_castle_can_be_looked_at_but_not_besieged() -> void:
 	t._busy = false
 	t.select(Campaign.order()[0])
 	assert_false(t._card._go.disabled)
-	for i: int in range(1, Campaign.order().size()):
+	for i: int in range(1, _on(0).size()):
 		t.step(1)
 		assert_eq(t.selected, Campaign.order()[i])
 		assert_true(t._card._go.disabled, t.selected)
 	t.step(1)
-	assert_eq(t.selected, Campaign.order()[0], "round again")
+	assert_eq(t.selected, Campaign.order()[0], "round again: the next map is still sealed")
 
 
 func test_a_first_win_moves_the_war_on() -> void:
@@ -88,3 +102,33 @@ func test_a_first_win_moves_the_war_on() -> void:
 	assert_true(t._card.visible)
 	assert_false(t._busy)
 	assert_eq(Game.first_win, "", "only once")
+
+
+func test_the_last_castle_of_a_realm_brings_out_the_next_map() -> void:
+	var last: String = _on(0).back()
+	_win(_on(0).size())
+	Game.first_win = last
+	Game.castle_id = last
+	var t := _table()
+	assert_eq(str(t.realm["id"]), str(Campaign.realms()[0]["id"]))
+	t._hurry = true
+	for i: int in 60:
+		await get_tree().process_frame
+	assert_eq(str(t.realm["id"]), str(Campaign.realms()[1]["id"]))
+	assert_eq(t.selected, _on(1)[0])
+	assert_eq(t._models.keys(), _on(1))
+	assert_true(t._card.visible)
+	assert_false(t._busy)
+
+
+func test_stepping_off_a_map_leads_to_the_next_one() -> void:
+	_win(_on(0).size() + 2)
+	Game.castle_id = _on(0).back()
+	var t := _table()
+	t._busy = false
+	t.step(1)
+	t._hurry = true
+	for i: int in 60:
+		await get_tree().process_frame
+	assert_eq(str(t.realm["id"]), str(Campaign.realms()[1]["id"]))
+	assert_eq(t.selected, _on(1)[2], "as far as the war has got")
