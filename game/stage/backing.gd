@@ -972,7 +972,7 @@ func let_go(id: int, push: Vector3 = Vector3.ZERO) -> void:
 		if p.loose:
 			continue
 		p.loose = true
-		p.wait = _rng.randf_range(0.0, 0.35) + maxf(0.0, p.home.y) * 0.015
+		p.wait = _rng.randf_range(0.0, 0.16) + maxf(0.0, p.home.y) * 0.006
 		p.vel = push * 0.25 + Vector3(_rng.randf_range(-0.5, 0.5), 0.0, _rng.randf_range(0.1, 0.9))
 		p.spin = Vector3(
 			_rng.randf_range(-1.6, 1.6), _rng.randf_range(-0.7, 0.7), _rng.randf_range(-1.6, 1.6)

@@ -32,6 +32,30 @@ static func seen_at(p: Vector3, view: Dictionary, aspect: float) -> Vector2:
 	return Vector2(q.x / (-q.z * ty * aspect) * 0.5 + 0.5, 0.5 - q.y / (-q.z * ty) * 0.5)
 
 
+## How far each house that moves can take whoever is in it. One that sinks
+## takes nobody anywhere: they go upstairs.
+static func journeys(c: CastleData, at: Vector2) -> Array[Vector2]:
+	var out: Array[Vector2] = [Vector2.ZERO]
+	for d: Dictionary in c.marsh.get("decks", []):
+		var deck: Dictionary = {}
+		for p: Dictionary in c.parts:
+			if str(p.get("id", "")) == str(d["part"]):
+				deck = p
+		assert(not deck.is_empty(), str(d["part"]))
+		if absf(at.x - deck["pos"].x) > deck["size"].x * 0.5 or at.y < deck["pos"].y:
+			continue
+		match str(d["kind"]):
+			"sail":
+				out.append(Vector2(float(d["from"]), 0.0))
+				out.append(Vector2(float(d["to"]), 0.0))
+			"walk":
+				out.append(Vector2(float(d["by"]) * float(d["steps"]), 0.0))
+			"ark":
+				var pool: Dictionary = c.water[int(c.marsh["flood"]["pool"])]
+				out.append(Vector2(0.0, float(c.marsh["flood"]["to"]) - float(pool["y"])))
+	return out
+
+
 func test_every_target_is_visible_while_aiming() -> void:
 	var m: Vector4 = StageCamera.MARGIN
 	var room := Rect2(m.x, m.y, 1.0 - m.x - m.z, 1.0 - m.y - m.w).grow(0.002)
@@ -54,12 +78,13 @@ func test_every_target_is_visible_while_aiming() -> void:
 				for s: Variant in spots:
 					if s == null:
 						continue
-					for up: float in [0.1, 1.5]:
-						var p := Vector3(float(s[0]), float(s[1]) + up, 0.0)
-						assert_true(
-							room.has_point(seen_at(p, view, aspect)),
-							"%s: %s at %s on %s" % [c.id, a["name"], s, screen]
-						)
+					for go: Vector2 in journeys(c, Vector2(s[0], s[1])):
+						for up: float in [0.1, 1.5]:
+							var p := Vector3(s[0] + go.x, s[1] + go.y + up, 0.0)
+							assert_true(
+								room.has_point(seen_at(p, view, aspect)),
+								"%s: %s at %s + %s on %s" % [c.id, a["name"], s, go, screen]
+							)
 			for q: Vector2 in [Vector2(0.0, 0.0), Vector2(-1.0, 12.0), Vector2(2.0, 10.0)]:
 				var e := Vector3(c.trebuchet.x + q.x, c.trebuchet.y + q.y, 0.0)
 				assert_true(
