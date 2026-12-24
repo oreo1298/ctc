@@ -889,6 +889,181 @@ def snowfield(_k: int) -> np.ndarray:
     return dsp.loop(dsp.loud(dsp.limit(x * 0.05, -9.0), -31), length, cross)
 
 
+# ----------------------------------------------------------------- the fen
+SLIME = [f"slime_{i:02d}" for i in range(1, 15)]
+
+
+def blub(length: float, count: int, seed: int, lo: float, hi: float, size: float = 1.0) -> np.ndarray:
+    """Gas coming up through something thick: each bubble is a short rising note with a wet edge."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((secs(length + 0.6), 2))
+    for i in range(count):
+        n = secs(float(rng.uniform(0.05, 0.16)) * size)
+        t = np.arange(n) / SR
+        f = float(rng.uniform(lo, hi)) * np.exp(np.linspace(0, float(rng.uniform(0.5, 1.1)), n))
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * (26 / size)) * np.minimum(t / 0.004, 1)
+        x = np.repeat(x[:, None], 2, axis=1) + band(noise(n / SR + 0.01, seed * 50 + i)[:n], lo * 2, hi * 5) * np.exp(-t * 60)[:, None] * 0.18
+        at = secs(length * float(rng.random()) ** 1.3)
+        out[at:at + n] += dsp.pan(x, float(rng.uniform(-0.5, 0.5))) * float(rng.uniform(0.35, 1.0))
+    return out
+
+
+@recipe("gas", 3)
+def gas(k: int) -> np.ndarray:
+    """The bog, excusing itself."""
+    x = mix((0, 0, blub(1.5, [16, 11, 20][k], 700 + k, 60, 210, 1.7)), (0.05, -5, hit(["bubble_01", "bubble_03", "slime_04"][k], 0.45)),
+            (0.1, -17, fade(band(noise(1.6, 704 + k), 300, 1500), 0.4, 0.9)))
+    return done(air(x, -14), -22, 0.6)
+
+
+@recipe("whoomp", 2, 0.45)
+def whoomp(k: int) -> np.ndarray:
+    """It was not going to say so twice. Blue flame: all shove and no crack."""
+    n = secs(1.7)
+    t = np.arange(n) / SR
+    swell = np.minimum(t / 0.07, 1) * np.exp(-t * 2.6)
+    roar = band(noise(1.71, 710 + k)[:n], 50, 620) * (swell * (1 + 0.35 * np.sin(2 * np.pi * (17 - 4 * t) * t)))[:, None]
+    x = mix((0, 0, roar / np.abs(roar).max()), (0.02, 0, sub([92, 80][k], 27, 1.1)), (0.03, -5, band(hit(["cannon_04", "cannon_01"][k], 0.42), None, 700)),
+            (0.15, -9, fade(speed(src("fire")[secs(1):secs(3.2)], 0.7), 0.1, 1.6)), (0.5, -13, blub(1.4, 14, 712 + k, 70, 240, 1.6)))
+    return done(dsp.reverb(soft(x, 1.3), CAVE, -15), -13.5, 0.9)
+
+
+@recipe("flood", 1, 0.45)
+def flood(_k: int) -> np.ndarray:
+    """A lake, on hearing that the gate is open."""
+    length = 11.0
+    n = secs(length)
+    t = np.arange(n) / SR
+    env = np.minimum(t / 0.35, 1) * (0.42 + 0.58 * np.exp(-t / 2.2)) * np.clip((length - t) / 5.0, 0, 1)
+    slow = np.abs(band(noise(length + 0.1, 720)[:n], None, 2.2))
+    slow = 0.6 + 0.7 * slow / slow.max()
+    low = band(noise(length + 0.1, 721)[:n], 38, 190)
+    mid = band(noise(length + 0.1, 722)[:n], 260, 1700)
+    top = band(noise(length + 0.1, 723)[:n], 2200, 8000)
+    x = (low / low.std() + mid / mid.std() * 0.5 + top / top.std() * 0.12) * slow * env[:, None] * 0.16
+    w = np.resize(src("loop_water_02"), (n, 2)) * np.minimum(t / 1.5, 1)[:, None] * np.clip((length - t) / 3.0, 0, 1)[:, None]
+    x = mix((0, 0, x), (0, -4, w / np.abs(w).max() * 0.5), (0.05, 0, hit("splash_07", 0.42)), (0.6, -5, hit("splash_01", 0.38)),
+            (0.0, -2, sub(80, 30, 1.0)), (1.0, -9, scatter(SPLINTERS, 16, 6.0, 724, 0.5, 0.9, 1.2)), (3.0, -10, blub(6.5, 60, 725, 90, 400, 1.3)))
+    return done(air(x, -13), -17, 2.2)
+
+
+@recipe("kettle", 1)
+def kettle(_k: int) -> np.ndarray:
+    """Something under the floor is coming to the boil."""
+    n = secs(2.2)
+    t = np.arange(n) / SR
+    up = (t / 2.2) ** 1.6
+    steam = band(noise(2.21, 730)[:n], 1700, 7500) * (0.05 + 0.6 * up)[:, None]
+    f = 620 + 420 * up + 14 * np.sin(2 * np.pi * 7 * t)
+    note = np.sin(2 * np.pi * np.cumsum(f) / SR) * up ** 2 * 0.10
+    x = mix((0, 0, steam), (0, 0, np.repeat(note[:, None], 2, axis=1)), (0, -3, blub(2.0, 44, 731, 90, 320, 1.1)), (0.9, -8, band(noise(1.3, 732), 40, 130) * np.linspace(0, 1, secs(1.3))[:, None]))
+    return done(air(x, -16), -23, 0.12)
+
+
+@recipe("geyser", 2, 0.45)
+def geyser(k: int) -> np.ndarray:
+    """On the hour."""
+    n = secs(2.3)
+    t = np.arange(n) / SR
+    env = np.minimum(t / 0.03, 1) * np.where(t < 1.15, 1.0, np.exp(-(t - 1.15) * 3.4)) * (1 + 0.25 * np.sin(2 * np.pi * 11 * t))
+    jet = band(noise(2.31, 740 + k)[:n], 420, 6800) * 0.5 + band(noise(2.31, 742 + k)[:n], 60, 300) * 1.5
+    rain = scatter(["splash_08", "splash_12", "splash_15", "splash_09"], 34, 1.6, 744 + k, 0.8, 1.6, 0.8)
+    x = mix((0, 0, jet / np.abs(jet).max() * env[:, None]), (0, -1, hit(["splash_05", "splash_07"][k], 0.55)), (0, -3, sub(120, 42, 0.5)), (0.9, -8, rain))
+    return done(air(x, -14), -16, 0.7)
+
+
+@recipe("bog", 3)
+def bog(k: int) -> np.ndarray:
+    """Something has gone in, and the bog is considering whether to keep it."""
+    a = hit(["slime_02", "slime_07", "slime_11"][k], [0.42, 0.38, 0.45][k])
+    b = hit(["splash_04", "splash_11", "splash_05"][k], 0.45)
+    x = mix((0, 0, band(b, None, 1800)), (0.02, 0, a), (0, -4, sub(85, 38, 0.35)), (0.35, -6, blub(1.3, 14, 750 + k, 55, 190, 1.9)))
+    return done(air(x, -16), -17.5, 0.5)
+
+
+@recipe("going_under", 2, 0.45)
+def going_under(k: int) -> np.ndarray:
+    """A house goes down one step, with everything in it."""
+    groan = speed(cut(src("hinge"), [0.0, 2.2][k], 1.5, 0.3), [0.3, 0.26][k])
+    suck = hit(["slime_05", "slime_09"][k], 0.3)
+    x = mix((0, 0, band(groan, 45, 1400)), (0.1, -3, suck), (0.3, -4, sub(62, 26, 1.8)), (0.4, -7, blub(2.4, 40, 760 + k, 50, 170, 2.1)),
+            (0.2, -9, scatter(SPLINTERS + ["dishes_02", "dishes_03"], 14, 1.8, 762 + k, 0.6, 1.1)))
+    return done(air(x, -14), -17, 0.9)
+
+
+@recipe("paddle", 3)
+def paddle(k: int) -> np.ndarray:
+    """One foot, about the size of a barn door."""
+    a = hit(["splash_01", "splash_05", "splash_07"][k], [0.42, 0.4, 0.45][k])
+    x = mix((0, 0, sub(58, 24, 0.6)), (0.03, -2, band(a, None, 2600)), (0.1, -8, hit(["slime_03", "slime_08", "slime_12"][k], 0.4)), (0.0, -10, band(hit("slam_02", 0.35), None, 400)))
+    return done(air(x, -13), -16.5, 0.6)
+
+
+@recipe("turtle", 2)
+def turtle(k: int) -> np.ndarray:
+    """In goes the head. It has been doing this since before there was a king."""
+    skin = speed(cut(src("hinge"), [1.0, 3.0][k], 0.9, 0.2), [0.24, 0.21][k])
+    n = secs(1.5)
+    t = np.arange(n) / SR
+    puff = band(noise(1.51, 770 + k)[:n], 140, 900) * (np.sin(np.pi * np.clip(t / 1.4, 0, 1)) ** 2)[:, None]
+    x = mix((0, -4, band(skin, 40, 700)), (0.1, 0, puff / np.abs(puff).max()), (0.55, -3, band(hit("wood_slam_02", 0.4), None, 600)))
+    return done(dsp.reverb(x, CAVE, -13), -19, 0.5)
+
+
+def frog(low: float, croaks: int, seed: int) -> np.ndarray:
+    """A pulse train with a mouth round it. Nobody has complained about the likeness."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((secs(0.34 * croaks + 0.3), 2))
+    for c in range(croaks):
+        n = secs(0.17)
+        t = np.arange(n) / SR
+        rate = float(rng.uniform(62, 74)) * (1 + 0.25 * t / 0.17)
+        pulse = np.clip(np.sin(2 * np.pi * np.cumsum(rate) / SR), 0, 1) ** 8
+        x = pulse * (np.sin(2 * np.pi * low * t) + 0.55 * np.sin(2 * np.pi * low * 2.6 * t)) * np.sin(np.pi * t / 0.17) ** 0.6
+        i = secs(0.34 * c + float(rng.uniform(0, 0.03)))
+        out[i:i + n] += np.repeat(x[:, None], 2, axis=1)
+    return out
+
+
+@recipe("fen", 1, 0.35)
+def fen(_k: int) -> np.ndarray:
+    """Night on the water: frogs who have been told, a bittern who has not, and a bell under a lake."""
+    length, cross = 32.0, 3.0
+    n = secs(length + cross)
+    rng = np.random.default_rng(780)
+    slow = np.abs(band(noise(length + cross, 781)[:n], None, 0.22))
+    slow = slow / slow.max()
+    reeds = band(noise(length + cross, 782)[:n], 900, 4200) * (0.12 + 0.75 * slow ** 1.5)
+    lap = np.resize(band(src("loop_water_01"), 120, 1500), (n, 2))
+    x = reeds / reeds.std() * 0.24 + lap / lap.std() * 0.26 * (0.6 + 0.5 * slow)
+    far = np.zeros((n, 2))
+    # They answer one another across the lake, and stop when it is interesting.
+    at = 0.6
+    while at < length:
+        if not 13.5 < at < 17.5:
+            who = int(rng.integers(5))
+            f = frog([340, 420, 510, 290, 620][who], int(rng.integers(2, 5)), int(rng.integers(1 << 30)))
+            i = secs(at)
+            far[i:i + len(f)] += dsp.pan(f, [-0.7, 0.5, 0.8, -0.3, 0.1][who])[: n - i] * float(rng.uniform(0.3, 1.0))
+        at += float(rng.exponential(0.85))
+    for t0 in (6.0, 7.6, 9.2, 24.5, 26.2):
+        m = secs(0.75)
+        t = np.arange(m) / SR
+        boom = np.sin(2 * np.pi * np.cumsum(118 + 16 * np.sin(np.pi * t / 0.75)) / SR) * np.sin(np.pi * t / 0.75) ** 2
+        far[secs(t0):secs(t0) + m] += dsp.pan(np.repeat(boom[:, None], 2, axis=1), -0.5) * 0.3
+    for t0 in (15.0, 16.4):
+        m = secs(4.0)
+        t = np.arange(m) / SR
+        bell = sum(a * np.sin(2 * np.pi * 174.6 * r * t) * np.exp(-t * d) for r, a, d in ((0.5, 0.5, 0.7), (1, 1, 0.9), (1.19, 0.7, 1.2), (1.5, 0.4, 1.5), (2, 0.5, 1.9), (2.74, 0.2, 3)))
+        far[secs(t0):secs(t0) + m] += dsp.pan(np.repeat(band(bell[:, None], 60, 900), 2, axis=1), 0.3) * 0.28
+    for t0 in (3.4, 11.8, 20.2, 29.0):
+        b = blub(0.8, 5, int(t0 * 10), 80, 260, 1.5)
+        far[secs(t0):secs(t0) + len(b)] += b[: n - secs(t0)] * 0.35
+    far = far * 0.5 + dsp.reverb(far, dsp.room(2.6, 0.05, 2400.0, 13), -1)[:n]
+    x += band(far, 70, 4200) * 1.5
+    return dsp.loop(dsp.loud(dsp.limit(x * 0.05, -9.0), -30), length, cross)
+
+
 # --------------------------------------------------------------- open loops
 @recipe("meadow", 1, 0.35)
 def meadow(_k: int) -> np.ndarray:

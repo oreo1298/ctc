@@ -76,6 +76,7 @@
 	"grime": 0.7,
 	"lamps": 3.0,
 	"weather": "",
+	"air": "fen",
 	"tree_share": 0.55,
 	"terrain": "fen",
 	"ground": {

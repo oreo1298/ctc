@@ -35,6 +35,9 @@ var _hers: float = 0.0
 var _hers_all: float = 1.0
 var _hers_tooth: int = 0
 var _drip_wait: float = 0.0
+## Seconds of walking a certain island still has to do, and until its next foot.
+var _walk: float = 0.0
+var _foot: float = 0.0
 var _slide: float = 0.0
 var _was: Dictionary[int, Vector3] = {}
 var _speed: float = 0.0
@@ -123,6 +126,7 @@ func show_frame(real: float) -> void:
 	_desert(dt, real, sliding)
 	_north(dt, real, rushing, running)
 	_drips(dt, wet)
+	_feet(dt)
 	_masons(dt)
 
 
@@ -131,6 +135,22 @@ func wind_hers(seconds: float) -> void:
 	_hers = seconds
 	_hers_all = maxf(seconds, 0.1)
 	_hers_tooth = 0
+
+
+## An island is going for a cabbage.
+func walk(seconds: float) -> void:
+	_walk = seconds
+	_foot = 0.15
+
+
+func _feet(dt: float) -> void:
+	if _walk <= 0.0 or _stage.turtle == null or not is_instance_valid(_stage.turtle):
+		return
+	_walk -= dt
+	_foot -= dt
+	if _foot <= 0.0:
+		_foot = 0.62
+		_foley.play("paddle", _stage.turtle.global_position, 1.0, _rng.randf_range(0.9, 1.05))
 
 
 ## Snow on its way down, a house on its way south, and the lodger.

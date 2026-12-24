@@ -405,7 +405,7 @@ func _apply(e: Dictionary) -> void:
 			if e["what"] == "walk" and turtle != null and is_instance_valid(turtle):
 				turtle.walk(float(e["ticks"]) / Units.TICKS_PER_SECOND)
 			if e["what"] != "done":
-				_remark(&"moving", _middle())
+				_remark(&"moving", middle())
 		&"flinch":
 			actors[int(e["id"])].on_flinch()
 		&"flood", &"gas", &"vent":
@@ -480,7 +480,7 @@ func _open_fen() -> void:
 	_fen.setup(castle, land, effects)
 
 
-func _middle() -> Vector2:
+func middle() -> Vector2:
 	return castle.bounds.get_center()
 
 

@@ -334,6 +334,138 @@ class Sheet:
             p = self.rng.uniform(-0.5, 0.45), self.rng.uniform(-0.24, 0.18)
             self.stroke([(x + p[0] * s, y - s * 0.52 + p[1] * s), (x + (p[0] - 0.06) * s, y - s * (0.47 - p[1]))], 1.0, 0.7, 0.2)
 
+    # The wet ones.
+    def reeds(self, x, y, s):
+        """Every map has a sign for ground that will not hold you. This is it."""
+        r = self.rng
+        for k in range(3):
+            w = s * (0.62 - 0.17 * k) * r.uniform(0.8, 1.15)
+            z = y + k * s * 0.13
+            self.stroke([(x - w, z), (x + w * r.uniform(0.7, 1), z)], 1.2, 0.72, 0.3)
+        for k in range(int(r.integers(5, 9))):
+            a = r.uniform(-0.55, 0.55)
+            h = s * r.uniform(0.35, 0.72)
+            b = x + a * s * 0.45
+            tip = (b + a * h * 0.6, y - h)
+            self.stroke([(b, y), (b + a * h * 0.2, y - h * 0.55), tip], 1.2, 0.85, 0.15)
+            if k % 3 == 0:
+                self.stroke([(tip[0], tip[1] + h * 0.22), tip], 3.2, 0.9, 0.1)
+
+    def willow(self, x, y, s):
+        """Cut back every winter, and every spring it does this."""
+        r = self.rng
+        lean = r.uniform(-0.12, 0.12) * s
+        trunk = [(x - s * 0.09, y), (x - s * 0.07 + lean, y - s * 0.42), (x - s * 0.13 + lean, y - s * 0.52), (x + s * 0.13 + lean, y - s * 0.52), (x + s * 0.07 + lean, y - s * 0.42), (x + s * 0.09, y)]
+        self.blank(trunk)
+        self.fill(trunk, (*self.wash["road"], 170))
+        self.stroke(trunk, 1.6, 0.95, 0.15)
+        for a in np.linspace(-2.85, -0.3, 11) + r.normal(0, 0.07, 11):
+            z = s * r.uniform(0.36, 0.52)
+            o = (x + lean + math.cos(a) * s * 0.1, y - s * 0.52)
+            self.stroke([o, (o[0] + math.cos(a) * z * 0.6, o[1] + math.sin(a) * z * 0.66), (o[0] + math.cos(a) * z, o[1] + math.sin(a) * z * 0.86)], 1.2, 0.85, 0.15)
+
+    def mill(self, x, y, s):
+        """It is not grinding anything. It is keeping next door out."""
+        r = self.rng
+        body = [(x - s * 0.24, y), (x - s * 0.14, y - s * 0.62), (x + s * 0.14, y - s * 0.62), (x + s * 0.24, y)]
+        a = np.linspace(math.pi, math.tau, 10)
+        cap = np.stack([x + np.cos(a) * s * 0.17, y - s * 0.62 + np.sin(a) * s * 0.17], 1)
+        self.blank([*body, *cap])
+        self.fill(body, (*self.wash["hill"], 150))
+        self.fill(cap, (*self.wash["rose"], 160))
+        self.stroke(body, 1.8, 1.0, 0.15)
+        self.stroke([*cap, cap[0]], 1.7, 1.0, 0.1)
+        self.stroke([(x - s * 0.2, y - s * 0.24), (x + s * 0.2, y - s * 0.24)], 1.3, 0.9, 0.1)
+        self.pen.rectangle([(x - 2) * UP, (y - s * 0.14) * UP, (x + 3) * UP, y * UP], fill=220)
+        hub = np.array([x, y - s * 0.68])
+        turn = r.uniform(0.3, 1.2)
+        for k in range(4):
+            u = np.array([math.cos(turn + k * math.pi / 2), math.sin(turn + k * math.pi / 2)])
+            v = np.array([-u[1], u[0]])
+            q = [hub + u * s * 0.12, hub + u * s * 0.56, hub + u * s * 0.56 + v * s * 0.12, hub + u * s * 0.12 + v * s * 0.12]
+            self.stroke([hub, q[1]], 1.8, 1.0, 0.1)
+            self.stroke(q, 1.1, 0.85, 0.1)
+            for t in (0.25, 0.4):
+                self.stroke([hub + u * s * t, hub + u * s * t + v * s * 0.12], 0.9, 0.75, 0.1)
+
+    def polder(self, x, y, s, turn):
+        """Long wet strips with a ditch between every two, and a cow on one of them."""
+        c, d = math.cos(turn), math.sin(turn)
+        at = lambda u, v: (x + (u * c - v * d) * s, y + (u * d + v * c) * s * 0.55)
+        edge = [at(-1.25, -0.7), at(1.25, -0.75), at(1.2, 0.72), at(-1.2, 0.68)]
+        self.fill(edge, (*self.wash["field"], 110))
+        self.stroke([*edge, edge[0]], 1.3, 0.75)
+        for u in np.linspace(-1.0, 1.0, 7):
+            q = [at(u, -0.7), at(u + 0.02, 0.68)]
+            self.fill([at(u - 0.03, -0.7), at(u + 0.03, -0.7), at(u + 0.05, 0.68), at(u - 0.01, 0.68)], (*self.wash["water"], 220))
+            self.stroke(q, 1.2, 0.8, 0.3)
+        i, j = self.rng.uniform(-0.7, 0.7), self.rng.uniform(-0.3, 0.3)
+        px, py = at(i, j)
+        self.pen.rectangle([(px - 4) * UP, (py - 4) * UP, (px + 4) * UP, py * UP], fill=230)
+        for k in (-3, 3):
+            self.stroke([(px + k, py), (px + k, py + 4)], 1.0, 0.95, 0)
+
+    def gable(self, x, y, s, spire=False):
+        """Narrow, because the tax was on the width."""
+        w, h = s * 0.32, s * 0.62
+        up = [(x - w, y), (x - w, y - h)]
+        for k in range(3):
+            up += [(x - w * (1 - 0.3 * k), y - h - s * 0.13 * (k + 1)), (x - w * (0.7 - 0.3 * k), y - h - s * 0.13 * (k + 1))]
+        q = up + [(2 * x - a, b) for a, b in up[::-1]]
+        self.blank(q)
+        self.fill(q, (*self.wash["rose"], 120))
+        self.stroke([*q, q[0]], 1.5, 0.95, 0.1)
+        for a, b in ((-0.45, 0.72), (0.35, 0.72), (-0.45, 0.42), (0.35, 0.42)):
+            self.pen.rectangle([(x + a * w - 1.5) * UP, (y - h * b - 3) * UP, (x + a * w + 1.5) * UP, (y - h * b + 3) * UP], fill=210)
+        if spire:
+            t = [(x + w * 1.5, y), (x + w * 1.5, y - h * 1.6), (x + w * 2.1, y - h * 3.1), (x + w * 2.7, y - h * 1.6), (x + w * 2.7, y)]
+            self.blank(t)
+            self.fill(t, (*self.wash["hill"], 130))
+            self.stroke([*t, t[0]], 1.6, 0.95, 0.1)
+            self.stroke([(x + w * 2.1, y - h * 3.1), (x + w * 2.1, y - h * 3.5)], 1.3, 0.95, 0)
+
+    def barge(self, x, y, s, chief=False):
+        """In procession. The one in front has the guest of honour, or thinks so."""
+        t = np.linspace(-1, 1, 15)
+        top = np.stack([x + t * s, y - s * (0.16 + 0.28 * np.abs(t) ** 3)], 1)
+        low = np.stack([x + t[::-1] * s * 0.78, y + s * 0.14 * (1 - t[::-1] ** 4)], 1)
+        hull = [*top, *low]
+        self.blank(hull)
+        self.fill(hull, (*self.wash["rock"], 200))
+        self.stroke([*hull, hull[0]], 1.7, 1.0, 0.1)
+        if chief:
+            box = [(x - s * 0.5, y - s * 0.18), (x - s * 0.42, y - s * 0.44), (x + s * 0.42, y - s * 0.44), (x + s * 0.5, y - s * 0.18)]
+            self.blank(box)
+            self.fill(box, (*self.wash["rose"], 220))
+            self.stroke(box, 1.5, 1.0, 0.1)
+            self.stroke([(x - s * 0.16, y - s * 0.44), (x - s * 0.16, y - s * 0.62), (x, y - s * 0.52), (x + s * 0.16, y - s * 0.62), (x + s * 0.16, y - s * 0.44)], 1.5, 1.0, 0.1)
+        else:
+            for k in (-0.4, 0.0, 0.42):
+                self.stroke([(x + k * s, y - s * 0.17), (x + k * s, y - s * 0.40)], 3.0, 1.0, 0.1)
+                self.pen.ellipse([(x + k * s - s * 0.08) * UP, (y - s * 0.58) * UP, (x + k * s + s * 0.08) * UP, (y - s * 0.40) * UP], fill=235)
+        self.stroke([(x + s * 0.92, y - s * 0.4), (x + s * 0.92, y - s * 0.95)], 1.3, 0.95, 0.1)
+        self.pen.ellipse([(x + s * 0.86) * UP, (y - s * 0.98) * UP, (x + s * 0.99) * UP, (y - s * 0.80) * UP], fill=235)
+        for k in range(3):
+            self.stroke([(x - s * (1.05 - 0.2 * k), y + s * (0.24 + 0.12 * k)), (x + s * (0.9 - 0.25 * k), y + s * (0.24 + 0.12 * k))], 1.0, 0.55, 0.4)
+
+    def turtle(self, x, y, s):
+        """The surveyor has written "island?" and gone home early."""
+        a = np.linspace(math.pi, math.tau, 30)
+        shell = np.stack([x + np.cos(a) * s * 0.8, y + np.sin(a) * s * 0.52], 1)
+        head = [(x + s * 0.74, y), (x + s * 0.88, y - s * 0.22), (x + s * 1.06, y - s * 0.34), (x + s * 1.26, y - s * 0.30), (x + s * 1.34, y - s * 0.17), (x + s * 1.16, y - s * 0.10), (x + s * 1.02, y)]
+        for q, c in ((head, "field"), ([*shell, shell[0]], "wood")):
+            self.blank(q)
+            self.fill(q, (*self.wash[c], 190))
+            self.stroke(q, 2.3, 1.0, 0.4)
+        for k in (-0.44, -0.02, 0.42):
+            c = [(x + (k + i) * s * 0.9, y - s * (0.52 * math.sqrt(max(0, 1 - ((k + i) * 0.9 / 0.8) ** 2)) - j)) for i, j in ((-0.16, 0.10), (0.0, 0.06), (0.16, 0.10), (0.13, 0.27), (-0.13, 0.27), (-0.16, 0.10))]
+            self.stroke(c, 1.5, 0.85, 0.3)
+        self.pen.ellipse([(x + s * 1.14) * UP, (y - s * 0.26) * UP, (x + s * 1.19) * UP, (y - s * 0.21) * UP], fill=250)
+        self.stroke([(x + s * 1.33, y - s * 0.17), (x + s * 1.14, y - s * 0.15)], 1.4, 0.95, 0.1)
+        self.gable(x - s * 0.16, y - s * 0.49, s * 0.34, True)
+        for k in range(3):
+            self.stroke([(x - s * (1.0 - 0.1 * k), y + s * (0.05 + 0.08 * k)), (x + s * (1.25 - 0.2 * k), y + s * (0.05 + 0.08 * k))], 1.2, 0.7 - 0.12 * k, 0.6)
+
     def spline(self, pts, n=400):
         p = np.asarray(pts, float) * (W, H)
         t = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
@@ -436,6 +568,7 @@ def draw(realm):
     m = realm["map"]
     dry = m.get("land") == "desert"
     cold = m.get("land") == "snow"
+    wet = m.get("land") == "marsh"
     s = Sheet(m["seed"], tuple(m["vellum"]), {k: tuple(v) for k, v in m["wash"].items()})
     sites = [(c["at"][0] * W, c["at"][1] * H) for c in realm["castles"]]
     for x, y in sites:
@@ -484,18 +617,21 @@ def draw(realm):
         s.taken.append((x * W + z * 0.1, y * H - z * 0.5, z))
     for x, y, n in m.get("caravans", []):
         for k in range(n):
-            things.append((y * H + 7 * math.sin(k * 1.7), "camel", x * W + k * 50, 28 if k else 31))
-            s.taken.append((x * W + k * 50, y * H - 14, 32))
+            things.append((y * H + 7 * math.sin(k * 1.7), "camel", x * W + k * (66 if wet else 50), 28 if k else 31))
+            s.taken.append((x * W + k * (66 if wet else 50), y * H - 14, 32))
     # Palms only grow where there is something to drink.
     for x, y, r in m.get("pools", []):
         for k in range(int(r / 3.4)):
             a = rng.uniform(0, math.tau)
             px, py = x * W + math.cos(a) * r * rng.uniform(1.1, 1.5), y * H + math.sin(a) * r * rng.uniform(0.62, 1.0)
-            if not cold and all(math.hypot(px - i, py - j) > 78 for i, j in sites):
+            if wet and all(math.hypot(px - i, py - j) > 78 for i, j in sites):
+                things.append((py, "reeds", px, rng.uniform(26, 40)))
+                s.taken.append((px, py - 8, 12))
+            elif not cold and all(math.hypot(px - i, py - j) > 78 for i, j in sites):
                 things.append((py, "palm", px, rng.uniform(34, 52)))
                 s.taken.append((px, py - 14, 13))
     lump = zoom(rng.normal(size=(9, 14)), 30, order=3)
-    for kind, count, size, gap in (("hill", m["hills"], (58, 120) if dry else (54, 128) if cold else (46, 104), 0.62 if dry else 0.58), ("mesa", m.get("mesas", 0), (58, 104), 0.9), ("field", m["fields"], (44, 66), 1.0), ("tree", m["trees"], (24, 40), 0.30)):
+    for kind, count, size, gap in (("hill", m["hills"], (58, 120) if dry else (54, 128) if cold else (46, 104), 0.62 if dry else 0.58), ("mesa", m.get("mesas", 0), (58, 104), 0.9), ("mill", m.get("mills", 0), (58, 78), 0.62), ("field", m["fields"], (44, 66), 1.0), ("tree", m["trees"], (24, 40), 0.30)):
         for _ in range(count * 40):
             if count <= 0:
                 break
@@ -504,11 +640,11 @@ def draw(realm):
             if kind == "hill" and here < 0.05 or kind == "tree" and here > -0.15:
                 continue
             z = rng.uniform(*size)
-            if (dry or cold) and not 88 + z * 1.2 < x < W - 88 - z * 1.2 or cold and y - z * 1.3 < 84:
+            if (dry or cold or wet) and not 88 + z * 1.2 < x < W - 88 - z * 1.2 or (cold or wet) and y - z * 1.3 < 84:
                 continue
             if not s.free(x, y - z * 0.3, z * gap):
                 continue
-            s.taken.append((x, y - z * 0.3, z * (0.44 if kind == "hill" else 0.8 if kind == "mesa" else 0.95 if kind == "field" else 0.16)))
+            s.taken.append((x, y - z * 0.3, z * (0.44 if kind == "hill" else 0.8 if kind == "mesa" else 0.5 if kind == "mill" else 0.95 if kind == "field" else 0.16)))
             things.append((y, kind, x, z))
             count -= 1
     for _ in range(m["villages"] * 60):
@@ -526,22 +662,31 @@ def draw(realm):
             (s.dune if dry else s.peak if cold else s.hill)(x, y, z)
         elif kind == "mesa":
             s.mesa(x, y, z)
+        elif kind == "camel" and wet:
+            s.barge(x, y, z, z > 30)
         elif kind == "camel":
             (s.deer if cold else s.camel)(x, y, z)
         elif kind == "bear":
-            s.bear(x, y, z)
+            (s.turtle if wet else s.bear)(x, y, z)
+        elif kind == "reeds":
+            s.reeds(x, y, z)
+        elif kind == "mill":
+            s.mill(x, y, z)
+        elif kind == "tree" and wet:
+            (s.reeds if rng.random() < 0.62 else s.willow)(x, y, z * 1.15)
         elif kind == "tree" and cold:
             s.fir(x, y, z)
         elif kind == "palm" or kind == "tree" and dry:
             s.palm(x, y, z)
         elif kind in ("house", "church"):
-            (s.dome if dry else s.cabin if cold else s.house)(x, y, z, kind == "church")
+            z *= 1.35 if wet else 1.0
+            (s.dome if dry else s.cabin if cold else s.gable if wet else s.house)(x, y, z, kind == "church")
         elif kind == "village":
             pass
         elif kind == "tree":
             s.tree(x, y, z, rng.random() < m.get("bare", 0.3))
         else:
-            s.field(x, y, z, rng.uniform(-0.4, 0.4))
+            (s.polder if wet else s.field)(x, y, z, rng.uniform(-0.4, 0.4))
     s.frame()
     return s.finish(m.get("strong", 1.0))
 

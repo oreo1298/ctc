@@ -179,6 +179,10 @@ func _on_shown(e: Dictionary) -> void:
 		&"laid":
 			foley.play("mason", _at(e), -1.0)
 			foley.play("stone_small", _at(e), -4.0, 0.8)
+		&"splash" when bool(e.get("bog", false)):
+			var heavy: float = float(e["v"]) * sqrt(float(e["mass"]))
+			foley.play("bog", _at(e), clampf(heavy / 12.0 - 10.0, -14.0, 1.0))
+			_warm(0.12)
 		&"splash":
 			var k: float = float(e["v"]) * sqrt(float(e["mass"]))
 			foley.play(
@@ -231,6 +235,8 @@ func _on_shown(e: Dictionary) -> void:
 			foley.play("ice_small", _thing(e), -4.0, 1.2)
 		&"loose", &"adrift", &"hush", &"beast", &"winding", &"reply", &"thud":
 			_winter(e)
+		&"gas", &"whoomp", &"flood", &"vent", &"duck", &"step", &"foundered":
+			_fen(e)
 		&"ouch":
 			var a: ActorView = _stage.actors.get(int(e["id"]))
 			if a != null:
@@ -282,6 +288,46 @@ func _winter(e: Dictionary) -> void:
 				foley.play("wood_large", _engine(), -8.0, 0.8)
 
 
+## What the fen thinks of it.
+func _fen(e: Dictionary) -> void:
+	match e["k"]:
+		&"gas":
+			foley.play("gas", _at(e), -3.0, _rng.randf_range(0.85, 1.1))
+		&"whoomp":
+			foley.play("whoomp", _at(e), lerpf(-3.0, 4.0, clampf(float(e["r"]) / 4.0, 0.0, 1.0)))
+			_warm(0.9)
+			_land()
+		&"flood":
+			foley.play("flood", _at(e), 3.0)
+			_warm(1.0)
+		&"vent":
+			var plugged: bool = not bool(e.get("open", true))
+			match e["s"]:
+				&"hiss":
+					foley.play("kettle", _at(e), -8.0 if plugged else -3.0)
+				&"blow" when plugged:
+					# It is not getting out, and says so.
+					foley.play("metal_large", _at(e), -11.0, 0.8)
+				&"blow":
+					foley.play("geyser", _at(e), 1.0)
+		&"duck":
+			foley.play("turtle", _at(e), 2.0)
+		&"step":
+			if e["what"] == "sink":
+				foley.play("going_under", _middle(), 2.0)
+			elif e["what"] == "walk":
+				_machines.walk(float(e["ticks"]) / Units.TICKS_PER_SECOND)
+		&"foundered":
+			foley.play("splash_big", _at(e), 0.0, 0.7)
+			foley.play("going_under", _at(e), -2.0, 1.25)
+			_warm(0.4)
+
+
+func _middle() -> Vector3:
+	var p: Vector2 = _stage.middle()
+	return Vector3(p.x, p.y, 0.0)
+
+
 func _actor(e: Dictionary) -> void:
 	var a: ActorView = _stage.actors.get(int(e["id"]))
 	if a == null:
@@ -324,6 +370,11 @@ func _impact(e: Dictionary) -> void:
 		"ground" when Data.look_id == "frost":
 			foley.play("snow_large", p, g + 1.0)
 			foley.play("stone_medium", p, g - 12.0, 0.7)
+			_land()
+			return
+		"ground" when Data.look_id == "fog":
+			foley.play("body", p, g, 0.6)
+			foley.play("bog", p, g - 5.0, 1.15)
 			_land()
 			return
 		"ground":

@@ -178,7 +178,8 @@
 								"type": "string",
 								"enum": [
 									"desert",
-									"snow"
+									"snow",
+									"marsh"
 								],
 								"description": "What the hills, trees and houses are drawn as; green country if left out"
 							},
@@ -186,9 +187,13 @@
 								"type": "integer",
 								"minimum": 0
 							},
+							"mills": {
+								"type": "integer",
+								"minimum": 0
+							},
 							"pools": {
 								"type": "array",
-								"description": "Across, down, and how wide in pixels; palms gather round",
+								"description": "Across, down, and how wide in pixels; palms gather round, or reeds",
 								"items": {
 									"type": "array",
 									"items": {
@@ -200,7 +205,7 @@
 							},
 							"bears": {
 								"type": "array",
-								"description": "Across, down, and how big. Usually one is enough",
+								"description": "Across, down, and how big. Usually one is enough. In a marsh, an island",
 								"items": {
 									"type": "array",
 									"items": {
@@ -212,7 +217,7 @@
 							},
 							"caravans": {
 								"type": "array",
-								"description": "Across, down, and how many camels, or reindeer",
+								"description": "Across, down, and how many camels, or reindeer, or mourners",
 								"items": {
 									"type": "array",
 									"items": {

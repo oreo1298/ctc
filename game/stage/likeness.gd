@@ -18,7 +18,7 @@ const LIME := Color(0.72, 0.68, 0.58)
 static var _cut: Dictionary[String, PackedVector2Array] = {}
 
 
-static func board(b: Bundle, s: Vector2, of: String) -> void:
+static func board(b: Bundle, s: Vector2, of: String, stands: bool = true) -> void:
 	if of not in SAT:
 		of = "knight"
 	var tall: float = ActorView.STATURE.get(of, 1.74)
@@ -28,6 +28,8 @@ static func board(b: Bundle, s: Vector2, of: String) -> void:
 		o.append(Vector2(p.x * tall, foot + maxf(0.0, p.y * tall)))
 	b.on("wood", LIME * 0.75, 0.0).slab(o, 0.0, 0.035, 0.006, true)
 	b.on("likeness:%s:%.2f" % [of, foot], Color.WHITE, 0.0).slab(o, 0.034, 0.038, 0.001)
+	if not stands:
+		return
 	# What holds the family up.
 	b.on("wood").box(Vector3(-0.045, foot, -0.03), Vector3(0.045, foot + tall * 0.7, 0.0), 0.008)
 	b.on("wood").tube(
