@@ -33,6 +33,11 @@ msgstr "%d%% of the castle no longer standing"
 msgid "%s (gold ≤ %d)"
 msgstr "%s (gold ≤ %d)"
 
+#: ui/orders_card.gd
+#, c-format
+msgid "%s, castle %d"
+msgstr "%s, castle %d"
+
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
 #, c-format
@@ -134,6 +139,10 @@ msgstr "Afternoon"
 msgid "Again"
 msgstr "Again"
 
+#: data/lines.json
+msgid "All in good time, Pip. And in that order."
+msgstr "All in good time, Pip. And in that order."
+
 #: siege/verdict.gd
 msgid "All of them at once!"
 msgstr "All of them at once!"
@@ -221,6 +230,10 @@ msgstr "Back"
 msgid "Back to the main menu (your castle is saved)"
 msgstr "Back to the main menu (your castle is saved)"
 
+#: ui/pause_card.gd
+msgid "Back to the map"
+msgstr "Back to the map"
+
 #: classic/menu/main_menu.gd
 msgid "Back to the new game"
 msgstr "Back to the new game"
@@ -267,9 +280,18 @@ msgstr "Beat it in Test to set its medals."
 msgid "Bernard"
 msgstr "Bernard"
 
-#: siege/title.gd
-msgid "Besiege Greenmantle Keep"
-msgstr "Besiege Greenmantle Keep"
+#: ui/orders_card.gd
+msgid "Besiege"
+msgstr "Besiege"
+
+#: ui/orders_card.gd
+msgid "Besiege it again"
+msgstr "Besiege it again"
+
+#: ui/orders_card.gd
+#, c-format
+msgid "Best dispatch: %s"
+msgstr "Best dispatch: %s"
 
 #: data/lines.json
 msgid "Best of three!"
@@ -373,6 +395,10 @@ msgstr "Can a man not have ONE quiet morning?"
 #: ui/pause_card.gd
 msgid "Carry on"
 msgstr "Carry on"
+
+#: siege/title.gd
+msgid "Carry on with the war"
+msgstr "Carry on with the war"
 
 #: data/editor.json
 msgid "Cask"
@@ -718,6 +744,10 @@ msgstr "Effects and voices"
 msgid "Effects volume"
 msgstr "Effects volume"
 
+#: data/lines.json
+msgid "Eight castles, Pip. All family. All wrong."
+msgstr "Eight castles, Pip. All family. All wrong."
+
 #: data/levels/saffron/saffron-04.json
 msgid "Emir Qadir keeps my favourite baker hostage. Careful: I want my pastries."
 msgstr "Emir Qadir keeps my favourite baker hostage. Careful: I want my pastries."
@@ -863,6 +893,10 @@ msgstr "Glass"
 msgid "Glass Houses"
 msgstr "Glass Houses"
 
+#: siege/title.gd
+msgid "Go to war"
+msgstr "Go to war"
+
 #: ui/siege_hud.gd
 msgid "Goat unharmed"
 msgstr "Goat unharmed"
@@ -876,6 +910,7 @@ msgid "Gold"
 msgstr "Gold"
 
 #: classic/editor/editor.gd
+#: ui/orders_card.gd
 #, c-format
 msgid "Gold in %d"
 msgstr "Gold in %d"
@@ -925,6 +960,7 @@ msgstr "Great-Uncle Edwin"
 msgid "Great-Uncle Edwin looks at my castle through a tube."
 msgstr "Great-Uncle Edwin looks at my castle through a tube."
 
+#: data/campaign.json
 #: data/realms/greenmantle.json
 msgid "Greenmantle"
 msgstr "Greenmantle"
@@ -1058,6 +1094,10 @@ msgstr "High"
 msgid "Hm."
 msgstr "Hm."
 
+#: data/lines.json
+msgid "Hold the lantern still, Pip. I am planning."
+msgstr "Hold the lantern still, Pip. I am planning."
+
 #: classic/editor/editor_palette.gd
 msgid "Home: frame the castle."
 msgstr "Home: frame the castle."
@@ -1081,6 +1121,10 @@ msgstr "I TOLD him!"
 #: data/lines.json
 msgid "I allowed for that. In the second drawing."
 msgstr "I allowed for that. In the second drawing."
+
+#: data/lines.json
+msgid "I always said that place wanted airing."
+msgstr "I always said that place wanted airing."
 
 #: data/lines.json
 msgid "I am going on leave!"
@@ -1415,6 +1459,10 @@ msgid "Is that ALL, cousin?"
 msgstr "Is that ALL, cousin?"
 
 #: data/lines.json
+msgid "Is that a hill, or is it gravy?"
+msgstr "Is that a hill, or is it gravy?"
+
+#: data/lines.json
 msgid "Is that the plumber?"
 msgstr "Is that the plumber?"
 
@@ -1441,6 +1489,10 @@ msgstr "It is a lively little vintage."
 #: data/castles/barnabys-brewery.json
 msgid "It is flat. It says so on the label."
 msgstr "It is flat. It says so on the label."
+
+#: data/lines.json
+msgid "It looked bigger on the old map. I drew the old map."
+msgstr "It looked bigger on the old map. I drew the old map."
 
 #: data/lines.json
 msgid "It was Osgar. There. I have said it."
@@ -1539,9 +1591,9 @@ msgstr "Last orders!"
 msgid "Last orders."
 msgstr "Last orders."
 
-#: ui/pause_card.gd
-msgid "Leave the field"
-msgstr "Leave the field"
+#: ui/orders_card.gd
+msgid "Leave the tent"
+msgstr "Leave the tent"
 
 #: ui/siege_hud.gd
 msgid "Let go before the arm comes over"
@@ -1606,6 +1658,10 @@ msgstr "Lord Perch built his house hanging off a cliff. He calls it bold. I call
 msgid "Lord Pumble"
 msgstr "Lord Pumble"
 
+#: data/lines.json
+msgid "Lovely. You can see the river now."
+msgstr "Lovely. You can see the river now."
+
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
 msgid "Low"
@@ -1629,6 +1685,7 @@ msgstr "Magazine Row"
 
 #: tests/unit/test_level_flow.gd
 #: ui/hud.gd
+#: ui/pause_card.gd
 msgid "Main menu"
 msgstr "Main menu"
 
@@ -1897,6 +1954,11 @@ msgstr "Not the velvet!"
 msgid "Not without my TOWEL!"
 msgstr "Not without my TOWEL!"
 
+#: data/lines.json
+#: ui/orders_card.gd
+msgid "Not yet. One relative at a time."
+msgstr "Not yet. One relative at a time."
+
 #: ui/siege_hud.gd
 msgid "Nothing but rubble"
 msgstr "Nothing but rubble"
@@ -1956,6 +2018,10 @@ msgstr "One button does everything: tap to shoot, hold to change ammo."
 #: data/lines.json
 msgid "One cannot sleep in this. I surrender."
 msgstr "One cannot sleep in this. I surrender."
+
+#: data/lines.json
+msgid "One down. Strike it off, Pip. No, harder."
+msgstr "One down. Strike it off, Pip. No, harder."
 
 #: siege/verdict.gd
 msgid "One stone. One. Tell everybody."
@@ -2169,6 +2235,10 @@ msgstr "Princess Glimm's hall of mirrors reflects my face. Repeatedly. Stop it."
 #: data/lines.json
 msgid "Put it back where you found it!"
 msgstr "Put it back where you found it!"
+
+#: data/lines.json
+msgid "Put it on the map as a hill."
+msgstr "Put it on the map as a hill."
 
 #: classic/editor/editor_palette.gd
 msgid "Q/E: turn. Del: delete. Ctrl+Z: undo."
@@ -2502,6 +2572,10 @@ msgstr "Somebody fetch a towel."
 msgid "Somebody is paying for that arch!"
 msgstr "Somebody is paying for that arch!"
 
+#: data/lines.json
+msgid "Somebody wake the goat!"
+msgstr "Somebody wake the goat!"
+
 #: core/editor_model.gd
 msgid "Something is past the edge of the world (dashed line)."
 msgstr "Something is past the edge of the world (dashed line)."
@@ -2531,6 +2605,10 @@ msgstr "Start again"
 #: data/lines.json
 msgid "Steady! It wants to rest!"
 msgstr "Steady! It wants to rest!"
+
+#: ui/orders_card.gd
+msgid "Still standing"
+msgstr "Still standing"
 
 #: data/materials.json
 msgid "Stone"
@@ -2684,6 +2762,14 @@ msgstr "That is ground for a complaint!"
 #: data/lines.json
 msgid "That is not in the plans!"
 msgstr "That is not in the plans!"
+
+#: data/lines.json
+msgid "That is the lot of them. It is very quiet, isn't it."
+msgstr "That is the lot of them. It is very quiet, isn't it."
+
+#: data/lines.json
+msgid "That is the trouble with family. They will build."
+msgstr "That is the trouble with family. They will build."
 
 #: data/lines.json
 msgid "That is what comes of drink."
@@ -2856,6 +2942,10 @@ msgstr "The Ice Margrave froze my envoy. Well, the envoy's soup. Same thing."
 #: data/levels/cinderreach/cinderreach-03.json
 msgid "The Iron Duke forged himself a suit of armour. With my iron. Which I paid for. Collect."
 msgstr "The Iron Duke forged himself a suit of armour. With my iron. Which I paid for. Collect."
+
+#: data/looks/tent.json
+msgid "The King's Tent"
+msgstr "The King's Tent"
 
 #: data/looks/embers.json
 msgid "The Last Light"
@@ -3070,6 +3160,10 @@ msgid "They have been checking it ever since."
 msgstr "They have been checking it ever since."
 
 #: data/lines.json
+msgid "They have my cushions, Pip. They have my cushions in EIGHT places."
+msgstr "They have my cushions, Pip. They have my cushions in EIGHT places."
+
+#: data/lines.json
 msgid "They said Michaelmas."
 msgstr "They said Michaelmas."
 
@@ -3124,6 +3218,10 @@ msgstr "Tip: beat your castle in Test first, so friends get medals to aim for."
 #: classic/level/level.gd
 msgid "Tip: tap while the castle settles to load the next shot sooner"
 msgstr "Tip: tap while the castle settles to load the next shot sooner"
+
+#: data/lines.json
+msgid "To the wagon! Not with the good chairs."
+msgstr "To the wagon! Not with the good chairs."
 
 #: core/editor_model.gd
 #, c-format
@@ -3284,6 +3382,10 @@ msgid "We got there"
 msgstr "We got there"
 
 #: data/lines.json
+msgid "We march at dawn. Well. After breakfast."
+msgstr "We march at dawn. Well. After breakfast."
+
+#: data/lines.json
 msgid "We only just did that bit."
 msgstr "We only just did that bit."
 
@@ -3326,6 +3428,10 @@ msgstr "Who builds a latrine under a tower?"
 #: data/lines.json
 msgid "Who moved the bed?"
 msgstr "Who moved the bed?"
+
+#: data/lines.json
+msgid "Who put a cup on Greenmantle?"
+msgstr "Who put a cup on Greenmantle?"
 
 #: data/lines.json
 msgid "Whose idea were stairs?"
@@ -3465,6 +3571,13 @@ msgid "%d shot"
 msgid_plural "%d shots"
 msgstr[0] "%d shot"
 msgstr[1] "%d shots"
+
+#: ui/orders_card.gd
+#, c-format
+msgid "Fell in %d shot"
+msgid_plural "Fell in %d shots"
+msgstr[0] "Fell in %d shot"
+msgstr[1] "Fell in %d shots"
 
 #: classic/level/level.gd
 #, c-format

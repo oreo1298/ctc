@@ -120,7 +120,7 @@ func _shoot() -> void:
 		["red", Color(0.4, 0.012, 0.016)]
 	]:
 		_look(Vector3.ZERO, 2.5, 0.0, 0.0)
-		await _snap(_seal(tone[1]), "seal_" + str(tone[0]))
+		await _snap(Carving.seal(tone[1]), "seal_" + str(tone[0]))
 	OS.kill(OS.get_process_id())
 
 
@@ -146,58 +146,3 @@ func _portrait(look: String, mood: String, file: String) -> void:
 	var tall: float = 0.54 if look == "theobald" else 0.46
 	_look(Vector3(at.x, at.y + tall * 0.157, at.z), tall, 0.0, -2.0)
 	await _snap(p, file)
-
-
-## Pressed sealing wax with the King's crown on it.
-func _seal(tone: Color) -> Node3D:
-	var b := Bundle.new()
-	var blob := PackedVector2Array()
-	for i: int in 40:
-		var a: float = TAU * i / 40.0
-		blob.append(
-			Vector2.from_angle(a) * (1.0 + 0.045 * sin(a * 3.0 + 0.6) + 0.035 * sin(a * 7.0))
-		)
-	b.on("wax", tone, 0.0).slab(blob, -0.12, 0.06, 0.09)
-	(
-		b
-		. place(
-			"wax", Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(0, 0, 0.05)), tone * 0.62
-		)
-		. lathe(
-			PackedVector2Array(
-				[
-					Vector2(0.8, 0.0),
-					Vector2(0.77, 0.07),
-					Vector2(0.7, 0.07),
-					Vector2(0.67, 0.0),
-					Vector2(0.0, -0.01)
-				]
-			),
-			Vector3.ZERO,
-			40
-		)
-	)
-	b.move(Transform3D.IDENTITY)
-	(
-		b
-		. on("wax", tone * 1.35, 0.0)
-		. slab(
-			PackedVector2Array(
-				[
-					Vector2(-0.42, -0.34),
-					Vector2(0.42, -0.34),
-					Vector2(0.5, 0.28),
-					Vector2(0.23, 0.02),
-					Vector2(0.0, 0.42),
-					Vector2(-0.23, 0.02),
-					Vector2(-0.5, 0.28),
-				]
-			),
-			0.05,
-			0.14,
-			0.035
-		)
-	)
-	for p: Vector2 in [Vector2(-0.5, 0.33), Vector2(0.0, 0.47), Vector2(0.5, 0.33)]:
-		b.on("wax", tone * 1.35, 0.0).lump(Vector3(p.x, p.y, 0.09), Vector3(0.075, 0.075, 0.06), 12)
-	return b.instance()

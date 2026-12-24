@@ -7,6 +7,7 @@ extends Control
 signal resume
 signal restart
 signal leave
+signal menu
 
 var _menu: PanelContainer
 var _settings: Control = null
@@ -39,7 +40,8 @@ func _ready() -> void:
 	_button(v, tr("Carry on"), "RedButton", func() -> void: resume.emit())
 	_button(v, tr("Start again"), "", func() -> void: restart.emit())
 	_button(v, tr("Settings"), "", open_settings)
-	_button(v, tr("Leave the field"), "", func() -> void: leave.emit())
+	_button(v, tr("Back to the map"), "", func() -> void: leave.emit())
+	_button(v, tr("Main menu"), "", func() -> void: menu.emit())
 
 
 func _button(v: Control, text: String, type: String, cb: Callable) -> void:

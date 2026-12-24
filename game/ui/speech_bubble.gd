@@ -10,6 +10,8 @@ const WIDE: float = 330.0
 ## Screen position of the speaker's mouth.
 var target: Vector2 = Vector2.ZERO
 var speaking: bool = false
+## To the left of the speaker instead of above, where a face would be covered.
+var beside: bool = false
 
 var _box: PanelContainer
 var _name: Label
@@ -95,8 +97,10 @@ func step(dt: float) -> void:
 	var area: Vector2 = get_viewport_rect().size
 	var s: Vector2 = _box.size
 	var at: Vector2 = target + Vector2(-s.x * 0.32, -s.y - 34.0)
+	if beside:
+		at = target + Vector2(-s.x - area.y * 0.13, -s.y * 0.5)
 	at.x = clampf(at.x, 26.0, area.x - s.x - 26.0)
-	at.y = clampf(at.y, 74.0, area.y - s.y - 170.0)
+	at.y = clampf(at.y, 30.0 if beside else 74.0, area.y - s.y - 170.0)
 	var k: float = 1.0 - pow(1.0 - _pop, 3.0)
 	_box.position = at
 	_box.pivot_offset = target - at
@@ -109,6 +113,15 @@ func _draw() -> void:
 	if _pop <= 0.05:
 		return
 	var s: Vector2 = _box.size
+	if beside:
+		var from: Vector2 = _box.position + Vector2(s.x - 1.0, s.y * 0.5)
+		draw_colored_polygon(
+			PackedVector2Array(
+				[from + Vector2(-2, -11), from + Vector2(24, 2), from + Vector2(-2, 11)]
+			),
+			Color(Paper.CREAM.darkened(0.06), _pop)
+		)
+		return
 	var top: Vector2 = (
 		_box.position + Vector2(clampf(target.x - _box.position.x, 34.0, s.x - 34.0), s.y - 1.0)
 	)

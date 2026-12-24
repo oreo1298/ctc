@@ -98,7 +98,8 @@ func _ready() -> void:
 	hud.look_pressed.connect(func() -> void: camera.toggle_look())
 	hud.pause_pressed.connect(pause)
 	hud.restart_pressed.connect(restart)
-	hud.leave_pressed.connect(Game.goto_menu)
+	hud.leave_pressed.connect(_leave)
+	hud.menu_pressed.connect(Game.goto_menu)
 	hud.replay_pressed.connect(_watch_again)
 	pick_ammo("boulder")
 	pick_load(3)
@@ -611,13 +612,30 @@ func _win() -> void:
 	_result = Verdict.sum_up(castle, sim)
 	if Game.cli.has("verbose"):
 		print("[siege] won: ", JSON.stringify(_result))
-	Game.record_castle(castle.id, _result)
+	# Watching somebody else win is not winning.
+	if Game.replay.is_empty():
+		Game.record_castle(castle.id, _result)
+		_keep_ruin()
+
+
+## The war table shows what is left, exactly as it lies.
+func _keep_ruin() -> void:
+	if Game.replay.is_empty() and not Game.cli.has("no-save"):
+		Ruin.keep(castle.id, Ruin.of(sim))
+
+
+func _leave() -> void:
+	if Game.replay.is_empty():
+		Game.goto_table()
+	else:
+		Game.goto_menu()
 
 
 func _after_win(dt: float) -> void:
 	_won_for += dt
 	if _won_for >= REVEL and _director == null:
 		sim.process_mode = Node.PROCESS_MODE_DISABLED
+		_keep_ruin()
 		_start_replay()
 
 

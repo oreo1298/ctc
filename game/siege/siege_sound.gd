@@ -5,8 +5,6 @@ extends Node
 ## Decides what a siege sounds like. Listens to the same show the camera sees,
 ## so a replay is mixed exactly like the real thing.
 
-const VOICES: String = "res://art/audio/voices/%s_%s.ogg"
-
 var foley: Foley
 var band: Band
 var _stage: Stage
@@ -15,7 +13,7 @@ var _air: AudioStreamPlayer
 var _strain: AudioStreamPlayer
 var _wind: AudioStreamPlayer
 var _blaze: AudioStreamPlayer
-var _mouth: AudioStreamPlayer3D
+var _mouth: Voicebox
 var _low: AudioEffectLowPassFilter
 var _burning: Dictionary[int, bool] = {}
 var _tension: float = 0.0
@@ -51,10 +49,7 @@ func setup(stage: Stage, camera: StageCamera, tune_book: String = "greenmantle")
 	_strain = foley.bed("strain")
 	_wind = foley.bed("wind")
 	_blaze = foley.bed("blaze")
-	_mouth = AudioStreamPlayer3D.new()
-	_mouth.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
-	_mouth.panning_strength = 0.6
-	_mouth.bus = &"Voice"
+	_mouth = Voicebox.new()
 	stage.add_child(_mouth)
 	_low = Mixer.low_pass()
 	stage.shown.connect(_on_shown)
@@ -147,16 +142,8 @@ func ui(what: String) -> void:
 ## Says `words` (the English line, which is how recordings are filed) and
 ## returns how long that takes.
 func voice(who: StringName, words: String, from: Node3D) -> float:
-	var path: String = VOICES % [who, words.md5_text().left(10)]
-	if not ResourceLoader.exists(path):
-		return clampf(words.length() / 17.0, 0.5, 4.0)
-	var s := load(path) as AudioStream
-	if foley._on:
-		_mouth.position = Stage.mouth_of(from)
-		_mouth.stream = s
-		_mouth.play()
-	_speaking = s.get_length()
-	return s.get_length()
+	_speaking = _mouth.say(who, words, Stage.mouth_of(from))
+	return _speaking
 
 
 func shut_up() -> void:

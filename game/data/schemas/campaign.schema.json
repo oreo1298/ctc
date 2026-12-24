@@ -1,0 +1,208 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Siegefall campaign",
+	"description": "Which castle comes after which, and where each stands on its realm's map.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"realms": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"blurb": {
+						"type": "string",
+						"minLength": 1
+					},
+					"look": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$"
+					},
+					"tunes": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$"
+					},
+					"castles": {
+						"type": "array",
+						"minItems": 1,
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^[a-z0-9-]+$"
+								},
+								"at": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 2,
+									"maxItems": 2
+								},
+								"turn": {
+									"type": "number"
+								}
+							},
+							"required": [
+								"id",
+								"at"
+							],
+							"additionalProperties": false
+						}
+					},
+					"map": {
+						"type": "object",
+						"properties": {
+							"seed": {
+								"type": "integer"
+							},
+							"vellum": {
+								"type": "array",
+								"items": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 255
+								},
+								"minItems": 3,
+								"maxItems": 3
+							},
+							"wash": {
+								"type": "object",
+								"additionalProperties": {
+									"type": "array",
+									"items": {
+										"type": "integer",
+										"minimum": 0,
+										"maximum": 255
+									},
+									"minItems": 3,
+									"maxItems": 3
+								}
+							},
+							"rivers": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"path": {
+											"type": "array",
+											"items": {
+												"type": "array",
+												"items": {
+													"type": "number"
+												},
+												"minItems": 2,
+												"maxItems": 2
+											},
+											"minItems": 3
+										},
+										"wide": {
+											"type": "number",
+											"minimum": 1
+										}
+									},
+									"required": [
+										"path",
+										"wide"
+									],
+									"additionalProperties": false
+								}
+							},
+							"sea": {
+								"type": "array",
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 2,
+									"maxItems": 2
+								},
+								"minItems": 3
+							},
+							"road": {
+								"type": "array",
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 2,
+									"maxItems": 2
+								},
+								"minItems": 3
+							},
+							"rose": {
+								"type": "array",
+								"items": {
+									"type": "number"
+								},
+								"minItems": 2,
+								"maxItems": 2
+							},
+							"hills": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"fields": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"villages": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"trees": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"bare": {
+								"type": "number",
+								"minimum": 0,
+								"maximum": 1
+							}
+						},
+						"required": [
+							"seed",
+							"vellum",
+							"wash",
+							"road",
+							"rose",
+							"hills",
+							"fields",
+							"villages",
+							"trees"
+						],
+						"additionalProperties": false
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"blurb",
+					"look",
+					"castles",
+					"map"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"realms"
+	],
+	"additionalProperties": false
+}

@@ -1,0 +1,57 @@
+{
+	"$schema": "../schemas/look.schema.json",
+	"name": "The King's Tent",
+	"blurb": "Candles, canvas and other people's castles, small.",
+	"light": {
+		"sun": "#dfe3e2",
+		"sun_energy": 2.6,
+		"sun_height": 42,
+		"sun_side": -32,
+		"rim": "#a9bccb",
+		"rim_energy": 0.25,
+		"ambient": "#5a5560",
+		"ambient_energy": 0.45,
+		"horizon": "#1a1412",
+		"haze": "#1a1412",
+		"haze_energy": 0.85,
+		"haze_density": 0.88,
+		"dust_density": 0.0025,
+		"exposure": 1.0,
+		"contrast": 1.12,
+		"saturation": 0.95,
+		"sky_energy": 1.0,
+		"haze_begin": 46,
+		"haze_end": 190,
+		"mist_height": 0.6,
+		"plate": "gloom",
+		"sky_tint": "#d9dcdb"
+	},
+	"land": {
+		"grass_dark": "#2b261b",
+		"grass": "#554c36",
+		"grass_light": "#84764f"
+	},
+	"surfaces": {
+		"stone": {
+			"tint": "#cfcac0"
+		},
+		"wood": {
+			"tint": "#e0d2c2"
+		},
+		"thatch": {
+			"tint": "#ffeac8"
+		},
+		"plaster": {
+			"tint": "#cfcac0"
+		},
+		"linen": {
+			"tint": "#e8dcc4"
+		}
+	},
+	"wet": 0.0,
+	"snow": 0.0,
+	"grime": 0.35,
+	"lamps": 1.5,
+	"weather": "drizzle",
+	"tree_share": 0.75
+}

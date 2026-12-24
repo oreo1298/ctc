@@ -11,12 +11,18 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-### 2.0, the rebuild (branch `siegefall-2.0`, one castle so far)
+### 2.0, the rebuild (branch `siegefall-2.0`, one realm so far)
 - **A new look.** The physics stays flat, the picture is real 3D: a grim,
   muddy little war with real-looking people, stone-by-stone masonry, firelight
   and four kinds of weather, over reasons that stay as petty as ever.
 - **Greenmantle Keep**, a castle of 128 pieces with rooms, furniture, a powder
   cellar, a drawbridge, a chandelier, a bell and seven characters.
+- **Seven more castles in Greenmantle**, each with an idea of its own: a house
+  on a single arch, a tower that already leans, a mill full of flour, casks
+  behind one chock, brothers on a pair of scales, a castle still being built
+  and a wedding held up by its own buttresses. Twenty new relatives.
+- **A war table** instead of a level list: the King's map, with every castle as
+  a carved model that ends up lying exactly as you left it.
 - **Aiming is a skill.** The whole castle is in view. Choose the counterweight,
   tap to swing, and a short chalk arc shows where a release now would land.
   At least 50 ms to hit within a metre at 30 m, checked by a test.

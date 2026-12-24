@@ -100,9 +100,9 @@ func _build() -> void:
 	gap.custom_minimum_size.y = 14
 	_menu.add_child(gap)
 	_button(
-		tr("Besiege Greenmantle Keep"),
+		tr("Go to war") if Game.save.castles.is_empty() else tr("Carry on with the war"),
 		"RedButton",
-		func() -> void: _go(func() -> void: Game.besiege(CASTLE))
+		func() -> void: _go(Game.goto_table)
 	)
 	_button(tr("Watch a replay code"), "", _replay_sheet)
 	_button(tr("The classic campaign"), "", func() -> void: _go(Game.goto_classic))

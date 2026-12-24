@@ -138,7 +138,7 @@ func _process(delta: float) -> void:
 		_rows[i].modulate.a = r
 	var from: float = 0.95 + _rows.size() * 0.22
 	_counted = roundi(float(_r["score"]) * clampf((_t - from) / 0.8, 0.0, 1.0))
-	_score.text = _grouped(_counted)
+	_score.text = grouped(_counted)
 	var s: float = clampf((_t - from - 0.75) / 0.16, 0.0, 1.0)
 	_seal.modulate.a = s
 	_seal.scale = Vector2.ONE * lerpf(2.4, 1.0, s * s)
@@ -152,7 +152,7 @@ func _process(delta: float) -> void:
 		Foley.tap("stamp")
 
 
-static func _grouped(n: int) -> String:
+static func grouped(n: int) -> String:
 	var s: String = str(n)
 	var out: String = ""
 	while s.length() > 3:

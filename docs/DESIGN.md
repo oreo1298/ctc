@@ -220,6 +220,26 @@ all of them.
 * A **replay code** (`SR1…`) holds the castle and your shots in a line of
   text. Anyone can watch it.
 
+### 5.1 The war table
+
+Between sieges the King sits in his tent with a map of the campaign, and Pip
+holds the lantern. Every castle is a carved model on a board.
+
+- **A beaten castle lies there exactly as it was left.** When a siege is won,
+  the outline and resting place of every piece go into
+  `user://ruins/<castle>.json`, and the model is carved from that. A save
+  without the file gets a plausible heap instead.
+- Bare wood is a castle still to come, paint is one that can be besieged. A
+  beaten one also has the King's flag and its medal in wax.
+- A first win is worked off on the table: the model drops, the seal is stamped,
+  the red thread runs on and the trebuchet hops to the next castle. Any tap
+  skips it.
+- Every castle can be looked at from the start, locked or not. Winning opens
+  the next one, whatever the medal.
+- `game/data/campaign.json` holds the order, the places and the drawing
+  instructions; `tools/ui/map.py` inks the map from it, so the road on the
+  vellum always passes the castles.
+
 ## 6. How it is built
 
 ### 6.1 Two halves that do not mix
@@ -383,3 +403,5 @@ that no single one wins too easily.
 | 2026-12-24 | **The relatives are made, not bought.** Twenty more people come from the same scripts as the first six, each with their own shape, clothes, voice, portrait and lines. Torsos and sleeves are shaped by rule, because simulated cloth tore at the elbow and rucked at the chest; only skirts and cloaks are simulated. |
 | 2026-12-24 | People files store 16-bit indices and normals and only the parts of a face that move: 122 MB became 76 MB, with no difference in the pictures. |
 | 2026-12-24 | Unit tests run at a fixed 60 steps a second, so a busy machine cannot change what a test sees. |
+| 2026-12-24 | **The war table shows the player's own wreckage** (§5.1), not a stock ruin per castle. The simulation already knows where every stone came to rest; keeping that costs about 12 kB a castle. |
+| 2026-12-24 | "Onwards" and "Back to the map" lead to the war table, and the title's red button does too. The main menu stays one tap away in the pause menu. |

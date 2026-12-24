@@ -11,6 +11,7 @@ signal look_pressed
 signal pause_pressed
 signal restart_pressed
 signal leave_pressed
+signal menu_pressed
 signal replay_pressed
 
 # translated
@@ -412,6 +413,7 @@ func show_pause() -> void:
 	p.resume.connect(close_pause)
 	p.restart.connect(func() -> void: restart_pressed.emit())
 	p.leave.connect(func() -> void: leave_pressed.emit())
+	p.menu.connect(func() -> void: menu_pressed.emit())
 
 
 func open_settings() -> void:

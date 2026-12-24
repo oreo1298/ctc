@@ -7,6 +7,7 @@ signal save_changed
 
 const SAVE_PATH: String = "user://save.json"
 const TITLE_SCENE: String = "res://siege/title.tscn"
+const TABLE_SCENE: String = "res://siege/war_table.tscn"
 const SIEGE_SCENE: String = "res://siege/siege.tscn"
 const CLASSIC_MENU_SCENE: String = "res://classic/menu/main_menu.tscn"
 const LEVEL_SCENE: String = "res://classic/level/level.tscn"
@@ -20,6 +21,8 @@ var current_level_id: String = ""
 ## The castle under siege, and the one whose grievance we have heard.
 var castle_id: String = ""
 var seen_intro: String = ""
+## A castle that has just fallen for the first time; the war table makes a fuss.
+var first_win: String = ""
 ## A replay code waiting to be watched.
 var replay: Dictionary = {}
 ## Level built from data outside the campaign (editor test-play, share code).
@@ -60,6 +63,8 @@ func _ready() -> void:
 ## --screenshots=t:file,...  save the viewport t seconds after launch
 ## --quit-after=seconds      quit then (exit 0, or 3 if a level was not won
 ##                           while --level was given)
+## --won=n                   pretend the first n castles have fallen
+## --fresh                   ... the last of them just now
 ## --sound-only              leave out the 3D picture (scripts/record.sh)
 ## --perf                    print frame/physics timings when quitting
 func _setup_dev_options() -> void:
@@ -71,6 +76,11 @@ func _setup_dev_options() -> void:
 		_shots.sort_custom(
 			func(a: Dictionary, b: Dictionary) -> bool: return float(a["t"]) < float(b["t"])
 		)
+	if cli.has("won"):
+		for id: String in Campaign.order().slice(0, int(str(cli["won"]))):
+			var medal: String = ["gold", "silver", "bronze", "none"][save.castles.size() % 4]
+			save.record_castle(id, {"medal": medal, "shots": 3, "score": 9400})
+			first_win = id if cli.has("fresh") else ""
 	if cli.has("sound-only"):
 		get_viewport().disable_3d = true
 	if cli.has("quit-after"):
@@ -134,6 +144,10 @@ func goto_menu() -> void:
 	_change_scene(TITLE_SCENE)
 
 
+func goto_table() -> void:
+	_change_scene(TABLE_SCENE)
+
+
 func goto_classic() -> void:
 	_change_scene(CLASSIC_MENU_SCENE)
 
@@ -158,6 +172,8 @@ func restart_siege() -> void:
 
 ## Keep the best of every siege. Adds "best": true to a new record.
 func record_castle(id: String, result: Dictionary) -> void:
+	if not save.castles.has(id):
+		first_win = id
 	result["best"] = save.record_castle(id, result)
 	last_level_won = true
 	write_save()

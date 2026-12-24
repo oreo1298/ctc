@@ -266,6 +266,35 @@
 				"You have to let GO of it.",
 				"And… nothing. Lovely.",
 				"The release, usually, is the good part."
+			],
+			"map_new": [
+				"Eight castles, Pip. All family. All wrong.",
+				"They have my cushions, Pip. They have my cushions in EIGHT places."
+			],
+			"map_won": [
+				"One down. Strike it off, Pip. No, harder.",
+				"I always said that place wanted airing.",
+				"Put it on the map as a hill.",
+				"That is the trouble with family. They will build.",
+				"Lovely. You can see the river now."
+			],
+			"map_go": [
+				"To the wagon! Not with the good chairs.",
+				"We march at dawn. Well. After breakfast.",
+				"Somebody wake the goat!"
+			],
+			"map_idle": [
+				"Who put a cup on Greenmantle?",
+				"Is that a hill, or is it gravy?",
+				"It looked bigger on the old map. I drew the old map.",
+				"Hold the lantern still, Pip. I am planning."
+			],
+			"map_shut": [
+				"Not yet. One relative at a time.",
+				"All in good time, Pip. And in that order."
+			],
+			"map_done": [
+				"That is the lot of them. It is very quiet, isn't it."
 			]
 		},
 		"wendel": {

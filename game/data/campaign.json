@@ -1,0 +1,44 @@
+{
+	"$schema": "schemas/campaign.schema.json",
+	"realms": [
+		{
+			"id": "greenmantle",
+			"name": "Greenmantle",
+			"blurb": "Your mother's side. They have mud, and opinions.",
+			"look": "gloom",
+			"tunes": "greenmantle",
+			"castles": [
+				{"id": "toll-bridge", "at": [0.135, 0.70], "turn": 8},
+				{"id": "tumbledown-tower", "at": [0.215, 0.36], "turn": -6},
+				{"id": "short-weight-mill", "at": [0.375, 0.205], "turn": 10},
+				{"id": "barnabys-brewery", "at": [0.365, 0.56], "turn": -8},
+				{"id": "weigh-house", "at": [0.50, 0.80], "turn": 5},
+				{"id": "castle-perpetual", "at": [0.575, 0.42], "turn": -10},
+				{"id": "the-wedding", "at": [0.735, 0.67], "turn": 7},
+				{"id": "greenmantle-keep", "at": [0.80, 0.27], "turn": -6}
+			],
+			"map": {
+				"seed": 11,
+				"vellum": [214, 192, 150],
+				"wash": {
+					"hill": [150, 140, 96],
+					"wood": [104, 122, 74],
+					"field": [186, 156, 82],
+					"water": [104, 136, 146],
+					"road": [176, 138, 92],
+					"rose": [142, 34, 28]
+				},
+				"rivers": [
+					{"path": [[0.02, 0.18], [0.09, 0.34], [0.075, 0.52], [0.135, 0.70], [0.24, 0.84], [0.33, 0.95], [0.36, 1.03]], "wide": 13}
+				],
+				"road": [[0.03, 0.86], [0.135, 0.70], [0.225, 0.52], [0.215, 0.36], [0.29, 0.25], [0.375, 0.205], [0.42, 0.36], [0.365, 0.56], [0.40, 0.73], [0.50, 0.80], [0.575, 0.65], [0.575, 0.42], [0.66, 0.46], [0.735, 0.67], [0.83, 0.50], [0.80, 0.27]],
+				"rose": [0.915, 0.80],
+				"hills": 90,
+				"fields": 12,
+				"villages": 6,
+				"trees": 420,
+				"bare": 0.35
+			}
+		}
+	]
+}
