@@ -172,3 +172,8 @@ levels: ## Regenerate campaign level geometry from tools/levels/build_levels.py
 .PHONY: clean
 clean: ## Remove build outputs (keeps caches and saves)
 	rm -rf build dist
+
+# ------------------------------------------------------------ 2.0 tools ---
+.PHONY: aim-table
+aim-table: ## Print the release window for every load and distance
+	@$(GODOT_SH) --headless --path $(GAME) -s tools/aim_table.gd | tail -n +5

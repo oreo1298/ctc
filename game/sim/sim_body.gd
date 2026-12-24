@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name SimBody
+extends RigidBody2D
+## Anything with an id that moves in a Simulation. Draws nothing.
+
+enum Layer { WORLD = 1, PARTS = 2, ACTORS = 4, SHOTS = 8, LOOSE = 16 }
+
+var eid: int = -1
+var sim: Simulation = null
+## Velocity (px/s) at the start of the current step; what neighbours read to
+## judge how hard two things were closing before the solver changed both.
+var pre_velocity: Vector2 = Vector2.ZERO
+var gone: bool = false
+## Transform last written to the timeline.
+var _sent: Vector3 = Vector3(INF, INF, INF)
+
+
+## One tick of game rules, called by the simulation in id order.
+func tick_rules() -> void:
+	pre_velocity = linear_velocity
+
+
+## What a victim's epitaph calls this ("bell", "stone", "boulder"...).
+func blame() -> StringName:
+	return &"thing"
+
+
+func write_move(tl: Timeline) -> void:
+	var p: Vector2 = position
+	var now := Vector3(p.x, p.y, rotation)
+	if now.is_equal_approx(_sent):
+		return
+	_sent = now
+	tl.add_move(eid, p.x / Units.PX_PER_M, -p.y / Units.PX_PER_M, -rotation)
+
+
+func pos_m() -> Vector2:
+	return Units.to_m(position)
+
+
+static func smooth_material(friction_: float, bounce_: float) -> PhysicsMaterial:
+	var pm := PhysicsMaterial.new()
+	pm.friction = friction_
+	pm.bounce = bounce_
+	return pm

@@ -1,0 +1,297 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name SimShot
+extends SimBody
+## Something the trebuchet threw. Ballistic without air drag, so a release
+## always produces the same arc. Special ammo acts on first impact or on a
+## mid-air tap; both happen inside the tick, so replays are exact.
+
+## Sideways m/s² per m/s of wind, before the ammo's `wind_factor`.
+const WIND_ACCEL: float = 0.35
+const STILL_TICKS: int = 24
+const AFTER_IMPACT_TICKS: int = 170
+const MAX_TICKS: int = 720
+
+var ammo: Dictionary = {}
+var shape: String = "circle"
+var radius_m: float = 0.4
+var impacted: bool = false
+var done: bool = false
+var trick_used: bool = false
+var age: int = 0
+var wind_accel: float = 0.0
+## The one the camera follows (scatter-stones have a lead stone).
+var lead: bool = true
+var prev_pos: Vector2 = Vector2.ZERO
+
+var _fx: Dictionary = {}
+var _since_impact: int = 0
+var _still: int = 0
+var _hit_now: bool = false
+var _impact_tag: StringName = &"ground"
+var _trick_now: bool = false
+var _spent: bool = false
+var _fuse: int = -1
+var _void: int = -1
+
+
+func setup(def: Dictionary, id: int, pos_px: Vector2, vel_px: Vector2) -> void:
+	eid = id
+	ammo = def
+	shape = str(def.get("shape", "circle"))
+	var fx: Variant = def.get("effect", {})
+	_fx = fx if fx is Dictionary else {}
+	radius_m = float(def.get("radius", 0.4))
+	position = pos_px
+	prev_pos = pos_px
+	linear_velocity = vel_px
+	pre_velocity = vel_px
+	linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	linear_damp = 0.0
+	angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	angular_damp = 0.0 if shape == "chain" else 0.4
+	continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
+	contact_monitor = true
+	max_contacts_reported = 4
+	can_sleep = false
+	collision_layer = Layer.SHOTS
+	collision_mask = Layer.WORLD | Layer.PARTS | Layer.ACTORS | Layer.LOOSE
+	physics_material_override = smooth_material(0.7, 0.12)
+	var density: float = float(def.get("density", 2400.0))
+	if shape == "chain":
+		var half: float = float(_fx.get("length", 1.3)) * 0.5 * Units.PX_PER_M
+		for sx: float in [-1.0, 1.0]:
+			_add_ball(radius_m, Vector2(sx * half, 0.0))
+		mass = 2.0 * PI * radius_m * radius_m * density
+		angular_velocity = float(_fx.get("spin", 12.0))
+	else:
+		_add_ball(radius_m, Vector2.ZERO)
+		mass = PI * radius_m * radius_m * density
+		angular_velocity = -5.0
+
+
+func _add_ball(r: float, at: Vector2) -> void:
+	var cs := CollisionShape2D.new()
+	var c := CircleShape2D.new()
+	c.radius = r * Units.PX_PER_M
+	cs.shape = c
+	cs.position = at
+	add_child(cs)
+
+
+func blame() -> StringName:
+	return StringName(str(ammo.get("id", "boulder")).trim_suffix("_part"))
+
+
+func damage_multiplier(material_id: String) -> float:
+	var dv: Variant = ammo.get("damage_vs", {})
+	return float((dv as Dictionary).get(material_id, 1.0)) if dv is Dictionary else 1.0
+
+
+## Chains and iron cut better than a lump of rock.
+func cutting() -> float:
+	if shape == "chain":
+		return 4.0
+	return 2.0 if str(ammo.get("material", "")) == "iron" else 1.0
+
+
+static func wind_accel_for(wind_mps: float, def: Dictionary) -> float:
+	return wind_mps * WIND_ACCEL * float(def.get("wind_factor", 1.0))
+
+
+func set_wind_accel(mps2: float) -> void:
+	wind_accel = mps2
+	constant_force = Vector2(wind_accel * Units.PX_PER_M * mass, 0.0)
+
+
+func can_trick() -> bool:
+	return not (trick_used or done or _spent) and str(ammo.get("tap_action", "none")) != "none"
+
+
+func use_trick() -> void:
+	trick_used = true
+	_trick_now = true
+
+
+## Called by a part this touches, during the step.
+func touched(part: SimPart) -> void:
+	if not impacted:
+		_impact_tag = part.blame()
+
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if not impacted and state.get_contact_count() > 0:
+		impacted = true
+		_hit_now = true
+
+
+func tick_rules() -> void:
+	age += 1
+	if _void >= 0:
+		_void_tick()
+		return
+	if _trick_now:
+		_trick_now = false
+		_do_trick()
+	if gone:
+		return
+	if _hit_now:
+		_hit_now = false
+		_first_impact()
+	if gone:
+		return
+	if _fuse >= 0:
+		_fuse -= 1
+		if _fuse < 0:
+			_explode()
+			return
+	pre_velocity = linear_velocity
+	prev_pos = position
+	if done:
+		return
+	if impacted:
+		_since_impact += 1
+	_still = _still + 1 if linear_velocity.length() < 25.0 else 0
+	var out: bool = sim.is_outside(position)
+	if out or _still > STILL_TICKS or _since_impact > AFTER_IMPACT_TICKS or age > MAX_TICKS:
+		_finish(out)
+
+
+func _finish(remove: bool) -> void:
+	if not done:
+		done = true
+		can_sleep = true
+		sim.emit(&"shot_done", {"id": eid})
+	if remove:
+		sim.remove_body(self, &"gone")
+
+
+func _do_trick() -> void:
+	if _spent:
+		return
+	var what: String = str(ammo.get("tap_action", "none"))
+	sim.emit(&"trick", {"id": eid, "what": what, "p": pos_m()})
+	match what:
+		"burst":
+			_burst()
+		"detonate":
+			_explode()
+		"snap":
+			_snap()
+		"open":
+			_open_void()
+
+
+func _first_impact() -> void:
+	constant_force = Vector2.ZERO
+	(
+		sim
+		. emit(
+			&"impact",
+			{
+				"id": eid,
+				"p": pos_m(),
+				"v": pre_velocity.length() / Units.PX_PER_M,
+				"dir": Vector2(pre_velocity.x, -pre_velocity.y).normalized(),
+				"on": _impact_tag,
+				"ammo": blame(),
+				"lead": lead,
+				"r": radius_m,
+			}
+		)
+	)
+	if _spent:
+		return
+	match shape:
+		"cluster":
+			_burst()
+		"keg":
+			_fuse = roundi(float(_fx.get("fuse", 0.25)) * Units.TICKS_PER_SECOND)
+		"flask":
+			_spill()
+
+
+func _spill() -> void:
+	if _fx.has("ignite_radius"):
+		_spent = true
+		sim.ignite_area(position, float(_fx["ignite_radius"]), float(_fx.get("damage", 25.0)))
+		_finish(true)
+	elif _fx.has("freeze_radius"):
+		_spent = true
+		sim.freeze_area(position, float(_fx["freeze_radius"]))
+		_finish(true)
+	elif _fx.has("pull"):
+		_open_void()
+
+
+func _child(r: float, density: float) -> Dictionary:
+	var d: Dictionary = {
+		"id": str(ammo.get("id", "")) + "_part",
+		"shape": "circle",
+		"radius": r,
+		"density": density,
+		"material": ammo.get("material", "stone"),
+		"tap_action": "none",
+		"damage_vs": ammo.get("damage_vs", {}),
+	}
+	return d
+
+
+func _burst() -> void:
+	_spent = true
+	var count: int = int(_fx.get("count", 5))
+	var spread: float = deg_to_rad(float(_fx.get("spread_deg", 7.0)))
+	var child: Dictionary = _child(
+		float(_fx.get("child_radius", 0.2)), float(_fx.get("child_density", 2400))
+	)
+	var v: Vector2 = pre_velocity
+	var side: Vector2 = v.orthogonal().normalized() * float(child["radius"]) * 120.0
+	for k: int in count:
+		var t: float = k - (count - 1) * 0.5
+		var vel: Vector2 = v.rotated(spread * t) * (1.0 - absf(t) * 0.02)
+		sim.spawn_shot(child, position + side * t, vel, wind_accel, lead and k == count / 2)
+	_finish(true)
+
+
+func _snap() -> void:
+	_spent = true
+	var half: float = float(_fx.get("length", 1.3)) * 0.5 * Units.PX_PER_M
+	var child: Dictionary = _child(radius_m, float(ammo.get("density", 7800)))
+	for sx: float in [-1.0, 1.0]:
+		var arm: Vector2 = Vector2(sx * half, 0.0).rotated(rotation)
+		var tangential: Vector2 = Vector2(-arm.y, arm.x) * angular_velocity
+		sim.spawn_shot(
+			child, position + arm, linear_velocity + tangential, wind_accel, lead and sx > 0.0
+		)
+	_finish(true)
+
+
+func _explode() -> void:
+	if _spent:
+		return
+	_spent = true
+	sim.blast(position, _fx, self, 1.0, blame())
+	_finish(true)
+
+
+func _open_void() -> void:
+	if _spent:
+		return
+	_spent = true
+	_void = roundi(float(_fx.get("duration", 1.6)) * Units.TICKS_PER_SECOND)
+	freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
+	freeze = true
+	collision_layer = 0
+	collision_mask = 0
+	sim.emit(
+		&"void",
+		{"id": eid, "p": pos_m(), "r": float(_fx.get("radius", 4.0)), "n": _void, "on": true}
+	)
+
+
+func _void_tick() -> void:
+	_void -= 1
+	sim.void_pull(position, _fx)
+	if _void < 0:
+		sim.emit(&"void", {"id": eid, "p": pos_m(), "on": false})
+		_finish(true)

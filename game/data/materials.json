@@ -181,6 +181,27 @@
         "impulse": 4800,
         "damage": 125
       }
+    },
+    "slate": {
+      "name": "Slate",
+      "density": 1300,
+      "hp_per_m2": 130,
+      "impact_speed": 1.5,
+      "damage_scale": 0.8,
+      "friction": 0.75,
+      "bounce": 0.03,
+      "fracture": "shards",
+      "pattern": "stone",
+      "colors": {
+        "base": "#5b6270",
+        "dark": "#3a4150",
+        "light": "#8b94a4"
+      },
+      "points": 90,
+      "sounds": {
+        "hit": "stone_hit",
+        "break": "stone_break"
+      }
     }
   }
 }

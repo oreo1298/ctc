@@ -1,0 +1,768 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name Simulation
+extends Node2D
+## The whole siege as rigid bodies and rules. Draws nothing, plays nothing,
+## and never looks at the clock: one physics tick in, one timeline tick out
+## (docs/DESIGN.md §6.1). Runs headless for tests and the bot.
+##
+## Everything that can change the outcome happens inside `_physics_process`,
+## in id order, and every random number comes from a seeded generator.
+##
+## Timeline events ("k"):
+##   part, broken, gone, hit, worn, fuse, fire, frost   parts
+##   link, cut, link_fire                               ropes and chains
+##   cast, actor, ouch, stuck, cornered                 actors
+##   shot, impact, trick, shot_done, shot_over          projectiles
+##   blast, burst, void, splash                         area effects
+##   style, won                                         score
+
+const MAX_BODIES: int = 330
+const MAX_FRACTURES_PER_TICK: int = 3
+const SMALL_PIECE_M2: float = 0.15
+const DEBRIS_TICKS: int = 330
+const DEPTH_M: float = -14.0
+## Stacks take a moment to bear down on each other. Until then nobody gets
+## hurt and nothing may be thrown; what stands at the end is "undamaged".
+const WARMUP_TICKS: int = 90
+## Launch velocities are rounded to this so that a replay code never depends
+## on the last bit of a sine.
+const LAUNCH_SNAP: float = 1.0 / 1024.0
+
+var castle: CastleData
+var timeline: Timeline = Timeline.new()
+var tick: int = 0
+var model: TrebuchetModel
+var score: Scorekeeper
+## id -> SimBody, in id order (dictionaries keep insertion order).
+var bodies: Dictionary[int, SimBody] = {}
+var links: Array[SimLink] = []
+var actors: Array[SimActor] = []
+var royals_left: int = 0
+var shots_fired: int = 0
+var supply: Dictionary = {}
+var won: bool = false
+var won_tick: int = -1
+## Every order that was carried out: replay codes are made of these.
+var journal: Array[Dictionary] = []
+
+var _names: Dictionary[String, int] = {}
+var _next_id: int = 1
+var _orders: Array[Dictionary] = []
+var _live: Array[SimShot] = []
+var _shot_open: bool = false
+var _since_done: int = 0
+var _since_impact: int = -1
+var _jobs: Array[Dictionary] = []
+var _in_water: Dictionary[int, bool] = {}
+var _first_parts: Array[int] = []
+var _rng := RandomNumberGenerator.new()
+
+
+# ----------------------------------------------------------------- build ---
+func build(data: CastleData) -> void:
+	castle = data
+	supply = data.supply.duplicate()
+	model = TrebuchetModel.from_dict(Data.trebuchet)
+	score = Scorekeeper.new(self)
+	_rng.seed = hash(data.id)
+	_build_ground()
+	for p: Dictionary in data.parts:
+		var part: SimPart = _add_part(p, Data.material(str(p["material"])))
+		_first_parts.append(part.eid)
+		if p.has("id"):
+			_names[str(p["id"])] = part.eid
+	for a: Dictionary in data.actors:
+		var actor := SimActor.new()
+		actor.sim = self
+		actor.setup(a, _take_id())
+		_enter(actor)
+		actors.append(actor)
+		if a.has("id"):
+			_names[str(a["id"])] = actor.eid
+		if actor.is_target:
+			royals_left += 1
+		emit(
+			&"cast",
+			{
+				"id": actor.eid,
+				"kind": actor.kind,
+				"name": actor.actor_name,
+				"look": a.get("look", actor.kind),
+				"role": a.get("role", "stand"),
+				"p": a["pos"],
+				"flip": a.get("flip", false),
+				"height": float(a.get("height", 1.6)),
+				"doors": actor.hideouts.size(),
+			}
+		)
+	for l: Dictionary in data.links:
+		_add_link(l)
+	_write_frame()
+
+
+func _take_id() -> int:
+	_next_id += 1
+	return _next_id - 1
+
+
+func _enter(b: SimBody) -> void:
+	b.sim = self
+	bodies[b.eid] = b
+	add_child(b)
+
+
+func _build_ground() -> void:
+	var g := StaticBody2D.new()
+	g.name = "Ground"
+	g.collision_layer = SimBody.Layer.WORLD
+	g.physics_material_override = SimBody.smooth_material(0.85, 0.04)
+	for i: int in castle.ground.size() - 1:
+		var p: Vector2 = castle.ground[i]
+		var q: Vector2 = castle.ground[i + 1]
+		if q.x - p.x < 0.001:
+			continue
+		var poly := ConvexPolygonShape2D.new()
+		poly.points = PackedVector2Array(
+			[
+				Units.to_px(p),
+				Units.to_px(q),
+				Units.to_px(Vector2(q.x, DEPTH_M)),
+				Units.to_px(Vector2(p.x, DEPTH_M)),
+			]
+		)
+		var cs := CollisionShape2D.new()
+		cs.shape = poly
+		g.add_child(cs)
+	add_child(g)
+
+
+func _add_part(spec: Dictionary, mat: Dictionary, uv: Variant = null, gen: int = 0) -> SimPart:
+	var p := SimPart.new()
+	p.sim = self
+	p.setup(spec, mat, _take_id(), uv)
+	p.generation = gen
+	_enter(p)
+	emit(
+		&"part",
+		{
+			"id": p.eid,
+			"spec": spec,
+			"material": p.material_id,
+			"uv": p.uv,
+			"gen": gen,
+			"p": Units.to_m(p.position),
+			"rot": -p.rotation,
+			"worn": clampf(1.0 - p.hp / p.max_hp, 0.0, 1.0),
+		}
+	)
+	return p
+
+
+func _add_link(l: Dictionary) -> void:
+	var k := SimLink.new()
+	k.id = links.size()
+	k.type = str(l["type"])
+	k.chain = bool(l.get("chain", false))
+	k.toughness = float(l.get("tough", 3.0 if k.chain else 1.0))
+	k.b = bodies.get(_names.get(str(l["b"]), -1))
+	var wa: Vector2 = Units.to_px(l["at_a"])
+	var wb: Vector2 = Units.to_px(l["at_b"])
+	if l.has("a") and not str(l["a"]).is_empty():
+		k.a = part_named(str(l["a"]))
+		k.local_a = k.a.transform.affine_inverse() * wa
+	else:
+		k.local_a = wa
+	k.local_b = k.b.transform.affine_inverse() * wb
+	k.length_px = maxf(1.0, wa.distance_to(wb))
+	links.append(k)
+	k.attach(self)
+	if k.visible_line():
+		emit(
+			&"link",
+			{
+				"id": k.id,
+				"a": k.a.eid if k.a != null else -1,
+				"b": k.b.eid,
+				"la": Units.to_m(k.local_a),
+				"lb": Units.to_m(k.local_b),
+				"chain": k.chain,
+				"n": k.length_px / Units.PX_PER_M,
+			}
+		)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for a: SimActor in actors:
+			if a.gone:
+				a.free()
+
+
+# --------------------------------------------------------------- queries ---
+func emit(kind: StringName, data: Dictionary = {}) -> void:
+	timeline.add_event(tick, kind, data)
+
+
+func part_named(n: String) -> SimPart:
+	return bodies.get(_names.get(n, -1)) as SimPart
+
+
+func is_outside(px: Vector2) -> bool:
+	var right: float = castle.bounds.end.x + 60.0
+	var m: Vector2 = Units.to_m(px)
+	return m.x < castle.trebuchet.x - 40.0 or m.x > right or m.y < DEPTH_M + 1.0 or m.y > 90.0
+
+
+func shot_in_play() -> bool:
+	return _shot_open
+
+
+func lead_shot() -> SimShot:
+	for s: SimShot in _live:
+		if s.lead:
+			return s
+	return null
+
+
+func can_trick() -> bool:
+	for s: SimShot in _live:
+		if s.can_trick():
+			return true
+	return false
+
+
+func has_supply(ammo_id: String) -> bool:
+	return int(supply.get(ammo_id, 0)) != 0
+
+
+## Nothing moves faster than a slow walk.
+func calm() -> bool:
+	for id: int in bodies:
+		var b: SimBody = bodies[id]
+		if not b.freeze and not b.sleeping and b.linear_velocity.length() > 18.0:
+			return false
+	return true
+
+
+## Share of the castle that is broken or no longer where it was built.
+func wrecked() -> float:
+	var n: int = 0
+	var bad: int = 0
+	for id: int in _first_parts:
+		var p := bodies.get(id) as SimPart
+		if p != null and p.freeze:
+			continue
+		n += 1
+		if p == null or p.position.distance_to(p.home) > 60.0:
+			bad += 1
+	return float(bad) / maxf(1.0, n)
+
+
+## Equal hashes mean two runs ended identically.
+func state_hash() -> String:
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	for id: int in bodies:
+		var p: Vector2 = bodies[id].position
+		ctx.update(("%d:%d,%d;" % [id, roundi(p.x * 100.0), roundi(p.y * 100.0)]).to_utf8_buffer())
+	return ctx.finish().hex_encode().left(16)
+
+
+# ---------------------------------------------------------------- orders ---
+## Release a shot on the next tick. `stones` is the counterweight load, 1-5.
+func order_fire(ammo_id: String, stones: int, phase: float) -> bool:
+	if won or tick < WARMUP_TICKS or not has_supply(ammo_id) or Data.ammo_def(ammo_id).is_empty():
+		return false
+	_orders.append({"what": "fire", "ammo": ammo_id, "load": stones, "phase": phase})
+	return true
+
+
+func order_trick() -> void:
+	_orders.append({"what": "trick"})
+
+
+func launch_position(phase: float) -> Vector2:
+	return castle.trebuchet + model.projectile_pos(phase)
+
+
+func launch_velocity(ammo_id: String, stones: int, phase: float) -> Vector2:
+	var s: float = float(Data.ammo_def(ammo_id).get("speed_scale", 1.0))
+	return model.launch_velocity(phase, s * model.load_scale(stones)).snapped(
+		Vector2(LAUNCH_SNAP, LAUNCH_SNAP)
+	)
+
+
+func _carry_out(o: Dictionary) -> void:
+	if o["what"] == "trick":
+		for s: SimShot in _live:
+			if s.can_trick():
+				s.use_trick()
+				journal.append({"t": tick, "what": "trick"})
+				return
+		return
+	var ammo_id: String = o["ammo"]
+	var stones: int = o["load"]
+	var phase: float = o["phase"]
+	if int(supply.get(ammo_id, 0)) > 0:
+		supply[ammo_id] = int(supply[ammo_id]) - 1
+	shots_fired += 1
+	score.new_shot()
+	_shot_open = true
+	_since_done = 0
+	_since_impact = -1
+	journal.append({"t": tick, "what": "fire", "ammo": ammo_id, "load": stones, "phase": phase})
+	emit(&"fired", {"n": shots_fired, "ammo": ammo_id, "load": stones, "phase": phase})
+	var def: Dictionary = Data.ammo_def(ammo_id)
+	spawn_shot(
+		def,
+		Units.to_px(launch_position(phase)),
+		Units.to_px(launch_velocity(ammo_id, stones, phase)),
+		SimShot.wind_accel_for(castle.wind, def),
+		true
+	)
+
+
+func spawn_shot(def: Dictionary, pos: Vector2, vel: Vector2, wind_accel: float, lead: bool) -> void:
+	var s := SimShot.new()
+	s.sim = self
+	s.setup(def, _take_id(), pos, vel)
+	s.lead = lead
+	_enter(s)
+	s.set_wind_accel(wind_accel)
+	_live.append(s)
+	var v: Vector2 = Units.to_m(vel)
+	emit(
+		&"shot",
+		{
+			"id": s.eid,
+			"ammo": def.get("id", ""),
+			"r": s.radius_m,
+			"p": Units.to_m(pos),
+			"v": v,
+			"lead": lead,
+		}
+	)
+
+
+# ------------------------------------------------------------------ tick ---
+func _physics_process(_delta: float) -> void:
+	tick += 1
+	if tick == WARMUP_TICKS:
+		_settle_in()
+	for o: Dictionary in _orders:
+		_carry_out(o)
+	_orders.clear()
+	_spawn_pieces()
+	for id: int in bodies.keys():
+		var b: SimBody = bodies.get(id)
+		if b != null and not b.gone:
+			b.tick_rules()
+	_tick_links()
+	_tick_water()
+	_tick_debris()
+	_tick_flow()
+	_write_frame()
+
+
+func warming_up() -> bool:
+	return tick < WARMUP_TICKS
+
+
+func _settle_in() -> void:
+	for id: int in bodies:
+		var p := bodies[id] as SimPart
+		if p != null:
+			p.home = p.position
+	emit(&"ready")
+
+
+func _write_frame() -> void:
+	for id: int in bodies:
+		bodies[id].write_move(timeline)
+	timeline.close_tick()
+
+
+func _tick_flow() -> void:
+	if not _shot_open:
+		return
+	var all_done: bool = true
+	for s: SimShot in _live:
+		if s.impacted and _since_impact < 0:
+			_since_impact = 0
+		if not s.done:
+			all_done = false
+	if _since_impact >= 0:
+		_since_impact += 1
+	_since_done = _since_done + 1 if all_done else 0
+	if _since_done == 0 and _since_impact < 80:
+		return
+	if _since_impact >= 0 and _since_impact < 45:
+		return
+	_shot_open = false
+	_live = _live.filter(func(s: SimShot) -> bool: return not s.done)
+	emit(&"shot_over", {"n": shots_fired, "left": royals_left})
+	for a: SimActor in actors:
+		if not a.is_out():
+			a.consider_leaving()
+
+
+func _tick_water() -> void:
+	if castle.water.is_empty():
+		return
+	for id: int in bodies.keys():
+		var b: SimBody = bodies[id]
+		if b.freeze or b.gone:
+			continue
+		var m: Vector2 = b.pos_m()
+		var depth: float = 0.0
+		for w: Dictionary in castle.water:
+			if m.x > float(w["x0"]) and m.x < float(w["x1"]):
+				depth = float(w["y"]) - m.y
+		if depth <= 0.0:
+			_in_water.erase(id)
+			continue
+		if not _in_water.has(id):
+			_in_water[id] = true
+			var speed: float = b.linear_velocity.length() / Units.PX_PER_M
+			emit(&"splash", {"id": id, "p": m, "v": speed, "mass": b.mass})
+			if b is SimPart:
+				(b as SimPart).douse()
+			elif b is SimActor:
+				(b as SimActor).go_out(&"water")
+				continue
+		b.linear_velocity *= 0.95
+		b.angular_velocity *= 0.95
+		if b is SimPart:
+			var density: float = float((b as SimPart).mat.get("density", 600.0))
+			var lift: float = clampf(1000.0 / density, 0.0, 1.6) * clampf(depth * 2.0, 0.0, 1.0)
+			b.apply_central_impulse(Vector2(0.0, -lift * b.mass * 980.0 / Units.TICKS_PER_SECOND))
+
+
+# ----------------------------------------------------------------- links ---
+func _tick_links() -> void:
+	for k: SimLink in links:
+		if k.cut:
+			continue
+		if k.b.gone or (k.a != null and k.a.gone):
+			_cut(k, &"broke", k.anchor_b() if not k.b.gone else k.local_a)
+			continue
+		if k.burning >= 0:
+			k.burning += 1
+			if k.burning > SimLink.BURN_TICKS:
+				_cut(k, &"fire", k.anchor_a().lerp(k.anchor_b(), 0.5))
+			continue
+		if not k.visible_line():
+			continue
+		var p: Vector2 = k.anchor_a()
+		var q: Vector2 = k.anchor_b()
+		for s: SimShot in _live:
+			if s.done or s.linear_velocity.length() < 400.0:
+				continue
+			var near: PackedVector2Array = Geometry2D.get_closest_points_between_segments(
+				p, q, s.prev_pos, s.position
+			)
+			var reach: float = (s.radius_m + 0.05) * Units.PX_PER_M
+			if s.shape == "chain":
+				reach += 50.0
+			if near[0].distance_to(near[1]) < reach:
+				k.toughness -= s.cutting()
+				if k.toughness <= 0.0:
+					_cut(k, &"shot", near[0])
+				else:
+					emit(&"link_hit", {"id": k.id, "p": Units.to_m(near[0])})
+				break
+
+
+func _cut(k: SimLink, how: StringName, at_px: Vector2) -> void:
+	k.detach()
+	if not k.visible_line():
+		return
+	var at: Vector2 = Units.to_m(at_px)
+	emit(&"cut", {"id": k.id, "how": how, "p": at})
+	score.link_cut(how, at)
+
+
+func _light_link(k: SimLink) -> void:
+	if k.cut or k.chain or k.burning >= 0 or not k.visible_line():
+		return
+	k.burning = 0
+	emit(&"link_fire", {"id": k.id})
+
+
+# ------------------------------------------------------- breaking things ---
+func remove_body(b: SimBody, how: StringName) -> void:
+	if b.gone:
+		return
+	b.gone = true
+	bodies.erase(b.eid)
+	if b is SimShot:
+		_live.erase(b)
+	remove_child(b)
+	b.queue_free()
+	emit(&"gone", {"id": b.eid, "how": how})
+
+
+func part_broken(
+	p: SimPart, cells: Array[PackedVector2Array], impact_local: Vector2, style: String
+) -> void:
+	emit(
+		&"broken",
+		{
+			"id": p.eid,
+			"p": p.pos_m(),
+			"style": style,
+			"m": p.material_id,
+			"area": p.area_m2,
+			"gen": p.generation,
+			"tag": p.tag,
+			"v": Units.to_m(p.linear_velocity),
+		}
+	)
+	score.part_broken(p)
+	if not cells.is_empty():
+		_jobs.append(_piece_job(p, cells, impact_local))
+	# What rested on it must notice.
+	for other: Node2D in p.get_colliding_bodies():
+		if other is SimBody:
+			(other as SimBody).sleeping = false
+	remove_body(p, &"broken")
+
+
+func _piece_job(p: SimPart, cells: Array[PackedVector2Array], impact_local: Vector2) -> Dictionary:
+	var specs: Array[Dictionary] = []
+	for cell: PackedVector2Array in cells:
+		var c: Vector2 = Fracture.centroid(cell)
+		var pts := PackedVector2Array()
+		for q: Vector2 in cell:
+			pts.append(Units.to_m(q - c))
+		var s: Dictionary = {
+			"shape": "poly",
+			"material": p.material_id,
+			"pos": Units.to_m(p.to_global(c)),
+			"rot": -rad_to_deg(p.rotation),
+			"points": pts,
+			"_c": c,
+		}
+		for keep: String in ["style", "depth", "z", "tone"]:
+			if p.spec.has(keep):
+				s[keep] = p.spec[keep]
+		s["whole"] = p.spec.get("whole", p.spec)
+		specs.append(s)
+	return {
+		"specs": specs,
+		"mat": p.mat,
+		"uv": p.uv,
+		"gen": p.generation + 1,
+		"at": p.position,
+		"lin": p.linear_velocity,
+		"ang": p.angular_velocity,
+		"impact": p.to_global(impact_local),
+		"frozen": p.frozen,
+		"torn": str(p.mat.get("fracture", "")) == "tear",
+	}
+
+
+func _spawn_pieces() -> void:
+	var n: int = 0
+	while not _jobs.is_empty() and n < MAX_FRACTURES_PER_TICK:
+		n += 1
+		var job: Dictionary = _jobs.pop_front()
+		for s: Dictionary in job["specs"]:
+			_spawn_piece(job, s)
+
+
+func _spawn_piece(job: Dictionary, s: Dictionary) -> void:
+	var area: float = ShapeGeometry.area_m2(s)
+	if area < SimPart.MIN_PIECE_M2 or (bodies.size() >= MAX_BODIES and not _make_room()):
+		return
+	var uv: Transform2D = (job["uv"] as Transform2D) * Transform2D(0.0, s["_c"])
+	var p: SimPart = _add_part(s, job["mat"], uv, int(job["gen"]))
+	p.max_hp *= 0.7
+	p.hp = p.max_hp
+	var r: Vector2 = p.position - (job["at"] as Vector2)
+	var away: Vector2 = (p.position - (job["impact"] as Vector2)).normalized()
+	var torn: bool = job["torn"]
+	p.linear_velocity = (
+		(job["lin"] as Vector2)
+		+ Vector2(-r.y, r.x) * float(job["ang"])
+		+ away * (220.0 if torn else 90.0)
+	)
+	p.angular_velocity = float(job["ang"]) + (signf(away.x) * 2.5 if torn else 0.0)
+	p.pre_velocity = p.linear_velocity
+	if bool(job["frozen"]):
+		p.freeze_solid()
+
+
+func _make_room() -> bool:
+	for id: int in bodies:
+		var p := bodies[id] as SimPart
+		if p != null and p.generation > 0 and p.sleeping and p.area_m2 < SMALL_PIECE_M2:
+			remove_body(p, &"crumble")
+			return true
+	return false
+
+
+func _tick_debris() -> void:
+	for id: int in bodies.keys():
+		var p := bodies[id] as SimPart
+		if p == null or p.generation == 0 or p.area_m2 >= SMALL_PIECE_M2:
+			if p != null and Units.to_m(p.position).y < DEPTH_M + 1.0:
+				remove_body(p, &"gone")
+			continue
+		p.calm_ticks = p.calm_ticks + 1 if p.linear_velocity.length() < 8.0 else 0
+		if p.calm_ticks > DEBRIS_TICKS:
+			remove_body(p, &"crumble")
+
+
+func actor_out(a: SimActor, by: StringName) -> void:
+	if a.is_target:
+		royals_left -= 1
+	score.actor_out(a, by)
+	bodies.erase(a.eid)
+	a.gone = true
+	# Off the field but not freed: the cast list still refers to it.
+	remove_child(a)
+	if a.is_target and royals_left <= 0 and not won:
+		won = true
+		won_tick = tick
+		var friends: bool = false
+		var ok: bool = true
+		for f: SimActor in actors:
+			if f.is_friend:
+				friends = true
+				ok = ok and not f.is_out()
+		emit(&"won", {"shots": shots_fired, "id": a.eid, "p": a.pos_m()})
+		score.finish(shots_fired, ok, friends, wrecked())
+
+
+# ---------------------------------------------------------- area effects ---
+func _near(center: Vector2, radius_px: float, skip: SimBody = null) -> Array[SimBody]:
+	var out: Array[SimBody] = []
+	for id: int in bodies:
+		var b: SimBody = bodies[id]
+		if b == skip or b is SimShot or b.gone:
+			continue
+		if b.position.distance_to(center) <= radius_px:
+			out.append(b)
+	return out
+
+
+func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: StringName) -> void:
+	var radius: float = float(fx.get("radius", 3.5)) * Units.PX_PER_M
+	var impulse: float = float(fx.get("impulse", 5000.0)) * Units.PX_PER_M
+	var dmg: float = float(fx.get("damage", 120.0))
+	emit(&"blast", {"p": Units.to_m(center), "r": radius / Units.PX_PER_M, "show": show, "by": by})
+	score.bang(Units.to_m(center))
+	for b: SimBody in _near(center, radius, skip):
+		var off: Vector2 = b.position - center
+		var f: float = 1.0 - off.length() / radius
+		var dir: Vector2 = off.normalized() if off.length() > 1.0 else Vector2.UP
+		b.sleeping = false
+		b.apply_central_impulse(dir * impulse * f)
+		if b is SimPart:
+			var p: SimPart = b
+			var scale_: float = float(p.mat.get("damage_scale", 1.0))
+			if f > 0.55 and str(p.mat.get("fracture", "")) != "splinter":
+				p.ignite()
+			p.damage(dmg * f * f * scale_, impulse * f / 100.0, center)
+		elif b is SimActor:
+			(b as SimActor).hurt(dmg * f * f * 0.6, &"powder")
+	for k: SimLink in links:
+		if k.cut or not k.visible_line():
+			continue
+		var c: Vector2 = Geometry2D.get_closest_point_to_segment(center, k.anchor_a(), k.anchor_b())
+		if c.distance_to(center) < radius * 0.5:
+			_cut(k, &"blast", c)
+
+
+func ignite_area(center: Vector2, radius_m: float, dmg: float) -> void:
+	emit(&"burst", {"p": Units.to_m(center), "r": radius_m, "what": "fire"})
+	var r: float = radius_m * Units.PX_PER_M
+	for b: SimBody in _near(center, r * 2.5):
+		if b is SimPart:
+			if _box_distance(b as SimPart, center) < r:
+				(b as SimPart).ignite()
+		elif b is SimActor and b.position.distance_to(center) < r:
+			(b as SimActor).hurt(dmg * 0.3, &"firepot")
+	for k: SimLink in links:
+		if k.cut:
+			continue
+		var c: Vector2 = Geometry2D.get_closest_point_to_segment(center, k.anchor_a(), k.anchor_b())
+		if c.distance_to(center) < r:
+			_light_link(k)
+
+
+func freeze_area(center: Vector2, radius_m: float) -> void:
+	emit(&"burst", {"p": Units.to_m(center), "r": radius_m, "what": "frost"})
+	var r: float = radius_m * Units.PX_PER_M
+	for b: SimBody in _near(center, r * 2.5):
+		if b is SimPart:
+			if _box_distance(b as SimPart, center) < r:
+				(b as SimPart).freeze_solid()
+		elif b is SimActor and b.position.distance_to(center) < r:
+			(b as SimActor).freeze_solid()
+
+
+func void_pull(center: Vector2, fx: Dictionary) -> void:
+	var radius: float = float(fx.get("radius", 4.0)) * Units.PX_PER_M
+	var core: float = float(fx.get("core", 1.0)) * Units.PX_PER_M
+	var pull: float = float(fx.get("pull", 30.0)) * Units.PX_PER_M
+	var dmg: float = float(fx.get("core_damage", 90.0)) / Units.TICKS_PER_SECOND
+	for b: SimBody in _near(center, radius):
+		var off: Vector2 = center - b.position
+		var d: float = off.length()
+		b.sleeping = false
+		b.apply_central_impulse(
+			off.normalized() * pull * (1.0 - d / radius) * b.mass / Units.TICKS_PER_SECOND
+		)
+		if d >= core:
+			continue
+		if b is SimPart:
+			var p: SimPart = b
+			if p.generation > 0 and p.area_m2 < SMALL_PIECE_M2:
+				p.break_apart()
+			else:
+				p.damage(dmg, 0.0, center)
+		elif b is SimActor:
+			(b as SimActor).hurt(dmg * 0.5, &"void")
+
+
+## Distance (px) from a point to a part's axis-aligned box.
+static func _box_distance(p: SimPart, at: Vector2) -> float:
+	var r: Rect2 = _box(p)
+	var c: Vector2 = at.clamp(r.position, r.end)
+	return c.distance_to(at)
+
+
+static func _box(p: SimPart) -> Rect2:
+	var poly: PackedVector2Array = p.transform * ShapeGeometry.polygon_for(p.spec)
+	var r := Rect2(poly[0], Vector2.ZERO)
+	for q: Vector2 in poly:
+		r = r.expand(q)
+	return r
+
+
+## Fire climbs, and leans with the wind.
+func spread_fire(from: SimPart, rng: RandomNumberGenerator) -> void:
+	var box: Rect2 = _box(from)
+	var hot: Rect2 = box.grow_individual(22.0, 85.0, 22.0, 12.0)
+	var lean: float = castle.wind * 9.0
+	hot = hot.merge(Rect2(hot.position + Vector2(lean, 0.0), hot.size))
+	for id: int in bodies.keys():
+		var b: SimBody = bodies[id]
+		if b == from or b.gone:
+			continue
+		if b is SimPart:
+			var p: SimPart = b
+			if p.can_burn() and hot.intersects(_box(p)) and rng.randf() < 0.5:
+				p.ignite()
+		elif b is SimActor and hot.has_point(b.position):
+			(b as SimActor).hurt(2.5, &"fire")
+	for k: SimLink in links:
+		if k.cut or k.chain or k.burning >= 0 or not k.visible_line():
+			continue
+		var mid: Vector2 = hot.get_center()
+		var c: Vector2 = Geometry2D.get_closest_point_to_segment(mid, k.anchor_a(), k.anchor_b())
+		if hot.has_point(c) and rng.randf() < 0.7:
+			_light_link(k)

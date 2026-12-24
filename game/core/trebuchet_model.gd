@@ -26,6 +26,8 @@ var arm_ease: float = 1.8
 var sling_ease: float = 1.3
 var launch_speed: float = 21.0
 var auto_release_phase: float = 1.0
+## Launch speed multiplier for 1, 2, ... stones in the counterweight.
+var load_scales: PackedFloat32Array = PackedFloat32Array([1.0])
 
 ## m/s per unit of d(position)/d(phase); derived so the fastest point of the
 ## swing launches at exactly `launch_speed`.
@@ -50,7 +52,14 @@ static func from_dict(d: Dictionary) -> TrebuchetModel:
 	m.sling_ease = float(d.get("sling_ease", m.sling_ease))
 	m.launch_speed = float(d.get("launch_speed", m.launch_speed))
 	m.auto_release_phase = float(d.get("auto_release_phase", m.auto_release_phase))
+	var ls: Variant = d.get("load_scales")
+	if ls is Array and not (ls as Array).is_empty():
+		m.load_scales = PackedFloat32Array(ls as Array)
 	return m
+
+
+func load_scale(stones: int) -> float:
+	return load_scales[clampi(stones - 1, 0, load_scales.size() - 1)]
 
 
 func _derive_gain() -> void:

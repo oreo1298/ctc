@@ -1,0 +1,183 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name CastleData
+extends RefCounted
+## A 2.0 castle file (docs/LEVEL_FORMAT.md, format 2): parts, links, rooms,
+## actors and supplies. Pure data in metres, y up; no nodes.
+
+const FORMAT: int = 2
+const SHAPES: Array[String] = ["rect", "tri", "wedge", "circle", "poly"]
+const LINKS: Array[String] = ["hang", "rope", "hinge"]
+
+var errors: PackedStringArray = PackedStringArray()
+var id: String = ""
+var realm: String = ""
+var name: String = ""
+var hook: String = ""
+var grievance: PackedStringArray = PackedStringArray()
+var verdict: String = ""
+var light: String = "golden"
+var wind: float = 0.0
+var trebuchet: Vector2 = Vector2.ZERO
+var ground: PackedVector2Array = PackedVector2Array()
+var water: Array[Dictionary] = []
+var parts: Array[Dictionary] = []
+var links: Array[Dictionary] = []
+var actors: Array[Dictionary] = []
+var rooms: Array[Dictionary] = []
+var dressing: Array[Dictionary] = []
+## ammo id -> count; -1 = as many as you like.
+var supply: Dictionary = {}
+var par: Dictionary = {"gold": 3, "silver": 5, "bronze": 8}
+## Everything worth seeing: parts and actors.
+var bounds: Rect2 = Rect2()
+
+
+static func load_file(path: String) -> CastleData:
+	var parsed: Variant = null
+	if FileAccess.file_exists(path):
+		parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not parsed is Dictionary:
+		var c := CastleData.new()
+		c.errors.append("cannot read castle %s" % path)
+		return c
+	return parse(parsed)
+
+
+func is_valid() -> bool:
+	return errors.is_empty()
+
+
+static func parse(d: Dictionary) -> CastleData:
+	var c := CastleData.new()
+	if int(d.get("format", 0)) != FORMAT:
+		c.errors.append("format must be %d" % FORMAT)
+		return c
+	c.id = str(d.get("id", ""))
+	c.realm = str(d.get("realm", ""))
+	c.name = str(d.get("name", ""))
+	c.hook = str(d.get("hook", ""))
+	c.verdict = str(d.get("verdict", ""))
+	c.light = str(d.get("light", "golden"))
+	c.wind = float(d.get("wind", 0.0))
+	c.trebuchet = Units.vec2(d.get("trebuchet"), Vector2.ZERO)
+	for s: Variant in _list(d.get("grievance")):
+		c.grievance.append(str(s))
+	for p: Variant in _list(d.get("ground")):
+		c.ground.append(Units.vec2(p))
+	for w: Variant in _list(d.get("water")):
+		var x: Vector2 = Units.vec2((w as Dictionary).get("x"))
+		(
+			c
+			. water
+			. append(
+				{
+					"x0": x.x,
+					"x1": x.y,
+					"y": float((w as Dictionary).get("y", 0.0)),
+					"bottom": float((w as Dictionary).get("bottom", -2.0)),
+				}
+			)
+		)
+	for r: Variant in _list(d.get("rooms")):
+		c.rooms.append(r)
+	for r: Variant in _list(d.get("dressing")):
+		c.dressing.append(r)
+	c.supply = d.get("supply", {"boulder": -1})
+	c.par = d.get("par", c.par)
+	var names: Dictionary = {}
+	for p: Variant in _list(d.get("parts")):
+		c._add_part(p, names)
+	for a: Variant in _list(d.get("actors")):
+		c._add_actor(a, names)
+	for l: Variant in _list(d.get("links")):
+		c._add_link(l, names)
+	if c.ground.size() < 2:
+		c.errors.append("ground needs at least two points")
+	if c.actors.filter(func(a: Dictionary) -> bool: return a["kind"] == "royal").is_empty():
+		c.errors.append("a castle needs at least one royal")
+	return c
+
+
+static func _list(v: Variant) -> Array:
+	return v if v is Array else []
+
+
+func _add_part(raw: Dictionary, names: Dictionary) -> void:
+	var p: Dictionary = raw.duplicate()
+	p["shape"] = str(raw.get("shape", "rect"))
+	if not p["shape"] in SHAPES:
+		errors.append("part %d: unknown shape '%s'" % [parts.size(), p["shape"]])
+	p["material"] = str(raw.get("material", "stone"))
+	p["pos"] = Units.vec2(raw.get("pos"))
+	p["size"] = Units.vec2(raw.get("size"), Vector2.ONE)
+	p["rot"] = float(raw.get("rot", 0.0))
+	if raw.has("points"):
+		var pts := PackedVector2Array()
+		for q: Variant in _list(raw["points"]):
+			pts.append(Units.vec2(q))
+		p["points"] = pts
+	var pid: String = str(raw.get("id", ""))
+	if not pid.is_empty():
+		if names.has(pid):
+			errors.append("duplicate part id '%s'" % pid)
+		names[pid] = true
+	var half: Vector2 = p["size"] * 0.5
+	if p["shape"] == "circle":
+		half = Vector2.ONE * float(raw.get("radius", 0.5))
+	var r := Rect2((p["pos"] as Vector2) - half, half * 2.0)
+	bounds = r if parts.is_empty() else bounds.merge(r)
+	parts.append(p)
+
+
+func _add_link(raw: Dictionary, names: Dictionary) -> void:
+	var l: Dictionary = raw.duplicate()
+	l["type"] = str(raw.get("type", "hang"))
+	if not l["type"] in LINKS:
+		errors.append("link %d: unknown type '%s'" % [links.size(), l["type"]])
+	for end: String in ["a", "b"]:
+		var n: String = str(raw.get(end, ""))
+		if (end == "b" or not n.is_empty()) and not names.has(n):
+			errors.append("link %d: no part '%s'" % [links.size(), n])
+	l["at_a"] = Units.vec2(raw.get("at_a"))
+	l["at_b"] = Units.vec2(raw.get("at_b"), l["at_a"])
+	links.append(l)
+
+
+func _add_actor(raw: Dictionary, names: Dictionary) -> void:
+	var a: Dictionary = raw.duplicate()
+	a["kind"] = str(raw.get("kind", "royal"))
+	if raw.has("id"):
+		names[str(raw["id"])] = true
+	a["pos"] = Units.vec2(raw.get("pos"))
+	var hs: Array[Dictionary] = []
+	for h: Variant in _list(raw.get("hideouts")):
+		var hd: Dictionary = (h as Dictionary).duplicate()
+		hd["pos"] = Units.vec2(hd.get("pos"))
+		var f: String = str(hd.get("floor", ""))
+		if not f.is_empty() and not names.has(f):
+			errors.append("actor '%s': no floor '%s'" % [a.get("name", ""), f])
+		hs.append(hd)
+	a["hideouts"] = hs
+	if not hs.is_empty():
+		a["pos"] = hs[0]["pos"]
+	bounds = bounds.expand((a["pos"] as Vector2) + Vector2(0.0, 1.8))
+	actors.append(a)
+
+
+func royals() -> int:
+	var n: int = 0
+	for a: Dictionary in actors:
+		if a["kind"] == "royal":
+			n += 1
+	return n
+
+
+## Ground height at `x`.
+func ground_y(x: float) -> float:
+	for i: int in ground.size() - 1:
+		var p: Vector2 = ground[i]
+		var q: Vector2 = ground[i + 1]
+		if x >= p.x and x <= q.x and q.x > p.x:
+			return lerpf(p.y, q.y, (x - p.x) / (q.x - p.x))
+	return ground[-1].y if x > ground[-1].x else ground[0].y

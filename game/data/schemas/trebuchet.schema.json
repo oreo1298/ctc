@@ -89,6 +89,16 @@
       "type": "number",
       "exclusiveMinimum": 0,
       "description": "Peak launch speed (m/s) over the whole swing."
+    },
+    "load_scales": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 2
+      },
+      "minItems": 1,
+      "maxItems": 9
     }
   }
 }

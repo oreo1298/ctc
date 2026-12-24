@@ -14,5 +14,6 @@
   "arm_ease": 1.7,
   "sling_ease": 1.25,
   "launch_speed": 22.0,
-  "auto_release_phase": 0.98
+  "auto_release_phase": 0.98,
+  "load_scales": [0.7, 0.82, 0.94, 1.06, 1.18]
 }

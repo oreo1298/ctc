@@ -1,0 +1,115 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name Scorekeeper
+extends RefCounted
+## Points, and the stylish things worth calling out as they happen.
+## Watches the simulation's own events, so a replay scores the same.
+
+## style -> points
+const STYLES: Dictionary[StringName, int] = {
+	&"special_delivery": 400,
+	&"dropped_on": 900,
+	&"saved_by_the_bell": 1200,
+	&"let_there_be_light": 1200,
+	&"swimming_lesson": 800,
+	&"boom": 600,
+	&"chain_reaction": 500,
+	&"two_birds": 1500,
+	&"full_house": 3000,
+	&"clean_cut": 500,
+	&"open_plan": 700,
+	&"goat_unharmed": 1000,
+	&"rubble": 1500,
+	&"one_shot": 2500,
+}
+const DROPPABLE: Array[StringName] = [
+	&"bell", &"chandelier", &"cage", &"portcullis", &"drawbridge", &"bathtub", &"bed"
+]
+
+var points: int = 0
+var styles: Array[StringName] = []
+## Royals out during the current shot, bangs, and pieces broken.
+var _royals: int = 0
+var _bangs: int = 0
+var _broken: int = 0
+var _open_plan: bool = false
+
+var _sim: Simulation
+
+
+func _init(sim: Simulation) -> void:
+	_sim = sim
+
+
+func new_shot() -> void:
+	_royals = 0
+	_bangs = 0
+	_broken = 0
+	_open_plan = false
+
+
+func award(style: StringName, at: Vector2) -> void:
+	var pts: int = int(STYLES.get(style, 0))
+	points += pts
+	styles.append(style)
+	_sim.emit(&"style", {"what": style, "points": pts, "p": at})
+
+
+func part_broken(part: SimPart) -> void:
+	points += Scoring.block_points(int(part.mat.get("points", 50)), part.area_m2)
+	if part.generation > 0:
+		return
+	_broken += 1
+	if _broken >= 14 and not _open_plan:
+		_open_plan = true
+		award(&"open_plan", part.pos_m())
+
+
+func bang(at: Vector2) -> void:
+	_bangs += 1
+	if _bangs == 2:
+		award(&"chain_reaction", at)
+
+
+func link_cut(how: StringName, at: Vector2) -> void:
+	if how == &"shot":
+		award(&"clean_cut", at)
+
+
+func actor_out(actor: SimActor, by: StringName) -> void:
+	var at: Vector2 = actor.pos_m()
+	if actor.is_friend:
+		points -= 1500
+		return
+	points += 1000 if actor.is_target else 250
+	if not actor.is_target:
+		return
+	_royals += 1
+	match by:
+		&"bell":
+			award(&"saved_by_the_bell", at)
+		&"chandelier":
+			award(&"let_there_be_light", at)
+		&"water":
+			award(&"swimming_lesson", at)
+		&"powder", &"keg":
+			award(&"boom", at)
+		&"boulder", &"iron", &"scatter", &"chain", &"firepot", &"frost", &"void":
+			award(&"special_delivery", at)
+		_:
+			if by in DROPPABLE:
+				award(&"dropped_on", at)
+	if _royals == 2:
+		award(&"two_birds", at)
+	elif _royals == 3:
+		award(&"full_house", at)
+
+
+func finish(shots: int, friends_ok: bool, had_friends: bool, wrecked: float) -> void:
+	var at := Vector2.ZERO
+	if had_friends and friends_ok:
+		award(&"goat_unharmed", at)
+	if wrecked >= 0.75:
+		award(&"rubble", at)
+	if shots == 1:
+		award(&"one_shot", at)
