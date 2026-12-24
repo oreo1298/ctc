@@ -32,9 +32,9 @@ ROOTS = {"vsco": Path(), "vcsl": Path()}
 HALL = None
 
 
-def set_tempo(bpm: float) -> None:
-    global BPM, BEAT, LENGTH
-    BPM, BEAT = bpm, 60.0 / bpm
+def set_tempo(bpm: float, bars: int = BARS) -> None:
+    global BPM, BEAT, BARS, LENGTH
+    BPM, BEAT, BARS = bpm, 60.0 / bpm, bars
     LENGTH = BARS * 4 * BEAT
 
 
@@ -494,7 +494,7 @@ def work(job: tuple[str, str, str, str, str]) -> str:
     stems = STEMS
     if book:
         score = importlib.import_module(f"score_{book}")
-        set_tempo(score.BPM)
+        set_tempo(score.BPM, getattr(score, "BARS", BARS))
         stems = score.stems(sys.modules[__name__])
     ROOTS["vsco"], ROOTS["vcsl"] = Path(vsco), Path(vcsl)
     HALL = dsp.room(1.7, 0.022, 5200.0, 7) * db(-2.0)
@@ -516,7 +516,7 @@ def main() -> None:
     p.add_argument("--vsco", required=True)
     p.add_argument("--vcsl", required=True)
     p.add_argument("--only", default="")
-    p.add_argument("--book", default="", help="another realm's score: saffron, frostfang")
+    p.add_argument("--book", default="", help="another realm's score: saffron, frostfang, mirefen")
     a = p.parse_args()
     names = [n for n in ([*STEMS] if a.book else [*STEMS, *STINGERS]) if not a.only or n in a.only.split(",")]
     with ProcessPoolExecutor(4) as pool:

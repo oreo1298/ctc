@@ -420,6 +420,76 @@
 			"pitch": 62,
 			"rate": 0.8,
 			"timbre": "dame"
+		},
+		"joost": {
+			"name": "Uncle Joost",
+			"portrait": "joost",
+			"pitch": 42,
+			"rate": 0.9,
+			"timbre": "bear"
+		},
+		"griet": {
+			"name": "Aunt Griet",
+			"portrait": "griet",
+			"pitch": 62,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"maarten": {
+			"name": "Cousin Maarten",
+			"portrait": "maarten",
+			"pitch": 52,
+			"rate": 0.95,
+			"timbre": "reed"
+		},
+		"fenna": {
+			"name": "Cousin Fenna",
+			"portrait": "fenna",
+			"pitch": 66,
+			"rate": 1.15,
+			"timbre": "dame"
+		},
+		"pieter": {
+			"name": "Cousin Pieter",
+			"portrait": "pieter",
+			"pitch": 44,
+			"rate": 0.95,
+			"timbre": "bear"
+		},
+		"cornelis": {
+			"name": "Uncle Cornelis",
+			"portrait": "cornelis",
+			"pitch": 38,
+			"rate": 0.75,
+			"timbre": "reed"
+		},
+		"lotte": {
+			"name": "Cousin Lotte",
+			"portrait": "lotte",
+			"pitch": 70,
+			"rate": 0.85,
+			"timbre": "dame"
+		},
+		"saskia": {
+			"name": "Aunt Saskia",
+			"portrait": "saskia",
+			"pitch": 56,
+			"rate": 1.0,
+			"timbre": "dame"
+		},
+		"huib": {
+			"name": "Uncle Huib",
+			"portrait": "huib",
+			"pitch": 60,
+			"rate": 1.25,
+			"timbre": "reed"
+		},
+		"wilhelmina": {
+			"name": "Lady Wilhelmina",
+			"portrait": "wilhelmina",
+			"pitch": 60,
+			"rate": 0.8,
+			"timbre": "dame"
 		}
 	},
 	"chance": {
@@ -445,7 +515,11 @@
 		"replied": 1.0,
 		"shied": 0.8,
 		"woken": 1.0,
-		"buried": 0.8
+		"buried": 0.8,
+		"moving": 0.6,
+		"flooded": 1.0,
+		"unplugged": 0.7,
+		"painted": 1.0
 	},
 	"rank": {
 		"won": 9,
@@ -470,7 +544,11 @@
 		"replied": 8,
 		"shied": 5,
 		"woken": 7,
-		"buried": 7
+		"buried": 7,
+		"moving": 4,
+		"flooded": 7,
+		"unplugged": 6,
+		"painted": 6
 	},
 	"lines": {
 		"king": {
@@ -593,6 +671,25 @@
 				"Nobody will miss it. Nobody could find it.",
 				"That will be spring, then.",
 				"Put it down as weather."
+			],
+			"painted": [
+				"That one was WOOD, Pip!",
+				"Hah! Got y... that is an aunt on a STICK.",
+				"I thought she was holding very still."
+			],
+			"map_mirefen": [
+				"My wife's side. I have never been married, Pip. I would have been told.",
+				"It says here I am survived by a widow. I should like to see her survive ME."
+			],
+			"map_idle_mirefen": [
+				"That is a lake, Pip. That is also a lake. That was a road.",
+				"It smells of eggs. Is it the map or is it you?",
+				"I have been dead eleven years, according to this. I feel very well on it."
+			],
+			"map_won_mirefen": [
+				"Leave it. It will be gone by Tuesday on its own.",
+				"Send flowers. Not from me, I am dead.",
+				"Mark it wet."
 			]
 		},
 		"wendel": {
@@ -731,6 +828,15 @@
 			],
 			"woken": [
 				"Nobody said ANYTHING about a bear."
+			],
+			"moving": [
+				"Is it me, or is the HOUSE moving?"
+			],
+			"flooded": [
+				"Armour! ARMOUR! I am wearing ARMOUR!"
+			],
+			"unplugged": [
+				"Somebody has left the kettle on!"
 			]
 		},
 		"goat": {
@@ -900,6 +1006,9 @@
 			],
 			"landed": [
 				"I may have been a little short with people."
+			],
+			"moving": [
+				"Twelve oars, and not two of them the same weight."
 			]
 		},
 		"hob": {
@@ -1045,6 +1154,9 @@
 			],
 			"landed": [
 				"I landed harder."
+			],
+			"moving": [
+				"I was told there would be cake."
 			]
 		},
 		"constance": {
@@ -2055,6 +2167,319 @@
 			"shied": [
 				"That one was only to get my eye in.",
 				"I am giving you a sporting chance. It is the last one."
+			]
+		},
+		"joost": {
+			"taunt": [
+				"It floats. I have tested it in a bucket.",
+				"Two of everything, except you.",
+				"You will be wanting a boat before I am done, young man."
+			],
+			"shaken": [
+				"That is above the waterline! I think!",
+				"Forty days I allowed for. Not forty MINUTES."
+			],
+			"ouch": [
+				"Right in the bilges!"
+			],
+			"fall": [
+				"Women and geese first!"
+			],
+			"beaten": [
+				"I did say it would end in water.",
+				"I only ever saw it in a bucket."
+			],
+			"landed": [
+				"Hm. Land."
+			],
+			"splash": [
+				"Exactly as I drew it!"
+			],
+			"moving": [
+				"She is supposed to do that!",
+				"Everybody to the other side! No, the OTHER other side!"
+			],
+			"flooded": [
+				"There! THERE! Who is laughing now?"
+			]
+		},
+		"griet": {
+			"taunt": [
+				"You will wipe your feet before you come in here.",
+				"I have just done those windows.",
+				"We have heard about you. We were eating at the time."
+			],
+			"shaken": [
+				"That was starched!",
+				"Not in the good room!"
+			],
+			"ouch": [
+				"On a washing day!"
+			],
+			"fall": [
+				"Somebody hold my cap!"
+			],
+			"beaten": [
+				"I shall write to your mother. I shall write to EVERYBODY's mother.",
+				"Look at this collar. Look at it."
+			],
+			"landed": [
+				"This floor has not been swept."
+			],
+			"moving": [
+				"The soup is on the other side of the plate again.",
+				"Mind the china! Mind it!"
+			],
+			"flooded": [
+				"Not on the clean floor!"
+			]
+		},
+		"maarten": {
+			"taunt": [
+				"Hold that pose! It is a bad one, but hold it.",
+				"You have the ears of a much smaller man.",
+				"I could paint that shot. I would call it 'Hedge'."
+			],
+			"shaken": [
+				"That was still wet!",
+				"Mind the varnish!"
+			],
+			"ouch": [
+				"My good hand! Either of them!"
+			],
+			"fall": [
+				"Do NOT draw this!"
+			],
+			"beaten": [
+				"You will be sorry. I only had your nose left to do.",
+				"It was not even my best side."
+			],
+			"landed": [
+				"Put down 'after a fall'. It sells."
+			],
+			"moving": [
+				"I cannot paint a straight line in this house.",
+				"Hold still! Not you, the building!"
+			]
+		},
+		"fenna": {
+			"taunt": [
+				"Fresh eels! You look like you could use a spine!",
+				"I have had bigger ones jump out of the bucket!",
+				"Is that a crown or did something bite you?"
+			],
+			"shaken": [
+				"You have let the eels out!",
+				"That was a net! It WAS a net!"
+			],
+			"ouch": [
+				"I have been slapped harder by breakfast!"
+			],
+			"fall": [
+				"Mind the bucket!"
+			],
+			"beaten": [
+				"All right! Half price!",
+				"They always said it would be the eels."
+			],
+			"landed": [
+				"Squelch."
+			],
+			"splash": [
+				"Lovely! Same as every morning!"
+			],
+			"moving": [
+				"Whoops! Lean, everybody! LEAN!",
+				"She rolls, that one. You get used to it on the floor."
+			],
+			"flooded": [
+				"Eels! On the STAIRS!"
+			]
+		},
+		"pieter": {
+			"taunt": [
+				"I had a lake here. I had it taken away.",
+				"That mill does more before breakfast than you have all year!",
+				"Grind it finer, sir! You are leaving lumps!"
+			],
+			"shaken": [
+				"That is my gate! That gate has a LAKE behind it!",
+				"Steady! It is all just stacked!"
+			],
+			"ouch": [
+				"Right in the bran!"
+			],
+			"fall": [
+				"Mind out belooow!"
+			],
+			"beaten": [
+				"It was dry when we moved in.",
+				"I will be wanting that lake seen to."
+			],
+			"landed": [
+				"Flour everywhere, I expect."
+			],
+			"flooded": [
+				"Pump! PUMP! Where is the other end of the pump?"
+			]
+		},
+		"cornelis": {
+			"taunt": [
+				"Five foot seven, is it? I shall allow for the crown.",
+				"Take your time. Everybody does.",
+				"I have a very nice one in oak."
+			],
+			"shaken": [
+				"There is no hurry. There never is.",
+				"That one is not paid for."
+			],
+			"ouch": [
+				"How very premature."
+			],
+			"fall": [
+				"I had pencilled this in for a Thursday."
+			],
+			"beaten": [
+				"I suppose there is a family discount.",
+				"I never thought to measure myself."
+			],
+			"landed": [
+				"Six foot two. As I thought."
+			],
+			"moving": [
+				"Down she goes. I do like a good pace.",
+				"Another floor for the ground. It is only fair."
+			]
+		},
+		"lotte": {
+			"taunt": [
+				"I am so very sorry for your loss. Which one is it?",
+				"I can do sobbing, or I can do sobbing with a faint.",
+				"He was so young! He was not? He was so OLD!"
+			],
+			"shaken": [
+				"Waaah! That is extra!",
+				"I have not even started on that one!"
+			],
+			"ouch": [
+				"Now I am crying for free!"
+			],
+			"fall": [
+				"O cruel wooooorld!"
+			],
+			"beaten": [
+				"I do not know how to do this when it is me.",
+				"That will be nine shillings."
+			],
+			"landed": [
+				"Sniff."
+			],
+			"moving": [
+				"We are gathered here. And here. And now here."
+			],
+			"unplugged": [
+				"Not on the handkerchiefs!"
+			]
+		},
+		"saskia": {
+			"taunt": [
+				"Cold plunge is on the left. You are standing in it.",
+				"No boots in the warm room!",
+				"I have seen worse men than you in smaller towels."
+			],
+			"shaken": [
+				"There are people in there with nothing on but a hat!",
+				"That is the good soap!"
+			],
+			"ouch": [
+				"Not the hot tap!"
+			],
+			"fall": [
+				"Towel! TOWEL!"
+			],
+			"beaten": [
+				"We are closing early.",
+				"That is the last time I send YOU a towel."
+			],
+			"landed": [
+				"Somebody has left the soap out."
+			],
+			"splash": [
+				"Ooh. Just right."
+			],
+			"moving": [
+				"The water is coming up nicely. That is not the arrangement."
+			],
+			"flooded": [
+				"That is NOT one of my taps!"
+			],
+			"unplugged": [
+				"You have pulled the PLUG out!",
+				"That one was holding the bath down!"
+			]
+		},
+		"huib": {
+			"taunt": [
+				"Has he got a match? Somebody look if he has got a match!",
+				"I can smell it from here! I can smell it from ANYWHERE!",
+				"Nobody sneeze!"
+			],
+			"shaken": [
+				"Was that a spark? THAT WAS A SPARK!",
+				"I told them! I wrote it on the DOOR!"
+			],
+			"ouch": [
+				"By dose!"
+			],
+			"fall": [
+				"This is NOT what I was worried about!"
+			],
+			"beaten": [
+				"I was worried about the wrong thing.",
+				"I knew it. I did not know what, but I knew it."
+			],
+			"landed": [
+				"Is it lit? Am I lit?"
+			],
+			"moving": [
+				"It is going! It is GOING! I said it would GO!"
+			],
+			"flooded": [
+				"I had not even THOUGHT of water!"
+			],
+			"unplugged": [
+				"It is BOILING! Of course it is BOILING!"
+			]
+		},
+		"wilhelmina": {
+			"taunt": [
+				"You are supposed to be dead, dear. It was in all the letters.",
+				"I wept for a week. It was a very good week.",
+				"You were taller. I am quite sure I was told you were taller."
+			],
+			"shaken": [
+				"We bought this with you.",
+				"Do be careful. I have only just finished mourning."
+			],
+			"ouch": [
+				"And after I chose you such a nice stone."
+			],
+			"fall": [
+				"Somebody hold my veil."
+			],
+			"beaten": [
+				"I suppose this means they will want the money back.",
+				"Well. You are exactly as I never remembered you."
+			],
+			"landed": [
+				"The second husband would not have done that."
+			],
+			"moving": [
+				"Do not be alarmed. She is only going for a cabbage.",
+				"We are coming over, dear. I want to see your face. I never have."
+			],
+			"splash": [
+				"This is SILK."
 			]
 		}
 	}

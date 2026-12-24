@@ -107,6 +107,8 @@ func _shoot() -> void:
 	for who: String in people:
 		await _portrait(who, "poised", who)
 		await _portrait(who, "beaten", who + "_out")
+	for who: String in Likeness.SAT:
+		await _sitting(who)
 	var goat := GoatView.new()
 	goat.setup(Vector2(1.25, 1.3))
 	goat.free_from_cage()
@@ -146,3 +148,32 @@ func _portrait(look: String, mood: String, file: String) -> void:
 	var tall: float = 0.54 if look == "theobald" else 0.46
 	_look(Vector3(at.x, at.y + tall * 0.157, at.z), tall, 0.0, -2.0)
 	await _snap(p, file)
+
+
+## Head to foot, for Cousin Maarten to work from (Likeness).
+func _sitting(look: String) -> void:
+	if not _wanted("board_" + look):
+		return
+	var p := Person.new()
+	_view.add_child(p)
+	p.setup(look, 3)
+	p.play("polearm-idle" if look == "knight" else "idle-foldarms", 1.0, 0.0)
+	p.set_mood(&"poised")
+	# As they stand when they mean it (ActorView, "pose").
+	p.rotation.y = -1.35 if look != "knight" else -0.7
+	p.gaze = Vector3(-3.0, p.tall, 6.0)
+	for k: int in 40:
+		p.show_frame(1.0 / 60.0)
+	_view.remove_child(p)
+	p.scale = Vector3.ONE / p.tall
+	_view.size = Vector2i(1024, 1024)
+	_look(Vector3(0.0, 0.54, 0.0), 1.14, 0.0, 0.0)
+	_view.add_child(p)
+	for i: int in 3:
+		await RenderingServer.frame_post_draw
+	var img: Image = _view.get_texture().get_image()
+	img = img.get_region(Rect2i(256, 0, 512, 1024))
+	img.resize(320, 640, Image.INTERPOLATE_LANCZOS)
+	img.save_webp(_out.path_join("board_" + look + ".webp"), true, 0.92)
+	_view.size = Vector2i(SIZE, SIZE)
+	p.free()

@@ -58,7 +58,7 @@ void fragment() {
 	ALBEDO = col * 0.95;
 	// She can be made out in any light.
 	EMISSION = col * 0.07;
-	ROUGHNESS = 0.42 + 0.2 * edge;
-	SPECULAR = 0.4;
+	ROUGHNESS = 0.6 + 0.2 * edge;
+	SPECULAR = 0.15;
 	NORMAL_MAP = vec3(0.5 + (hash2(rough) - 0.5) * 0.16, 1.0);
 }

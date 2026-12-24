@@ -346,6 +346,9 @@ func _apply(e: Dictionary) -> void:
 			_hits += 1
 			# Stay until the pieces take over.
 			_holding[int(e["id"])] = int(e["t"]) + 14
+			var board: PartView = things.get(int(e["id"])) as PartView
+			if board != null and board.style == "decoy" and not _quiet:
+				_speak(&"king", &"painted", camp.king)
 		&"gone":
 			if not _holding.has(int(e["id"])):
 				_drop(int(e["id"]))

@@ -32,6 +32,9 @@ static func material(id: String) -> ShaderMaterial:
 		_materials[id] = ShaderMaterial.new()
 		_materials[id].shader = preload("res://stage/shaders/fire.gdshader")
 		return _materials[id]
+	if id.begins_with("likeness:"):
+		_materials[id] = Likeness.material(id)
+		return _materials[id]
 	var looks: Dictionary = Data.stage.get("surfaces", {})
 	var look: Dictionary = looks.get(id, looks["stone"])
 	var m := ShaderMaterial.new()
