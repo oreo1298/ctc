@@ -523,6 +523,10 @@ func _fittings(
 			x = way + (1.15 if box.end.x - way > way - box.position.x else -1.15)
 		if x > box.position.x + 0.45 and x < box.end.x - 0.45:
 			_shelf(Vector3(x, box.position.y + 1.55, Z), look == "ledger", parts)
+	if r.has("portrait"):
+		var hung: Rect2 = Lodge.sitter(self, r["portrait"], box, parts)
+		holes = holes.duplicate()
+		holes.append(hung)
 	if Data.look_id == "frost":
 		Lodge.furnish(self, r, box, look, holes, parts)
 	elif look in Decor.ROOMS:

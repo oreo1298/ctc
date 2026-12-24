@@ -74,7 +74,7 @@
     {"rect": [24.65, 0.0, 31.4, 3.0], "look": "cellar", "on": "first_0", "torch": [29.6]},
     {"rect": [31.4, 0.0, 38.15, 3.0], "look": "cellar", "on": "first_1"},
     {"rect": [41.3, 0.0, 43.4, 2.3], "look": "store", "on": "shed"},
-    {"rect": [24.6, 3.36, 31.1, 6.16], "look": "hall", "on": "second_0", "windows": [26.0, 29.2]},
+    {"rect": [24.6, 3.36, 31.1, 6.16], "look": "hall", "on": "second_0", "windows": [26.0], "portrait": {"of": "thyra", "x": 29.7}},
     {"rect": [31.7, 3.36, 38.2, 6.16], "look": "store", "on": "second_1", "windows": [35.0]},
     {"rect": [31.7, 6.46, 38.15, 9.16], "look": "bedroom", "on": "attic", "windows": [35.4]}
   ],

@@ -116,7 +116,7 @@
   "rooms": [
     {"rect": [24.45, 0.0, 29.05, 2.8], "look": "study", "on": "first_0", "windows": [27.0]},
     {"rect": [29.75, 0.0, 34.35, 2.8], "look": "store", "on": "first_1"},
-    {"rect": [24.45, 3.08, 29.1, 5.88], "look": "study", "on": "second_0", "windows": [27.6]},
+    {"rect": [24.45, 3.08, 29.1, 5.88], "look": "study", "on": "second_0", "windows": [27.6], "portrait": {"of": "thyra", "x": 25.7}},
     {"rect": [29.7, 3.08, 34.35, 5.88], "look": "bedroom", "on": "second_1", "windows": [31.0]},
     {"rect": [29.85, 6.16, 34.35, 8.86], "look": "hall", "on": "attic", "windows": [32.1]}
   ],

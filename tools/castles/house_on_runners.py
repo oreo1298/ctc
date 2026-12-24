@@ -70,7 +70,7 @@ c.on(33.9, F2, 1.1, 0.9, "wood", style="crate", tag="luggage")
 c.on(38.8, F2, 0.9, 1.5, "wood", style="shelves")
 c.room(W0 + 0.4, F1, 36.0, F1 + 2.4, "cabin", "upper", windows=[34.6])
 c.room(36.4, F1, W1 - 0.4, F1 + 2.4, "store", "upper")
-c.room(W0 + 0.5, F2, W1 - 0.5, F2 + 2.3, "cabin", "top", windows=[36.4])
+c.room(W0 + 0.5, F2, W1 - 0.5, F2 + 2.3, "cabin", "top", windows=[36.4], portrait={"of": "thyra", "x": 38.3})
 
 # ------------------------------------------------------------- the one rope ---
 POST = 46.8

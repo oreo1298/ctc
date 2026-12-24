@@ -380,12 +380,16 @@ func _apply(e: Dictionary) -> void:
 		&"beast":
 			if bear != null:
 				bear.on_event(e)
+			if e["s"] == &"up":
+				_remark(&"woken", e["p"])
 		&"thud":
+			_hers(&"replied" if bool(e["hit"]) else &"shied")
 			if bool(e["hit"]) and not _quiet:
 				camp.bury()
 		&"winding":
 			if _arm != null and is_instance_valid(_arm):
 				_arm.wind(float(e["t"]) / Units.TICKS_PER_SECOND)
+			_hers(&"wind_up")
 		&"reply":
 			if _arm != null and is_instance_valid(_arm):
 				_arm.let_go()
@@ -412,6 +416,30 @@ func _apply(e: Dictionary) -> void:
 func _engineer(id: int) -> bool:
 	var who: Dictionary = castle.winter.get("reply", {})
 	return str(_cast.get(id, {}).get("name", "")) == str(who.get("by", "?"))
+
+
+## Whoever works that engine has something to say about it.
+func _hers(what: StringName) -> void:
+	for id: int in actors:
+		if _engineer(id) and not actors[id].out:
+			_speak(StringName(actors[id].look), what, actors[id])
+
+
+## The nearest person with an opinion.
+func _remark(what: StringName, at: Vector2) -> void:
+	var near: ActorView = null
+	for id: int in actors:
+		var a: ActorView = actors[id]
+		if a.out or not (Data.lines["lines"].get(a.look, {}) as Dictionary).has(str(what)):
+			continue
+		if near == null or _far(a, at) < _far(near, at):
+			near = a
+	if near != null:
+		_speak(StringName(near.look), what, near)
+
+
+static func _far(a: ActorView, at: Vector2) -> float:
+	return Vector2(a.position.x, a.position.y).distance_to(at)
 
 
 func _add_part(e: Dictionary) -> void:

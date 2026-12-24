@@ -102,7 +102,7 @@ c.actor("Cousin Linnea", "royal", 27.6, 0, look="linnea", role="stand", height=1
 c.actor("Sir Halvard", "knight", 22.4, 0, look="knight", role="guard", height=1.6)
 c.room(L + 0.45, 0, M - 0.35, H, "study", "first_0", windows=[27.0])
 c.room(M + 0.35, 0, Q - 0.45, H, "store", "first_1")
-c.room(L + 0.45, F2, M - 0.3, F2 + 2.8, "study", "second_0", windows=[27.6])
+c.room(L + 0.45, F2, M - 0.3, F2 + 2.8, "study", "second_0", windows=[27.6], portrait={"of": "thyra", "x": 25.7})
 c.room(M + 0.3, F2, Q - 0.45, F2 + 2.8, "bedroom", "second_1", windows=[31.0])
 c.room(M + 0.45, F3, Q - 0.45, F3 + 2.7, "hall", "attic", windows=[32.1])
 

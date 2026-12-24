@@ -56,6 +56,16 @@ const STATURE: Dictionary = {
 	"basil": 1.7,
 	"zenobia": 1.76,
 	"casimir": 1.72,
+	"frode": 1.74,
+	"sigrun": 1.72,
+	"arvid": 1.72,
+	"linnea": 1.64,
+	"ragnar": 1.8,
+	"hedvig": 1.62,
+	"torsten": 1.82,
+	"solveig": 1.64,
+	"bjarne": 1.74,
+	"thyra": 1.5,
 }
 ## role: [clip, speed, mood, which way they face if not at us].
 const ROLES: Dictionary = {
@@ -83,6 +93,10 @@ const ROLES: Dictionary = {
 	"sweep": ["shovel-dig", 0.8, "angry", -0.9],
 	"sunbathe": ["sit-ground-idle", 0.4, "joy", -0.5],
 	"polish": ["hammering", 0.45, "calm", -1.2],
+	"skate": ["idle-foldarms", 0.8, "joy", -1.2],
+	# As quietly as it can be done.
+	"tiptoe": ["idle-listening", 0.5, "alert"],
+	"knit": ["idle-rail", 0.6, "smug"],
 }
 ## What is in which hand (see Handful).
 const HANDS: Dictionary = {

@@ -114,6 +114,9 @@ static func furnish(
 					_antlers(to, Vector2(at, foot + tall * 0.62), parts)
 				else:
 					_hanging(to, Vector2(at, top - 0.1), minf(1.5, tall * 0.6), turn, parts)
+			if not r.has("torch") and not r.has("hearth"):
+				for x: float in _lit(box):
+					Decor._lantern(to, Vector2(x, top + 0.1), 0.45, parts)
 		"store":
 			var spots: Array[float] = Decor._free(box, holes, 0.8, 0.6)
 			if not spots.is_empty() and box.size.x > 1.9:
@@ -350,6 +353,48 @@ static func _snowshoes(to: Backing, at: Vector2, parts: Dictionary) -> void:
 				)
 	b.on("iron").lump(Vector3(0, 0.1, 0.13), Vector3.ONE * 0.022, 7)
 	to._patch(b, Vector3(at.x, at.y, Backing.Z), parts)
+
+
+## The head of the family, whoever's house it is. Returns the wall she takes up.
+static func sitter(to: Backing, who: Dictionary, box: Rect2, parts: Dictionary) -> Rect2:
+	var tall: float = float(who.get("tall", 1.05))
+	var s := Vector2(tall * 0.8, tall)
+	var at := Vector2(float(who["x"]), box.position.y + minf(box.size.y * 0.56, 1.35 + tall * 0.5))
+	var b := Bundle.new()
+	b.rng.seed = roundi(at.x * 10.0)
+	var w: float = s.x * 0.5
+	var h: float = s.y * 0.5
+	var t: float = 0.05 + tall * 0.045
+	b.on("gold")
+	for k: int in 4:
+		# Mitred, moulded, gilded, and dusted on Tuesdays.
+		var flat: bool = k % 2 == 0
+		var reach: float = (w if flat else h) + t * 0.5
+		var turn := Basis(Vector3.BACK, k * PI * 0.5)
+		b.move(Transform3D(turn, turn * Vector3(0.0, (h if flat else w) + t * 0.5, 0.0)))
+		b.on("gold", Color(0.8, 0.72, 0.6)).box(
+			Vector3(-reach - t * 0.5, -t * 0.5, 0.0), Vector3(reach + t * 0.5, t * 0.5, 0.05), 0.012
+		)
+		b.on("gold", Color(0.95, 0.88, 0.74)).box(
+			Vector3(-reach, -t * 0.32, 0.04), Vector3(reach, t * 0.05, 0.085), 0.012
+		)
+	b.move(Transform3D.IDENTITY)
+	for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		b.on("gold").lump(
+			Vector3(q.x * (w + t * 0.5), q.y * (h + t * 0.5), 0.06), Vector3(t, t, 0.05) * 0.8, 11
+		)
+	var p: Backing.Patch = to._patch(b, Vector3(at.x, at.y, Backing.Z + 0.09), parts)
+	var canvas := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = s
+	canvas.mesh = quad
+	var paint := ShaderMaterial.new()
+	paint.shader = preload("res://stage/shaders/portrait.gdshader")
+	paint.set_shader_parameter("sitter", load("res://art/icons/%s.webp" % who["of"]))
+	canvas.material_override = paint
+	canvas.position.z = 0.03
+	p.node.add_child(canvas)
+	return Rect2(at.x - w - 0.1, at.y - h, s.x + 0.2, s.y)
 
 
 ## Portraits of icicles. The curator can tell them apart.

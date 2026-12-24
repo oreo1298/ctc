@@ -79,7 +79,7 @@
   "rooms": [
     {"rect": [23.9, 2.98, 31.9, 8.38], "look": "gallery", "on": "beam_w", "windows": [25.4, 28.3, 31.0]},
     {"rect": [23.9, 0.0, 27.5, 2.7], "look": "store", "on": "floor_w"},
-    {"rect": [28.3, 0.0, 31.9, 2.7], "look": "hall", "on": "floor_e", "torch": [29.2]},
+    {"rect": [28.3, 0.0, 31.9, 2.7], "look": "hall", "on": "floor_e", "torch": [29.2], "portrait": {"of": "thyra", "x": 30.9}},
     {"rect": [36.75, 0.0, 39.85, 4.5], "look": "store", "on": "porch", "windows": [38.3]},
     {"rect": [36.5, 4.82, 40.1, 9.22], "look": "gallery", "on": "beam_e", "windows": [38.3]}
   ],

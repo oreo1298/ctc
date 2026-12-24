@@ -92,7 +92,7 @@ c.actor("Aunt Sigrun", "royal", 38.3, F2, look="sigrun", role="stand", height=1.
 c.actor("Sir Halvard", "knight", 21.7, 0, look="knight", role="guard", height=1.6)
 c.room(L + 0.5, F1, R - 0.5, BEAM, "gallery", "beam_w", windows=[25.4, 28.3, 31.0])
 c.room(L + 0.5, 0, M - 0.4, H0, "store", "floor_w")
-c.room(M + 0.4, 0, R - 0.5, H0, "hall", "floor_e", torch=[29.2])
+c.room(M + 0.4, 0, R - 0.5, H0, "hall", "floor_e", torch=[29.2], portrait={"of": "thyra", "x": 30.9})
 c.room(T0 + 0.45, 0, T1 - 0.45, 4.5, "store", "porch", windows=[38.3])
 c.room(T0 + 0.2, F2, T1 - 0.2, F2 + 4.4, "gallery", "beam_e", windows=[38.3])
 

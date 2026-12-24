@@ -17,7 +17,7 @@ d["name"] = "The Icehouse"
 d["subtitle"] = "In which nobody is to light the fire"
 d["hook"] = "It is built of ice from the floor to the flagpole: a stone hardly scratches it, and anything warm goes straight through."
 d["grievance"] = [
-    "My mother's side. They do not care for company.",
+    "My grandmother's side. They do not care for company.",
     "Uncle Frode built this himself, with a saw.",
     "He says it keeps. So does fish.",
 ]
@@ -90,7 +90,7 @@ c.actor("Cousin Arvid", "royal", 26.3, 0, look="arvid", role="stand", height=1.6
 c.actor("Sir Halvard", "knight", 20.7, 3.36, look="knight", role="guard", height=1.6)
 for box, look, on, kw in (
     ((A + 0.45, 0, B - 0.45, H1), "ice", "slab_a", {"windows": [25.6]}),
-    ((B + 0.45, 0, C - 0.45, H1), "ice", "slab_b", {}),
+    ((B + 0.45, 0, C - 0.45, H1), "ice", "slab_b", {"portrait": {"of": "thyra", "x": 31.0}}),
     ((C + 0.45, 0, D - 0.45, H1), "ice", "slab_c", {"windows": [35.4]}),
     ((B + 0.3, F2, C - 0.4, F2 + H2), "ice", "slab_d", {"windows": [30.8]}),
     ((C + 0.4, F2, D - 0.5, F2 + H2), "ice", "slab_e", {"windows": [35.2]}),

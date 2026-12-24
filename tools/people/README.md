@@ -17,6 +17,7 @@ results are in `game/art/people`.
 | `cast.py` | The King, his squire, the knights and the first castle's household, and what they are wearing |
 | `relatives.py` | The rest of the King's relatives, and the masons |
 | `saffron.py` | The King's father's side: turbans, straw hats, smoked glasses and dyes that have seen too much sun |
+| `frost.py` | The King's grandmother's side: wool, fur, knitted zigzags and Grandmother |
 | `slim.py` | Packs a finished file to about two thirds of its size, with no visible change |
 | `goat.py` | Bernard: sculpted, combed and given a rug |
 | `textures.py` | Draws chainmail and strands of hair |

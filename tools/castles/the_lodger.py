@@ -78,7 +78,7 @@ c.room(XS[0] + 0.45, 0, XS[2], H, "cellar", "first_0", torch=[29.6])
 c.room(XS[2], 0, XS[4] - 0.45, H, "cellar", "first_1", window=False)
 del d["rooms"][-1]["window"]
 c.room(41.3, 0, 43.4, 2.3, "store", "shed")
-c.room(XS[0] + 0.4, F1, XS[2] - 0.3, F1 + 2.8, "hall", "second_0", windows=[26.0, 29.2])
+c.room(XS[0] + 0.4, F1, XS[2] - 0.3, F1 + 2.8, "hall", "second_0", windows=[26.0], portrait={"of": "thyra", "x": 29.7})
 c.room(XS[2] + 0.3, F1, XS[4] - 0.4, F1 + 2.8, "store", "second_1", windows=[35.0])
 c.room(XS[2] + 0.3, F2, XS[4] - 0.45, F2 + 2.7, "bedroom", "attic", windows=[35.4])
 

@@ -67,7 +67,7 @@
     {"name": "Sir Halvard", "kind": "knight", "pos": [36.0, -0.02], "look": "knight", "role": "guard", "height": 1.6}
   ],
   "rooms": [
-    {"rect": [26.55, 0.29, 33.45, 2.79], "look": "cabin", "on": "loft", "windows": [31.4]},
+    {"rect": [26.55, 0.29, 33.45, 2.79], "look": "cabin", "on": "loft", "windows": [31.4], "portrait": {"of": "thyra", "x": 27.5}},
     {"rect": [26.7, 3.05, 33.3, 5.25], "look": "cabin", "on": "top", "windows": [29.4]},
     {"rect": [40.8, 0.0, 43.4, 5.4], "look": "hall", "on": "tower_top", "windows": [42.1]}
   ],

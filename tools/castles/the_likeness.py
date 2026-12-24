@@ -96,7 +96,7 @@ c.actor("Uncle Torsten", "royal", 48.3, BOX, look="torsten", role="stand", heigh
 c.actor("Sir Halvard", "knight", 9.8, 0, look="knight", role="guard", height=1.6)
 c.room(L + 0.2, 0, Q - 0.2, H, "stand", "first")
 c.room(L + 0.2, F1, Q - 0.2, F1 + 2.5, "stand", "second")
-c.room(L + 0.2, F2, Q - 0.2, F2 + 2.5, "stand", "awning")
+c.room(L + 0.2, F2, Q - 0.2, F2 + 2.5, "stand", "awning", portrait={"of": "thyra", "x": 42.8})
 c.room(J0 + 0.4, 0, J1 - 0.4, 2.8, "store", "box_0")
 c.room(J0 + 0.35, BOX, J1 - 0.35, BOX + 2.6, "study", "box_1", windows=[47.8])
 

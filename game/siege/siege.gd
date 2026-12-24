@@ -517,6 +517,8 @@ func _on_thud(e: Dictionary) -> void:
 func _dig_on(dt: float) -> void:
 	if _dig <= 0.0 or phase == Phase.SWING:
 		return
+	if _dig > DIG * 0.6 and _dig - dt <= DIG * 0.6:
+		talk.say(&"king", &"buried", stage.camp.king)
 	_dig -= dt
 	stage.camp.dig(maxf(0.0, _dig / DIG))
 	if _dig <= 0.0:

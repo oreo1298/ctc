@@ -66,7 +66,7 @@
   "rooms": [
     {"rect": [32.8, 5.0711, 36.0, 7.4711], "look": "cabin", "on": "upper", "windows": [34.6]},
     {"rect": [36.4, 5.0711, 40.0, 7.4711], "look": "store", "on": "upper"},
-    {"rect": [32.9, 7.7511, 39.9, 10.0511], "look": "cabin", "on": "top", "windows": [36.4]},
+    {"rect": [32.9, 7.7511, 39.9, 10.0511], "look": "cabin", "on": "top", "windows": [36.4], "portrait": {"of": "thyra", "x": 38.3}},
     {"rect": [22.35, 0.0, 25.25, 2.75], "look": "hall", "on": "lodge_roof", "windows": [23.6]},
     {"rect": [22.4, 3.09, 25.2, 4.79], "look": "store", "on": "lodge_top"}
   ],

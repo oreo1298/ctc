@@ -580,6 +580,27 @@
 					"hearth": {
 						"type": "number"
 					},
+					"portrait": {
+						"type": "object",
+						"description": "Whose picture hangs here (an icon's name), where, and how tall it is.",
+						"properties": {
+							"of": {
+								"type": "string",
+								"minLength": 1
+							},
+							"x": {
+								"type": "number"
+							},
+							"tall": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"of",
+							"x"
+						],
+						"additionalProperties": false
+					},
 					"seat": {
 						"type": "number",
 						"description": "Where the throne of a throne room stands."

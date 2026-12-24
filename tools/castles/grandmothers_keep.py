@@ -90,10 +90,12 @@ d["winter"] = {"reply": {"frame": "frame", "by": "Grandmother Thyra", "from": [3
 c.room(A0 + 0.45, 0, A1 - 0.45, 3.0, "store", "gate_1")
 c.room(A0 + 0.4, 3.34, A1 - 0.4, 6.14, "study", "gate_2", windows=[24.0])
 c.room(B0 + 0.5, 0, 30.7, HALL, "hall", "deck_w")
-c.room(31.3, 0, B1 - 0.5, HALL, "hall", "deck_e", torch=[32.6, 35.4])
+c.room(31.3, 0, B1 - 0.5, HALL, "hall", "deck_e", torch=[32.6, 35.4],
+       portrait={"of": "thyra", "x": 34.0, "tall": 1.7})
 c.room(C0 + 0.48, 0, C1 - 0.48, 3.1, "store", "keep_0")
 c.room(C0 + 0.44, K1, C1 - 0.44, K1 + 2.9, "study", "keep_1", windows=[41.3])
-c.room(C0 + 0.4, K2, C1 - 0.4, K2 + 2.9, "bedroom", "keep_2", windows=[41.0])
+c.room(C0 + 0.4, K2, C1 - 0.4, K2 + 2.9, "bedroom", "keep_2", windows=[41.0],
+       portrait={"of": "king_smug", "x": 42.45, "tall": 0.6})
 c.room(C0 + 0.4, K3, C1 - 0.4, K3 + 2.7, "hall", "keep_top", windows=[41.3])
 
 if __name__ == "__main__":

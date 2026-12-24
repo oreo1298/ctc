@@ -350,6 +350,76 @@
 			"pitch": 66,
 			"rate": 1.1,
 			"timbre": "boy"
+		},
+		"frode": {
+			"name": "Uncle Frode",
+			"portrait": "frode",
+			"pitch": 44,
+			"rate": 0.9,
+			"timbre": "bear"
+		},
+		"sigrun": {
+			"name": "Aunt Sigrun",
+			"portrait": "sigrun",
+			"pitch": 58,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"arvid": {
+			"name": "Cousin Arvid",
+			"portrait": "arvid",
+			"pitch": 66,
+			"rate": 1.15,
+			"timbre": "reed"
+		},
+		"linnea": {
+			"name": "Cousin Linnea",
+			"portrait": "linnea",
+			"pitch": 70,
+			"rate": 1.0,
+			"timbre": "dame"
+		},
+		"ragnar": {
+			"name": "Great-Uncle Ragnar",
+			"portrait": "ragnar",
+			"pitch": 38,
+			"rate": 0.8,
+			"timbre": "walrus"
+		},
+		"hedvig": {
+			"name": "Dame Hedvig",
+			"portrait": "hedvig",
+			"pitch": 50,
+			"rate": 0.85,
+			"timbre": "dame"
+		},
+		"torsten": {
+			"name": "Uncle Torsten",
+			"portrait": "torsten",
+			"pitch": 40,
+			"rate": 1.0,
+			"timbre": "bear"
+		},
+		"solveig": {
+			"name": "Aunt Solveig",
+			"portrait": "solveig",
+			"pitch": 64,
+			"rate": 0.85,
+			"timbre": "dame"
+		},
+		"bjarne": {
+			"name": "Cousin Bjarne",
+			"portrait": "bjarne",
+			"pitch": 50,
+			"rate": 1.05,
+			"timbre": "reed"
+		},
+		"thyra": {
+			"name": "Grandmother Thyra",
+			"portrait": "thyra",
+			"pitch": 62,
+			"rate": 0.8,
+			"timbre": "dame"
 		}
 	},
 	"chance": {
@@ -370,7 +440,12 @@
 		"baa": 1.0,
 		"goat_free": 1.0,
 		"goat_hit": 1.0,
-		"yield": 1.0
+		"yield": 1.0,
+		"wind_up": 0.85,
+		"replied": 1.0,
+		"shied": 0.8,
+		"woken": 1.0,
+		"buried": 0.8
 	},
 	"rank": {
 		"won": 9,
@@ -390,7 +465,12 @@
 		"shaken": 2,
 		"fall": 2,
 		"ouch": 2,
-		"loose": 1
+		"loose": 1,
+		"wind_up": 5,
+		"replied": 8,
+		"shied": 5,
+		"woken": 7,
+		"buried": 7
 	},
 	"lines": {
 		"king": {
@@ -494,6 +574,25 @@
 				"And I will have that, thank you.",
 				"Put it on the wagon. No, with the good chairs.",
 				"That was always mine."
+			],
+			"buried": [
+				"Mmmf! MMMF!",
+				"Pip! It has gone down my NECK!",
+				"I am not stuck! I am PLANNING!"
+			],
+			"map_frostfang": [
+				"Only Grandmother's side left up there. Bring both the other hats.",
+				"I was sent up there every winter as a boy. I know what I am talking about."
+			],
+			"map_idle_frostfang": [
+				"The white part is not snow, Pip. That is where the map stops wanting to know.",
+				"Who drew a bear on this? Is it a drawing?",
+				"She will have seen us by now. She will be warming up her elbow."
+			],
+			"map_won_frostfang": [
+				"Nobody will miss it. Nobody could find it.",
+				"That will be spring, then.",
+				"Put it down as weather."
 			]
 		},
 		"wendel": {
@@ -579,7 +678,8 @@
 			],
 			"shaken": [
 				"Come in, it is open.",
-				"Tell them I am asleep."
+				"Tell them I am asleep.",
+				"Is somebody whispering?"
 			],
 			"ouch": [
 				"Is it morning?",
@@ -628,6 +728,9 @@
 			],
 			"landed": [
 				"I shall just lie here, then."
+			],
+			"woken": [
+				"Nobody said ANYTHING about a bear."
 			]
 		},
 		"goat": {
@@ -1226,6 +1329,9 @@
 			],
 			"landed": [
 				"I meant to put a crack there."
+			],
+			"woken": [
+				"That is not one of MINE."
 			]
 		},
 		"aurelio": {
@@ -1682,6 +1788,273 @@
 			],
 			"landed": [
 				"I shall just lie here and buff."
+			]
+		},
+		"frode": {
+			"taunt": [
+				"Built it myself! With a SAW!",
+				"Shut the door! You are letting the warm in!",
+				"No fire. No candles. No soup. House rules!"
+			],
+			"shaken": [
+				"That wall was only two winters old!",
+				"It is SUPPOSED to creak. It is ice."
+			],
+			"ouch": [
+				"Not the good knee! That was the good knee!"
+			],
+			"fall": [
+				"Slippery! I SAID it was slipperyyy!"
+			],
+			"beaten": [
+				"I shall build it again in November.",
+				"Has anybody got a mop?"
+			],
+			"landed": [
+				"Snow. You see? It is a very practical material."
+			]
+		},
+		"sigrun": {
+			"taunt": [
+				"You have your father's manners. And you have left the gate open.",
+				"I have been cold since the wedding. YOU are a draught.",
+				"Wipe your feet before you attack us."
+			],
+			"shaken": [
+				"I had only just got that room to freezing!",
+				"Do you know what a new roof costs up here? Nor do I. We never had one."
+			],
+			"ouch": [
+				"I felt that. It is the first thing I have felt since March!"
+			],
+			"fall": [
+				"I knew it! I KNEW it!"
+			],
+			"beaten": [
+				"Now I am cold AND outdoors.",
+				"I told your mother about you. I told her at the christening."
+			],
+			"landed": [
+				"I am perfectly all right. I am furious."
+			]
+		},
+		"arvid": {
+			"taunt": [
+				"Missed! Do it again! Do it AGAIN!",
+				"Grandmother knitted me this! It weighs as much as I do!",
+				"I can skate backwards! Look! Are you looking?"
+			],
+			"shaken": [
+				"WHOA! Can we keep that?",
+				"That was the stairs! We LIKED those stairs!"
+			],
+			"ouch": [
+				"It went right through the jumper!"
+			],
+			"fall": [
+				"WHEEEEE! Oh. Oh no."
+			],
+			"beaten": [
+				"That was the best day I have ever had.",
+				"Is there more house? Can you do the other house?"
+			],
+			"landed": [
+				"Do NOT tell Grandmother about the jumper."
+			]
+		},
+		"linnea": {
+			"taunt": [
+				"Please do not shout. Some of them are four hundred years old.",
+				"That one is called Ingrid. She is very sharp.",
+				"Would you mind being further away? About a county?"
+			],
+			"shaken": [
+				"Not INGRID!",
+				"Nobody move. Nobody hum. Nobody even look up."
+			],
+			"ouch": [
+				"That was Olaf! Olaf has never hurt ANYBODY!"
+			],
+			"fall": [
+				"Catch the small ones!"
+			],
+			"beaten": [
+				"It is all right. They grow back. It takes a hundred years.",
+				"I shall have to put it down as a puddle."
+			],
+			"landed": [
+				"Is anything still hanging? Do not tell me."
+			]
+		},
+		"ragnar": {
+			"taunt": [
+				"I was at a battle once! It was LOUDER!",
+				"That is a trebuchet? In my day it was a man with a plank!",
+				"There used to be two horns. Ask me about the other horn!"
+			],
+			"shaken": [
+				"Now it is getting going!",
+				"EH? Come in!"
+			],
+			"ouch": [
+				"Hah! That is my wooden one!"
+			],
+			"fall": [
+				"Vallhaaalla! No? The cellar, then!"
+			],
+			"beaten": [
+				"A proper fight at last. Same time tomorrow?",
+				"I have lost my other horn."
+			],
+			"landed": [
+				"I have been thrown further than that by a cow."
+			]
+		},
+		"hedvig": {
+			"taunt": [
+				"Shush. He is nibbling.",
+				"Eleven years I have been after that fish. You can wait your turn.",
+				"If you frighten him off I shall use YOU for bait."
+			],
+			"shaken": [
+				"That was a crack. I know cracks. That was one of the long ones.",
+				"You have woken the pike!"
+			],
+			"ouch": [
+				"Right in the lunch!"
+			],
+			"fall": [
+				"Mind the hole!"
+			],
+			"beaten": [
+				"I got him! Look! I GOT him!",
+				"It was soup weather anyway."
+			],
+			"landed": [
+				"Good ice, that. A hand thick. Was."
+			],
+			"splash": [
+				"He was down here ALL the time!"
+			]
+		},
+		"torsten": {
+			"taunt": [
+				"Careful with that! It is all packed!",
+				"Torsten and Nobody, Removals! Nothing broken since breakfast!",
+				"Give us a push, will you? Not THAT sort of push!"
+			],
+			"shaken": [
+				"That box said THIS WAY UP!",
+				"That was the china! That was marked CHINA!"
+			],
+			"ouch": [
+				"Lift with the knees! Ow! Not MY knees!"
+			],
+			"fall": [
+				"She is awaaay!"
+			],
+			"beaten": [
+				"Well. We got there. Mind you sign for it.",
+				"I shall have to charge you for the second journey."
+			],
+			"landed": [
+				"One cousin, delivered. Slightly dented."
+			],
+			"woken": [
+				"I am NOT carrying that down the stairs!"
+			]
+		},
+		"solveig": {
+			"taunt": [
+				"Shh.",
+				"Could you do that a little more softly, dear?",
+				"Not in front of the mountain."
+			],
+			"shaken": [
+				"Oh, do be quiet. It is only just asleep.",
+				"Tiptoe, everybody. Tiptoe."
+			],
+			"ouch": [
+				"Ow. Sorry. Ow."
+			],
+			"fall": [
+				"I shall not scream. I shall not scream."
+			],
+			"beaten": [
+				"RIGHT! That is what I sound like!",
+				"WELL! There is no point in whispering NOW!"
+			],
+			"landed": [
+				"Nobody clap. Please nobody clap."
+			],
+			"woken": [
+				"Nice bear. Quiet bear."
+			]
+		},
+		"bjarne": {
+			"taunt": [
+				"Do not mind the snoring! That is the plumbing!",
+				"There is NOTHING in the cellar! Why do you ask about the cellar?",
+				"Who wants a carrot? I have a spare carrot!"
+			],
+			"shaken": [
+				"Softly, softly! He has only just turned over!",
+				"That was load-bearing! It was also a ladle!"
+			],
+			"ouch": [
+				"Right on the carrot!"
+			],
+			"fall": [
+				"Not the cellar! Anywhere but the cellar!"
+			],
+			"beaten": [
+				"He was behind with the rent anyway.",
+				"It is a mild winter. I shall sleep in the coat."
+			],
+			"landed": [
+				"Soft. Warm. It is breathing. Oh dear."
+			],
+			"woken": [
+				"Good MORNING! It is not March! Go back to bed!",
+				"Ah. You have met the lodger."
+			]
+		},
+		"thyra": {
+			"taunt": [
+				"Elbow, dear. You are all elbow.",
+				"I had one of those before you had teeth.",
+				"Sit up straight when you are attacking people."
+			],
+			"shaken": [
+				"That was your christening mug.",
+				"I only dusted that on Tuesday."
+			],
+			"ouch": [
+				"You always were a rough child."
+			],
+			"fall": [
+				"Hold my knitting."
+			],
+			"beaten": [
+				"Too late on the release. You get that from your father.",
+				"Good shot, dear. Now put my house back."
+			],
+			"landed": [
+				"Hmf. I have had worse falls getting out of bed."
+			],
+			"wind_up": [
+				"Now watch how it is done.",
+				"My turn, dear.",
+				"Stand still. This is for your own good."
+			],
+			"replied": [
+				"There. THAT is how you let go.",
+				"Put a hat on, dear.",
+				"Did that go down your neck? Good."
+			],
+			"shied": [
+				"That one was only to get my eye in.",
+				"I am giving you a sporting chance. It is the last one."
 			]
 		}
 	}

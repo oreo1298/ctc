@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import soxr
-from scipy.signal import iirpeak, lfilter
+from scipy.signal import iirpeak, istft, lfilter, stft
 
 import dsp
 from dsp import SR, band, secs
@@ -77,6 +77,16 @@ ONSETS = {
     "basil": "b z l w m".split(),
     "zenobia": "z n v s bl d str".split(),
     "casimir": "k z m s r b t".split(),
+    "frode": "fr d g r v b h".split(),
+    "sigrun": "s g r n st v k".split(),
+    "arvid": "v d fl r y b w".split(),
+    "linnea": "l n f s m t y".split(),
+    "ragnar": "r g gr h br v".split(),
+    "hedvig": "h d v g p m".split(),
+    "torsten": "t st r d b n h".split(),
+    "solveig": "s l v f h w".split(),
+    "bjarne": "by b n r d m p".split(),
+    "thyra": "th r y h m d l".split(),
 }
 VOWELS = {
     "king": "o u a oo or um ar".split(),
@@ -128,6 +138,16 @@ VOWELS = {
     "basil": "a oo u ah er".split(),
     "zenobia": "oh ee ah ay or".split(),
     "casimir": "a i ee ow u".split(),
+    "frode": "oh u er oo a".split(),
+    "sigrun": "i oo e ay u".split(),
+    "arvid": "ar i ee ow ay".split(),
+    "linnea": "i ay ee e a".split(),
+    "ragnar": "a ar o ow u".split(),
+    "hedvig": "e i oo o er".split(),
+    "torsten": "or o e u oy".split(),
+    "solveig": "oh ay oo ee i".split(),
+    "bjarne": "ar u e ow oh".split(),
+    "thyra": "ee ah i ay er".split(),
 }
 # Nonsense must stay nonsense.
 RUDE = re.compile(r"f[uo]+c?k|sh[iey]+t|[ck]u+n+t|d[iy]+c?k|c[oa]+c?k|k[oa]+c?k|t[iy]+tt?s?$|n[iey]+g|f[ae]+g|p[uo]+ss|b[iey]+t?ch|[ck]u+m|w[ae]n?k|"
@@ -184,6 +204,16 @@ CAST = {
     "basil": ("en_US-norman-medium", None, 0.84, 1.16, 0.8),
     "zenobia": ("en_GB-alba-medium", None, 0.82, 1.1, 1.0),
     "casimir": ("en_GB-northern_english_male-medium", None, 1.4, 0.88, 0.9),
+    "frode": ("en_US-john-medium", None, 0.84, 1.04, 1.0),
+    "sigrun": ("en_GB-cori-medium", None, 0.94, 0.98, 0.8),
+    "arvid": ("en_US-bryce-medium", None, 1.26, 0.86, 1.0),
+    "linnea": ("en_GB-alba-medium", None, 1.18, 0.98, 0.8),
+    "ragnar": ("en_GB-northern_english_male-medium", None, 0.8, 1.08, 1.0),
+    "hedvig": ("en_GB-alba-medium", None, 0.84, 1.18, 0.7),
+    "torsten": ("en_GB-northern_english_male-medium", None, 0.88, 0.94, 1.0),
+    "solveig": ("en_GB-cori-medium", None, 1.04, 1.1, 0.8),
+    "bjarne": ("en_US-norman-medium", None, 1.08, 0.98, 1.0),
+    "thyra": ("en_GB-cori-medium", None, 1.12, 1.16, 1.0),
 }
 
 
@@ -222,11 +252,36 @@ def ring(x: np.ndarray, peaks: list[tuple[float, float, float]]) -> np.ndarray:
 KIN = {"barnaby": "king", "mason_a": "king", "osbert": "wendel", "osgar": "wendel", "odo": "wendel",
        "constance": "hortensia", "edwin": "hortensia", "hob": "pumble", "balthazar": "king", "linus": "king",
        "rufus": "tobias", "basil": "pumble", "cosmo": "theobald", "ignatius": "tomb", "cordelia": "hortensia",
-       "zenobia": "zenobia", "crispin": "sybil", "leopold": "sybil", "aurelio": "wendel", "priscilla": "tobias"}
+       "zenobia": "zenobia", "crispin": "sybil", "leopold": "sybil", "aurelio": "wendel", "priscilla": "tobias",
+       "frode": "king", "sigrun": "prudence", "arvid": "wendel", "ragnar": "tobias", "hedvig": "griselda",
+       "torsten": "king"}
 
 
-def dress(who: str, x: np.ndarray) -> np.ndarray:
+def whisper(x: np.ndarray) -> np.ndarray:
+    """The breath and the shape of the mouth, and none of the voice."""
+    f, _, z = stft(x[:, 0], SR, nperseg=1024, noverlap=768)
+    loud = np.abs(z)
+    # Smear the harmonics together, keep the vowels.
+    k = np.hanning(15)
+    loud = np.apply_along_axis(lambda c: np.convolve(c, k / k.sum(), "same"), 0, loud)
+    turn = np.exp(2j * np.pi * np.random.random(z.shape))
+    _, y = istft(loud * np.clip(f / 900.0, 0.06, 3.2)[:, None] * turn, SR, nperseg=1024, noverlap=768)
+    y = np.resize(y, len(x))
+    return band(np.repeat(y[:, None], 2, axis=1), 300, 9500)
+
+
+def dress(who: str, x: np.ndarray, aloud: bool = True) -> np.ndarray:
     t = np.arange(len(x)) / SR
+    if who == "solveig" and not aloud:
+        return whisper(x)
+    if who == "thyra":
+        # Ninety-one, and a slight shake in it. Not in the arm.
+        d = (0.0016 * np.sin(2 * np.pi * 6.4 * t) + 0.0017) * SR
+        i = np.clip(np.arange(len(x)) - d, 0, len(x) - 1)
+        k = i.astype(int)
+        f = (i - k)[:, None]
+        x = x[k] * (1 - f) + x[np.minimum(k + 1, len(x) - 1)] * f
+        return ring(band(x, 200), [(1700, 3.0, 0.5)])
     who = KIN.get(who, who)
     if who == "king":
         # A big chest, and gravel when he gets going.
@@ -325,7 +380,7 @@ def main() -> None:
                 np.random.seed(int(name.split("_")[1][:8], 16))
                 y = np.concatenate([c.audio_float_array for c in v.synthesize(said, cfg)])
                 y = soxr.resample(y.astype(np.float64), v.config.sample_rate * size * (1.05 if shout else 1.0), SR)
-                x = dress(who, np.repeat(y[:, None], 2, axis=1))
+                x = dress(who, np.repeat(y[:, None], 2, axis=1), shout)
                 x = dsp.trim(x, -42.0, 0.01)
             x = dsp.reverb(x, booth, -24)
             x = dsp.limit(dsp.fade(dsp.loud(band(x, 70), -17.0), 0.004, 0.12), -2.0)

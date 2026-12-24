@@ -78,7 +78,7 @@ c.actor("Uncle Frode", "royal", 30.4, F2, look="frode", role="stand", height=1.6
 c.actor("Cousin Arvid", "royal", 24.4, ICE, look="arvid", role="skate", height=1.6)
 c.actor("Great-Uncle Ragnar", "royal", (B0 + B1) / 2, 2.75, look="ragnar", role="stand", height=1.65)
 c.actor("Sir Halvard", "knight", 36.0, ICE, look="knight", role="guard", height=1.6)
-c.room(HW + 0.25, F1, HE - 0.25, F1 + 2.5, "cabin", "loft", windows=[31.4])
+c.room(HW + 0.25, F1, HE - 0.25, F1 + 2.5, "cabin", "loft", windows=[31.4], portrait={"of": "thyra", "x": 27.5})
 c.room(HW + 0.4, F2, HE - 0.4, F2 + 2.2, "cabin", "top", windows=[29.4])
 c.room(B0 + 0.4, 0, B1 - 0.4, 5.4, "hall", "tower_top", windows=[42.1])
 
