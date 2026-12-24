@@ -45,7 +45,10 @@ func _set_up() -> void:
 	env.adjustment_saturation = 1.3
 	world.environment = env
 	_view.add_child(world)
-	for l: Array in [[Vector3(-38, 35, 0), Color(1.0, 0.9, 0.74), 2.6], [Vector3(-10, -150, 0), Color(1.0, 0.8, 0.6), 1.6]]:
+	for l: Array in [
+		[Vector3(-38, 35, 0), Color(1.0, 0.9, 0.74), 2.6],
+		[Vector3(-10, -150, 0), Color(1.0, 0.8, 0.6), 1.6]
+	]:
 		var d := DirectionalLight3D.new()
 		d.rotation_degrees = l[0]
 		d.light_color = l[1]
@@ -64,7 +67,10 @@ func _look(at: Vector3, tall: float, yaw: float, pitch: float) -> void:
 
 
 func _snap(n: Node3D, file: String) -> void:
-	if _only != "" and not Array(_only.split(",")).any(func(o: String) -> bool: return file.begins_with(o)):
+	if (
+		_only != ""
+		and not Array(_only.split(",")).any(func(o: String) -> bool: return file.begins_with(o))
+	):
 		n.free()
 		return
 	_view.add_child(n)
@@ -102,9 +108,14 @@ func _shoot() -> void:
 	goat.setup(Vector2(1.25, 1.3))
 	goat.free_from_cage()
 	goat.rotation_degrees.y = -28.0
-	_look(Vector3(-0.3, 0.86, 0.0), 1.3, 0.0, -3.0)
+	_look(Vector3(-0.3, 1.0, 0.0), 1.0, 0.0, -3.0)
 	await _snap(goat, "goat")
-	for tone: Array in [["gold", Color(0.6, 0.3, 0.02)], ["silver", Color(0.34, 0.39, 0.47)], ["bronze", Color(0.27, 0.09, 0.03)], ["red", Color(0.4, 0.012, 0.016)]]:
+	for tone: Array in [
+		["gold", Color(0.5, 0.29, 0.012)],
+		["silver", Color(0.34, 0.39, 0.47)],
+		["bronze", Color(0.24, 0.07, 0.025)],
+		["red", Color(0.4, 0.012, 0.016)]
+	]:
 		_look(Vector3.ZERO, 2.5, 0.0, 0.0)
 		await _snap(_seal(tone[1]), "seal_" + str(tone[0]))
 	get_tree().quit()
@@ -131,18 +142,50 @@ func _seal(tone: Color) -> Node3D:
 	var blob := PackedVector2Array()
 	for i: int in 40:
 		var a: float = TAU * i / 40.0
-		blob.append(Vector2.from_angle(a) * (1.0 + 0.045 * sin(a * 3.0 + 0.6) + 0.035 * sin(a * 7.0)))
+		blob.append(
+			Vector2.from_angle(a) * (1.0 + 0.045 * sin(a * 3.0 + 0.6) + 0.035 * sin(a * 7.0))
+		)
 	b.on("wax", tone, 0.0).slab(blob, -0.12, 0.06, 0.09)
-	b.place("wax", Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(0, 0, 0.05)), tone * 0.94).lathe(
-		PackedVector2Array([Vector2(0.8, 0.0), Vector2(0.77, 0.07), Vector2(0.7, 0.07), Vector2(0.67, 0.0), Vector2(0.0, -0.01)]), Vector3.ZERO, 40
+	(
+		b
+		. place(
+			"wax", Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(0, 0, 0.05)), tone * 0.62
+		)
+		. lathe(
+			PackedVector2Array(
+				[
+					Vector2(0.8, 0.0),
+					Vector2(0.77, 0.07),
+					Vector2(0.7, 0.07),
+					Vector2(0.67, 0.0),
+					Vector2(0.0, -0.01)
+				]
+			),
+			Vector3.ZERO,
+			40
+		)
 	)
 	b.move(Transform3D.IDENTITY)
-	b.on("wax", tone * 1.12, 0.0).slab(
-		PackedVector2Array([
-			Vector2(-0.42, -0.34), Vector2(0.42, -0.34), Vector2(0.5, 0.28), Vector2(0.23, 0.02),
-			Vector2(0.0, 0.42), Vector2(-0.23, 0.02), Vector2(-0.5, 0.28),
-		]), 0.05, 0.14, 0.035
+	(
+		b
+		. on("wax", tone * 1.35, 0.0)
+		. slab(
+			PackedVector2Array(
+				[
+					Vector2(-0.42, -0.34),
+					Vector2(0.42, -0.34),
+					Vector2(0.5, 0.28),
+					Vector2(0.23, 0.02),
+					Vector2(0.0, 0.42),
+					Vector2(-0.23, 0.02),
+					Vector2(-0.5, 0.28),
+				]
+			),
+			0.05,
+			0.14,
+			0.035
+		)
 	)
 	for p: Vector2 in [Vector2(-0.5, 0.33), Vector2(0.0, 0.47), Vector2(0.5, 0.33)]:
-		b.on("wax", tone * 1.12, 0.0).lump(Vector3(p.x, p.y, 0.09), Vector3(0.075, 0.075, 0.06), 12)
+		b.on("wax", tone * 1.35, 0.0).lump(Vector3(p.x, p.y, 0.09), Vector3(0.075, 0.075, 0.06), 12)
 	return b.instance()

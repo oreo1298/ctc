@@ -72,8 +72,13 @@ func quad(
 	var i: int = verts.size()
 	for k: int in 4:
 		var p: Vector3 = [a, b, c, d][k]
-		_v(p, n, t, Vector2((p - a).dot(t) + a.dot(t), a.dot(u) + (p - a).dot(u)),
-			edge_ab if k < 2 else edge_cd)
+		_v(
+			p,
+			n,
+			t,
+			Vector2((p - a).dot(t) + a.dot(t), a.dot(u) + (p - a).dot(u)),
+			edge_ab if k < 2 else edge_cd
+		)
 	# Godot's front faces wind clockwise.
 	idx.append_array([i, i + 2, i + 1, i, i + 3, i + 2])
 
@@ -81,7 +86,11 @@ func quad(
 ## A convex outline (counter-clockwise, y up) pushed from z0 to z1 with a
 ## bevel round its front edge, and optionally its back edge.
 func slab(
-	poly: PackedVector2Array, z0: float, z1: float, bevel: float, back: bool = false,
+	poly: PackedVector2Array,
+	z0: float,
+	z1: float,
+	bevel: float,
+	back: bool = false,
 	bulge: float = 0.0
 ) -> void:
 	var n: int = poly.size()
@@ -108,8 +117,12 @@ func slab(
 		var o0 := Vector3(poly[k].x, poly[k].y, z1 - b)
 		var o1 := Vector3(poly[j].x, poly[j].y, z1 - b)
 		quad(
-			o0, o1, Vector3(inner[j].x, inner[j].y, z1), Vector3(inner[k].x, inner[k].y, z1),
-			1.0, 0.55
+			o0,
+			o1,
+			Vector3(inner[j].x, inner[j].y, z1),
+			Vector3(inner[k].x, inner[k].y, z1),
+			1.0,
+			0.55
 		)
 		quad(Vector3(o0.x, o0.y, z0), Vector3(o1.x, o1.y, z0), o1, o0, 0.0, 0.8)
 	if back:
@@ -195,11 +208,17 @@ func lump(at: Vector3, size: Vector3, sides: int = 10, square: float = 1.0) -> v
 			var b: float = TAU * k / sides
 			var n := Vector3(sin(a) * sin(b), -cos(a), sin(a) * cos(b))
 			var p := Vector3(
-				signf(n.x) * pow(absf(n.x), square), signf(n.y) * pow(absf(n.y), square),
+				signf(n.x) * pow(absf(n.x), square),
+				signf(n.y) * pow(absf(n.y), square),
 				signf(n.z) * pow(absf(n.z), square)
 			)
-			_v(at + p * size, (n / size).normalized(), Vector3(cos(b), 0, -sin(b)),
-				Vector2(b * size.x, a * size.y), 0.0)
+			_v(
+				at + p * size,
+				(n / size).normalized(),
+				Vector3(cos(b), 0, -sin(b)),
+				Vector2(b * size.x, a * size.y),
+				0.0
+			)
 	for r: int in rows:
 		for k: int in sides:
 			var a0: int = i0 + r * (sides + 1) + k
@@ -208,9 +227,7 @@ func lump(at: Vector3, size: Vector3, sides: int = 10, square: float = 1.0) -> v
 
 
 static func rect(x0: float, y0: float, x1: float, y1: float) -> PackedVector2Array:
-	return PackedVector2Array(
-		[Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1)]
-	)
+	return PackedVector2Array([Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1)])
 
 
 ## Shrink a convex counter-clockwise outline by `d` on every side.

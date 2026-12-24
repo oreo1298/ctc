@@ -39,9 +39,9 @@ func step(dt: float) -> void:
 
 
 ## Hurry through the dull parts of a replay (1 = normal).
-func hurry(speed_: float) -> void:
+func hurry(rate: float) -> void:
 	if _hold <= 0.0:
-		_speed = speed_
+		_speed = rate
 		_apply()
 
 

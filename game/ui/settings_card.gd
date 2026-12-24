@@ -40,7 +40,9 @@ func _rebuild() -> void:
 	tabs.add_theme_constant_override("separation", 10)
 	_box.add_child(tabs)
 	var pages: Array[Callable] = [_play, _access, _sound, _picture, _keys]
-	var names: Array[String] = [tr("Play"), tr("Comfort"), tr("Sound"), tr("Picture"), tr("Controls")]
+	var names: Array[String] = [
+		tr("Play"), tr("Comfort"), tr("Sound"), tr("Picture"), tr("Controls")
+	]
 	for i: int in pages.size():
 		var b := Button.new()
 		b.text = names[i]
@@ -109,7 +111,9 @@ func _slider(v: Control, text: String, key: String, lo: float, hi: float, step: 
 	return s
 
 
-func _choice(v: Control, text: String, key: String, options: Array, names: Array, tip: String = "") -> void:
+func _choice(
+	v: Control, text: String, key: String, options: Array, names: Array, tip: String = ""
+) -> void:
 	var o := OptionButton.new()
 	for i: int in options.size():
 		o.add_item(str(names[i]), i)
@@ -122,7 +126,10 @@ func _choice(v: Control, text: String, key: String, options: Array, names: Array
 # ------------------------------------------------------------------- pages ---
 func _play(v: VBoxContainer) -> void:
 	_choice(
-		v, tr("Chalk arc while aiming"), "aim_guide", ["short", "long", "off"],
+		v,
+		tr("Chalk arc while aiming"),
+		"aim_guide",
+		["short", "long", "off"],
 		[tr("Short"), tr("All the way"), tr("None")],
 		tr("Shows where a release right now would go. Takes effect at the next siege.")
 	)
@@ -135,7 +142,9 @@ func _play(v: VBoxContainer) -> void:
 
 func _access(v: VBoxContainer) -> void:
 	_toggle(
-		v, tr("One-button menus"), "one_button",
+		v,
+		tr("One-button menus"),
+		"one_button",
 		tr("The highlight moves by itself; the fire button presses it.")
 	)
 	_toggle(v, tr("Screen shake"), "screen_shake")
@@ -155,7 +164,10 @@ func _sound(v: VBoxContainer) -> void:
 
 func _picture(v: VBoxContainer) -> void:
 	_choice(
-		v, tr("Quality"), "quality", ["auto", "low", "medium", "high"],
+		v,
+		tr("Quality"),
+		"quality",
+		["auto", "low", "medium", "high"],
 		[tr("Automatic"), tr("Low"), tr("Medium"), tr("High")],
 		tr("Takes effect at the next siege.")
 	)
@@ -165,7 +177,11 @@ func _picture(v: VBoxContainer) -> void:
 		fs.toggled.connect(
 			func(on: bool) -> void:
 				DisplayServer.window_set_mode(
-					DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED
+					(
+						DisplayServer.WINDOW_MODE_FULLSCREEN
+						if on
+						else DisplayServer.WINDOW_MODE_WINDOWED
+					)
 				)
 		)
 		_row(v, tr("Fullscreen"), fs)

@@ -99,18 +99,41 @@ func _direct(_dt: float) -> void:
 		victim = Vector3((next["p"] as Vector2).x, (next["p"] as Vector2).y, 0.0)
 	match shot:
 		0:
-			_camera.shoot(e + Vector3(0.4 + _t * 0.5, 5.2, 0.0), 12.5, 24.0 - _t * 5.0, 5.0, 30.0, 0.3)
+			_camera.shoot(
+				e + Vector3(0.4 + _t * 0.5, 5.2, 0.0), 12.5, 24.0 - _t * 5.0, 5.0, 30.0, 0.3
+			)
 		1:
 			var p: Vector3 = _stage.threat_point()
 			if p == Vector3.INF:
 				p = victim
 			var k: float = clampf(_t * 0.5, 0.0, 1.0)
-			_camera.shoot(p.lerp(victim, 0.25 * k) + Vector3(0.6, 0.0, 0.0), lerpf(6.5, 11.0, k), lerpf(-58.0, -34.0, k), lerpf(-9.0, -5.0, k), 38.0, 0.05)
+			_camera.shoot(
+				p.lerp(victim, 0.25 * k) + Vector3(0.6, 0.0, 0.0),
+				lerpf(6.5, 11.0, k),
+				lerpf(-58.0, -34.0, k),
+				lerpf(-9.0, -5.0, k),
+				38.0,
+				0.05
+			)
 		90:
 			var b: Rect2 = _stage.castle.bounds
-			_camera.shoot(Vector3(b.get_center().x, b.get_center().y * 0.8, 0.0), 23.0 - _t * 1.2, 16.0 - _t * 3.0, -4.0, 26.0, 0.3)
+			_camera.shoot(
+				Vector3(b.get_center().x, b.get_center().y * 0.8, 0.0),
+				23.0 - _t * 1.2,
+				16.0 - _t * 3.0,
+				-4.0,
+				26.0,
+				0.3
+			)
 		_:
-			_camera.shoot(victim + Vector3(0.0, 0.3 + _t * 0.2, 0.0), 6.4 + _t * 0.7, 20.0 - _t * 6.0, -3.0, 30.0, 0.2)
+			_camera.shoot(
+				victim + Vector3(0.0, 0.3 + _t * 0.2, 0.0),
+				6.4 + _t * 0.7,
+				20.0 - _t * 6.0,
+				-3.0,
+				30.0,
+				0.2
+			)
 	if fresh:
 		_camera.cut()
 

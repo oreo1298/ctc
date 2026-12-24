@@ -38,7 +38,7 @@ func _ready() -> void:
 	v.add_child(s)
 	_button(v, tr("Carry on"), "RedButton", func() -> void: resume.emit())
 	_button(v, tr("Start again"), "", func() -> void: restart.emit())
-	_button(v, tr("Settings"), "", _open_settings)
+	_button(v, tr("Settings"), "", open_settings)
 	_button(v, tr("Leave the field"), "", func() -> void: leave.emit())
 
 
@@ -51,7 +51,7 @@ func _button(v: Control, text: String, type: String, cb: Callable) -> void:
 	v.add_child(b)
 
 
-func _open_settings() -> void:
+func open_settings() -> void:
 	_menu.visible = false
 	_settings = SettingsCard.new()
 	_settings.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -20,10 +20,20 @@ const MIX: Dictionary[int, Array] = {
 }
 ## Decibels per second, in and out.
 const RISE: Dictionary[int, float] = {
-	Mood.SILENT: 60.0, Mood.STROLL: 26.0, Mood.SWING: 60.0, Mood.HUSH: 160.0, Mood.MAYHEM: 700.0, Mood.PARADE: 60.0
+	Mood.SILENT: 60.0,
+	Mood.STROLL: 26.0,
+	Mood.SWING: 60.0,
+	Mood.HUSH: 160.0,
+	Mood.MAYHEM: 700.0,
+	Mood.PARADE: 60.0
 }
 const FALL: Dictionary[int, float] = {
-	Mood.SILENT: 90.0, Mood.STROLL: 24.0, Mood.SWING: 50.0, Mood.HUSH: 240.0, Mood.MAYHEM: 90.0, Mood.PARADE: 40.0
+	Mood.SILENT: 90.0,
+	Mood.STROLL: 24.0,
+	Mood.SWING: 50.0,
+	Mood.HUSH: 240.0,
+	Mood.MAYHEM: 90.0,
+	Mood.PARADE: 40.0
 }
 
 var mood: Mood = Mood.SILENT
@@ -51,7 +61,9 @@ func setup(tune_book: String) -> void:
 	_sync = AudioStreamSynchronized.new()
 	_sync.stream_count = STEMS.size()
 	for i: int in STEMS.size():
-		var s := load("res://art/audio/music/%s/%s.ogg" % [tune_book, STEMS[i]]) as AudioStreamOggVorbis
+		var s := (
+			load("res://art/audio/music/%s/%s.ogg" % [tune_book, STEMS[i]]) as AudioStreamOggVorbis
+		)
 		s.loop = true
 		_sync.set_sync_stream(i, s)
 		_sync.set_sync_stream_volume(i, OFF)

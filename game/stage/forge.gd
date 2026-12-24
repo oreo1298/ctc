@@ -58,7 +58,9 @@ static func surface_for(material_id: String, style: String) -> String:
 
 
 # ----------------------------------------------------------------- parts ---
-static func part_mesh(spec: Dictionary, material_id: String, uv: Transform2D, eid: int) -> ArrayMesh:
+static func part_mesh(
+	spec: Dictionary, material_id: String, uv: Transform2D, eid: int
+) -> ArrayMesh:
 	var whole: Dictionary = spec.get("whole", spec)
 	var style: String = str(whole.get("style", ""))
 	var kit := MeshKit.new()
@@ -78,12 +80,31 @@ static func depth_of(whole: Dictionary) -> Vector2:
 	var d: float = float(whole.get("depth", 0.0))
 	var z: float = float(whole.get("z", 0.0))
 	if d <= 0.0:
-		d = {
-			"beam": 0.42, "pillar": 0.5, "post": 0.3, "crate": 0.7, "table": 1.1, "bed": 1.0,
-			"wardrobe": 0.8, "bench": 0.8, "cask": 0.46, "cask_wine": 0.62, "rack": 0.5,
-			"bathtub": 0.95, "bell": 1.2, "chandelier": 1.2, "awning": 2.0, "thatch": 2.9,
-			"drawbridge": 1.9, "bracket": 1.9, "strap": 0.6, "grate": 1.9,
-		}.get(style, DEPTH * 2.0)
+		d = (
+			{
+				"beam": 0.42,
+				"pillar": 0.5,
+				"post": 0.3,
+				"crate": 0.7,
+				"table": 1.1,
+				"bed": 1.0,
+				"wardrobe": 0.8,
+				"bench": 0.8,
+				"cask": 0.46,
+				"cask_wine": 0.62,
+				"rack": 0.5,
+				"bathtub": 0.95,
+				"bell": 1.2,
+				"chandelier": 1.2,
+				"awning": 2.0,
+				"thatch": 2.9,
+				"drawbridge": 1.9,
+				"bracket": 1.9,
+				"strap": 0.6,
+				"grate": 1.9,
+			}
+			. get(style, DEPTH * 2.0)
+		)
 	return Vector2(z - d * 0.5, z + d * 0.5)
 
 
@@ -139,11 +160,15 @@ static func _whole(
 			kit.slab(
 				PackedVector2Array(
 					[
-						Vector2(-hw, s.y * 0.5 - 0.12), Vector2(hw, s.y * 0.5 - 0.12),
-						Vector2(hw - 0.12, s.y * 0.5 + 0.03), Vector2(-hw + 0.12, s.y * 0.5 + 0.03)
+						Vector2(-hw, s.y * 0.5 - 0.12),
+						Vector2(hw, s.y * 0.5 - 0.12),
+						Vector2(hw - 0.12, s.y * 0.5 + 0.03),
+						Vector2(-hw + 0.12, s.y * 0.5 + 0.03)
 					]
 				),
-				z.x - 0.05, z.y + 0.05, 0.03
+				z.x - 0.05,
+				z.y + 0.05,
+				0.03
 			)
 		"cornice", "flags":
 			_masonry(kit, spec, _outline(spec), eid, z + Vector2(-0.05, 0.05), rng)
@@ -160,8 +185,13 @@ static func _whole(
 
 ## A broken piece: the stones (or boards) of the whole, cut to the cell.
 static func _piece(
-	kit: MeshKit, spec: Dictionary, whole: Dictionary, style: String, mat: String,
-	uv: Transform2D, rng: RandomNumberGenerator
+	kit: MeshKit,
+	spec: Dictionary,
+	whole: Dictionary,
+	style: String,
+	mat: String,
+	uv: Transform2D,
+	rng: RandomNumberGenerator
 ) -> void:
 	var cell: PackedVector2Array = _outline(spec)
 	var z: Vector2 = depth_of(whole)
@@ -184,13 +214,13 @@ static func _piece(
 		if n > 1:
 			shape = _roughen(cell, rng, size * 0.12)
 		if mat == "stone" and k == n - 1 and whole.has("size") and str(whole["shape"]) == "rect":
-			var to_whole: Transform2D = (
-				(spec["whole_uv"] as Transform2D).affine_inverse() * uv
-			)
+			var to_whole: Transform2D = (spec["whole_uv"] as Transform2D).affine_inverse() * uv
 			_masonry_cut(kit, whole, int(spec["seed"]), shape, to_whole, a, b, rng)
 		else:
 			_vary(kit, rng, 0.12)
-			kit.turn_uv = whole.has("size") and (whole["size"] as Vector2).y > (whole["size"] as Vector2).x
+			kit.turn_uv = (
+				whole.has("size") and (whole["size"] as Vector2).y > (whole["size"] as Vector2).x
+			)
 			kit.slab(shape, a, b, minf(0.05, size * 0.12), true, 0.0)
 
 
@@ -210,8 +240,8 @@ static func _roughen(
 # --------------------------------------------------------------- masonry ---
 ## Stones covering a w x h rectangle: rows of uneven blocks, slightly out of
 ## true. Cached per size, style and variant.
-static func _stones(w: float, h: float, style: String, seed_: int) -> Array[Dictionary]:
-	var variant: int = posmod(seed_, 16)
+static func _stones(w: float, h: float, style: String, seed_value: int) -> Array[Dictionary]:
+	var variant: int = posmod(seed_value, 16)
 	var key: String = "%.2f|%.2f|%s|%d" % [w, h, style, variant]
 	if _layouts.has(key):
 		return _layouts[key]
@@ -255,14 +285,17 @@ static func _stones(w: float, h: float, style: String, seed_: int) -> Array[Dict
 			var warm: float = rng.randf_range(-0.05, 0.06)
 			if rng.randf() < 0.12:
 				v *= 0.84
-			out.append(
-				{
-					"poly": p,
-					"tint": Color(v * (1.0 + warm), v, v * (1.0 - warm * 1.4)),
-					"out": rng.randf_range(-0.03, 0.05) * (1.6 if rough else 1.0),
-					"rnd": rng.randf(),
-					"uv": Vector2(rng.randf() * 9.0, rng.randf() * 9.0),
-				}
+			(
+				out
+				. append(
+					{
+						"poly": p,
+						"tint": Color(v * (1.0 + warm), v, v * (1.0 - warm * 1.4)),
+						"out": rng.randf_range(-0.03, 0.05) * (1.6 if rough else 1.0),
+						"rnd": rng.randf(),
+						"uv": Vector2(rng.randf() * 9.0, rng.randf() * 9.0),
+					}
+				)
 			)
 			x += cw
 		y += rh
@@ -271,7 +304,11 @@ static func _stones(w: float, h: float, style: String, seed_: int) -> Array[Dict
 
 
 static func _masonry(
-	kit: MeshKit, spec: Dictionary, outline: PackedVector2Array, eid: int, z: Vector2,
+	kit: MeshKit,
+	spec: Dictionary,
+	outline: PackedVector2Array,
+	eid: int,
+	z: Vector2,
 	rng: RandomNumberGenerator
 ) -> void:
 	var s: Vector2 = spec["size"]
@@ -298,8 +335,14 @@ static func _lay(
 
 
 static func _masonry_cut(
-	kit: MeshKit, whole: Dictionary, seed_: int, cell: PackedVector2Array, to_whole: Transform2D,
-	z0: float, z1: float, rng: RandomNumberGenerator
+	kit: MeshKit,
+	whole: Dictionary,
+	seed_value: int,
+	cell: PackedVector2Array,
+	to_whole: Transform2D,
+	z0: float,
+	z1: float,
+	rng: RandomNumberGenerator
 ) -> void:
 	var s: Vector2 = whole["size"]
 	# Cell in the whole's frame (metres, y up), then back again.
@@ -312,7 +355,7 @@ static func _masonry_cut(
 	kit.tint = MORTAR * 1.05
 	kit.rnd = rng.randf()
 	kit.slab(MeshKit.inset(cell, 0.02), z0, z1 - 0.05, 0.02, true)
-	for st: Dictionary in _stones(s.x, s.y, str(whole.get("style", "")), seed_):
+	for st: Dictionary in _stones(s.x, s.y, str(whole.get("style", "")), seed_value):
 		var cut: PackedVector2Array = MeshKit.clip(st["poly"], there)
 		if cut.size() < 3 or MeshKit.area(cut) < 0.004:
 			continue
@@ -333,11 +376,15 @@ static func _corbels(kit: MeshKit, s: Vector2, z: Vector2, rng: RandomNumberGene
 		kit.slab(
 			PackedVector2Array(
 				[
-					Vector2(x - 0.07, y - 0.2), Vector2(x + 0.07, y - 0.2),
-					Vector2(x + 0.11, y), Vector2(x - 0.11, y)
+					Vector2(x - 0.07, y - 0.2),
+					Vector2(x + 0.07, y - 0.2),
+					Vector2(x + 0.11, y),
+					Vector2(x - 0.11, y)
 				]
 			),
-			z.y - 0.3, z.y + 0.1, 0.02
+			z.y - 0.3,
+			z.y + 0.1,
+			0.02
 		)
 
 
@@ -350,11 +397,15 @@ static func _pillar(kit: MeshKit, s: Vector2, rng: RandomNumberGenerator) -> voi
 		kit.lathe(
 			PackedVector2Array(
 				[
-					Vector2(r * w * 0.96, -h + 0.005), Vector2(r * w, -h + 0.035),
-					Vector2(r * w, h - 0.035), Vector2(r * w * 0.96, h - 0.005), Vector2(0.0, h - 0.005)
+					Vector2(r * w * 0.96, -h + 0.005),
+					Vector2(r * w, -h + 0.035),
+					Vector2(r * w, h - 0.035),
+					Vector2(r * w * 0.96, h - 0.005),
+					Vector2(0.0, h - 0.005)
 				]
 			),
-			Vector3(0, 0, sz), 12
+			Vector3(0, 0, sz),
+			12
 		)
 
 
@@ -388,7 +439,8 @@ static func _floor(
 		_vary(kit, rng, 0.12)
 		kit.box(
 			Vector3(cx - 0.085, -s.y * 0.5, z.y - 0.6),
-			Vector3(cx + 0.085, top - board, z.y - 0.04 + rng.randf() * 0.05), 0.02
+			Vector3(cx + 0.085, top - board, z.y - 0.04 + rng.randf() * 0.05),
+			0.02
 		)
 
 
@@ -404,7 +456,9 @@ static func _beam(kit: MeshKit, s: Vector2, z: Vector2, rng: RandomNumberGenerat
 			var cx: float = lerpf(-s.x * 0.5 + 0.3, s.x * 0.5 - 0.3, k / float(n - 1))
 			_vary(kit, rng, 0.14)
 			kit.box(
-				Vector3(cx - 0.09, s.y * 0.1, -1.0), Vector3(cx + 0.09, s.y * 0.5 - 0.01, 0.98), 0.02
+				Vector3(cx - 0.09, s.y * 0.1, -1.0),
+				Vector3(cx + 0.09, s.y * 0.5 - 0.01, 0.98),
+				0.02
 			)
 	else:
 		_vary(kit, rng)
@@ -426,8 +480,10 @@ static func _drawbridge(kit: MeshKit, s: Vector2, z: Vector2, rng: RandomNumberG
 	for sz: float in [z.y - 0.16, z.x + 0.16]:
 		_vary(kit, rng)
 		kit.box(
-			Vector3(-s.x * 0.1, -s.y * 0.5, sz - 0.1), Vector3(s.x * 0.5 + 0.03, s.y * 0.5, sz + 0.13),
-			0.03, true
+			Vector3(-s.x * 0.1, -s.y * 0.5, sz - 0.1),
+			Vector3(s.x * 0.5 + 0.03, s.y * 0.5, sz + 0.13),
+			0.03,
+			true
 		)
 
 
@@ -439,7 +495,11 @@ static func _crate(kit: MeshKit, s: Vector2, z: Vector2, rng: RandomNumberGenera
 		_vary(kit, rng, 0.14)
 		kit.turn_uv = false
 		var y0: float = -hh + s.y * k / n
-		kit.box(Vector3(-hw + 0.02, y0 + 0.006, z.x), Vector3(hw - 0.02, y0 + s.y / n - 0.006, z.y - 0.04), 0.012)
+		kit.box(
+			Vector3(-hw + 0.02, y0 + 0.006, z.x),
+			Vector3(hw - 0.02, y0 + s.y / n - 0.006, z.y - 0.04),
+			0.012
+		)
 	for sx: float in [-1.0, 1.0]:
 		_vary(kit, rng)
 		kit.turn_uv = true
@@ -449,7 +509,11 @@ static func _crate(kit: MeshKit, s: Vector2, z: Vector2, rng: RandomNumberGenera
 		_vary(kit, rng)
 		kit.turn_uv = false
 		var cy: float = sy * (hh - 0.055)
-		kit.box(Vector3(-hw + 0.12, cy - 0.055, z.y - 0.1), Vector3(hw - 0.12, cy + 0.055, z.y - 0.01), 0.014)
+		kit.box(
+			Vector3(-hw + 0.12, cy - 0.055, z.y - 0.1),
+			Vector3(hw - 0.12, cy + 0.055, z.y - 0.01),
+			0.014
+		)
 
 
 static func _grate(kit: MeshKit, s: Vector2, z: Vector2, rng: RandomNumberGenerator) -> void:
@@ -476,7 +540,8 @@ static func _spire(kit: MeshKit, s: Vector2, rng: RandomNumberGenerator) -> void
 	kit.tint = Color(0.5, 0.48, 0.48)
 	kit.lathe(
 		PackedVector2Array([Vector2(radius * 0.96, -h * 0.5), Vector2(0.02, h * 0.5 - 0.06)]),
-		Vector3.ZERO, sides
+		Vector3.ZERO,
+		sides
 	)
 	for r: int in rows:
 		var y0: float = -h * 0.5 + h * r / rows
@@ -505,11 +570,16 @@ static func _spire(kit: MeshKit, s: Vector2, rng: RandomNumberGenerator) -> void
 	kit.lathe(
 		PackedVector2Array(
 			[
-				Vector2(0.1, h * 0.5 - 0.22), Vector2(0.12, h * 0.5 - 0.08), Vector2(0.05, h * 0.5),
-				Vector2(0.1, h * 0.5 + 0.1), Vector2(0.03, h * 0.5 + 0.2), Vector2(0.0, h * 0.5 + 0.42)
+				Vector2(0.1, h * 0.5 - 0.22),
+				Vector2(0.12, h * 0.5 - 0.08),
+				Vector2(0.05, h * 0.5),
+				Vector2(0.1, h * 0.5 + 0.1),
+				Vector2(0.03, h * 0.5 + 0.2),
+				Vector2(0.0, h * 0.5 + 0.42)
 			]
 		),
-		Vector3.ZERO, 8
+		Vector3.ZERO,
+		8
 	)
 
 
@@ -536,12 +606,16 @@ static func _thatch(
 			var x: float = lerpf(span.x, span.y, (k + rng.randf()) / n)
 			_vary(kit, rng, 0.2)
 			var w: float = rng.randf_range(0.018, 0.04)
-			var len_: float = rng.randf_range(0.18, 0.34)
+			var length_m: float = rng.randf_range(0.18, 0.34)
 			var zz: float = z.y - 0.02 + rng.randf() * 0.05
-			var tip := Vector3(x + rng.randf_range(-0.06, 0.06), y - len_ * 0.6, zz + 0.09)
+			var tip := Vector3(x + rng.randf_range(-0.06, 0.06), y - length_m * 0.6, zz + 0.09)
 			kit.quad(
-				Vector3(x - w, y + len_ * 0.4, zz - 0.02), tip + Vector3(-w * 0.4, 0, 0),
-				tip + Vector3(w * 0.4, 0, 0), Vector3(x + w, y + len_ * 0.4, zz - 0.02), 0.0, 0.0
+				Vector3(x - w, y + length_m * 0.4, zz - 0.02),
+				tip + Vector3(-w * 0.4, 0, 0),
+				tip + Vector3(w * 0.4, 0, 0),
+				Vector3(x + w, y + length_m * 0.4, zz - 0.02),
+				0.0,
+				0.0
 			)
 
 

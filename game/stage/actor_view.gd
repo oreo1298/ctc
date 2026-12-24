@@ -107,22 +107,43 @@ func _props() -> void:
 			_extra.append(puppet.piece("hand.l", b))
 		"guard":
 			var b := Bundle.new()
-			b.on("wood").tube(PackedVector3Array([Vector3(-0.84, 0.0 + 1.1, -1.05), Vector3(-0.84, 1.1, 1.25)]), 0.022, 7)
+			b.on("wood").tube(
+				PackedVector3Array([Vector3(-0.84, 0.0 + 1.1, -1.05), Vector3(-0.84, 1.1, 1.25)]),
+				0.022,
+				7
+			)
 			b.on("steel").lump(Vector3(-0.84, 1.1, 1.36), Vector3(0.05, 0.02, 0.17), 8)
 			_extra.append(puppet.piece("hand.r", b))
 		"fish":
 			var b := Bundle.new()
-			b.on("wood").tube(PackedVector3Array([Vector3(-0.84, 1.06, -0.3), Vector3(-0.84, 1.3, 1.0), Vector3(-0.84, 1.3, 2.1)]), 0.022, 7, 0.4)
-			b.on("rope").tube(PackedVector3Array([Vector3(-0.84, 1.3, 2.1), Vector3(-0.84, -0.6, 2.2)]), 0.006, 4)
+			b.on("wood").tube(
+				PackedVector3Array(
+					[Vector3(-0.84, 1.06, -0.3), Vector3(-0.84, 1.3, 1.0), Vector3(-0.84, 1.3, 2.1)]
+				),
+				0.022,
+				7,
+				0.4
+			)
+			b.on("rope").tube(
+				PackedVector3Array([Vector3(-0.84, 1.3, 2.1), Vector3(-0.84, -0.6, 2.2)]), 0.006, 4
+			)
 			b.on("linen", Props.CRIMSON).lump(Vector3(-0.84, -0.62, 2.2), Vector3.ONE * 0.05, 8)
 			_extra.append(puppet.piece("hand.r", b))
 		"sleep":
 			# The blanket belongs to the bed's owner, not the bed.
 			var b := Bundle.new()
-			b.on("linen", Color(0.45, 0.17, 0.4), 0.0).lump(Vector3(0.42, -0.02, 0.1), Vector3(0.62, 0.34, 0.54), 18, 0.7)
-			b.on("linen", Color(0.95, 0.9, 0.8), 0.0).lump(Vector3(-0.16, 0.03, 0.12), Vector3(0.1, 0.29, 0.54), 14, 0.65)
+			b.on("linen", Color(0.45, 0.17, 0.4), 0.0).lump(
+				Vector3(0.42, -0.02, 0.1), Vector3(0.62, 0.34, 0.54), 18, 0.7
+			)
+			b.on("linen", Color(0.95, 0.9, 0.8), 0.0).lump(
+				Vector3(-0.16, 0.03, 0.12), Vector3(0.1, 0.29, 0.54), 14, 0.65
+			)
 			for k: int in 6:
-				b.on("gold", Color.WHITE, 0.0).lump(Vector3(0.16 + 0.26 * (k % 3), 0.14 - 0.17 * (k / 3), 0.585 + 0.035 * (k / 3)), Vector3(0.04, 0.04, 0.02), 6)
+				b.on("gold", Color.WHITE, 0.0).lump(
+					Vector3(0.16 + 0.26 * (k % 3), 0.14 - 0.17 * (k / 3), 0.585 + 0.035 * (k / 3)),
+					Vector3(0.04, 0.04, 0.02),
+					6
+				)
 			var mi: MeshInstance3D = b.instance()
 			mi.position.y = -height * 0.5 + 0.22
 			add_child(mi)
@@ -246,7 +267,9 @@ func _go_out(e: Dictionary) -> void:
 	var fall: float = position.y - ground
 	var time: float = (up + sqrt(up * up + 2.0 * 9.8 * maxf(0.1, fall))) / 9.8
 	_goal_x = clampf(position.x + clampf(v.x, -4.0, 4.0) * 0.6, position.x - 4.0, position.x + 4.0)
-	_vel = Vector3((_goal_x - position.x) / time, up, (MEADOW_Z + 0.5 * (seat % 2) - position.z) / time)
+	_vel = Vector3(
+		(_goal_x - position.x) / time, up, (MEADOW_Z + 0.5 * (seat % 2) - position.z) / time
+	)
 	_spin = Vector3(2.0, 1.2, (-1.0 if v.x >= 0.0 else 1.0) * 5.5)
 	if puppet != null:
 		puppet.position = Vector3(0, -_stature() * 0.5, 0)
@@ -285,7 +308,9 @@ func _fly(dt: float) -> void:
 
 func _white_flag() -> Node3D:
 	var b := Bundle.new()
-	b.on("wood").tube(PackedVector3Array([Vector3(0.82, 1.1, -0.15), Vector3(0.82, 1.1, 0.95)]), 0.018, 6)
+	b.on("wood").tube(
+		PackedVector3Array([Vector3(0.82, 1.1, -0.15), Vector3(0.82, 1.1, 0.95)]), 0.018, 6
+	)
 	b.on("linen", Color(1.0, 0.99, 0.95), 0.0).slab(
 		MeshKit.rect(0.84, 1.1, 1.38, 1.45), 0.9, 0.92, 0.005, true
 	)

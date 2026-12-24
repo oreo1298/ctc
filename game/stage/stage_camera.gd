@@ -93,7 +93,12 @@ static func castle_points(data: CastleData) -> PackedVector3Array:
 
 ## Closest view from this angle that holds every point: {"at", "dist"}.
 static func fit(
-	points: PackedVector3Array, yaw: float, pitch: float, lens: float, aspect: float, margin: Vector4
+	points: PackedVector3Array,
+	yaw: float,
+	pitch: float,
+	lens: float,
+	aspect: float,
+	margin: Vector4
 ) -> Dictionary:
 	var b := Basis.from_euler(Vector3(deg_to_rad(pitch), deg_to_rad(yaw), 0.0))
 	var ty: float = tan(deg_to_rad(lens * 0.5))
@@ -139,7 +144,9 @@ func _frame(points: PackedVector3Array, yaw: float, pitch: float, margin: Vector
 
 
 ## A view `tall` metres high around a point.
-func _around(p: Vector3, tall: float, yaw: float = YAW, pitch: float = PITCH, lens: float = LENS) -> void:
+func _around(
+	p: Vector3, tall: float, yaw: float = YAW, pitch: float = PITCH, lens: float = LENS
+) -> void:
 	_goal_at = p
 	_goal = Vector4(tall * 0.5 / tan(deg_to_rad(lens * 0.5)), yaw, pitch, lens)
 
@@ -222,7 +229,9 @@ func watch(p: Vector3) -> void:
 
 
 ## Somebody's close-up.
-func face(p: Vector3, tall: float, yaw: float = YAW, pitch: float = -2.0, half: float = 0.4) -> void:
+func face(
+	p: Vector3, tall: float, yaw: float = YAW, pitch: float = -2.0, half: float = 0.4
+) -> void:
 	mode = Mode.FACE
 	_around(p, tall, yaw, pitch)
 	_half_goal = half

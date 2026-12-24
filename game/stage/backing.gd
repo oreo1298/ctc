@@ -6,10 +6,14 @@ extends Node3D
 ## banners. Built in small patches that each lean on the nearest real part:
 ## when that goes, the patch comes down too. Nothing here can be hit.
 
+## Emitted when a patch lands, for dust: (position, size).
+signal landed(at: Vector3, size: float)
+
 const Z: float = -1.12
 const THICK: float = 0.32
 const PATCH: float = 0.8
 const G: float = 9.8
+
 
 class Patch:
 	var node: MeshInstance3D
@@ -24,8 +28,6 @@ class Patch:
 
 var patches: Array[Patch] = []
 var doors: Dictionary[int, Node3D] = {}
-## Emitted when a patch lands, for dust: (position, size).
-signal landed(at: Vector3, size: float)
 
 var _castle: CastleData
 var _by_host: Dictionary[int, Array] = {}
@@ -91,7 +93,7 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier)
 		var is_door: bool = is_finite(door_x) and absf(h.get_center().x - door_x) < 0.01
 		_surround(h, is_door, parts)
 		if is_door:
-			_door(h, r)
+			_door(h)
 	_fittings(r, box, look, parts, tier)
 
 
@@ -109,9 +111,7 @@ func _wall_piece(
 			# Plaster above a stone base.
 			if up > 0.24:
 				surface = "plaster"
-				tint = (
-					Color(0.93, 0.83, 0.66) if look == "hall" else Color(0.78, 0.86, 0.8)
-				)
+				tint = (Color(0.93, 0.83, 0.66) if look == "hall" else Color(0.78, 0.86, 0.8))
 				out = 0.0
 				poly = MeshKit.inset(poly, -0.02)
 		_:
@@ -135,11 +135,16 @@ func _minus(
 	for h: Rect2 in holes:
 		var next: Array[PackedVector2Array] = []
 		for q: PackedVector2Array in out:
-			if MeshKit.clip(q, MeshKit.rect(h.position.x, h.position.y, h.end.x, h.end.y)).is_empty():
+			if (
+				MeshKit
+				. clip(q, MeshKit.rect(h.position.x, h.position.y, h.end.x, h.end.y))
+				. is_empty()
+			):
 				next.append(q)
 				continue
 			for side: PackedVector2Array in [
-				MeshKit.rect(-1e3, -1e3, h.position.x, 1e3), MeshKit.rect(h.end.x, -1e3, 1e3, 1e3),
+				MeshKit.rect(-1e3, -1e3, h.position.x, 1e3),
+				MeshKit.rect(h.end.x, -1e3, 1e3, 1e3),
 				MeshKit.rect(h.position.x, -1e3, h.end.x, h.position.y),
 				MeshKit.rect(h.position.x, h.end.y, h.end.x, 1e3)
 			]:
@@ -181,20 +186,31 @@ func _surround(h: Rect2, is_door: bool, parts: Dictionary[int, Node3D]) -> void:
 			var x0: float = sx * (r - 0.02)
 			var x1: float = sx * (r + frame + (0.06 if int(y * 10.0) % 2 == 0 else 0.0))
 			b.on("stone", Color(1.06, 1.04, 1.0), 0.1).box(
-				Vector3(minf(x0, x1), y + 0.008, -THICK), Vector3(maxf(x0, x1), y + hh - 0.008, 0.08), 0.025
+				Vector3(minf(x0, x1), y + 0.008, -THICK),
+				Vector3(maxf(x0, x1), y + hh - 0.008, 0.08),
+				0.025
 			)
 			y += hh
 	if not is_door:
 		b.on("stone").box(
-			Vector3(-r - 0.2, -h.size.y * 0.5 - 0.1, -THICK), Vector3(r + 0.2, -h.size.y * 0.5 + 0.02, 0.16), 0.03
+			Vector3(-r - 0.2, -h.size.y * 0.5 - 0.1, -THICK),
+			Vector3(r + 0.2, -h.size.y * 0.5 + 0.02, 0.16),
+			0.03
 		)
-		b.on("iron").box(Vector3(-0.018, -h.size.y * 0.5, -0.2), Vector3(0.018, h.size.y * 0.5, -0.165), 0.008, true)
+		b.on("iron").box(
+			Vector3(-0.018, -h.size.y * 0.5, -0.2),
+			Vector3(0.018, h.size.y * 0.5, -0.165),
+			0.008,
+			true
+		)
 		for y: float in [-0.28, 0.12]:
-			b.on("iron").box(Vector3(-r, y - 0.015, -0.2), Vector3(r, y + 0.015, -0.17), 0.008, true)
+			b.on("iron").box(
+				Vector3(-r, y - 0.015, -0.2), Vector3(r, y + 0.015, -0.17), 0.008, true
+			)
 	_patch(b, Vector3(c.x, c.y, Z), parts)
 
 
-func _door(h: Rect2, r: Dictionary) -> void:
+func _door(h: Rect2) -> void:
 	# Darkness beyond.
 	var dark := MeshInstance3D.new()
 	var quad := QuadMesh.new()
@@ -222,8 +238,18 @@ func _door(h: Rect2, r: Dictionary) -> void:
 		var plank: MeshKit = b.on("oak", Color(1.25, 1.1, 1.0), 0.14)
 		plank.turn_uv = true
 		plank.slab(
-			PackedVector2Array([Vector2(x0 + 0.006, 0.02), Vector2(x1 - 0.006, 0.02), Vector2(x1 - 0.006, y1), Vector2(x0 + 0.006, y0)]),
-			-0.05, 0.02, 0.014, true
+			PackedVector2Array(
+				[
+					Vector2(x0 + 0.006, 0.02),
+					Vector2(x1 - 0.006, 0.02),
+					Vector2(x1 - 0.006, y1),
+					Vector2(x0 + 0.006, y0)
+				]
+			),
+			-0.05,
+			0.02,
+			0.014,
+			true
 		)
 	for y: float in [0.32, spring - 0.05]:
 		b.on("iron").box(Vector3(0.0, y - 0.05, 0.015), Vector3(w * 0.86, y + 0.05, 0.035), 0.01)
@@ -231,7 +257,7 @@ func _door(h: Rect2, r: Dictionary) -> void:
 			b.on("iron").lump(Vector3(0.1 + k * 0.2, y, 0.036), Vector3.ONE * 0.024, 6)
 	b.on("iron").lump(Vector3(w * 0.84, spring * 0.52, 0.05), Vector3.ONE * 0.045, 8)
 	hinge.add_child(b.instance())
-	doors[roundi((h.get_center().x * 100.0)) * 1000 + roundi(h.position.y * 10.0)] = hinge
+	doors[roundi(h.get_center().x * 100.0) * 1000 + roundi(h.position.y * 10.0)] = hinge
 
 
 ## The door whose foot is nearest to (x, y), or null.
@@ -255,9 +281,22 @@ func _fittings(
 		var at := Vector3(float(x), box.position.y + minf(2.0, box.size.y * 0.66), Z)
 		var b := Bundle.new()
 		b.on("iron").box(Vector3(-0.04, -0.14, 0.0), Vector3(0.04, 0.1, 0.05), 0.012)
-		b.on("iron").tube(PackedVector3Array([Vector3(0, -0.06, 0.03), Vector3(0, -0.05, 0.16), Vector3(0, 0.03, 0.2)]), 0.018)
-		b.on("iron").lathe(PackedVector2Array([Vector2(0.03, 0.0), Vector2(0.07, 0.08), Vector2(0.06, 0.08)]), Vector3(0, 0.02, 0.2), 9)
-		b.on("oak").lathe(PackedVector2Array([Vector2(0.03, -0.2), Vector2(0.045, 0.12), Vector2(0.0, 0.13)]), Vector3(0, 0.02, 0.2), 8)
+		b.on("iron").tube(
+			PackedVector3Array(
+				[Vector3(0, -0.06, 0.03), Vector3(0, -0.05, 0.16), Vector3(0, 0.03, 0.2)]
+			),
+			0.018
+		)
+		b.on("iron").lathe(
+			PackedVector2Array([Vector2(0.03, 0.0), Vector2(0.07, 0.08), Vector2(0.06, 0.08)]),
+			Vector3(0, 0.02, 0.2),
+			9
+		)
+		b.on("oak").lathe(
+			PackedVector2Array([Vector2(0.03, -0.2), Vector2(0.045, 0.12), Vector2(0.0, 0.13)]),
+			Vector3(0, 0.02, 0.2),
+			8
+		)
 		Props.flame(b, Vector3(0, 0.12, 0.2), 2.6)
 		var p: Patch = _patch(b, at, parts)
 		_glow(p.node, Vector3(0, 0.3, 0.45), 1.6, 3.6, tier)
@@ -268,7 +307,12 @@ func _fittings(
 	if look == "hall" or look == "bedchamber":
 		_half_timber(box, r, parts)
 	if look == "store" or look == "cellar":
-		_shelf(Vector3(box.get_center().x + (0.5 if look == "store" else 1.6), box.position.y + 1.55, Z), parts)
+		_shelf(
+			Vector3(
+				box.get_center().x + (0.5 if look == "store" else 1.6), box.position.y + 1.55, Z
+			),
+			parts
+		)
 
 
 func _half_timber(box: Rect2, r: Dictionary, parts: Dictionary[int, Node3D]) -> void:
@@ -278,10 +322,18 @@ func _half_timber(box: Rect2, r: Dictionary, parts: Dictionary[int, Node3D]) -> 
 		var x0: float = lerpf(box.position.x, box.end.x, k / float(n))
 		var x1: float = lerpf(box.position.x, box.end.x, (k + 1) / float(n))
 		var door_x: float = float(r.get("door", INF))
-		if absf((x0 + x1) * 0.5 - door_x) > 0.9 and absf(x0 - door_x) > 0.55 and absf(x1 - door_x) > 0.55:
+		if (
+			absf((x0 + x1) * 0.5 - door_x) > 0.9
+			and absf(x0 - door_x) > 0.55
+			and absf(x1 - door_x) > 0.55
+		):
 			var b := Bundle.new()
 			b.rng.seed = k
-			b.on("oak").box(Vector3(x0 - x1, -0.2, 0.0) * 0.5 + Vector3(0, 0.1, 0), Vector3(x1 - x0, 0.2, 0.0) * 0.5 + Vector3(0, 0, 0.07), 0.02)
+			b.on("oak").box(
+				Vector3(x0 - x1, -0.2, 0.0) * 0.5 + Vector3(0, 0.1, 0),
+				Vector3(x1 - x0, 0.2, 0.0) * 0.5 + Vector3(0, 0, 0.07),
+				0.02
+			)
 			_patch(b, Vector3((x0 + x1) * 0.5, y, Z), parts)
 		if k > 0 and absf(x0 - door_x) > 0.75:
 			var clear: bool = true
@@ -303,26 +355,80 @@ func _hearth(x: float, box: Rect2, parts: Dictionary[int, Node3D], tier: StageLi
 	for sx: float in [-1.0, 1.0]:
 		for k: int in 3:
 			b.on("stone", Color.WHITE, 0.12).box(
-				Vector3(sx * 0.62 - 0.17, 0.42 * k, 0.0), Vector3(sx * 0.62 + 0.17, 0.42 * (k + 1) - 0.015, 0.36), 0.035
+				Vector3(sx * 0.62 - 0.17, 0.42 * k, 0.0),
+				Vector3(sx * 0.62 + 0.17, 0.42 * (k + 1) - 0.015, 0.36),
+				0.035
 			)
-	b.on("stone", Color(1.05, 1.03, 1.0)).box(Vector3(-0.92, 1.26, 0.0), Vector3(0.92, 1.45, 0.46), 0.04)
+	b.on("stone", Color(1.05, 1.03, 1.0)).box(
+		Vector3(-0.92, 1.26, 0.0), Vector3(0.92, 1.45, 0.46), 0.04
+	)
 	b.on("stone", Color(0.95, 0.94, 0.92)).slab(
-		PackedVector2Array([Vector2(-0.75, 1.45), Vector2(0.75, 1.45), Vector2(0.42, 2.7), Vector2(-0.42, 2.7)]), 0.0, 0.3, 0.05
+		PackedVector2Array(
+			[Vector2(-0.75, 1.45), Vector2(0.75, 1.45), Vector2(0.42, 2.7), Vector2(-0.42, 2.7)]
+		),
+		0.0,
+		0.3,
+		0.05
 	)
 	b.on("cinder").box(Vector3(-0.46, 0.0, 0.01), Vector3(0.46, 1.26, 0.03), 0.004)
 	for k: int in 3:
-		b.place("bark", Transform3D(Basis(Vector3.UP, k * 1.1 - 0.9) * Basis(Vector3(0, 0, 1), PI * 0.5 + 0.1 * k), Vector3(0.0, 0.1 + 0.07 * k, 0.17))).lathe(
-			PackedVector2Array([Vector2(0.0, -0.32), Vector2(0.06, -0.32), Vector2(0.055, 0.32), Vector2(0.0, 0.32)]), Vector3.ZERO, 7
+		(
+			b
+			. place(
+				"bark",
+				Transform3D(
+					Basis(Vector3.UP, k * 1.1 - 0.9) * Basis(Vector3(0, 0, 1), PI * 0.5 + 0.1 * k),
+					Vector3(0.0, 0.1 + 0.07 * k, 0.17)
+				)
+			)
+			. lathe(
+				PackedVector2Array(
+					[
+						Vector2(0.0, -0.32),
+						Vector2(0.06, -0.32),
+						Vector2(0.055, 0.32),
+						Vector2(0.0, 0.32)
+					]
+				),
+				Vector3.ZERO,
+				7
+			)
 		)
 	b.move(Transform3D.IDENTITY)
 	for k: int in 5:
-		Props.flame(b, Vector3(-0.24 + k * 0.12, 0.17, 0.17 + 0.03 * (k % 2)), [4.2, 6.4, 8.0, 5.8, 4.4][k])
+		Props.flame(
+			b, Vector3(-0.24 + k * 0.12, 0.17, 0.17 + 0.03 * (k % 2)), [4.2, 6.4, 8.0, 5.8, 4.4][k]
+		)
 	# The shield over the fire.
 	b.on("linen", Props.CRIMSON).slab(
-		PackedVector2Array([Vector2(-0.3, 2.35), Vector2(-0.28, 1.95), Vector2(0.0, 1.66), Vector2(0.28, 1.95), Vector2(0.3, 2.35)]), 0.3, 0.38, 0.05
+		PackedVector2Array(
+			[
+				Vector2(-0.3, 2.35),
+				Vector2(-0.28, 1.95),
+				Vector2(0.0, 1.66),
+				Vector2(0.28, 1.95),
+				Vector2(0.3, 2.35)
+			]
+		),
+		0.3,
+		0.38,
+		0.05
 	)
 	b.on("gold").slab(
-		PackedVector2Array([Vector2(-0.15, 2.0), Vector2(0.15, 2.0), Vector2(0.19, 2.22), Vector2(0.08, 2.12), Vector2(0.0, 2.27), Vector2(-0.08, 2.12), Vector2(-0.19, 2.22)]), 0.38, 0.41, 0.012
+		PackedVector2Array(
+			[
+				Vector2(-0.15, 2.0),
+				Vector2(0.15, 2.0),
+				Vector2(0.19, 2.22),
+				Vector2(0.08, 2.12),
+				Vector2(0.0, 2.27),
+				Vector2(-0.08, 2.12),
+				Vector2(-0.19, 2.22)
+			]
+		),
+		0.38,
+		0.41,
+		0.012
 	)
 	var p: Patch = _patch(b, Vector3(x, box.position.y + 0.1, Z), parts)
 	_glow(p.node, Vector3(0, 0.6, 0.8), 4.2, 6.0, tier)
@@ -332,18 +438,66 @@ func _banner(at: Vector3, h: float, parts: Dictionary[int, Node3D]) -> void:
 	var b := Bundle.new()
 	var w: float = 0.32
 	b.on("linen", Props.CRIMSON, 0.0).slab(
-		PackedVector2Array([Vector2(-w, 0.0), Vector2(-w, -h + 0.25), Vector2(0.0, -h), Vector2(w, -h + 0.25), Vector2(w, 0.0)]), 0.0, 0.025, 0.006
+		PackedVector2Array(
+			[
+				Vector2(-w, 0.0),
+				Vector2(-w, -h + 0.25),
+				Vector2(0.0, -h),
+				Vector2(w, -h + 0.25),
+				Vector2(w, 0.0)
+			]
+		),
+		0.0,
+		0.025,
+		0.006
 	)
 	for sx: float in [-1.0, 1.0]:
 		b.on("gold").slab(
-			PackedVector2Array([Vector2(sx * w - 0.02, 0.0), Vector2(sx * w - 0.02, -h + 0.25), Vector2(sx * w + 0.02, -h + 0.25), Vector2(sx * w + 0.02, 0.0)]), 0.0, 0.034, 0.005
+			PackedVector2Array(
+				[
+					Vector2(sx * w - 0.02, 0.0),
+					Vector2(sx * w - 0.02, -h + 0.25),
+					Vector2(sx * w + 0.02, -h + 0.25),
+					Vector2(sx * w + 0.02, 0.0)
+				]
+			),
+			0.0,
+			0.034,
+			0.005
 		)
 	# A goose: the arms of the Greenmantles.
-	b.on("linen", Props.CREAM, 0.0).lump(Vector3(-0.01, -h * 0.5, 0.03), Vector3(0.15, 0.1, 0.02), 12)
-	b.on("linen", Props.CREAM, 0.0).tube(PackedVector3Array([Vector3(0.1, -h * 0.5 + 0.04, 0.035), Vector3(0.14, -h * 0.5 + 0.17, 0.035), Vector3(0.12, -h * 0.5 + 0.25, 0.035)]), 0.025, 6)
-	b.on("linen", Props.CREAM, 0.0).lump(Vector3(0.135, -h * 0.5 + 0.27, 0.035), Vector3(0.05, 0.035, 0.02), 9)
-	b.on("gold").slab(PackedVector2Array([Vector2(0.18, -h * 0.5 + 0.25), Vector2(0.25, -h * 0.5 + 0.265), Vector2(0.18, -h * 0.5 + 0.285)]), 0.03, 0.05, 0.004)
-	b.on("oak").tube(PackedVector3Array([Vector3(-w - 0.1, 0.02, 0.03), Vector3(w + 0.1, 0.02, 0.03)]), 0.025)
+	b.on("linen", Props.CREAM, 0.0).lump(
+		Vector3(-0.01, -h * 0.5, 0.03), Vector3(0.15, 0.1, 0.02), 12
+	)
+	b.on("linen", Props.CREAM, 0.0).tube(
+		PackedVector3Array(
+			[
+				Vector3(0.1, -h * 0.5 + 0.04, 0.035),
+				Vector3(0.14, -h * 0.5 + 0.17, 0.035),
+				Vector3(0.12, -h * 0.5 + 0.25, 0.035)
+			]
+		),
+		0.025,
+		6
+	)
+	b.on("linen", Props.CREAM, 0.0).lump(
+		Vector3(0.135, -h * 0.5 + 0.27, 0.035), Vector3(0.05, 0.035, 0.02), 9
+	)
+	b.on("gold").slab(
+		PackedVector2Array(
+			[
+				Vector2(0.18, -h * 0.5 + 0.25),
+				Vector2(0.25, -h * 0.5 + 0.265),
+				Vector2(0.18, -h * 0.5 + 0.285)
+			]
+		),
+		0.03,
+		0.05,
+		0.004
+	)
+	b.on("oak").tube(
+		PackedVector3Array([Vector3(-w - 0.1, 0.02, 0.03), Vector3(w + 0.1, 0.02, 0.03)]), 0.025
+	)
 	_patch(b, at, parts)
 
 
@@ -352,13 +506,42 @@ func _shelf(at: Vector3, parts: Dictionary[int, Node3D]) -> void:
 	b.rng.seed = roundi(at.x * 10.0)
 	b.on("oak").box(Vector3(-0.6, -0.03, 0.0), Vector3(0.6, 0.03, 0.3), 0.015)
 	for x: float in [-0.45, 0.45]:
-		b.on("oak").slab(PackedVector2Array([Vector2(x - 0.03, -0.2), Vector2(x + 0.03, -0.2), Vector2(x + 0.03, -0.03), Vector2(x - 0.03, -0.03)]), 0.0, 0.2, 0.01)
+		b.on("oak").slab(
+			PackedVector2Array(
+				[
+					Vector2(x - 0.03, -0.2),
+					Vector2(x + 0.03, -0.2),
+					Vector2(x + 0.03, -0.03),
+					Vector2(x - 0.03, -0.03)
+				]
+			),
+			0.0,
+			0.2,
+			0.01
+		)
 	for k: int in 5:
 		var x: float = -0.48 + k * 0.23
 		var r: float = b.rng.randf_range(0.06, 0.09)
 		var h: float = b.rng.randf_range(0.14, 0.26)
-		b.on("glaze", [Color(0.55, 0.3, 0.2), Color(0.35, 0.45, 0.4), Color(0.8, 0.65, 0.4)][k % 3]).lathe(
-			PackedVector2Array([Vector2(r * 0.7, 0.0), Vector2(r, h * 0.45), Vector2(r * 0.55, h * 0.85), Vector2(r * 0.65, h), Vector2(0.0, h * 0.97)]), Vector3(x, 0.03, 0.15), 10
+		(
+			b
+			. on(
+				"glaze",
+				[Color(0.55, 0.3, 0.2), Color(0.35, 0.45, 0.4), Color(0.8, 0.65, 0.4)][k % 3]
+			)
+			. lathe(
+				PackedVector2Array(
+					[
+						Vector2(r * 0.7, 0.0),
+						Vector2(r, h * 0.45),
+						Vector2(r * 0.55, h * 0.85),
+						Vector2(r * 0.65, h),
+						Vector2(0.0, h * 0.97)
+					]
+				),
+				Vector3(x, 0.03, 0.15),
+				10
+			)
 		)
 	_patch(b, at, parts)
 
@@ -390,7 +573,23 @@ func _patch(b: Bundle, at: Vector3, parts: Dictionary[int, Node3D]) -> Patch:
 		var v: PartView = parts[id] as PartView
 		if v == null or v.generation > 0 or not v.spec.has("size"):
 			continue
-		if v.style in ["cask", "crate", "table", "bed", "bench", "bell", "chandelier", "wardrobe", "rack", "bathtub", "drawbridge", "cask_wine"]:
+		if (
+			v.style
+			in [
+				"cask",
+				"crate",
+				"table",
+				"bed",
+				"bench",
+				"bell",
+				"chandelier",
+				"wardrobe",
+				"rack",
+				"bathtub",
+				"drawbridge",
+				"cask_wine"
+			]
+		):
 			continue
 		var half: Vector2 = (v.spec["size"] as Vector2) * 0.5
 		var off := Vector2(absf(at.x - v.position.x), absf(at.y - v.position.y)) - half
@@ -412,7 +611,9 @@ func let_go(id: int, push: Vector3 = Vector3.ZERO) -> void:
 		p.loose = true
 		p.wait = _rng.randf_range(0.0, 0.35) + maxf(0.0, p.home.y) * 0.015
 		p.vel = push * 0.25 + Vector3(_rng.randf_range(-0.5, 0.5), 0.0, _rng.randf_range(0.1, 0.9))
-		p.spin = Vector3(_rng.randf_range(-1.6, 1.6), _rng.randf_range(-0.7, 0.7), _rng.randf_range(-1.6, 1.6))
+		p.spin = Vector3(
+			_rng.randf_range(-1.6, 1.6), _rng.randf_range(-0.7, 0.7), _rng.randf_range(-1.6, 1.6)
+		)
 		_falling += 1
 	_by_host.erase(id)
 
@@ -421,7 +622,9 @@ func show_frame(dt: float) -> void:
 	for l: OmniLight3D in _lights:
 		if is_instance_valid(l):
 			var t: float = Time.get_ticks_msec() * 0.001 + l.get_instance_id() % 97
-			l.light_energy = float(l.get_meta(&"e")) * (0.86 + 0.1 * sin(t * 9.1) + 0.07 * sin(t * 23.0))
+			l.light_energy = (
+				float(l.get_meta(&"e")) * (0.86 + 0.1 * sin(t * 9.1) + 0.07 * sin(t * 23.0))
+			)
 	if _falling <= 0:
 		return
 	for p: Patch in patches:

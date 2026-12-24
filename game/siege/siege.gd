@@ -105,6 +105,13 @@ func _ready() -> void:
 		for t: String in str(Game.cli["demo"]).split(",", false):
 			_ghost.append(ShotText.parse(t).merged({"what": "fire", "t": -1}))
 	_haunted = not _ghost.is_empty()
+	if Game.cli.has("pause-at"):
+		get_tree().create_timer(str(Game.cli["pause-at"]).to_float(), true).timeout.connect(
+			func() -> void:
+				pause()
+				if Game.cli.has("show-settings"):
+					hud.open_settings()
+		)
 	_arrive.call_deferred()
 
 
@@ -275,8 +282,10 @@ func _mouse_button(b: InputEventMouseButton) -> void:
 					tap()
 			else:
 				if (
-					_press_at != Vector2.INF and not _dragging
-					and _pressed_button == MOUSE_BUTTON_LEFT and _touches.size() <= 1
+					_press_at != Vector2.INF
+					and not _dragging
+					and _pressed_button == MOUSE_BUTTON_LEFT
+					and _touches.size() <= 1
 				):
 					tap()
 				_press_at = Vector2.INF
@@ -426,7 +435,12 @@ func _release() -> void:
 func _let_go(p: float) -> void:
 	if not sim.order_fire(ammo, stones, p):
 		if Game.cli.has("verbose"):
-			print("[siege] refused %s at %d, supply %s, won %s" % [ammo, sim.tick, sim.supply, sim.won])
+			print(
+				(
+					"[siege] refused %s at %d, supply %s, won %s"
+					% [ammo, sim.tick, sim.supply, sim.won]
+				)
+			)
 		_whiff()
 		return
 	_release_phase = p
@@ -525,7 +539,12 @@ func _hold_breath(p: Vector3) -> void:
 # ------------------------------------------------------------------ events ---
 func _on_shown(e: Dictionary) -> void:
 	if Game.cli.has("verbose") and e["k"] in [&"fired", &"impact", &"blast", &"won"]:
-		print("[siege] %.2f %s%s" % [Game.dev_time(), e["k"], " (replay)" if phase == Phase.REPLAY else ""])
+		print(
+			(
+				"[siege] %.2f %s%s"
+				% [Game.dev_time(), e["k"], " (replay)" if phase == Phase.REPLAY else ""]
+			)
+		)
 	if phase == Phase.REPLAY:
 		hud.on_event(e, true)
 		return
@@ -540,7 +559,9 @@ func _on_shown(e: Dictionary) -> void:
 				_since_impact = 0.0
 				var at: Vector2 = e["p"]
 				camera.watch(Vector3(at.x, at.y, 0.0))
-				guide.show_track(Vector3(at.x, at.y, 0.0) if Settings.show_ghost_trail else Vector3.INF)
+				guide.show_track(
+					Vector3(at.x, at.y, 0.0) if Settings.show_ghost_trail else Vector3.INF
+				)
 			camera.shake(clampf(float(e.get("n", 800.0)) / 5200.0, 0.12, 0.5))
 		&"blast":
 			camera.shake(0.95)

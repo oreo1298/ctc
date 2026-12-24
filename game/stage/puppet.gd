@@ -7,6 +7,19 @@ extends Node3D
 ##
 ## Pieces are modelled in rest pose, 2 m tall, facing +z, arms straight out.
 
+## mood: brow height, brow tilt (+ = angry), lids open 0-1, mouth open 0-1
+const MOODS: Dictionary = {
+	&"calm": [0.0, 0.0, 0.86, 0.08],
+	&"smug": [0.02, 0.22, 0.52, 0.06],
+	&"alert": [0.03, -0.12, 1.15, 0.22],
+	&"panic": [0.035, -0.42, 1.35, 1.0],
+	&"hurt": [-0.02, 0.45, 0.1, 0.7],
+	&"joy": [0.025, -0.15, 0.7, 0.85],
+	&"angry": [-0.035, 0.55, 0.8, 0.45],
+	&"sleep": [0.0, -0.1, 0.0, 0.12],
+	&"beaten": [0.02, -0.55, 0.45, 0.1],
+}
+
 const MOVES: PackedScene = preload("res://art/puppet/moves.glb")
 const TALL: float = 2.0
 const NECK: float = 1.24
@@ -35,30 +48,22 @@ var _eye_z: float = 0.3
 var _eye_y: float = 0.4
 var _bob: float = 0.0
 
-## mood: brow height, brow tilt (+ = angry), lids open 0-1, mouth open 0-1
-const MOODS: Dictionary = {
-	&"calm": [0.0, 0.0, 0.86, 0.08],
-	&"smug": [0.02, 0.22, 0.52, 0.06],
-	&"alert": [0.03, -0.12, 1.15, 0.22],
-	&"panic": [0.035, -0.42, 1.35, 1.0],
-	&"hurt": [-0.02, 0.45, 0.1, 0.7],
-	&"joy": [0.025, -0.15, 0.7, 0.85],
-	&"angry": [-0.035, 0.55, 0.8, 0.45],
-	&"sleep": [0.0, -0.1, 0.0, 0.12],
-	&"beaten": [0.02, -0.55, 0.45, 0.1],
-}
 
-
-func setup(which: String, seed_: int) -> void:
+func setup(which: String, seed_value: int) -> void:
 	look = which
-	_rng.seed = seed_
+	_rng.seed = seed_value
 	_rig = MOVES.instantiate()
 	add_child(_rig)
 	skeleton = _rig.find_children("*", "Skeleton3D", true, false)[0]
 	player = _rig.find_children("*", "AnimationPlayer", true, false)[0]
 	player.playback_default_blend_time = 0.18
 	for c: String in player.get_animation_list():
-		if c.contains("Idle") or c.begins_with("Running") or c.begins_with("Walking") or c in ["Cheer", "Blocking", "Spellcasting"]:
+		if (
+			c.contains("Idle")
+			or c.begins_with("Running")
+			or c.begins_with("Walking")
+			or c in ["Cheer", "Blocking", "Spellcasting"]
+		):
 			player.get_animation(c).loop_mode = Animation.LOOP_LINEAR
 	PuppetLooks.build(self, which)
 	set_mood(&"calm")
@@ -96,19 +101,27 @@ func face(at: Vector3, w: float, size: float, brow: Color, bushy: float, lid: Co
 	_eye_z = at.z
 	for s: float in [-1.0, 1.0]:
 		var white := Bundle.new()
-		white.on("glaze", Color(1.0, 0.98, 0.93), 0.0).lump(Vector3.ZERO, Vector3(size, size * 1.15, size * 0.75), 14)
+		white.on("glaze", Color(1.0, 0.98, 0.93), 0.0).lump(
+			Vector3.ZERO, Vector3(size, size * 1.15, size * 0.75), 14
+		)
 		var eye := Node3D.new()
 		eye.position = Vector3(s * w, at.y, at.z)
 		_head.add_child(eye)
 		eye.add_child(white.instance())
 		var pb := Bundle.new()
-		pb.on("glaze", Color(0.07, 0.05, 0.05), 0.0).lump(Vector3(0, 0, size * 0.62), Vector3(size * 0.44, size * 0.5, size * 0.26), 12)
-		pb.on("glaze", Color(1.6, 1.6, 1.6), 0.0).lump(Vector3(-size * 0.14, size * 0.18, size * 0.84), Vector3.ONE * size * 0.12, 7)
+		pb.on("glaze", Color(0.07, 0.05, 0.05), 0.0).lump(
+			Vector3(0, 0, size * 0.62), Vector3(size * 0.44, size * 0.5, size * 0.26), 12
+		)
+		pb.on("glaze", Color(1.6, 1.6, 1.6), 0.0).lump(
+			Vector3(-size * 0.14, size * 0.18, size * 0.84), Vector3.ONE * size * 0.12, 7
+		)
 		var pupil: MeshInstance3D = pb.instance()
 		eye.add_child(pupil)
 		_pupils.append(pupil)
 		var lb := Bundle.new()
-		lb.on("skin", lid, 0.0).lump(Vector3.ZERO, Vector3(size * 1.12, size * 1.25, size * 0.98), 12)
+		lb.on("skin", lid, 0.0).lump(
+			Vector3.ZERO, Vector3(size * 1.12, size * 1.25, size * 0.98), 12
+		)
 		var l: MeshInstance3D = lb.instance()
 		eye.add_child(l)
 		_lids.append(l)
@@ -116,8 +129,16 @@ func face(at: Vector3, w: float, size: float, brow: Color, bushy: float, lid: Co
 		var bk: MeshKit = bb.on("hair", brow, 0.03)
 		bk.tube(
 			PackedVector3Array(
-				[Vector3(-size * 1.15, -size * 0.18, 0), Vector3(-size * 0.3, size * 0.16, size * 0.12), Vector3(size * 0.45, size * 0.14, size * 0.12), Vector3(size * 1.2, -size * 0.2, -size * 0.1)]
-			), size * bushy, 7, 0.75
+				[
+					Vector3(-size * 1.15, -size * 0.18, 0),
+					Vector3(-size * 0.3, size * 0.16, size * 0.12),
+					Vector3(size * 0.45, size * 0.14, size * 0.12),
+					Vector3(size * 1.2, -size * 0.2, -size * 0.1)
+				]
+			),
+			size * bushy,
+			7,
+			0.75
 		)
 		var bn: MeshInstance3D = bb.instance()
 		bn.position = Vector3(s * w, at.y + size * 1.35, at.z + size * 0.55)
@@ -131,7 +152,9 @@ func mouth(at: Vector3, w: float) -> void:
 	mount("head").add_child(_mouth)
 	var b := Bundle.new()
 	b.on("glaze", Color(0.2, 0.04, 0.05), 0.0).lump(Vector3.ZERO, Vector3(w, w * 0.85, 0.035), 12)
-	b.on("glaze", Color(0.8, 0.28, 0.28), 0.0).lump(Vector3(0, -w * 0.45, 0.022), Vector3(w * 0.6, w * 0.32, 0.025), 9)
+	b.on("glaze", Color(0.8, 0.28, 0.28), 0.0).lump(
+		Vector3(0, -w * 0.45, 0.022), Vector3(w * 0.6, w * 0.32, 0.025), 9
+	)
 	_mouth.add_child(b.instance())
 
 
@@ -183,7 +206,11 @@ func show_frame(dt: float) -> void:
 	for i: int in _lids.size():
 		var s: float = i * 2.0 - 1.0
 		# The lid is a cap that swings back over the eye.
-		_lids[i].position = Vector3(0.0, lerpf(0.0, _eye_size() * 1.5, clampf(open, 0.0, 1.3)), lerpf(0.0, -_eye_size() * 0.9, clampf(open, 0.0, 1.3)))
+		_lids[i].position = Vector3(
+			0.0,
+			lerpf(0.0, _eye_size() * 1.5, clampf(open, 0.0, 1.3)),
+			lerpf(0.0, -_eye_size() * 0.9, clampf(open, 0.0, 1.3))
+		)
 		var tremble: float = sin(_bob * 47.0 + i) * 0.006 if _mood == &"panic" else 0.0
 		_brows[i].position.y = _eye_y + _eye_size() * 1.3 + _face[0] + tremble
 		_brows[i].rotation.z = -s * _face[1]
@@ -203,9 +230,13 @@ func _look(i: int) -> void:
 	var p: Node3D = _pupils[i]
 	var want := Vector3.ZERO
 	if gaze != Vector3.INF and is_inside_tree():
-		var to: Vector3 = (_head.global_transform.affine_inverse() * gaze) - Vector3(0.0, _eye_y, _eye_z)
+		var to: Vector3 = (
+			(_head.global_transform.affine_inverse() * gaze) - Vector3(0.0, _eye_y, _eye_z)
+		)
 		var d: Vector3 = to.normalized()
-		want = Vector3(clampf(-d.y * 0.6, -0.4, 0.4), clampf(atan2(d.x, maxf(0.15, d.z)), -0.62, 0.62), 0.0)
+		want = Vector3(
+			clampf(-d.y * 0.6, -0.4, 0.4), clampf(atan2(d.x, maxf(0.15, d.z)), -0.62, 0.62), 0.0
+		)
 	else:
 		want = Vector3(0.05 * sin(_bob * 0.7), 0.35 * sin(_bob * 0.43 + _bob * 0.1), 0.0)
 	p.rotation = p.rotation.lerp(want, 0.3)

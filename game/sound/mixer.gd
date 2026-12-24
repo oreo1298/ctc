@@ -60,4 +60,6 @@ static func volumes() -> void:
 		&"Music": Settings.music_volume,
 	}
 	for bus: StringName in v:
-		AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(maxf(v[bus], 0.0001)))
+		AudioServer.set_bus_volume_db(
+			AudioServer.get_bus_index(bus), linear_to_db(maxf(v[bus], 0.0001))
+		)

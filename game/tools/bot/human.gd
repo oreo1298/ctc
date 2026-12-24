@@ -54,9 +54,9 @@ func _run() -> void:
 	get_tree().quit()
 
 
-func _play(data: CastleData, seed_: int) -> Dictionary:
+func _play(data: CastleData, seed_value: int) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_ * 7919 + 13
+	rng.seed = seed_value * 7919 + 13
 	var sim := Simulation.new()
 	add_child(sim)
 	sim.build(data)
@@ -103,12 +103,29 @@ func _play(data: CastleData, seed_: int) -> Dictionary:
 		else:
 			misses.clear()
 		if verbose:
-			print("  shot %d %s:%d:%.4f at %s %s -> royals %d wrecked %.2f" % [
-				sim.shots_fired, plan["ammo"], plan["load"], phase, plan["who"], where,
-				sim.royals_left, sim.wrecked()])
+			print(
+				(
+					"  shot %d %s:%d:%.4f at %s %s -> royals %d wrecked %.2f"
+					% [
+						sim.shots_fired,
+						plan["ammo"],
+						plan["load"],
+						phase,
+						plan["who"],
+						where,
+						sim.royals_left,
+						sim.wrecked()
+					]
+				)
+			)
 	var result: Dictionary = {
-		"seed": seed_, "won": sim.won, "shots": sim.shots_fired, "wrecked": snappedf(sim.wrecked(), 0.01),
-		"code": ReplayCode.encode(data.id, sim.journal), "ammo": used, "score": sim.score.points,
+		"seed": seed_value,
+		"won": sim.won,
+		"shots": sim.shots_fired,
+		"wrecked": snappedf(sim.wrecked(), 0.01),
+		"code": ReplayCode.encode(data.id, sim.journal),
+		"ammo": used,
+		"score": sim.score.points,
 	}
 	remove_child(sim)
 	sim.queue_free()
@@ -117,7 +134,11 @@ func _play(data: CastleData, seed_: int) -> Dictionary:
 
 func _someone_moving(sim: Simulation) -> bool:
 	for a: SimActor in sim.actors:
-		if a.is_target and not a.is_out() and a.state in [SimActor.State.SHOUT, SimActor.State.DASH, SimActor.State.HIDDEN]:
+		if (
+			a.is_target
+			and not a.is_out()
+			and a.state in [SimActor.State.SHOUT, SimActor.State.DASH, SimActor.State.HIDDEN]
+		):
 			return true
 	return false
 
@@ -140,12 +161,16 @@ func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) ->
 			for load: int in range(1, sim.model.load_scales.size() + 1):
 				var scale: float = sim.model.load_scale(load) * float(def.get("speed_scale", 1.0))
 				for f: Dictionary in AimSolver.phases_through(
-					sim.model, sim.castle.trebuchet, scale, wind * float(def.get("wind_factor", 1.0)), goal
+					sim.model,
+					sim.castle.trebuchet,
+					scale,
+					wind * float(def.get("wind_factor", 1.0)),
+					goal
 				):
 					var phase: float = f["phase"]
 					if not _curves[load - 1].in_band(phase):
 						continue
-					var v: float = _judge(sim, a, goal, phase, scale, def, ammo)
+					var v: float = _judge(sim, goal, phase, scale, def, ammo)
 					v += rng.randfn(0.0, 0.55) - bored * 0.35 * rng.randf()
 					if v > best_v:
 						best_v = v
@@ -157,7 +182,7 @@ func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) ->
 
 ## How promising an arc looks: what is in the way, and how hard it lands.
 func _judge(
-	sim: Simulation, a: SimActor, goal: Vector2, phase: float, scale: float, def: Dictionary, ammo: String
+	sim: Simulation, goal: Vector2, phase: float, scale: float, def: Dictionary, ammo: String
 ) -> float:
 	var p: Vector2 = sim.launch_position(phase)
 	var v: Vector2 = sim.model.launch_velocity(phase, scale)
@@ -179,7 +204,10 @@ func _judge(
 			if Units.to_m(hit["position"]).distance_to(goal) > 1.2:
 				blocked += 4.0
 			break
-		blocked += part.hp / (520.0 * float((def.get("damage_vs", {}) as Dictionary).get(part.material_id, 1.0)))
+		blocked += (
+			part.hp
+			/ (520.0 * float((def.get("damage_vs", {}) as Dictionary).get(part.material_id, 1.0)))
+		)
 	var worth: float = -minf(blocked, 6.0)
 	match ammo:
 		"keg":

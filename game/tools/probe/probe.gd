@@ -100,20 +100,23 @@ func _finish() -> void:
 					)
 	print(
 		(
-			"[probe] ticks=%d bodies=%d broken=%d moved=%d worst=%.2f calm=%s royals=%d wrecked=%.2f score=%d hash=%s ms/tick=%.2f"
-			% [
-				sim.tick,
-				sim.bodies.size(),
-				sim.timeline.count(&"broken"),
-				moved,
-				worst,
-				sim.calm(),
-				sim.royals_left,
-				sim.wrecked(),
-				sim.score.points,
-				sim.state_hash(),
-				float(Time.get_ticks_msec() - _t0) / sim.tick
-			]
+			"[probe] ticks=%d bodies=%d broken=%d moved=%d worst=%.2f calm=%s royals=%d "
+			+ (
+				"wrecked=%.2f score=%d hash=%s ms/tick=%.2f"
+				% [
+					sim.tick,
+					sim.bodies.size(),
+					sim.timeline.count(&"broken"),
+					moved,
+					worst,
+					sim.calm(),
+					sim.royals_left,
+					sim.wrecked(),
+					sim.score.points,
+					sim.state_hash(),
+					float(Time.get_ticks_msec() - _t0) / sim.tick
+				]
+			)
 		)
 	)
 	if not dump.is_empty():

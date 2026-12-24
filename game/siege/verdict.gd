@@ -15,10 +15,14 @@ static func sum_up(castle: CastleData, sim: Simulation) -> Dictionary:
 			d["points"] = int(d["points"]) + pts
 			d["n"] = int(d["n"]) + 1
 		else:
-			var d: Dictionary = {"what": s, "text": SiegeHud.STYLE_NAMES.get(s, ""), "points": pts, "n": 1}
+			var d: Dictionary = {
+				"what": s, "text": SiegeHud.STYLE_NAMES.get(s, ""), "points": pts, "n": 1
+			}
 			seen[s] = d
 			deeds.append(d)
-	deeds.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["points"]) > int(b["points"]))
+	deeds.sort_custom(
+		func(a: Dictionary, b: Dictionary) -> bool: return int(a["points"]) > int(b["points"])
+	)
 	deeds = deeds.slice(0, 5)
 	var medal: Scoring.Medal = Scoring.medal_for(sim.shots_fired, castle.par)
 	return {

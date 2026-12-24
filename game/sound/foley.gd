@@ -122,7 +122,9 @@ func _tap(what: String, gain: float) -> void:
 	p.play()
 
 
-func play(what: String, at: Vector3, gain: float = 0.0, pitch: float = 1.0, wait: float = 0.0) -> void:
+func play(
+	what: String, at: Vector3, gain: float = 0.0, pitch: float = 1.0, wait: float = 0.0
+) -> void:
 	if wait > 0.0:
 		_late.append({"what": what, "at": at, "gain": gain, "pitch": pitch, "wait": wait})
 		return

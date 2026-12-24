@@ -22,7 +22,15 @@ static func encode(castle_id: String, journal: Array[Dictionary]) -> String:
 			out.append("%d~" % dt)
 		else:
 			out.append(
-				"%d%s%d_%d" % [dt, str(j["ammo"]).left(3), int(j["load"]), roundi(float(j["phase"]) * 10000.0)]
+				(
+					"%d%s%d_%d"
+					% [
+						dt,
+						str(j["ammo"]).left(3),
+						int(j["load"]),
+						roundi(float(j["phase"]) * 10000.0)
+					]
+				)
 			)
 	var body: String = "%s.%s.%s" % [TAG, castle_id, "-".join(out)]
 	return body + "." + _check(body)
@@ -30,7 +38,9 @@ static func encode(castle_id: String, journal: Array[Dictionary]) -> String:
 
 ## {"castle", "journal", "error"}; error is "" when all is well.
 static func decode(code: String) -> Dictionary:
-	var bad: Dictionary = {"castle": "", "journal": [] as Array[Dictionary], "error": "This is not a replay code."}
+	var bad: Dictionary = {
+		"castle": "", "journal": [] as Array[Dictionary], "error": "This is not a replay code."
+	}
 	var f: PackedStringArray = code.strip_edges().split(".")
 	if f.size() != 4 or f[0] != TAG or code.length() > 8000:
 		return bad

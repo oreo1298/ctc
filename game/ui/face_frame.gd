@@ -5,6 +5,8 @@ extends Control
 ## A portrait on a scrap of card; crossed out once its owner has left.
 
 var picture: Texture2D
+## The same face, having had enough.
+var beaten: Texture2D
 var friend: bool = false
 
 var _struck: float = -1.0
@@ -27,18 +29,22 @@ func _draw() -> void:
 	if friend:
 		b.modulate_color = Color(0.82, 0.95, 0.8)
 	if out:
-		b.modulate_color = Color(0.8, 0.76, 0.74)
+		b.modulate_color = Color(0.7, 0.68, 0.7)
 	draw_style_box(b, r)
 	if picture != null:
 		draw_texture_rect(
-			picture, Rect2(Vector2(3, 1), size - Vector2(6, 5)), false,
-			Color(0.62, 0.55, 0.55, 0.75) if out else Color.WHITE
+			beaten if out and beaten != null else picture,
+			Rect2(Vector2(3, 1), size - Vector2(6, 5)),
+			false,
+			Color(0.8, 0.78, 0.84) if out else Color.WHITE
 		)
 	if out:
 		var k: float = _struck
 		var a := size * 0.14
 		var z := size * 0.86
-		draw_line(a, a.lerp(z, minf(1.0, k * 2.0)), Paper.CRIMSON, 7.0, true)
+		draw_line(a, a.lerp(z, minf(1.0, k * 2.0)), Color(Paper.CRIMSON, 0.9), 5.0, true)
 		if k > 0.5:
 			var p := Vector2(z.x, a.y)
-			draw_line(p, p.lerp(Vector2(a.x, z.y), (k - 0.5) * 2.0), Paper.CRIMSON, 7.0, true)
+			draw_line(
+				p, p.lerp(Vector2(a.x, z.y), (k - 0.5) * 2.0), Color(Paper.CRIMSON, 0.9), 5.0, true
+			)

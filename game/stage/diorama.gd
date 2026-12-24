@@ -75,7 +75,9 @@ func height(x: float, z: float) -> float:
 	var y: float = _lid(x + bend * bend * 0.011 * (1.0 if x < 30.0 else 0.6))
 	var far: float = smoothstep(4.0, 34.0, -z)
 	var hills: float = (_noise.get_noise_2d(x * 1.1, z * 1.6) + 0.12) * 9.0
-	hills += smoothstep(38.0, 130.0, -z) * (9.0 + 13.0 * _noise.get_noise_2d(x * 0.5 + 300.0, z * 0.4))
+	hills += (
+		smoothstep(38.0, 130.0, -z) * (9.0 + 13.0 * _noise.get_noise_2d(x * 0.5 + 300.0, z * 0.4))
+	)
 	y += far * hills
 	y += _fine.get_noise_2d(x, z) * 0.16 * smoothstep(1.4, 4.0, -z)
 	return y
@@ -98,8 +100,31 @@ func _make_columns() -> void:
 
 func _rows() -> PackedFloat32Array:
 	return PackedFloat32Array(
-		[FACE, 0.8, 0.0, -1.34, -1.36, -2.0, -2.8, -3.8, -5.0, -6.5, -8.5, -11.0, -14.0, -18.0,
-		-23.0, -29.0, -36.0, -45.0, -56.0, -70.0, -88.0, -110.0, BACK]
+		[
+			FACE,
+			0.8,
+			0.0,
+			-1.34,
+			-1.36,
+			-2.0,
+			-2.8,
+			-3.8,
+			-5.0,
+			-6.5,
+			-8.5,
+			-11.0,
+			-14.0,
+			-18.0,
+			-23.0,
+			-29.0,
+			-36.0,
+			-45.0,
+			-56.0,
+			-70.0,
+			-88.0,
+			-110.0,
+			BACK
+		]
 	)
 
 
@@ -171,7 +196,9 @@ func _cut_face() -> void:
 		for x: float in _xs:
 			var top: float = castle.ground_y(x)
 			var y: float = lerpf(top, MEADOW_Y - 0.6, r / float(rows))
-			var out: float = FACE + 0.02 + (0.35 * r / rows) + _fine.get_noise_2d(x * 3.0, y * 3.0) * 0.12
+			var out: float = (
+				FACE + 0.02 + (0.35 * r / rows) + _fine.get_noise_2d(x * 3.0, y * 3.0) * 0.12
+			)
 			st.set_uv(Vector2(x, y))
 			st.set_uv2(Vector2(top - y, _lid(x) - y))
 			st.add_vertex(Vector3(x, y, out if r > 0 else FACE))
@@ -234,15 +261,19 @@ func _water() -> void:
 		var x1: float = w["x1"]
 		var y: float = w["y"]
 		var kit := MeshKit.new()
-		var zs := PackedFloat32Array([FACE + 0.04, 0.0, -2.0, -4.0, -7.0, -11.0, -16.0, -22.0, -30.0])
+		var zs := PackedFloat32Array(
+			[FACE + 0.04, 0.0, -2.0, -4.0, -7.0, -11.0, -16.0, -22.0, -30.0]
+		)
 		for k: int in zs.size() - 1:
 			var s0: float = maxf(0.0, -zs[k] - 3.0)
 			var s1: float = maxf(0.0, -zs[k + 1] - 3.0)
 			var o0: float = s0 * s0 * 0.011
 			var o1: float = s1 * s1 * 0.011
 			kit.quad(
-				Vector3(x0 - 0.4 - o0, y, zs[k]), Vector3(x1 + 0.4 - o0, y, zs[k]),
-				Vector3(x1 + 0.4 - o1, y, zs[k + 1]), Vector3(x0 - 0.4 - o1, y, zs[k + 1])
+				Vector3(x0 - 0.4 - o0, y, zs[k]),
+				Vector3(x1 + 0.4 - o0, y, zs[k]),
+				Vector3(x1 + 0.4 - o1, y, zs[k + 1]),
+				Vector3(x0 - 0.4 - o1, y, zs[k + 1])
 			)
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://stage/shaders/water.gdshader")
@@ -262,7 +293,10 @@ func _water() -> void:
 			side.quad(
 				Vector3(a, maxf(bottom, castle.ground_y(a)), FACE + 0.03),
 				Vector3(b, maxf(bottom, castle.ground_y(b)), FACE + 0.03),
-				Vector3(b, y, FACE + 0.03), Vector3(a, y, FACE + 0.03), 0.0, 1.0
+				Vector3(b, y, FACE + 0.03),
+				Vector3(a, y, FACE + 0.03),
+				0.0,
+				1.0
 			)
 		var sm := ShaderMaterial.new()
 		sm.shader = preload("res://stage/shaders/water_side.gdshader")
@@ -333,7 +367,9 @@ func _grass(n: int, xr: Vector2, zr: Vector2, size: float, low: float) -> void:
 		if low <= 0.0 and _rng.randf() > 0.35 + patch * 0.8:
 			continue
 		var s: float = size * _rng.randf_range(0.55, 1.2) * (0.7 + patch * 0.6)
-		var b := Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s, s * _rng.randf_range(0.8, 1.3), s))
+		var b := Basis(Vector3.UP, _rng.randf() * TAU).scaled(
+			Vector3(s, s * _rng.randf_range(0.8, 1.3), s)
+		)
 		xf.append(Transform3D(b, Vector3(x, y - 0.02, z)))
 		var v: float = _rng.randf_range(0.8, 1.15) * (0.7 if low > 0.0 else 1.0)
 		cols.append(Color(v * lerpf(0.92, 1.14, patch), v, v * 0.92, _rng.randf()))
@@ -360,7 +396,11 @@ func _flowers(n: int) -> void:
 				else height(x, z)
 			)
 			var s: float = _rng.randf_range(0.7, 1.25) * (1.7 if low else 1.0)
-			xf.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * s), Vector3(x, y, z)))
+			xf.append(
+				Transform3D(
+					Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * s), Vector3(x, y, z)
+				)
+			)
 			cols.append(Color(1, 1, 1, _rng.randf()))
 		_multi(Greenery.flower(_look, Units.color(by_kind[kind])), xf, cols, false)
 
@@ -398,7 +438,9 @@ func _trees() -> void:
 		var k: int = 3 if _rng.randf() < 0.3 else _rng.randi() % 3
 		var s: float = _rng.randf_range(0.75, 1.3)
 		var t := Transform3D(
-			Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s, s * _rng.randf_range(0.9, 1.15), s)),
+			Basis(Vector3.UP, _rng.randf() * TAU).scaled(
+				Vector3(s, s * _rng.randf_range(0.9, 1.15), s)
+			),
 			Vector3(x, height(x, z) - 0.15, z)
 		)
 		xf[k].append(t)
@@ -446,13 +488,24 @@ func _buried() -> void:
 func _skeleton(k: MeshKit, at: Vector3) -> void:
 	k.xf = Transform3D(Basis(Vector3(0, 0, 1), 0.2), at)
 	var skull := PackedVector2Array(
-		[Vector2(0.0, -0.14), Vector2(0.1, -0.12), Vector2(0.12, -0.02), Vector2(0.17, 0.08),
-		Vector2(0.13, 0.18), Vector2(0.0, 0.22)]
+		[
+			Vector2(0.0, -0.14),
+			Vector2(0.1, -0.12),
+			Vector2(0.12, -0.02),
+			Vector2(0.17, 0.08),
+			Vector2(0.13, 0.18),
+			Vector2(0.0, 0.22)
+		]
 	)
 	k.lathe(skull, Vector3(-0.75, 0.02, 0.0), 12)
 	for i: int in 5:
 		var x: float = -0.42 + i * 0.12
-		k.box(Vector3(x - 0.02, -0.2 + i * 0.015, 0.0), Vector3(x + 0.025, 0.17 - i * 0.012, 0.08), 0.02, true)
+		k.box(
+			Vector3(x - 0.02, -0.2 + i * 0.015, 0.0),
+			Vector3(x + 0.025, 0.17 - i * 0.012, 0.08),
+			0.02,
+			true
+		)
 	k.box(Vector3(-0.55, -0.03, 0.02), Vector3(0.3, 0.02, 0.08), 0.02, true)
 	k.box(Vector3(0.24, -0.15, 0.0), Vector3(0.36, 0.14, 0.08), 0.03, true)
 	for s: float in [-0.1, 0.09]:

@@ -56,11 +56,19 @@ func _draw() -> void:
 	var title: String = tr("Counterweight")
 	var w: float = _font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
 	draw_string(
-		_font, Vector2((size.x - w) * 0.5, 22), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Paper.CREAM
+		_font,
+		Vector2((size.x - w) * 0.5, 22),
+		title,
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		17,
+		Paper.CREAM
 	)
 	for i: int in 5:
 		var on: bool = i < stones
-		var s: float = STONE + (9.0 * _pop if i == stones - 1 else 0.0) + (3.0 if i + 1 == _hover else 0.0)
+		var s: float = (
+			STONE + (9.0 * _pop if i == stones - 1 else 0.0) + (3.0 if i + 1 == _hover else 0.0)
+		)
 		var c := Vector2(5.0 + STONE * (i + 0.5), 56.0 + (0.0 if i % 2 == 0 else -4.0))
 		Paper.disc(self, c + Vector2(0, 3), STONE * 0.42, Color(0.1, 0.05, 0.03, 0.4))
 		if on:

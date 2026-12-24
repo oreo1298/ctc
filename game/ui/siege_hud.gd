@@ -99,7 +99,9 @@ func _ready() -> void:
 	_build_bottom()
 	bubble = SpeechBubble.new()
 	_root.add_child(bubble)
-	_replay_tag = Paper.on_picture(Paper.label(tr("Once more, for the King  ·  tap to skip"), 20, Paper.CREAM, true), 0)
+	_replay_tag = Paper.on_picture(
+		Paper.label(tr("Once more, for the King  ·  tap to skip"), 20, Paper.CREAM, true), 0
+	)
 	_replay_tag.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_replay_tag.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_replay_tag.offset_top = -46
@@ -169,7 +171,9 @@ func _round_button(kind: String, tip: String, sig: Signal) -> Button:
 
 func _build_bottom() -> void:
 	_bottom_box = PanelContainer.new()
-	_bottom_box.add_theme_stylebox_override("panel", Paper.box(Paper.PLANK, 60.0, Vector2(26, 9), 14.0))
+	_bottom_box.add_theme_stylebox_override(
+		"panel", Paper.box(Paper.PLANK, 60.0, Vector2(26, 9), 14.0)
+	)
 	_bottom_box.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_bottom_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_bottom_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -312,6 +316,8 @@ func _add_face(e: Dictionary) -> void:
 	frame.custom_minimum_size = Vector2(70, 70)
 	frame.tooltip_text = f.tooltip_text
 	frame.picture = f.texture
+	if str(e["look"]) != "goat":
+		frame.beaten = Paper.icon(str(e["look"]) + "_out")
 	_face_row.add_child(frame)
 	_faces[int(e["id"])] = f
 	f.set_meta(&"frame", frame)
@@ -355,14 +361,14 @@ func call_out(text: String, points: int) -> void:
 	_call_t = 0.0
 
 
-func title_card(name_: String, hook: String) -> void:
+func title_card(given: String, hook: String) -> void:
 	_title = VBoxContainer.new()
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_title.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_title.offset_left = 60
 	_title.offset_bottom = -34
-	_title.add_child(Paper.on_picture(Paper.label(tr(name_), 58, Paper.CREAM, true), 16))
+	_title.add_child(Paper.on_picture(Paper.label(tr(given), 58, Paper.CREAM, true), 16))
 	var h: Label = Paper.on_picture(Paper.label(tr(hook), 22, Paper.CREAM), 9)
 	h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	h.custom_minimum_size.x = 640
@@ -394,6 +400,11 @@ func show_pause() -> void:
 	p.resume.connect(close_pause)
 	p.restart.connect(func() -> void: restart_pressed.emit())
 	p.leave.connect(func() -> void: leave_pressed.emit())
+
+
+func open_settings() -> void:
+	if _card is PauseCard:
+		(_card as PauseCard).open_settings()
 
 
 func close_pause() -> void:

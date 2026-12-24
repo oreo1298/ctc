@@ -183,7 +183,11 @@ func _on_shown(e: Dictionary) -> void:
 			_broken(e)
 		&"splash":
 			var k: float = float(e["v"]) * sqrt(float(e["mass"]))
-			foley.play("splash_big" if k > 60.0 else "splash_small", _at(e), clampf(k / 14.0 - 9.0, -14.0, 1.0))
+			foley.play(
+				"splash_big" if k > 60.0 else "splash_small",
+				_at(e),
+				clampf(k / 14.0 - 9.0, -14.0, 1.0)
+			)
 			_warm(0.12)
 		&"blast":
 			_blast(e)
@@ -201,7 +205,11 @@ func _on_shown(e: Dictionary) -> void:
 		&"trick":
 			foley.play("boing", _at(e), -4.0, 1.2)
 		&"cut", &"link_hit":
-			foley.play("chain" if _rng.randf() < 0.6 else "wood_break", _at(e), -2.0 if e["k"] == &"cut" else -8.0)
+			foley.play(
+				"chain" if _rng.randf() < 0.6 else "wood_break",
+				_at(e),
+				-2.0 if e["k"] == &"cut" else -8.0
+			)
 		&"fire":
 			if bool(e["on"]):
 				_burning[int(e["id"])] = true
@@ -362,7 +370,9 @@ func show_frame(real: float) -> void:
 		open = 700.0
 	if get_tree().paused:
 		open = 900.0
-	_low.cutoff_hz = lerpf(_low.cutoff_hz, open, 1.0 - exp(-real * (22.0 if open < _low.cutoff_hz else 9.0)))
+	_low.cutoff_hz = lerpf(
+		_low.cutoff_hz, open, 1.0 - exp(-real * (22.0 if open < _low.cutoff_hz else 9.0))
+	)
 
 
 ## Once enough has given way, it keeps coming down for a while.
@@ -405,7 +415,9 @@ func _beds(real: float) -> void:
 	var p: Vector3 = _stage.threat_point()
 	var up: bool = _flying and p != Vector3.INF and _held <= 0.0
 	_ride(_wind, -7.0 if up else -80.0, real, 120.0)
-	_wind.pitch_scale = 0.9 + 0.5 * clampf(_camera.position.distance_to(p) / -60.0 + 1.0, 0.0, 1.0) if up else 0.9
+	_wind.pitch_scale = (
+		0.9 + 0.5 * clampf(_camera.position.distance_to(p) / -60.0 + 1.0, 0.0, 1.0) if up else 0.9
+	)
 	var n: int = _burning.size()
 	_ride(_blaze, clampf(-14.0 + n * 2.6, -14.0, 1.0) if n > 0 else -80.0, real, 40.0)
 

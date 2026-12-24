@@ -52,9 +52,9 @@ func _ready() -> void:
 	v.add_child(_rule())
 	for line: Dictionary in _r["deeds"]:
 		var h := HBoxContainer.new()
-		var name_: Label = Paper.label(tr(str(line["text"])), 23, Paper.INK, true)
-		name_.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(name_)
+		var given: Label = Paper.label(tr(str(line["text"])), 23, Paper.INK, true)
+		given.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(given)
 		h.add_child(Paper.label("+%d" % int(line["points"]), 21, Paper.CRIMSON, true))
 		h.modulate.a = 0.0
 		v.add_child(h)
@@ -70,7 +70,11 @@ func _ready() -> void:
 	var n: int = int(_r["shots"])
 	facts.add_child(Paper.label(tr_n("%d shot", "%d shots", n) % n, 27, Paper.INK, true))
 	facts.add_child(
-		Paper.label(tr("%d%% of the castle no longer standing") % roundi(float(_r["wrecked"]) * 100.0), 18, Paper.INK_SOFT)
+		Paper.label(
+			tr("%d%% of the castle no longer standing") % roundi(float(_r["wrecked"]) * 100.0),
+			18,
+			Paper.INK_SOFT
+		)
 	)
 	_score = Paper.label("0", 34, Paper.CRIMSON, true)
 	facts.add_child(_score)

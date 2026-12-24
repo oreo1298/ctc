@@ -49,8 +49,18 @@ static func _link_mesh(is_chain: bool) -> Mesh:
 	var kit := MeshKit.new()
 	if is_chain:
 		for s: float in [-1.0, 1.0]:
-			kit.box(Vector3(-0.1, s * 0.05 - 0.018, -0.02), Vector3(0.1, s * 0.05 + 0.018, 0.02), 0.012, true)
-			kit.box(Vector3(s * 0.09 - 0.018, -0.06, -0.02), Vector3(s * 0.09 + 0.018, 0.06, 0.02), 0.012, true)
+			kit.box(
+				Vector3(-0.1, s * 0.05 - 0.018, -0.02),
+				Vector3(0.1, s * 0.05 + 0.018, 0.02),
+				0.012,
+				true
+			)
+			kit.box(
+				Vector3(s * 0.09 - 0.018, -0.06, -0.02),
+				Vector3(s * 0.09 + 0.018, 0.06, 0.02),
+				0.012,
+				true
+			)
 		return kit.commit(Forge.material("iron"))
 	# One lay of a twisted rope.
 	for k: int in 3:
@@ -155,11 +165,13 @@ func _draw() -> void:
 		var t: float = (i + 0.5) / _count * n
 		var k: int = mini(int(t), n - 1)
 		if cut and k == _cut_index:
-			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3.ZERO))
+			mm.set_instance_transform(
+				i, Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3.ZERO)
+			)
 			continue
 		var e: Vector2 = _pts[k + 1] - _pts[k]
 		var p: Vector2 = _pts[k] + e * (t - k)
-		var basis_ := Basis(Vector3(0, 0, 1), e.angle())
+		var turn_by := Basis(Vector3(0, 0, 1), e.angle())
 		if chain and i % 2 == 1:
-			basis_ = basis_ * Basis(Vector3(1, 0, 0), PI * 0.5)
-		mm.set_instance_transform(i, Transform3D(basis_, Vector3(p.x, p.y, _z)))
+			turn_by = turn_by * Basis(Vector3(1, 0, 0), PI * 0.5)
+		mm.set_instance_transform(i, Transform3D(turn_by, Vector3(p.x, p.y, _z)))

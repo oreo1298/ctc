@@ -32,7 +32,9 @@ func setup() -> void:
 	squire.position = _post
 	squire.rotation.y = 1.0
 	var b := Bundle.new()
-	b.on("wood").tube(PackedVector3Array([Vector3(-0.84, 1.1, -0.25), Vector3(-0.84, 1.1, 0.55)]), 0.028, 7)
+	b.on("wood").tube(
+		PackedVector3Array([Vector3(-0.84, 1.1, -0.25), Vector3(-0.84, 1.1, 0.55)]), 0.028, 7
+	)
 	b.on("oak").box(Vector3(-0.98, 0.95, 0.45), Vector3(-0.7, 1.25, 0.72), 0.03, true)
 	squire.piece("hand.r", b)
 	_furniture()
@@ -42,18 +44,39 @@ func setup() -> void:
 func _furniture() -> void:
 	var b := Bundle.new()
 	b.rng.seed = 12
-	for p: Vector3 in [Vector3(0, 0, 0), Vector3(0.75, 0, 0.1), Vector3(0.35, 0, 0.62), Vector3(-0.42, 0, 0.6), Vector3(0.36, 0.6, 0.25), Vector3(1.05, 0, 0.75)]:
+	for p: Vector3 in [
+		Vector3(0, 0, 0),
+		Vector3(0.75, 0, 0.1),
+		Vector3(0.35, 0, 0.62),
+		Vector3(-0.42, 0, 0.6),
+		Vector3(0.36, 0.6, 0.25),
+		Vector3(1.05, 0, 0.75)
+	]:
 		var prof := PackedVector2Array()
 		for i: int in 9:
 			var a: float = PI * i / 8.0
 			prof.append(Vector2(sin(a) * 0.41 * b.rng.randf_range(0.94, 1.04), -cos(a) * 0.4))
-		b.place("rubble", Transform3D(Basis(Vector3(1, 0, 0), b.rng.randf() * 2.0), p + Vector3(-8.0, 0.4, -1.1)), Color(1.2, 1.16, 1.08)).lathe(prof, Vector3.ZERO, 13)
+		(
+			b
+			. place(
+				"rubble",
+				Transform3D(
+					Basis(Vector3(1, 0, 0), b.rng.randf() * 2.0), p + Vector3(-8.0, 0.4, -1.1)
+				),
+				Color(1.2, 1.16, 1.08)
+			)
+			. lathe(prof, Vector3.ZERO, 13)
+		)
 	b.move(Transform3D.IDENTITY)
 	var pole := Vector3(-6.6, 0, -0.9)
 	b.on("wood").tube(PackedVector3Array([pole, pole + Vector3(0, 5.0, 0)]), 0.055, 8, 0.7)
 	b.on("gold").lump(pole + Vector3(0, 5.08, 0), Vector3.ONE * 0.12, 10)
 	add_child(b.instance())
-	add_child(Pennant.make(pole + Vector3(0.05, 4.9, 0), Vector2(1.7, 1.05), Color(0.36, 0.15, 0.35), true))
+	add_child(
+		Pennant.make(
+			pole + Vector3(0.05, 4.9, 0), Vector2(1.7, 1.05), Color(0.36, 0.15, 0.35), true
+		)
+	)
 
 
 func on_event(e: Dictionary) -> void:
@@ -97,6 +120,10 @@ func rant() -> void:
 ## The crown is back where it belongs, and he is not putting it down.
 func celebrate() -> void:
 	PuppetLooks.crown_king(king)
+	# To the audience: this is what he came for.
+	threat = Vector3.INF
+	king.rotation.y = -0.42
+	squire.rotation.y = -0.2
 	_do_king("Cheer", &"joy", 1.0e6)
 	squire.play("Cheer")
 	squire.set_mood(&"joy")

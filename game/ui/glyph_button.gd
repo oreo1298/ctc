@@ -10,7 +10,11 @@ var glyph: String = "pause"
 func _ready() -> void:
 	for s: String in ["normal", "hover", "pressed"]:
 		var b: StyleBoxTexture = Paper.box(Paper.CARD, 36.0, Vector2.ZERO, 10.0)
-		b.modulate_color = {"normal": Color.WHITE, "hover": Color(1.1, 1.08, 1.02), "pressed": Color(0.85, 0.83, 0.8)}[s]
+		b.modulate_color = {
+			"normal": Color.WHITE,
+			"hover": Color(1.1, 1.08, 1.02),
+			"pressed": Color(0.85, 0.83, 0.8)
+		}[s]
 		add_theme_stylebox_override(s, b)
 
 

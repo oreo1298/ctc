@@ -214,7 +214,8 @@ func _apply(e: Dictionary) -> void:
 			things[int(e["id"])] = a
 			_cast[int(e["id"])] = e
 			a.says.connect(
-				func(who: ActorView, what: StringName) -> void: _speak(StringName(who.look), what, who)
+				func(who: ActorView, what: StringName) -> void:
+					_speak(StringName(who.look), what, who)
 			)
 			a.seat = actors.size()
 		&"actor":

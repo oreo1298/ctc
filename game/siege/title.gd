@@ -77,18 +77,28 @@ func _build() -> void:
 	_menu.add_theme_constant_override("separation", 12)
 	_ui.add_child(_menu)
 	UiTheme.fit_safe_area(_ui)
-	var name_: Label = Paper.on_picture(
-		Paper.label(str(ProjectSettings.get_setting("application/config/name")), 92, Paper.CREAM, true), 22
+	var given: Label = Paper.on_picture(
+		Paper.label(
+			str(ProjectSettings.get_setting("application/config/name")), 92, Paper.CREAM, true
+		),
+		22
 	)
-	_menu.add_child(name_)
+	_menu.add_child(given)
 	var sub: Label = Paper.on_picture(
-		Paper.label(tr("A petty king, a large trebuchet, and a list of relatives."), 23, Paper.CREAM), 9
+		Paper.label(
+			tr("A petty king, a large trebuchet, and a list of relatives."), 23, Paper.CREAM
+		),
+		9
 	)
 	_menu.add_child(sub)
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 14
 	_menu.add_child(gap)
-	_button(tr("Besiege Greenmantle Keep"), "RedButton", func() -> void: _go(func() -> void: Game.besiege(CASTLE)))
+	_button(
+		tr("Besiege Greenmantle Keep"),
+		"RedButton",
+		func() -> void: _go(func() -> void: Game.besiege(CASTLE))
+	)
 	_button(tr("Watch a replay code"), "", _replay_sheet)
 	_button(tr("The classic campaign"), "", func() -> void: _go(Game.goto_classic))
 	_button(tr("Settings"), "", _settings)
@@ -136,7 +146,11 @@ func _replay_sheet() -> void:
 	var edit := LineEdit.new()
 	edit.placeholder_text = ReplayCode.TAG + "…"
 	edit.max_length = 8000
-	var clip: String = DisplayServer.clipboard_get() if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD) else ""
+	var clip: String = (
+		DisplayServer.clipboard_get()
+		if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD)
+		else ""
+	)
 	if clip.begins_with(ReplayCode.TAG):
 		edit.text = clip.strip_edges()
 	v.add_child(edit)

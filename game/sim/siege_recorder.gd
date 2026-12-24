@@ -9,9 +9,7 @@ extends RefCounted
 ## Shots go off as soon as the one before is over. A shot may name the tick
 ## it is fired on ("t") and when its mid-air trick happens ("trick", ticks
 ## after release).
-static func record(
-	host: Node, data: CastleData, shots: Array[Dictionary], ticks: int
-) -> Timeline:
+static func record(host: Node, data: CastleData, shots: Array[Dictionary], ticks: int) -> Timeline:
 	var sim := Simulation.new()
 	host.add_child(sim)
 	sim.build(data)

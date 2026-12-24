@@ -18,7 +18,9 @@ var _skip: bool = false
 var _rng := RandomNumberGenerator.new()
 
 
-func setup(castle: CastleData, stage: Stage, camera: StageCamera, hud: SiegeHud, sound: SiegeSound) -> void:
+func setup(
+	castle: CastleData, stage: Stage, camera: StageCamera, hud: SiegeHud, sound: SiegeSound
+) -> void:
 	_castle = castle
 	_stage = stage
 	_camera = camera
@@ -50,15 +52,15 @@ func say(who: StringName, line: StringName, from: Node3D) -> void:
 
 func _utter(who: StringName, words: String, from: Node3D) -> void:
 	var sp: Dictionary = (Data.lines["speakers"] as Dictionary).get(str(who), {})
-	var name_: String = str(sp.get("name", ""))
+	var given: String = str(sp.get("name", ""))
 	var a := from as ActorView
 	if a != null and a.actor_name != "":
-		name_ = a.actor_name
+		given = a.actor_name
 	var text: String = tr(words)
 	var secs: float = _sound.voice(who, words, from)
 	_speaker = from
 	_quiet_for = secs + 2.2
-	_hud.bubble.speak(tr(name_), text, secs)
+	_hud.bubble.speak(tr(given), text, secs)
 	if a != null and a.puppet != null:
 		a.puppet.talk(secs)
 	elif from is Puppet:

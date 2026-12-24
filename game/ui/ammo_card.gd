@@ -19,19 +19,23 @@ var _font: Font
 var _bump: float = 0.0
 
 
-func setup(id: String, n: int, key_: int) -> void:
+func setup(id: String, n: int, hotkey: int) -> void:
 	ammo = id
 	count = n
-	key = key_
+	key = hotkey
 	_icon = Paper.icon("ammo_" + id)
 	_font = UiTheme.heading_font(760)
 	_on = Paper.box(Paper.CARD_ON, 40.0, Vector2.ZERO, 15.0)
 	_off = Paper.box(Paper.CARD, 40.0, Vector2.ZERO, 15.0)
 	custom_minimum_size = SIZE
 	focus_mode = Control.FOCUS_NONE
-	tooltip_text = "%s\n%s" % [
-		tr(str(Data.ammo_def(id).get("name", id))), tr(str(Data.ammo_def(id).get("description", "")))
-	]
+	tooltip_text = (
+		"%s\n%s"
+		% [
+			tr(str(Data.ammo_def(id).get("name", id))),
+			tr(str(Data.ammo_def(id).get("description", "")))
+		]
+	)
 
 
 func set_count(n: int) -> void:
@@ -65,7 +69,12 @@ func _draw() -> void:
 		var at: Vector2 = up + Vector2(SIZE.x * 0.5, 41.0) - Vector2(s, s) * 0.5
 		draw_texture_rect(_icon, Rect2(at, Vector2(s, s)), false, Color(1, 1, 1, fade))
 	draw_string(
-		_font, up + Vector2(8, 18), str(key), HORIZONTAL_ALIGNMENT_LEFT, -1, 14,
+		_font,
+		up + Vector2(8, 18),
+		str(key),
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		14,
 		Color(Paper.INK_SOFT, 0.7)
 	)
 	var c: Vector2 = up + Vector2(SIZE.x - 16.0, SIZE.y - 15.0)
@@ -77,7 +86,9 @@ func _draw() -> void:
 	else:
 		var t: String = str(count)
 		var w: float = _font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x
-		draw_string(_font, c + Vector2(-w * 0.5, 6.5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Paper.CREAM)
+		draw_string(
+			_font, c + Vector2(-w * 0.5, 6.5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Paper.CREAM
+		)
 
 
 ## A lying-down eight: the font has none.

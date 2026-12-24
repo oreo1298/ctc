@@ -120,11 +120,11 @@ func touched(part: SimPart) -> void:
 		_impact_tag = part.blame()
 
 
-## Broke clean through something: keep part of the speed. `ease_` is how
+## Broke clean through something: keep part of the speed. `easing` is how
 ## little the thing resisted, 0-1.
-func punch_through(ease_: float) -> void:
+func punch_through(easing: float) -> void:
 	if not done:
-		linear_velocity = linear_velocity.lerp(pre_velocity, ease_ * PUNCH)
+		linear_velocity = linear_velocity.lerp(pre_velocity, easing * PUNCH)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:

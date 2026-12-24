@@ -26,7 +26,12 @@ func _buttons() -> Array[BaseButton]:
 func _collect(n: Node, out: Array[BaseButton]) -> void:
 	for c: Node in n.get_children():
 		var b := c as BaseButton
-		if b != null and b.is_visible_in_tree() and not b.disabled and b.focus_mode != Control.FOCUS_NONE:
+		if (
+			b != null
+			and b.is_visible_in_tree()
+			and not b.disabled
+			and b.focus_mode != Control.FOCUS_NONE
+		):
 			out.append(b)
 		_collect(c, out)
 
@@ -46,7 +51,11 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not Settings.one_button or not event.is_action_pressed("fire") or event is InputEventMouseButton:
+	if (
+		not Settings.one_button
+		or not event.is_action_pressed("fire")
+		or event is InputEventMouseButton
+	):
 		return
 	var f := get_viewport().gui_get_focus_owner() as BaseButton
 	if f != null and get_parent().is_ancestor_of(f):

@@ -72,14 +72,36 @@ static func theme(scale: float) -> Theme:
 		focus.set_expand_margin_all(2)
 		t.set_stylebox("focus", type, focus)
 		for c: String in [
-			"font_color", "font_hover_color", "font_pressed_color", "font_focus_color",
+			"font_color",
+			"font_hover_color",
+			"font_pressed_color",
+			"font_focus_color",
 			"font_hover_pressed_color"
 		]:
 			t.set_color(c, type, kind[2])
 		t.set_font("font", type, UiTheme.heading_font(680))
 		t.set_font_size("font_size", type, roundi(24 * scale))
 	t.set_stylebox("panel", "PanelContainer", sheet())
+	var on: Texture2D = _small("toggle_on", 64)
+	var off_pic: Texture2D = _small("toggle_off", 64)
+	for state: String in [
+		"checked", "checked_mirrored", "checked_disabled", "checked_disabled_mirrored"
+	]:
+		t.set_icon(state, "CheckButton", on)
+		t.set_icon(state.replace("checked", "unchecked"), "CheckButton", off_pic)
+	t.set_icon("arrow", "OptionButton", _small("arrow", 24))
 	return t
+
+
+## A picture from art/ui, to be drawn `width` wide.
+static func _small(name: String, width: int) -> Texture2D:
+	var img: Image = (load("res://art/ui/%s.webp" % name) as Texture2D).get_image()
+	if img.is_compressed():
+		img.decompress()
+	img.resize(
+		width, roundi(width * img.get_height() / float(img.get_width())), Image.INTERPOLATE_LANCZOS
+	)
+	return ImageTexture.create_from_image(img)
 
 
 static func label(text: String, size: int, color: Color = INK, heading: bool = false) -> Label:

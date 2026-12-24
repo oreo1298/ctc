@@ -35,5 +35,7 @@ static func make(at: Vector3, size: Vector2, color: Color, forked: bool) -> Mesh
 	m.set_shader_parameter("weave", load("res://art/surfaces/cloth.webp"))
 	mi.material_override = m
 	mi.position = at
-	mi.custom_aabb = AABB(Vector3(-size.x, -size.y * 1.5, -size.x), Vector3(size.x * 2.0, size.y * 2.5, size.x * 2.0))
+	mi.custom_aabb = AABB(
+		Vector3(-size.x, -size.y * 1.5, -size.x), Vector3(size.x * 2.0, size.y * 2.5, size.x * 2.0)
+	)
 	return mi

@@ -20,7 +20,9 @@ const ACTIONS: Dictionary = {
 }
 
 ## Actions shown (and remappable) in Settings, in order.
-const REMAPPABLE: Array[String] = ["fire", "restart", "pause", "ammo_next", "ammo_prev", "load_more", "load_less", "look"]
+const REMAPPABLE: Array[String] = [
+	"fire", "restart", "pause", "ammo_next", "ammo_prev", "load_more", "load_less", "look"
+]
 
 
 func _ready() -> void:

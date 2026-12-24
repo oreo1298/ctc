@@ -3,6 +3,7 @@
 extends Node3D
 ## Renders the cast side by side: SCENE=res://tools/film/lineup.tscn scripts/film.sh OUT
 
+
 func _ready() -> void:
 	var out: String = "."
 	var looks: PackedStringArray = ["grumbold", "wendel", "hortensia", "pumble", "knight", "squire"]
@@ -29,14 +30,14 @@ func _ready() -> void:
 	add_child(light)
 	light.setup("golden", StageLight.Tier.HIGH)
 	light.env.volumetric_fog_enabled = false
-	var floor_ := MeshInstance3D.new()
+	var boards := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(60, 60)
-	floor_.mesh = plane
+	boards.mesh = plane
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(0.6, 0.62, 0.45)
-	floor_.material_override = m
-	add_child(floor_)
+	boards.material_override = m
+	add_child(boards)
 	for i: int in looks.size():
 		var p := Puppet.new()
 		add_child(p)
@@ -49,11 +50,23 @@ func _ready() -> void:
 			p.show_frame(1.0 / 60.0)
 	var c := Camera3D.new()
 	c.fov = 24.0
-	c.position = Vector3(0, 1.75, 0.5 * 1.8 * looks.size() / tan(deg_to_rad(12.0)) / get_viewport().get_visible_rect().size.aspect())
+	c.position = Vector3(
+		0,
+		1.75,
+		(
+			0.5
+			* 1.8
+			* looks.size()
+			/ tan(deg_to_rad(12.0))
+			/ get_viewport().get_visible_rect().size.aspect()
+		)
+	)
 	c.rotation_degrees.x = -3.0
 	c.attributes = light.attributes
 	add_child(c)
 	for i: int in 4:
 		await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(out.path_join("lineup_%s_%s.png" % [clip, mood]))
+	get_viewport().get_texture().get_image().save_png(
+		out.path_join("lineup_%s_%s.png" % [clip, mood])
+	)
 	get_tree().quit()

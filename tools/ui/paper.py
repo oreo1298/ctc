@@ -86,6 +86,31 @@ def main(out: Path) -> None:
             rgb = rgb * (1 - ring)
     save(out / "plank.webp", rgb, d, h, w, 0.5, 6, 7.0)
 
+    for on in (False, True):
+        # A slot in the card with a wax button that slides across it. Drawn at
+        # twice the size it is shown at.
+        h, w = 72, 128
+        y, x = np.mgrid[0:h, 0:w].astype(float)
+        slot = 23 - np.hypot(np.maximum(np.abs(x - 63.5) - 30, 0), y - 35.5) + noise(h, w, 9, 0.8)
+        tone = ((116, 142, 74), (70, 92, 44)) if on else ((176, 150, 112), (112, 84, 54))
+        ground = shade(slot, *tone, h, w)
+        cx = 93.5 if on else 33.5
+        r = np.hypot(x - cx, y - 34.0)
+        knob = 27 + 1.1 * np.sin(np.arctan2(y - 34, x - cx) * 5 + 1) - r
+        wax = shade(knob, (190, 48, 40), (108, 20, 22), h, w)
+        ring = np.exp(-((r - 17.5) / 1.8) ** 2)[..., None]
+        light = np.clip((34.0 - y + (cx - x) * 0.6) / 40.0, -1, 1)[..., None]
+        wax = wax * (1 - 0.32 * ring) + 34 * light
+        k = np.clip(knob + 0.5, 0, 1)[..., None]
+        under = np.clip(gaussian_filter(np.clip(knob + 1, 0, 1), 3.0), 0, 1)[..., None]
+        rgb = (ground * (1 - 0.45 * np.roll(under, 4, axis=0))) * (1 - k) + wax * k
+        save(out / f"toggle_{'on' if on else 'off'}.webp", rgb, np.maximum(slot, knob), h, w, 0.34, 3, 2.5)
+    # The mark on a drop-down list.
+    h, w = 40, 48
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    d = np.minimum(28.0 - y - np.abs(x - 23.5) * 0.95 + noise(h, w, 5, 1.0), y - 9.0) * 0.8
+    ink = np.broadcast_to(np.array([72.0, 40.0, 26.0]), (h, w, 3))
+    save(out / "arrow.webp", ink, d, h, w, 0.0, 0, 1.0)
     # A plain white disc: cheaper to draw than a circle, and it batches.
     y, x = np.mgrid[0:96, 0:96].astype(float)
     a = np.clip(46.5 - np.hypot(x - 47.5, y - 47.5), 0, 1) * 255

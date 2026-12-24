@@ -39,8 +39,8 @@ func pos_m() -> Vector2:
 	return Units.to_m(position)
 
 
-static func smooth_material(friction_: float, bounce_: float) -> PhysicsMaterial:
+static func smooth_material(grip: float, spring: float) -> PhysicsMaterial:
 	var pm := PhysicsMaterial.new()
-	pm.friction = friction_
-	pm.bounce = bounce_
+	pm.friction = grip
+	pm.bounce = spring
 	return pm

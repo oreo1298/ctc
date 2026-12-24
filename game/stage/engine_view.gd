@@ -48,8 +48,11 @@ func setup(m: TrebuchetModel) -> void:
 		b.on("rubble", Color(1.25, 1.2, 1.12)).lathe(rings, Vector3.ZERO, 10)
 		var s: MeshInstance3D = b.instance()
 		s.position = [
-			Vector3(-0.3, -0.66, 0.2), Vector3(0.28, -0.68, -0.15), Vector3(0.0, -0.36, 0.12),
-			Vector3(-0.32, -0.24, -0.16), Vector3(0.3, -0.18, 0.2)
+			Vector3(-0.3, -0.66, 0.2),
+			Vector3(0.28, -0.68, -0.15),
+			Vector3(0.0, -0.36, 0.12),
+			Vector3(-0.32, -0.24, -0.16),
+			Vector3(0.3, -0.18, 0.2)
 		][k]
 		s.rotation = Vector3(k, k * 2.0, k * 0.7)
 		_weight.add_child(s)
@@ -62,13 +65,27 @@ func setup(m: TrebuchetModel) -> void:
 	_frame.add_child(_pouch)
 	var pb := Bundle.new()
 	pb.on("leather").lathe(
-		PackedVector2Array([Vector2(0.0, -0.36), Vector2(0.24, -0.3), Vector2(0.4, -0.1), Vector2(0.43, 0.02), Vector2(0.38, 0.0), Vector2(0.0, -0.3)]), Vector3.ZERO, 12, 0.8
+		PackedVector2Array(
+			[
+				Vector2(0.0, -0.36),
+				Vector2(0.24, -0.3),
+				Vector2(0.4, -0.1),
+				Vector2(0.43, 0.02),
+				Vector2(0.38, 0.0),
+				Vector2(0.0, -0.3)
+			]
+		),
+		Vector3.ZERO,
+		12,
+		0.8
 	)
 	_pouch.add_child(pb.instance())
 	for k: int in 2:
 		var c := MeshInstance3D.new()
 		var kit := MeshKit.new()
-		kit.tube(PackedVector3Array([Vector3.ZERO, Vector3(0.5, 0, 0), Vector3(1.0, 0, 0)]), 0.022, 6)
+		kit.tube(
+			PackedVector3Array([Vector3.ZERO, Vector3(0.5, 0, 0), Vector3(1.0, 0, 0)]), 0.022, 6
+		)
 		c.mesh = kit.commit(Forge.material("rope"))
 		_frame.add_child(c)
 		_cords.append(c)
@@ -87,13 +104,26 @@ func _build_frame() -> Bundle:
 			_strut(b, Vector2(sx * 1.55, 0.28), Vector2(sx * 0.13, h + 0.12), z, 0.13, 0.13)
 			_strut(b, Vector2(sx * 0.95, 0.28), Vector2(sx * 0.55, h * 0.56), z, 0.075, 0.1)
 		_strut(b, Vector2(-1.0, h * 0.45), Vector2(1.0, h * 0.45), z, 0.085, 0.09)
-		b.on("iron").box(Vector3(-0.24, h - 0.16, z - 0.17), Vector3(0.24, h + 0.2, z + 0.17), 0.04, true)
-		b.place("bronze", Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(0, h, z + signf(z) * 0.17))).lathe(
-			PackedVector2Array([Vector2(0.17, -0.06), Vector2(0.17, 0.06), Vector2(0.0, 0.08)]), Vector3.ZERO, 14
+		b.on("iron").box(
+			Vector3(-0.24, h - 0.16, z - 0.17), Vector3(0.24, h + 0.2, z + 0.17), 0.04, true
+		)
+		(
+			b
+			. place(
+				"bronze",
+				Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(0, h, z + signf(z) * 0.17))
+			)
+			. lathe(
+				PackedVector2Array([Vector2(0.17, -0.06), Vector2(0.17, 0.06), Vector2(0.0, 0.08)]),
+				Vector3.ZERO,
+				14
+			)
 		)
 		b.move(Transform3D.IDENTITY)
 		for x: float in [-1.55, 1.55, 0.0]:
-			b.on("iron").box(Vector3(x - 0.05, 0.02, z - 0.175), Vector3(x + 0.05, 0.32, z + 0.175), 0.012, true)
+			b.on("iron").box(
+				Vector3(x - 0.05, 0.02, z - 0.175), Vector3(x + 0.05, 0.32, z + 0.175), 0.012, true
+			)
 	for x: float in [-2.05, -0.72, 0.72, 2.05]:
 		b.on("oak").box(Vector3(x - 0.12, 0.06, -1.25), Vector3(x + 0.12, 0.25, 1.25), 0.035, true)
 	b.place("iron", Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(0, h, 0))).lathe(
@@ -107,17 +137,43 @@ func _build_frame() -> Bundle:
 	# The King's colours.
 	for z: float in [0.96]:
 		b.on("linen", Color(0.36, 0.16, 0.36)).slab(
-			PackedVector2Array([Vector2(-0.52, h * 0.43), Vector2(-0.4, 0.55), Vector2(0.0, 0.34), Vector2(0.4, 0.55), Vector2(0.52, h * 0.43)]), z + 0.09, z + 0.115, 0.01
+			PackedVector2Array(
+				[
+					Vector2(-0.52, h * 0.43),
+					Vector2(-0.4, 0.55),
+					Vector2(0.0, 0.34),
+					Vector2(0.4, 0.55),
+					Vector2(0.52, h * 0.43)
+				]
+			),
+			z + 0.09,
+			z + 0.115,
+			0.01
 		)
 		b.on("gold").slab(
-			PackedVector2Array([Vector2(-0.24, 0.72), Vector2(0.24, 0.72), Vector2(0.3, 1.08), Vector2(0.13, 0.92), Vector2(0.0, 1.14), Vector2(-0.13, 0.92), Vector2(-0.3, 1.08)]), z + 0.115, z + 0.14, 0.012
+			PackedVector2Array(
+				[
+					Vector2(-0.24, 0.72),
+					Vector2(0.24, 0.72),
+					Vector2(0.3, 1.08),
+					Vector2(0.13, 0.92),
+					Vector2(0.0, 1.14),
+					Vector2(-0.13, 0.92),
+					Vector2(-0.3, 1.08)
+				]
+			),
+			z + 0.115,
+			z + 0.14,
+			0.012
 		)
 	return b
 
 
 static func _strut(b: Bundle, p: Vector2, q: Vector2, z: float, r: float, d: float) -> void:
 	var e: Vector2 = q - p
-	var k: MeshKit = b.place("oak", Transform3D(Basis(Vector3(0, 0, 1), e.angle()), Vector3(p.x, p.y, z)))
+	var k: MeshKit = b.place(
+		"oak", Transform3D(Basis(Vector3(0, 0, 1), e.angle()), Vector3(p.x, p.y, z))
+	)
 	k.box(Vector3(0, -r, -d), Vector3(e.length(), r, d), 0.035, true)
 	b.move(Transform3D.IDENTITY)
 
@@ -128,12 +184,34 @@ func _build_arm() -> Bundle:
 	var l: float = model.arm_long
 	var s: float = model.arm_short
 	b.on("wood").slab(
-		PackedVector2Array([Vector2(-s - 0.22, -0.17), Vector2(0.3, -0.19), Vector2(l + 0.05, -0.075), Vector2(l + 0.05, 0.075), Vector2(0.3, 0.19), Vector2(-s - 0.22, 0.17)]), -0.14, 0.14, 0.04, true
+		PackedVector2Array(
+			[
+				Vector2(-s - 0.22, -0.17),
+				Vector2(0.3, -0.19),
+				Vector2(l + 0.05, -0.075),
+				Vector2(l + 0.05, 0.075),
+				Vector2(0.3, 0.19),
+				Vector2(-s - 0.22, 0.17)
+			]
+		),
+		-0.14,
+		0.14,
+		0.04,
+		true
 	)
 	for x: float in [-s + 0.25, -0.35, 0.35, 0.9, 1.5, 2.1, 2.7]:
 		var r: float = lerpf(0.2, 0.1, clampf(x / l, 0.0, 1.0)) + 0.012
-		b.on("rope" if x > 0.5 else "iron").box(Vector3(x - 0.06, -r, -0.16), Vector3(x + 0.06, r, 0.16), 0.03, true)
-	b.on("iron").tube(PackedVector3Array([Vector3(l, 0, 0), Vector3(l + 0.16, 0.03, 0), Vector3(l + 0.24, 0.1, 0)]), 0.03, 6, 0.4)
+		b.on("rope" if x > 0.5 else "iron").box(
+			Vector3(x - 0.06, -r, -0.16), Vector3(x + 0.06, r, 0.16), 0.03, true
+		)
+	b.on("iron").tube(
+		PackedVector3Array(
+			[Vector3(l, 0, 0), Vector3(l + 0.16, 0.03, 0), Vector3(l + 0.24, 0.1, 0)]
+		),
+		0.03,
+		6,
+		0.4
+	)
 	b.place("iron", Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(-s, 0, 0))).lathe(
 		PackedVector2Array([Vector2(0.06, -0.62), Vector2(0.06, 0.62)]), Vector3.ZERO, 10
 	)
@@ -149,19 +227,32 @@ func _build_basket() -> Bundle:
 	for z: float in [-0.52, 0.52]:
 		for x: float in [-w * 0.7, w * 0.7]:
 			var e := Vector2(x, -0.25)
-			var k: MeshKit = b.place("iron", Transform3D(Basis(Vector3(0, 0, 1), e.angle()), Vector3(0, 0, z)))
+			var k: MeshKit = b.place(
+				"iron", Transform3D(Basis(Vector3(0, 0, 1), e.angle()), Vector3(0, 0, z))
+			)
 			k.box(Vector3(0, -0.03, -0.02), Vector3(e.length(), 0.03, 0.02), 0.01, true)
 		b.move(Transform3D.IDENTITY)
 	for k: int in 4:
 		var y0: float = -0.12 - h * 0.86 + k * 0.24
 		for z: float in [-0.5, 0.5]:
-			b.on("oak", Color.WHITE, 0.12).box(Vector3(-w, y0, z - 0.04), Vector3(w, y0 + 0.13, z + 0.04), 0.02, true)
+			b.on("oak", Color.WHITE, 0.12).box(
+				Vector3(-w, y0, z - 0.04), Vector3(w, y0 + 0.13, z + 0.04), 0.02, true
+			)
 		for x: float in [-w, w]:
-			b.on("oak", Color.WHITE, 0.12).box(Vector3(x - 0.04, y0, -0.5), Vector3(x + 0.04, y0 + 0.13, 0.5), 0.02, true)
-	b.on("oak").box(Vector3(-w, -0.2 - h * 0.86, -0.5), Vector3(w, -0.12 - h * 0.86, 0.5), 0.02, true)
+			b.on("oak", Color.WHITE, 0.12).box(
+				Vector3(x - 0.04, y0, -0.5), Vector3(x + 0.04, y0 + 0.13, 0.5), 0.02, true
+			)
+	b.on("oak").box(
+		Vector3(-w, -0.2 - h * 0.86, -0.5), Vector3(w, -0.12 - h * 0.86, 0.5), 0.02, true
+	)
 	for x: float in [-w + 0.05, w - 0.05]:
 		for z: float in [-0.5, 0.5]:
-			b.on("oak").box(Vector3(x - 0.06, -0.24 - h * 0.86, z - 0.06), Vector3(x + 0.06, -0.12, z + 0.06), 0.02, true)
+			b.on("oak").box(
+				Vector3(x - 0.06, -0.24 - h * 0.86, z - 0.06),
+				Vector3(x + 0.06, -0.12, z + 0.06),
+				0.02,
+				true
+			)
 	return b
 
 
@@ -169,11 +260,25 @@ func _build_windlass() -> Bundle:
 	var b := Bundle.new()
 	b.rng.seed = 8
 	var lie := Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3.ZERO)
-	b.place("wood", lie).lathe(PackedVector2Array([Vector2(0.0, -1.0), Vector2(0.11, -1.0), Vector2(0.11, 1.0), Vector2(0.0, 1.0)]), Vector3.ZERO, 12)
-	b.place("rope", lie).lathe(PackedVector2Array([Vector2(0.11, -0.3), Vector2(0.16, -0.24), Vector2(0.16, 0.24), Vector2(0.11, 0.3)]), Vector3.ZERO, 14)
+	b.place("wood", lie).lathe(
+		PackedVector2Array(
+			[Vector2(0.0, -1.0), Vector2(0.11, -1.0), Vector2(0.11, 1.0), Vector2(0.0, 1.0)]
+		),
+		Vector3.ZERO,
+		12
+	)
+	b.place("rope", lie).lathe(
+		PackedVector2Array(
+			[Vector2(0.11, -0.3), Vector2(0.16, -0.24), Vector2(0.16, 0.24), Vector2(0.11, 0.3)]
+		),
+		Vector3.ZERO,
+		14
+	)
 	for k: int in 4:
-		b.place("wood", Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5 * k), Vector3(0, 0, 1.12))).box(
-			Vector3(-0.035, 0.0, -0.035), Vector3(0.035, 0.62, 0.035), 0.012, true
+		(
+			b
+			. place("wood", Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5 * k), Vector3(0, 0, 1.12)))
+			. box(Vector3(-0.035, 0.0, -0.035), Vector3(0.035, 0.62, 0.035), 0.012, true)
 		)
 	b.move(Transform3D.IDENTITY)
 	return b

@@ -731,10 +731,10 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 		b.apply_central_impulse(dir * impulse * f)
 		if b is SimPart:
 			var p: SimPart = b
-			var scale_: float = float(p.mat.get("damage_scale", 1.0))
+			var factor: float = float(p.mat.get("damage_scale", 1.0))
 			if f > 0.55 and str(p.mat.get("fracture", "")) != "splinter":
 				p.ignite()
-			p.damage(dmg * f * f * scale_, impulse * f / 100.0, center)
+			p.damage(dmg * f * f * factor, impulse * f / 100.0, center)
 		elif b is SimActor:
 			(b as SimActor).hurt(dmg * f * f * 0.6, &"powder")
 	for k: SimLink in links:

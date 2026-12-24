@@ -47,9 +47,14 @@ func speak(who: String, words: String, seconds: float) -> void:
 	_text.text = words
 	_text.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_text.custom_minimum_size = Vector2.ZERO
-	var one_line: float = _text.get_theme_font("font").get_string_size(
-		words, HORIZONTAL_ALIGNMENT_LEFT, -1, _text.get_theme_font_size("font_size")
-	).x
+	var one_line: float = (
+		_text
+		. get_theme_font("font")
+		. get_string_size(
+			words, HORIZONTAL_ALIGNMENT_LEFT, -1, _text.get_theme_font_size("font_size")
+		)
+		. x
+	)
 	if one_line > WIDE:
 		_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_text.custom_minimum_size.x = clampf(one_line * 0.56, 180.0, WIDE)
@@ -104,14 +109,20 @@ func _draw() -> void:
 	if _pop <= 0.05:
 		return
 	var s: Vector2 = _box.size
-	var top: Vector2 = _box.position + Vector2(clampf(target.x - _box.position.x, 34.0, s.x - 34.0), s.y - 1.0)
+	var top: Vector2 = (
+		_box.position + Vector2(clampf(target.x - _box.position.x, 34.0, s.x - 34.0), s.y - 1.0)
+	)
 	var dir: Vector2 = target - top
 	if dir.y < 6.0 or dir.length() > 300.0:
 		return
 	var tip: Vector2 = top + dir.limit_length(26.0)
 	var a := Color(Paper.CREAM.darkened(0.06), _pop)
-	draw_colored_polygon(PackedVector2Array([top + Vector2(-12, -2), top + Vector2(12, -2), tip]), a)
+	draw_colored_polygon(
+		PackedVector2Array([top + Vector2(-12, -2), top + Vector2(12, -2), tip]), a
+	)
 	draw_polyline(
 		PackedVector2Array([top + Vector2(-12, 0), tip, top + Vector2(12, 0)]),
-		Color(0.55, 0.38, 0.22, 0.8 * _pop), 2.0, true
+		Color(0.55, 0.38, 0.22, 0.8 * _pop),
+		2.0,
+		true
 	)
