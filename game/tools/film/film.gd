@@ -50,6 +50,9 @@ func _run() -> void:
 	var t0: int = Time.get_ticks_msec()
 	var line: Timeline = await SiegeRecorder.record(self, data, shots, last + 2)
 	print("[film] simulated %d ticks in %d ms" % [line.tick, Time.get_ticks_msec() - t0])
+	for e: Dictionary in line.events:
+		if e["k"] in [&"fired", &"impact", &"blast", &"won"] or (e["k"] == &"actor" and e["s"] == &"out"):
+			print("[film] tick %d %s" % [e["t"], e["k"]])
 	t0 = Time.get_ticks_msec()
 	var stage := Stage.new()
 	add_child(stage)

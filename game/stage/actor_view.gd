@@ -79,8 +79,9 @@ func _rest_pose() -> void:
 	match role:
 		"sleep":
 			puppet.play("Lie_Idle")
-			puppet.rotation = Vector3(0.0, PI * 0.5, 0.0)
-			puppet.position = Vector3(0.75, -height * 0.5 + 0.04, 0.05)
+			# On his side, so that the nose points at the audience.
+			puppet.rotation = Vector3(0.0, PI * 0.5, 1.05)
+			puppet.position = Vector3(0.24, -height * 0.5 + 0.06, 0.06)
 			puppet.set_mood(&"sleep")
 		"bathe":
 			puppet.play("Sit_Floor_Idle", 0.7)
@@ -118,10 +119,10 @@ func _props() -> void:
 		"sleep":
 			# The blanket belongs to the bed's owner, not the bed.
 			var b := Bundle.new()
-			b.on("linen", Color(0.45, 0.17, 0.4), 0.0).lump(Vector3(0.35, -0.02, 0.05), Vector3(0.72, 0.36, 0.5), 18, 0.7)
-			b.on("linen", Color(0.95, 0.9, 0.8), 0.0).lump(Vector3(-0.33, 0.1, 0.05), Vector3(0.1, 0.25, 0.5), 14, 0.65)
+			b.on("linen", Color(0.45, 0.17, 0.4), 0.0).lump(Vector3(0.42, -0.02, 0.1), Vector3(0.62, 0.34, 0.54), 18, 0.7)
+			b.on("linen", Color(0.95, 0.9, 0.8), 0.0).lump(Vector3(-0.16, 0.03, 0.12), Vector3(0.1, 0.29, 0.54), 14, 0.65)
 			for k: int in 6:
-				b.on("gold", Color.WHITE, 0.0).lump(Vector3(0.0 + 0.27 * (k % 3), 0.18 - 0.19 * (k / 3), 0.48 + 0.045 * (k / 3)), Vector3(0.04, 0.04, 0.02), 6)
+				b.on("gold", Color.WHITE, 0.0).lump(Vector3(0.16 + 0.26 * (k % 3), 0.14 - 0.17 * (k / 3), 0.585 + 0.035 * (k / 3)), Vector3(0.04, 0.04, 0.02), 6)
 			var mi: MeshInstance3D = b.instance()
 			mi.position.y = -height * 0.5 + 0.22
 			add_child(mi)

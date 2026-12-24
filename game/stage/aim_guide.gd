@@ -60,7 +60,7 @@ func aim(from: Vector2, vel: Vector2, wind_accel: float, floor_y: float, hold: f
 	var n: int = mini(DOTS, ceili(pts.size() * reach))
 	for i: int in n:
 		var k: float = float(i) / maxf(1.0, n)
-		var size: float = lerpf(0.42, 0.2, k)
+		var size: float = lerpf(0.62, 0.36, k)
 		var p: Vector2 = pts[i]
 		_live.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * size), Vector3(p.x, p.y, 0.6)))
 		_live.set_instance_color(i, Color(CHALK, (1.0 - k * k) * minf(1.0, i * 0.5)))
@@ -87,7 +87,7 @@ func show_track(end: Vector3) -> void:
 	var n: int = mini(_track.size(), _past.instance_count - 8)
 	for i: int in n:
 		_past.set_instance_transform(
-			i, Transform3D(Basis().scaled(Vector3.ONE * 0.2), Vector3(_track[i].x, _track[i].y, 0.6))
+			i, Transform3D(Basis().scaled(Vector3.ONE * 0.3), Vector3(_track[i].x, _track[i].y, 0.6))
 		)
 		_past.set_instance_color(i, Color(CHALK, 0.5))
 	if end != Vector3.INF:
@@ -98,7 +98,7 @@ func show_track(end: Vector3) -> void:
 			_past.set_instance_transform(
 				n + j,
 				Transform3D(
-					Basis().scaled(Vector3.ONE * 0.26), Vector3(end.x + cos(a) * d, end.y + sin(a) * d, 1.3)
+					Basis().scaled(Vector3.ONE * 0.34), Vector3(end.x + cos(a) * d, end.y + sin(a) * d, 1.3)
 				)
 			)
 			_past.set_instance_color(n + j, Color(CHALK, 0.8))

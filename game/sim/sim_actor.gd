@@ -4,9 +4,11 @@ class_name SimActor
 extends SimBody
 ## A royal, knight, or goat. Fragile: any proper knock puts them out.
 ##
-## An actor with `hideouts` will not stay put: when a shot is over it shouts,
+## An actor with `hideouts` will not stay put: when a shot came close it shouts,
 ## leaves through the door behind it, and comes out of the next door in the
-## list that still has a floor and nobody's masonry in front of it.
+## list that still has a floor and nobody's masonry in front of it. It never
+## goes back to a room it was chased out of, so it runs out of rooms. A shot
+## that lands somewhere else moves nobody: you may correct your aim.
 
 enum State { CALM, FALLING, DOWN, SHOUT, DASH, HIDDEN, OUT }
 
@@ -14,6 +16,8 @@ const SHOUT_TICKS: int = 42
 const DASH_TICKS: int = 22
 const HIDDEN_TICKS: int = 36
 const DOOR_REACH_PX: float = 130.0
+## How near is too near, across and up (metres).
+const NERVES_M := Vector2(3.1, 6.5)
 const STATE_NAMES: Array[StringName] = [
 	&"calm", &"fall", &"down", &"shout", &"dash", &"hidden", &"out"
 ]
@@ -36,6 +40,7 @@ var _blame: StringName = &"fall"
 var _timer: int = 0
 var _air: int = 0
 var _next: int = -1
+var _fled: Dictionary[int, bool] = {}
 var _height_px: float = 160.0
 var _foot_probe: RectangleShape2D
 
@@ -231,8 +236,8 @@ func freeze_solid() -> void:
 
 # ----------------------------------------------------------------- doors ---
 ## A shot has just ended. Anyone who prefers somewhere else goes there.
-func consider_leaving() -> void:
-	if hideouts.size() < 2 or state != State.CALM or frozen:
+func consider_leaving(scares: PackedVector2Array) -> void:
+	if hideouts.size() < 2 or state != State.CALM or frozen or not _rattled(scares):
 		return
 	var here: Vector2 = Units.to_px(hideouts[hideout]["pos"])
 	if absf(here.x - position.x) > DOOR_REACH_PX or absf(here.y - position.y) > 260.0:
@@ -242,13 +247,22 @@ func consider_leaving() -> void:
 	if _next < 0:
 		sim.emit(&"cornered", {"id": eid})
 		return
+	_fled[hideout] = true
 	_set_state(State.SHOUT, {"to": _next, "room": hideouts[_next].get("room", "")})
+
+
+func _rattled(scares: PackedVector2Array) -> bool:
+	var me: Vector2 = pos_m()
+	for s: Vector2 in scares:
+		if ((s - me) / NERVES_M).length_squared() < 1.0:
+			return true
+	return false
 
 
 func _next_door() -> int:
 	for step: int in range(1, hideouts.size()):
 		var i: int = (hideout + step) % hideouts.size()
-		if door_open(i):
+		if not _fled.has(i) and door_open(i):
 			return i
 	return -1
 

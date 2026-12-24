@@ -52,6 +52,13 @@ void fragment() {
 	vec2 q = mat2(vec2(c, s), vec2(-s, c)) * p;
 	float n = noise(q * 2.1 + seed * 31.0) * 0.62 + noise(q * 4.7 + seed * 17.0) * 0.38;
 	float r = length(p);
+	if (tint.a > 1.0) {
+		// Tongues, not balls: they taper upwards and lick.
+		vec2 t = vec2((p.x + sin(p.y * 3.0 + seed * 40.0 + age * 9.0) * 0.16) / (0.86 - 0.42 * p.y), p.y);
+		n = noise(vec2(t.x * 2.3, t.y * 1.7 - age * 3.0) + seed * 31.0) * 0.6
+				+ noise(vec2(t.x * 5.0, t.y * 3.6 - age * 7.0) + seed * 17.0) * 0.4;
+		r = mix(length(t), r, smoothstep(0.35, 0.75, age));
+	}
 	float body = 1.0 - r + (n - 0.5) * 0.85;
 	// Dissolves into wisps with age instead of just fading.
 	float edge = mix(0.12, 0.62, age * age);
@@ -63,9 +70,9 @@ void fragment() {
 	float strength = tint.a;
 	if (tint.a > 1.0) {
 		float heat = 1.0 - smoothstep(0.05, 0.62, age + (0.5 - n) * 0.35 + r * 0.16);
-		vec3 fire = mix(vec3(0.85, 0.12, 0.02), vec3(1.0, 0.5, 0.08), smoothstep(0.1, 0.5, heat));
-		fire = mix(fire, vec3(1.0, 0.9, 0.5), smoothstep(0.55, 0.95, heat));
-		col = mix(col, fire * (1.2 + heat * 4.0), smoothstep(0.0, 0.25, heat));
+		vec3 fire = mix(vec3(0.75, 0.07, 0.01), vec3(1.0, 0.33, 0.03), smoothstep(0.1, 0.55, heat));
+		fire = mix(fire, vec3(1.0, 0.68, 0.18), smoothstep(0.6, 1.0, heat));
+		col = mix(col, fire * (1.1 + heat * 1.5), smoothstep(0.0, 0.25, heat));
 		strength = tint.a - 1.0;
 	}
 	ALBEDO = col;

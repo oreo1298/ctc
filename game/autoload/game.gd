@@ -103,6 +103,11 @@ func _process(delta: float) -> void:
 		get_tree().quit(code)
 
 
+## The clock that --screenshots and --quit-after go by.
+func dev_time() -> float:
+	return _dev_time
+
+
 func _parse_cli() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--"):

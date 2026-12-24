@@ -27,8 +27,13 @@ const DEPTH_M: float = -14.0
 const WARMUP_TICKS: int = 90
 ## Launch velocities are rounded to this so that a replay code never depends
 ## on the last bit of a sine.
-const BLAST_SHOVE: float = 2.6
-const BLAST_BITE: float = 2.6
+const BLAST_SHOVE: float = 2.8
+const BLAST_BITE: float = 3.4
+const BLAST_REACH: float = 1.2
+## When a block goes, the mortar round it goes too: the share of their strength
+## that its neighbours lose, by what they are made of.
+const SHOCK: Dictionary = {"stone": 0.38, "wood": 0.18, "thatch": 0.2}
+const SHOCK_REACH_PX: float = 14.0
 const LAUNCH_SNAP: float = 1.0 / 1024.0
 
 var castle: CastleData
@@ -52,6 +57,10 @@ var _names: Dictionary[String, int] = {}
 var _next_id: int = 1
 var _orders: Array[Dictionary] = []
 var _live: Array[SimShot] = []
+## Where this shot has struck, broken and burst things, in metres.
+var _scares: PackedVector2Array = []
+## Part id -> share of its strength it is about to lose.
+var _shaken: Dictionary[int, float] = {}
 var _shot_open: bool = false
 var _since_done: int = 0
 var _since_impact: int = -1
@@ -365,6 +374,7 @@ func _physics_process(_delta: float) -> void:
 		var b: SimBody = bodies.get(id)
 		if b != null and not b.gone:
 			b.tick_rules()
+	_settle_shocks()
 	_tick_links()
 	_tick_water()
 	_tick_debris()
@@ -416,7 +426,12 @@ func _close_shot() -> void:
 	emit(&"shot_over", {"n": shots_fired, "left": royals_left})
 	for a: SimActor in actors:
 		if not a.is_out():
-			a.consider_leaving()
+			a.consider_leaving(_scares)
+	_scares.clear()
+
+
+func scare(at_m: Vector2) -> void:
+	_scares.append(at_m)
 
 
 func _tick_water() -> void:
@@ -532,13 +547,46 @@ func part_broken(
 		}
 	)
 	score.part_broken(p)
+	if p.generation == 0:
+		scare(p.pos_m())
 	if not cells.is_empty():
 		_jobs.append(_piece_job(p, cells, impact_local))
+	_shake_neighbours(p)
 	# What rested on it must notice.
 	for other: Node2D in p.get_colliding_bodies():
 		if other is SimBody:
 			(other as SimBody).sleeping = false
 	remove_body(p, &"broken")
+
+
+func _shake_neighbours(p: SimPart) -> void:
+	if p.generation > 0:
+		return
+	var mine: Rect2 = _box(p).grow(SHOCK_REACH_PX)
+	for id: int in bodies:
+		var o := bodies[id] as SimPart
+		if o == null or o == p or o.gone or o.freeze or o.generation > 0:
+			continue
+		if not mine.intersects(_box(o)):
+			continue
+		var share: float = float(SHOCK.get(o.material_id, 0.0))
+		if share > 0.0:
+			share *= clampf(p.area_m2 / o.area_m2, 0.5, 1.4)
+			_shaken[id] = float(_shaken.get(id, 0.0)) + share
+
+
+## A tick later, so that a wall fails as a ripple and not all at once.
+func _settle_shocks() -> void:
+	if _shaken.is_empty():
+		return
+	var now: Dictionary[int, float] = _shaken
+	_shaken = {}
+	var ids: Array = now.keys()
+	ids.sort()
+	for id: int in ids:
+		var o := bodies.get(id) as SimPart
+		if o != null and not o.gone:
+			o.damage(o.max_hp * now[id])
 
 
 func _piece_job(p: SimPart, cells: Array[PackedVector2Array], impact_local: Vector2) -> Dictionary:
@@ -665,14 +713,19 @@ func _near(center: Vector2, radius_px: float, skip: SimBody = null) -> Array[Sim
 
 
 func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: StringName) -> void:
-	var radius: float = float(fx.get("radius", 3.5)) * Units.PX_PER_M
+	var radius: float = float(fx.get("radius", 3.5)) * Units.PX_PER_M * BLAST_REACH
 	var impulse: float = float(fx.get("impulse", 5000.0)) * Units.PX_PER_M * BLAST_SHOVE
 	var dmg: float = float(fx.get("damage", 120.0)) * BLAST_BITE
 	emit(&"blast", {"p": Units.to_m(center), "r": radius / Units.PX_PER_M, "show": show, "by": by})
 	score.bang(Units.to_m(center))
+	scare(Units.to_m(center))
 	for b: SimBody in _near(center, radius, skip):
 		var off: Vector2 = b.position - center
-		var f: float = 1.0 - off.length() / radius
+		# A big block is as near as its nearest corner.
+		var far: float = off.length()
+		if b is SimPart:
+			far = minf(far, _box_distance(b as SimPart, center) + 0.25 * far)
+		var f: float = 1.0 - far / radius
 		var dir: Vector2 = off.normalized() if off.length() > 1.0 else Vector2.UP
 		b.sleeping = false
 		b.apply_central_impulse(dir * impulse * f)

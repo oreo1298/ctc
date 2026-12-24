@@ -84,6 +84,10 @@ func _play(data: CastleData, seed_: int) -> Dictionary:
 		var phase: float = snappedf(curve.phase_at(t), 0.0001)
 		if not sim.order_fire(str(plan["ammo"]), int(plan["load"]), phase):
 			break
+		var where: String = ""
+		for a: SimActor in sim.actors:
+			if a.actor_name == plan["who"]:
+				where = "(%.1f, %.1f) hp %.0f" % [a.pos_m().x, a.pos_m().y, a.hp]
 		used[plan["ammo"]] = int(used.get(plan["ammo"], 0)) + 1
 		var before: int = sim.royals_left
 		var trick: int = int(plan.get("trick", -1))
@@ -99,8 +103,9 @@ func _play(data: CastleData, seed_: int) -> Dictionary:
 		else:
 			misses.clear()
 		if verbose:
-			print("  shot %d %s:%d:%.4f at %s -> royals %d wrecked %.2f" % [
-				sim.shots_fired, plan["ammo"], plan["load"], phase, plan["who"], sim.royals_left, sim.wrecked()])
+			print("  shot %d %s:%d:%.4f at %s %s -> royals %d wrecked %.2f" % [
+				sim.shots_fired, plan["ammo"], plan["load"], phase, plan["who"], where,
+				sim.royals_left, sim.wrecked()])
 	var result: Dictionary = {
 		"seed": seed_, "won": sim.won, "shots": sim.shots_fired, "wrecked": snappedf(sim.wrecked(), 0.01),
 		"code": ReplayCode.encode(data.id, sim.journal), "ammo": used, "score": sim.score.points,

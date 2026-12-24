@@ -12,8 +12,8 @@ const MAX_GENERATION: int = 2
 ## Pieces smaller than this (m²) become effects instead of bodies.
 ## How much harder than its bare momentum a thrown thing bites, and how much
 ## harder parts hurt each other (and the ground hurts them) in a collapse.
-const SHOT_FORCE: float = 2.3
-const CRASH_FORCE: float = 1.5
+const SHOT_FORCE: float = 3.2
+const CRASH_FORCE: float = 3.0
 const MIN_PIECE_M2: float = 0.018
 ## Powder: ticks from 0 HP to the bang, so that chains ripple outwards; and
 ## from catching fire.

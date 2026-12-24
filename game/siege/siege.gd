@@ -524,6 +524,8 @@ func _hold_breath(p: Vector3) -> void:
 
 # ------------------------------------------------------------------ events ---
 func _on_shown(e: Dictionary) -> void:
+	if Game.cli.has("verbose") and e["k"] in [&"fired", &"impact", &"blast", &"won"]:
+		print("[siege] %.2f %s%s" % [Game.dev_time(), e["k"], " (replay)" if phase == Phase.REPLAY else ""])
 	if phase == Phase.REPLAY:
 		hud.on_event(e, true)
 		return
@@ -617,6 +619,8 @@ func _end_replay() -> void:
 	_frame_victory()
 	camera.cut()
 	hud.show_result(castle, _result)
+	if Game.cli.has("verbose"):
+		print("[siege] %.2f result" % Game.dev_time())
 
 
 ## The King, his crown, and what is left of the place behind him.

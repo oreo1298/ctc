@@ -191,6 +191,7 @@ func _do_trick() -> void:
 
 
 func _first_impact() -> void:
+	sim.scare(pos_m())
 	constant_force = Vector2.ZERO
 	(
 		sim
