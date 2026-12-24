@@ -48,7 +48,7 @@
         "density": {
           "type": "number",
           "exclusiveMinimum": 0,
-          "description": "kg per m\u00b2 of block area."
+          "description": "kg per m² of block area."
         },
         "hp_per_m2": {
           "type": "number",
@@ -62,7 +62,7 @@
         "damage_scale": {
           "type": "number",
           "minimum": 0,
-          "description": "Damage per 100 N\u00b7s of impulse."
+          "description": "Damage per 100 N·s of impulse."
         },
         "friction": {
           "type": "number",
@@ -123,7 +123,7 @@
         "points": {
           "type": "integer",
           "minimum": 0,
-          "description": "Score for destroying 1 m\u00b2 of this material."
+          "description": "Score for destroying 1 m² of this material."
         },
         "sounds": {
           "type": "object",
@@ -145,7 +145,7 @@
         },
         "explosive": {
           "type": "object",
-          "description": "Powder store: blasts when it breaks or burns through (radius m, impulse N\u00b7s, damage).",
+          "description": "Powder store: blasts when it breaks or burns through (radius m, impulse N·s, damage).",
           "required": [
             "radius",
             "impulse",
@@ -170,6 +170,14 @@
               "description": "Only goes off when burning."
             }
           }
+        },
+        "rocket": {
+          "type": "boolean",
+          "description": "Flies off the way it points before it goes bang."
+        },
+        "grains": {
+          "type": "boolean",
+          "description": "Flows; nothing breaks it."
         }
       }
     }

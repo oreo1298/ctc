@@ -11,6 +11,9 @@ uniform vec3 tint : source_color = vec3(1.0);
 uniform vec3 horizon : source_color;
 uniform vec3 sun_glow : source_color;
 uniform float glow = 0.15;
+// The sun as a pale coin behind the dust: where it hangs (degrees to the
+// right, degrees up), how wide, how bright.
+uniform vec4 disc = vec4(0.0);
 // Set by Weather when lightning strikes.
 uniform float flash = 0.0;
 
@@ -31,6 +34,12 @@ void sky() {
 	if (LIGHT0_ENABLED) {
 		float g = max(dot(d, LIGHT0_DIRECTION), 0.0);
 		c += sun_glow * glow * (pow(g, 12.0) * 0.5 + pow(g, 220.0) * 2.0);
+	}
+	if (disc.w > 0.0) {
+		vec2 off = vec2(degrees(atan(d.x, -d.z)) - disc.x, el - disc.y);
+		float r = length(off);
+		c = mix(c, sun_glow * disc.w, smoothstep(disc.z, disc.z * 0.86, r) * 0.9);
+		c += sun_glow * disc.w * (0.22 * exp(-r * 0.75) + 0.1 * exp(-r * 0.2));
 	}
 	COLOR = c;
 }

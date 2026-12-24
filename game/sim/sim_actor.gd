@@ -63,6 +63,8 @@ var _next: int = -1
 var _fled: Dictionary[int, bool] = {}
 var _height_px: float = 160.0
 var _foot_probe: RectangleShape2D
+var _sprung_by: SimPart = null
+var _sprung_n: Vector2 = Vector2.UP
 
 
 func setup(p_def: Dictionary, id: int) -> void:
@@ -152,6 +154,10 @@ func tick_rules() -> void:
 		if _timer >= HIDDEN_TICKS:
 			_come_out()
 		return
+	if _sprung_by != null:
+		# The only soft landing in the whole campaign.
+		linear_velocity = _sprung_by.fling(self, _sprung_n) * 0.85
+		_sprung_by = null
 	if _pending > 0.0:
 		var dmg: float = _pending
 		_pending = 0.0
@@ -208,6 +214,10 @@ func _integrate_forces(st: PhysicsDirectBodyState2D) -> void:
 		if other is SimPart and n.y > 0.5:
 			load_n += imp / Units.PX_PER_M / st.step
 			load_by = other.blame()
+		if other is SimPart and (other as SimPart).springy():
+			_sprung_by = other
+			_sprung_n = n
+			continue
 		var other_v: Vector2 = other.pre_velocity if other != null else Vector2.ZERO
 		if absf((other_v - pre_velocity).dot(n)) < threshold:
 			continue

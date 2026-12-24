@@ -20,6 +20,7 @@ var _fine := FastNoiseLite.new()
 var _rng := RandomNumberGenerator.new()
 var _look: Dictionary = {}
 var _xs := PackedFloat32Array()
+var _sandy: bool = false
 
 
 func setup(data: CastleData, t: StageLight.Tier) -> void:
@@ -32,6 +33,7 @@ func setup(data: CastleData, t: StageLight.Tier) -> void:
 	_fine.seed = _noise.seed + 1
 	_fine.frequency = 0.16
 	_look = Data.stage["land"]
+	_sandy = str(Data.look.get("terrain", "")) == "dunes"
 	_make_columns()
 	_ground_sheet()
 	_cut_face()
@@ -73,6 +75,8 @@ func height(x: float, z: float) -> float:
 	var bend: float = maxf(0.0, -z - 3.0)
 	var y: float = _lid(x + bend * bend * 0.011 * (1.0 if x < 30.0 else 0.6))
 	var far: float = smoothstep(4.0, 34.0, -z)
+	if _sandy:
+		return y + far * _dunes(x, z) + _fine.get_noise_2d(x, z) * 0.12 * smoothstep(1.4, 4.0, -z)
 	var hills: float = (_noise.get_noise_2d(x * 1.1, z * 1.6) + 0.12) * 9.0
 	hills += (
 		smoothstep(38.0, 130.0, -z) * (9.0 + 13.0 * _noise.get_noise_2d(x * 0.5 + 300.0, z * 0.4))
@@ -83,6 +87,19 @@ func height(x: float, z: float) -> float:
 	y += (0.5 - absf(_fine.get_noise_2d(x * 0.5, z * 0.7))) * 1.5 * smoothstep(5.0, 22.0, -z)
 	y += _fine.get_noise_2d(x * 2.6, z * 2.6) * 0.12 * smoothstep(1.6, 3.5, -z)
 	return y
+
+
+## Long backs that the wind has climbed, and short steep faces in its lee.
+func _dunes(x: float, z: float) -> float:
+	var y: float = 0.0
+	for k: int in 2:
+		var size: float = [1.0, 2.7][k]
+		var u: float = (x * 0.03 - z * 0.034) / size + _noise.get_noise_2d(x * 0.5, z * 0.7) * 1.5
+		u = fposmod(u + k * 0.37, 1.0)
+		var up: float = smoothstep(0.0, 0.72, u) * (1.0 - smoothstep(0.74, 1.0, u))
+		var tall: float = 0.55 + 0.9 * _noise.get_noise_2d(x * 0.4 + 90.0, z * 0.5)
+		y += up * maxf(tall, 0.1) * (2.6 if k == 0 else 8.5 * smoothstep(20.0, 90.0, -z))
+	return y - 0.5
 
 
 ## The same, but on the sheet as it is drawn: far away its rows are metres
@@ -192,13 +209,17 @@ func _trodden(x: float, z: float) -> float:
 func _land_material() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/land.gdshader")
-	for pair: Array in [["turf", "grass"], ["soil", "mud"], ["drift", "snow"]]:
-		m.set_shader_parameter(pair[0], load("res://art/scans/%s.webp" % pair[1]))
-		m.set_shader_parameter(pair[0] + "_n", load("res://art/scans/%s_n.webp" % pair[1]))
+	var from: Dictionary = {"turf": "grass", "soil": "mud", "drift": "snow"}
+	from.merge(Data.look.get("ground", {}), true)
+	for layer: String in from:
+		m.set_shader_parameter(layer, load("res://art/scans/%s.webp" % from[layer]))
+		m.set_shader_parameter(layer + "_n", load("res://art/scans/%s_n.webp" % from[layer]))
 	for k: String in ["grass_dark", "grass", "grass_light"]:
 		m.set_shader_parameter(k, Units.color(_look[k]))
 	for k: String in ["wet", "snow"]:
 		m.set_shader_parameter(k, float(Data.look.get(k, 0.0)))
+	m.set_shader_parameter("soil_tint", Units.color(_look.get("soil_tint", "#ffffff")))
+	m.set_shader_parameter("ripples", 1.0 if _sandy else 0.0)
 	return m
 
 
@@ -338,11 +359,15 @@ func _open_ground(x: float, z: float) -> bool:
 
 func _scatter() -> void:
 	var share: float = [0.35, 0.7, 1.0][tier] * (1.0 - 0.75 * float(Data.look.get("snow", 0.0)))
+	share *= float(Data.look.get("grass_share", 1.0))
 	_grass(int(9000 * share), Vector2(-14.0, 60.0), Vector2(-16.0, FACE - 0.05), 0.85, 0.0)
 	_grass(int(2600 * share), Vector2(-14.0, 60.0), Vector2(FACE - 0.22, FACE + 0.02), 1.0, 0.0)
 	_grass(int(6200 * share), Vector2(-24.0, 74.0), Vector2(2.4, 30.0), 1.7, 1.0)
 	_trees()
 	_smoke(int(Data.look.get("smoke", 0)))
+	if _sandy:
+		_storm_wall()
+		Monuments.raise(self)
 	Battlefield.dress(self)
 
 
@@ -439,7 +464,25 @@ func _trees() -> void:
 		var v: float = _rng.randf_range(0.82, 1.12)
 		cols[k].append(Color(v * _rng.randf_range(0.92, 1.2), v, v * 0.9, _rng.randf()))
 	for k: int in kinds:
-		_multi(Greenery.bare_tree(k), xf[k], cols[k], true)
+		_multi(Greenery.palm(k) if _sandy else Greenery.bare_tree(k), xf[k], cols[k], true)
+
+
+## What the relatives here call weather.
+func _storm_wall() -> void:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(330.0, 46.0)
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://stage/shaders/storm_wall.gdshader")
+	m.set_shader_parameter("seed", _rng.randf() * 40.0)
+	m.set_shader_parameter("lit", Units.color(Data.look["storm"][0]))
+	m.set_shader_parameter("dark", Units.color(Data.look["storm"][1]))
+	m.set_shader_parameter("haze", Units.color(Data.stage["light"]["haze"]).darkened(0.2))
+	quad.material = m
+	var mi := MeshInstance3D.new()
+	mi.mesh = quad
+	mi.position = Vector3(24.0, 25.0, BACK + 4.0)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
 
 
 ## Farms burning beyond the hills.

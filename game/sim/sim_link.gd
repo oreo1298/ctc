@@ -47,9 +47,9 @@ func visible_line() -> bool:
 
 
 ## Wind in the sails: keeps an axle turning at its own pace.
-func turn() -> void:
+func turn(blowing: float = 1.0) -> void:
 	b.sleeping = false
-	b.angular_velocity = move_toward(b.angular_velocity, spin, 0.03)
+	b.angular_velocity = move_toward(b.angular_velocity, spin * blowing, 0.03)
 
 
 func attach(sim: Node) -> void:

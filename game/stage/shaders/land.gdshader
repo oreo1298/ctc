@@ -15,8 +15,11 @@ uniform vec3 grass_dark : source_color;
 uniform vec3 grass : source_color;
 uniform vec3 grass_light : source_color;
 uniform float shade = 1.0;
+uniform vec3 soil_tint : source_color = vec3(1.0);
 uniform float wet = 0.0;
 uniform float snow = 0.0;
+// Sand that the wind has combed.
+uniform float ripples = 0.0;
 
 varying float up;
 
@@ -54,12 +57,22 @@ void fragment() {
 	float gv = clamp(g.g * 0.5 + g2.g * 0.5 - 0.1, 0.0, 1.0);
 	vec3 cg = mix(mix(grass_dark, grass, smoothstep(0.05, 0.3, gv)), grass_light, smoothstep(0.2, 0.55, gv + (big - 0.5) * 0.5));
 	cg *= 0.5 + 1.1 * g.r;
-	vec3 ce = e.rgb * (0.9 + e2.g * 5.0);
+	vec3 ce = e.rgb * (0.9 + e2.g * 5.0) * soil_tint;
 	float worn = max(COLOR.g * 1.15, COLOR.r) + 0.24;
 	float k = smoothstep(0.34, 0.6, worn + (e.a - 0.5) * 0.4 + (big - 0.5) * 1.1);
 	vec3 c = mix(cg, ce, k) * shade;
 	vec3 n = mix(texture(turf_n, p * 0.31).rgb, texture(soil_n, p * 0.29).rgb, k);
 	float depth = mix(1.2, 1.9, k) * (1.0 - COLOR.b * 0.8);
+	if (ripples > 0.0) {
+		vec2 q = p + vec2(noise(p * 0.35), noise(p * 0.35 + 7.0)) * 2.2;
+		float fork = noise(p * 0.9 + 3.0) * 2.6;
+		float ph = q.x * 7.5 + q.y * 2.2 + fork;
+		float flat_ = (1.0 - k) * ripples * smoothstep(0.25, 0.6, noise(p * 0.22 + 5.0)) * (1.0 - COLOR.b);
+		n.x += cos(ph) * 0.24 * flat_;
+		c *= 1.0 + sin(ph) * 0.13 * flat_;
+		// The lee of a dune is loose and lies darker.
+		c *= mix(1.0, 0.74 + 0.3 * smoothstep(0.72, 0.97, up), 1.0 - COLOR.r);
+	}
 	float r = 0.95;
 	c *= 1.0 - 0.35 * wet;
 	r = mix(r, 0.55, wet * k);

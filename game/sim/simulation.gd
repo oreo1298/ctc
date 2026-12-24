@@ -21,6 +21,7 @@ extends SubViewport
 ##   cast, actor, ouch, stuck, cornered                 actors
 ##   shot, impact, trick, shot_done, shot_over          projectiles
 ##   blast, burst, void, splash                         area effects
+##   boing, rocket, beam, scorch                        awnings, fireworks, mirrors
 ##   style, won                                         score
 
 const MAX_BODIES: int = 330
@@ -43,6 +44,10 @@ const SHOCK_REACH_PX: float = 14.0
 ## A mason needs this long for a stone, and the mortar never quite sets.
 const MASON_TICKS: int = 34
 const WET_MORTAR: float = 0.55
+## A mirror is looked at this often (ticks) and needs this long to light a fire.
+const BEAM_EVERY: int = 6
+const BEAM_LIGHTS: int = 42
+const BEAM_REACH_PX: float = 9000.0
 const LAUNCH_SNAP: float = 1.0 / 1024.0
 
 var castle: CastleData
@@ -79,6 +84,9 @@ var _first_parts: Array[int] = []
 var _rng := RandomNumberGenerator.new()
 ## What the masons know by heart, bottom stone first: {spec, eid}.
 var _plan: Array[Dictionary] = []
+var _beams: Array[SimPart] = []
+## What each mirror is shining at: {on, ticks, p, q}.
+var _shine: Dictionary[int, Dictionary] = {}
 var _to_lay: int = 0
 var _lay_at: int = 0
 
@@ -117,6 +125,12 @@ func build(data: CastleData) -> void:
 	for p: Dictionary in data.parts:
 		if bool(p.get("planned", false)):
 			_plan.append({"spec": p, "eid": -1})
+	for id: int in _first_parts:
+		var p := bodies[id] as SimPart
+		for n: String in p.spec.get("held", []):
+			p.held.append(part_named(n))
+		if p.spec.has("beam"):
+			_beams.append(p)
 	for a: Dictionary in data.actors:
 		var actor := SimActor.new()
 		actor.sim = self
@@ -373,7 +387,7 @@ func _carry_out(o: Dictionary) -> void:
 		def,
 		Units.to_px(launch_position(phase)),
 		Units.to_px(launch_velocity(ammo_id, stones, phase)),
-		SimShot.wind_accel_for(castle.wind, def),
+		SimShot.wind_accel_for(castle.wind_at(tick), def),
 		true
 	)
 
@@ -419,6 +433,7 @@ func _physics_process(_delta: float) -> void:
 	_settle_shocks()
 	_tick_links()
 	_tick_masons()
+	_tick_beams()
 	_tick_water()
 	_tick_debris()
 	_tick_flow()
@@ -518,7 +533,7 @@ func _tick_links() -> void:
 		if k.cut:
 			continue
 		if k.type == "axle":
-			k.turn()
+			k.turn(lerpf(0.15, 1.0, castle.gust_at(tick)) if castle.has_gusts() else 1.0)
 		if k.b.gone or (k.a != null and k.a.gone):
 			_cut(k, &"broke", k.anchor_a() if k.b.gone else k.anchor_b())
 			continue
@@ -794,6 +809,62 @@ func _lay(s: Dictionary) -> void:
 	emit(&"laid", {"id": p.eid, "p": p.pos_m()})
 
 
+# --------------------------------------------------------------- mirrors ---
+## A mirror throws the sun along its axle. Whatever it rests on for a moment
+## catches fire, whoever it is.
+func _tick_beams() -> void:
+	if tick % BEAM_EVERY != 0 or tick < WARMUP_TICKS:
+		return
+	for m: SimPart in _beams:
+		if m.gone or m.burning:
+			if _shine.has(m.eid):
+				_shine.erase(m.eid)
+				emit(&"beam", {"id": m.eid, "on": false})
+			_beams.erase(m)
+			return
+		var ray: Vector2 = -m.transform.x
+		var from: Vector2 = m.position + ray * 25.0
+		var q := PhysicsRayQueryParameters2D.create(from, from + ray * BEAM_REACH_PX)
+		q.exclude = [m.get_rid()]
+		q.collision_mask = SimBody.Layer.WORLD | SimBody.Layer.PARTS | SimBody.Layer.ACTORS
+		var hit: Dictionary = world_2d.direct_space_state.intersect_ray(q)
+		var to: Vector2 = hit.get("position", q.to)
+		var on: SimBody = hit.get("collider") as SimBody
+		var was: Dictionary = _shine.get(m.eid, {"on": null, "n": 0, "q": Vector2.INF})
+		var same: bool = is_instance_valid(was["on"]) and was["on"] == on
+		var n: int = int(was["n"]) + BEAM_EVERY if same else 0
+		# It does not get this far if it is still pointing at the camp.
+		var camp: bool = (
+			on == null and Units.to_m(to).x < castle.trebuchet.x + 5.0 and ray.y > -0.02
+		)
+		_shine[m.eid] = {"on": on, "n": n, "q": to, "camp": camp}
+		if to.distance_to(was["q"]) > 6.0 or camp != bool(was.get("camp", false)):
+			emit(
+				&"beam",
+				{"id": m.eid, "on": true, "p": Units.to_m(from), "q": Units.to_m(to), "camp": camp}
+			)
+		if on is SimActor:
+			(on as SimActor).hurt(1.6, &"mirror")
+		elif on is SimPart and n >= BEAM_LIGHTS:
+			(on as SimPart).ignite()
+		for k: SimLink in links:
+			if k.cut or k.chain or k.burning >= 0 or not k.visible_line():
+				continue
+			var near: PackedVector2Array = Geometry2D.get_closest_points_between_segments(
+				k.anchor_a(), k.anchor_b(), from, to
+			)
+			if near[0].distance_to(near[1]) < 12.0:
+				_light_link(k)
+
+
+## Somebody is shining the sun at our engine.
+func dazzled() -> bool:
+	for id: int in _shine:
+		if bool(_shine[id].get("camp", false)):
+			return true
+	return false
+
+
 func _make_room() -> bool:
 	for id: int in bodies:
 		var p := bodies[id] as SimPart
@@ -952,7 +1023,7 @@ static func _box(p: SimPart) -> Rect2:
 func spread_fire(from: SimPart, rng: RandomNumberGenerator) -> void:
 	var box: Rect2 = _box(from)
 	var hot: Rect2 = box.grow_individual(22.0, 85.0, 22.0, 12.0)
-	var lean: float = castle.wind * 9.0
+	var lean: float = castle.wind_at(tick) * 9.0
 	hot = hot.merge(Rect2(hot.position + Vector2(lean, 0.0), hot.size))
 	for id: int in bodies.keys():
 		var b: SimBody = bodies[id]

@@ -35,6 +35,9 @@ SURFACES = {
     "bark": ("bark_brown_02", 0),
     "snow": ("snow_02", 0),
     "rust": ("rust_coarse_01", 0),
+    "dune": ("sand_03", 0),
+    "silt": ("coast_sand_01", 0),
+    "adobe": ("sandstone_cracks", 0),
     # What the people wear.
     "linen": ("rough_linen", 0),
     "wool": ("caban", 0),
@@ -48,6 +51,7 @@ SKIES = {
     "embers": ("the_sky_is_on_fire", 0.668, 0.38, 1.35),
     "tempest": ("kloppenheim_07_puresky", 0.55, 0.5, 1.5),
     "frost": ("mud_road_puresky", 0.45, 0.5, 2.2),
+    "dust": ("kloofendal_misty_morning_puresky", 0.5, 0.5, 2.6),
 }
 
 

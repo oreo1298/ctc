@@ -19,6 +19,13 @@ const MIN_PIECE_M2: float = 0.018
 ## from catching fire.
 const CHAIN_FUSE: int = 7
 const BURN_FUSE: int = 48
+## An awning gives back this much and is torn by this many ordinary landings.
+const LANDINGS: float = 4.0
+## Slower than this (px/s) is lying on it, not landing on it.
+const LANDING_PX: float = 60.0
+## Rockets: ticks of flight, and how fast (m/s) at the end of it.
+const FLIGHT_TICKS: int = 75
+const FLIGHT_SPEED: float = 27.0
 
 var spec: Dictionary = {}
 var material_id: String = ""
@@ -45,6 +52,15 @@ var calm_ticks: int = 0
 var aloof: bool = false
 var let_loose: bool = false
 
+## Stands still for as long as these do: awnings between their poles, rockets
+## in their rack.
+var held: Array[SimPart] = []
+## Ticks of rocket flight left; -1 on the ground.
+var flight: int = -1
+
+var _flown: bool = false
+var _sprung_by: SimPart = null
+var _sprung_n: Vector2 = Vector2.UP
 var _pending: float = 0.0
 var _pending_impulse: float = 0.0
 var _pending_point: Vector2 = Vector2.ZERO
@@ -85,6 +101,9 @@ func setup(p_spec: Dictionary, material_def: Dictionary, id: int, p_uv: Variant 
 	if bool(spec.get("static", false)):
 		freeze = true
 		freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
+	if spec.has("held"):
+		freeze = true
+		freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 	for s: Shape2D in ShapeGeometry.collision_shapes_for(spec):
 		var cs := CollisionShape2D.new()
 		cs.shape = s
@@ -117,7 +136,72 @@ func can_burn() -> bool:
 	return bool(mat.get("flammable", false)) and not burning and not frozen and not wet
 
 
+## Stretched tight, so that things bounce off it.
+func springy() -> bool:
+	return not held.is_empty() and float(spec.get("spring", 0.0)) > 0.0 and not (burning or frozen)
+
+
+## Something came down on an awning. Returns what it leaves with (px/s).
+func fling(by: SimBody, normal: Vector2) -> Vector2:
+	var v: Vector2 = by.pre_velocity
+	var into: float = -v.dot(normal)
+	if into <= LANDING_PX:
+		return by.linear_velocity
+	# The heavier and the faster, the sooner it tears.
+	var strain: float = by.mass * into / Units.PX_PER_M / (1330.0 * 16.0)
+	sim.emit(&"boing", {"id": eid, "by": by.eid, "p": by.pos_m(), "n": strain})
+	damage(max_hp * clampf(strain, 0.04, 1.6) / LANDINGS)
+	return v + normal * into * (1.0 + float(spec["spring"]))
+
+
+func _hold_on() -> void:
+	for h: SimPart in held:
+		if not is_instance_valid(h) or h.gone or h.position.distance_to(h.home) > 25.0:
+			let_go()
+			return
+
+
+func let_go() -> void:
+	held.clear()
+	freeze = false
+	sleeping = false
+	linear_velocity = Vector2.ZERO
+
+
+func is_rocket() -> bool:
+	return mat.has("rocket") and generation == 0
+
+
+func _lift_off() -> void:
+	let_go()
+	flight = FLIGHT_TICKS
+	_flown = true
+	gravity_scale = 0.0
+	collision_layer = Layer.LOOSE
+	sim.emit(&"rocket", {"id": eid, "n": flight, "p": pos_m()})
+	# The next one along has its tail in the sparks.
+	sim.ignite_area(position + transform.y * reach, 0.7, 4.0)
+
+
+## Straight on, whichever way it happened to be pointing.
+func _fly() -> void:
+	flight -= 1
+	var k: float = 1.0 - float(flight) / FLIGHT_TICKS
+	angular_velocity = _rng.randf_range(-0.5, 0.5)
+	linear_velocity = -transform.y * lerpf(5.0, FLIGHT_SPEED, minf(1.0, k * 2.2)) * Units.PX_PER_M
+	pre_velocity = linear_velocity
+	var struck: bool = k > 0.08 and not get_colliding_bodies().is_empty()
+	if flight < 0 or struck or sim.is_outside(position):
+		flight = -1
+		_burst()
+
+
 func tick_rules() -> void:
+	if flight >= 0:
+		_fly()
+		return
+	if not held.is_empty():
+		_hold_on()
 	if fuse >= 0:
 		fuse -= 1
 		if fuse < 0:
@@ -136,6 +220,9 @@ func tick_rules() -> void:
 			_striker = null
 			return
 		_striker = null
+	if _sprung_by != null:
+		linear_velocity = _sprung_by.fling(self, _sprung_n) * 0.8
+		_sprung_by = null
 	if burning:
 		_burn()
 	if let_loose and aloof:
@@ -175,6 +262,10 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		var approach: float = absf((other_v - pre_velocity).dot(state.get_contact_local_normal(i)))
 		if approach < threshold:
 			continue
+		if other is SimPart and (other as SimPart).springy():
+			_sprung_by = other
+			_sprung_n = state.get_contact_local_normal(i)
+			continue
 		var ns: float = imp / Units.PX_PER_M
 		if ns > _pending_impulse:
 			_pending_impulse = ns
@@ -182,11 +273,26 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		_pending += (
 			ns / 100.0 * float(mat.get("damage_scale", 1.0)) * mult * (2.5 if frozen else 1.0)
 		)
+		if other is SimPart and not (other as SimPart).held.is_empty():
+			(other as SimPart).feel(self, ns, state.get_contact_local_position(i))
+
+
+## What does not move does not notice being hit; whoever hit it says so.
+func feel(by: SimBody, ns: float, at: Vector2) -> void:
+	if springy():
+		return
+	var mult: float = CRASH_FORCE
+	if by is SimShot:
+		mult = (by as SimShot).damage_multiplier(material_id) * SHOT_FORCE
+	if ns > _pending_impulse:
+		_pending_impulse = ns
+		_pending_point = at
+	_pending += ns / 100.0 * float(mat.get("damage_scale", 1.0)) * mult * (2.5 if frozen else 1.0)
 
 
 ## `point` is global px.
 func damage(amount: float, impulse_ns: float = 0.0, point: Vector2 = Vector2.INF) -> void:
-	if gone or freeze or sim.warming_up():
+	if gone or (freeze and held.is_empty()) or sim.warming_up() or mat.has("grains"):
 		return
 	hp -= amount
 	if point != Vector2.INF:
@@ -221,6 +327,13 @@ func break_apart() -> void:
 
 
 func _explode() -> void:
+	if is_rocket() and not _flown:
+		_lift_off()
+		return
+	_burst()
+
+
+func _burst() -> void:
 	sim.part_broken(self, [] as Array[PackedVector2Array], _hit_local, "powder")
 	sim.blast(position, mat["explosive"], self, 0.75, blame())
 
@@ -288,6 +401,8 @@ func ignite() -> void:
 	burning = true
 	if is_explosive() and fuse < 0:
 		fuse = BURN_FUSE
+		if is_rocket():
+			fuse = _rng.randi_range(14, 60)
 	sim.emit(&"fire", {"id": eid, "on": true})
 
 

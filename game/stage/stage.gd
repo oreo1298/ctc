@@ -183,10 +183,14 @@ func advance(to_cursor: float, dt: float) -> void:
 	camp.threat = threat
 	camp.show_frame(dt)
 	backing.show_frame(dt)
-	effects.show_frame(dt, things, castle.wind * 0.3)
+	effects.show_frame(dt, things, castle.wind_at(whole) * 0.3)
 	engine.show_frame(dt, true)
 	if weather != null:
 		weather.show_frame(dt, effects.gentle)
+		weather.blow(dt, castle.gust_heading(), _gust(whole))
+	if castle.has_gusts():
+		var now := Vector2(castle.wind_at(whole) * 0.3, 0.0)
+		RenderingServer.global_shader_parameter_set(&"breeze", now)
 
 
 func _play_events(t: int) -> void:
@@ -222,6 +226,13 @@ func _place(blend: float) -> void:
 		n.position.x = p.x
 		n.position.y = p.y
 		n.rotation.z = p.z
+
+
+## A castle without gusts of its own still gets a breath of air now and then.
+func _gust(t: float) -> float:
+	if castle.has_gusts():
+		return castle.gust_at(t)
+	return 0.12 + 0.1 * sin(t * 0.011) + 0.06 * sin(t * 0.029)
 
 
 ## Where the lead shot is while it is a danger to anybody.

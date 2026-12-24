@@ -171,7 +171,9 @@
 							"glass",
 							"cloth",
 							"powder",
-							"flour"
+							"flour",
+							"rocket",
+							"sand"
 						]
 					},
 					"style": {
@@ -287,6 +289,24 @@
 					"planned": {
 						"type": "boolean",
 						"description": "Not there yet: masons add it when nothing needs mending."
+					},
+					"spring": {
+						"type": "number",
+						"minimum": 0,
+						"maximum": 1,
+						"description": "An awning: gives back this share of what lands on it while it is stretched."
+					},
+					"held": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"minItems": 1,
+						"description": "Stays where it is until one of these parts has moved."
+					},
+					"beam": {
+						"type": "boolean",
+						"description": "A mirror: throws the sun to its left."
 					}
 				},
 				"required": [
@@ -417,7 +437,13 @@
 							"wed",
 							"attend",
 							"play",
-							"wait"
+							"wait",
+							"sell",
+							"pose",
+							"carve",
+							"sweep",
+							"sunbathe",
+							"polish"
 						]
 					},
 					"pos": {
@@ -575,6 +601,32 @@
 			"minimum": 0,
 			"maximum": 16,
 			"description": "Extra solver rounds for castles that balance on something."
+		},
+		"gusts": {
+			"type": "object",
+			"description": "A storm that comes and goes on top of `wind`.",
+			"properties": {
+				"period": {
+					"type": "number",
+					"exclusiveMinimum": 0,
+					"description": "Seconds from one gust to the next."
+				},
+				"speed": {
+					"type": "number"
+				},
+				"calm": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 0.9,
+					"description": "Share of the period without it."
+				}
+			},
+			"required": [
+				"period",
+				"speed",
+				"calm"
+			],
+			"additionalProperties": false
 		}
 	},
 	"required": [

@@ -74,6 +74,7 @@ var _shown_goal: float = 0.0
 var _rack: float = 0.0
 var _rack_goal: float = 0.0
 var _supply_sim: Simulation
+var _sock: Windsock
 
 
 func _init() -> void:
@@ -211,6 +212,13 @@ func _build_bottom() -> void:
 
 func setup(castle: CastleData, sim: Simulation) -> void:
 	_supply_sim = sim
+	if castle.has_gusts() or absf(castle.wind) >= 0.5:
+		_sock = Windsock.new()
+		_top.add_child(_sock)
+		_sock.setup(castle)
+		_sock.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		_sock.offset_left = -196
+		_sock.offset_top = 80
 	_par = castle.par
 	var i: int = 0
 	for id: String in castle.supply:
@@ -263,6 +271,8 @@ func hint(what: String) -> void:
 			_hint.text = tr("…and again to let go")
 		"whiff":
 			_hint.text = tr("Let go before the arm comes over")
+		"dazzled":
+			_hint.text = tr("The sun is in his eyes")
 		_:
 			_hint.text = ""
 
@@ -459,6 +469,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # ------------------------------------------------------------------- frame ---
 func show_frame(dt: float) -> void:
+	if _sock != null:
+		_sock.show_frame(dt, float(_supply_sim.timeline.tick))
 	if _shown_goal > 0.0:
 		_drop_title()
 	_shown = move_toward(_shown, _shown_goal, dt * 3.2)

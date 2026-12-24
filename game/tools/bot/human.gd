@@ -78,6 +78,10 @@ func _play(data: CastleData, seed_value: int) -> Dictionary:
 		var plan: Dictionary = _choose(sim, rng, misses)
 		if plan.is_empty():
 			break
+		# In a storm, wait for the weather the plan was made for.
+		var gust: float = float(plan.get("gust", 0.0))
+		while not data.gusts.is_empty() and absf(data.gust_at(sim.tick + 1) - gust) > 0.06:
+			await get_tree().physics_frame
 		var curve: SwingCurve = _curves[int(plan["load"]) - 1]
 		# The thumb: a normal error in the moment of release.
 		var t: float = curve.time_at(float(plan["phase"])) + rng.randfn(0.0, error_ms / 1000.0)
@@ -148,51 +152,122 @@ func _someone_moving(sim: Simulation) -> bool:
 func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) -> Dictionary:
 	var best: Dictionary = {}
 	var best_v: float = -INF
-	var wind: float = sim.castle.wind * SimShot.WIND_ACCEL
+	var weather: Array[float] = [0.0]
+	if not sim.castle.gusts.is_empty():
+		weather.append(1.0)
+	var goals: Dictionary[SimActor, Vector2] = {}
 	for a: SimActor in sim.actors:
-		if not a.is_target or a.is_out():
+		if a.is_target and not a.is_out():
+			# People aim at the body, near enough.
+			goals[a] = a.pos_m() + Vector2(rng.randfn(0.0, 0.25), rng.randfn(0.0, 0.25))
+	for ammo: String in sim.supply:
+		if not sim.has_supply(ammo) or (not only.is_empty() and not ammo in only):
 			continue
-		var bored: float = float(misses.get(a.actor_name, 0))
-		# People aim at the body, near enough.
-		var goal: Vector2 = a.pos_m() + Vector2(rng.randfn(0.0, 0.25), rng.randfn(0.0, 0.25))
-		for ammo: String in sim.supply:
-			if not sim.has_supply(ammo) or (not only.is_empty() and not ammo in only):
-				continue
-			var def: Dictionary = Data.ammo_def(ammo)
-			for load: int in range(1, sim.model.load_scales.size() + 1):
-				var scale: float = sim.model.load_scale(load) * float(def.get("speed_scale", 1.0))
-				for f: Dictionary in AimSolver.phases_through(
-					sim.model,
-					sim.castle.trebuchet,
-					scale,
-					wind * float(def.get("wind_factor", 1.0)),
-					goal
-				):
-					var phase: float = f["phase"]
-					if not _curves[load - 1].in_band(phase):
-						continue
-					var v: float = _judge(sim, goal, phase, scale, def, ammo)
-					v += rng.randfn(0.0, 0.55) - bored * 0.35 * rng.randf()
+		var def: Dictionary = Data.ammo_def(ammo)
+		for load: int in range(1, sim.model.load_scales.size() + 1):
+			var scale: float = sim.model.load_scale(load) * float(def.get("speed_scale", 1.0))
+			for gust: float in weather:
+				var mps: float = sim.castle.wind + gust * float(sim.castle.gusts.get("speed", 0.0))
+				var wind: float = SimShot.wind_accel_for(mps, def)
+				var plans: Array[Dictionary] = _banks(sim, goals, load, scale, def)
+				for a: SimActor in goals:
+					for f: Dictionary in AimSolver.phases_through(
+						sim.model, sim.castle.trebuchet, scale, wind, goals[a]
+					):
+						if _curves[load - 1].in_band(f["phase"]):
+							var v: float = _judge(sim, goals[a], f["phase"], scale, def, ammo, wind)
+							plans.append({"phase": f["phase"], "who": a.actor_name, "v": v})
+				for p: Dictionary in plans:
+					var bored: float = float(misses.get(p["who"], 0))
+					var v: float = (
+						float(p["v"]) + rng.randfn(0.0, 0.55) - bored * 0.35 * rng.randf()
+					)
 					if v > best_v:
 						best_v = v
-						best = {"ammo": ammo, "load": load, "phase": phase, "who": a.actor_name}
-						if str(def.get("tap_action", "")) == "open":
-							best["trick"] = -1
+						best = {
+							"ammo": ammo,
+							"load": load,
+							"phase": p["phase"],
+							"who": p["who"],
+							"gust": gust
+						}
 	return best
+
+
+## Off an awning and up again: which of a handful of arcs ends near somebody.
+func _banks(
+	sim: Simulation, goals: Dictionary[SimActor, Vector2], load: int, scale: float, def: Dictionary
+) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not _has_awnings(sim) or str(def.get("material", "")) == "iron" or def["shape"] == "flask":
+		return out
+	var space: PhysicsDirectSpaceState2D = sim.world_2d.direct_space_state
+	for i: int in range(40, 86):
+		var phase: float = i / 100.0
+		if not _curves[load - 1].in_band(phase):
+			continue
+		var p: Vector2 = Units.to_px(sim.launch_position(phase))
+		var v: Vector2 = Units.to_px(sim.model.launch_velocity(phase, scale))
+		var bounced: bool = false
+		var near: float = INF
+		var who: String = ""
+		for step: int in 200:
+			var next: Vector2 = p + v / 30.0
+			v.y += 980.0 / 30.0
+			if bounced:
+				for a: SimActor in goals:
+					var d: float = (
+						Geometry2D
+						. get_closest_point_to_segment(a.position, p, next)
+						. distance_to(a.position)
+					)
+					if d < near:
+						near = d
+						who = a.actor_name
+			var q := PhysicsRayQueryParameters2D.create(p, next)
+			q.collision_mask = SimBody.Layer.PARTS | SimBody.Layer.WORLD
+			var hit: Dictionary = space.intersect_ray(q)
+			if hit.is_empty():
+				p = next
+				continue
+			var part := hit["collider"] as SimPart
+			if part == null or not part.springy():
+				break
+			bounced = true
+			var n: Vector2 = hit["normal"]
+			v -= n * v.dot(n) * (1.0 + float(part.spec["spring"]))
+			p = (hit["position"] as Vector2) + n * 8.0
+		if near < 90.0:
+			out.append({"phase": phase, "who": who, "v": 0.25 - near / 90.0})
+	return out
+
+
+func _has_awnings(sim: Simulation) -> bool:
+	for id: int in sim.bodies:
+		var p := sim.bodies[id] as SimPart
+		if p != null and p.springy():
+			return true
+	return false
 
 
 ## How promising an arc looks: what is in the way, and how hard it lands.
 func _judge(
-	sim: Simulation, goal: Vector2, phase: float, scale: float, def: Dictionary, ammo: String
+	sim: Simulation,
+	goal: Vector2,
+	phase: float,
+	scale: float,
+	def: Dictionary,
+	ammo: String,
+	wind: float
 ) -> float:
 	var p: Vector2 = sim.launch_position(phase)
 	var v: Vector2 = sim.model.launch_velocity(phase, scale)
 	var blocked: float = 0.0
 	var space: PhysicsDirectSpaceState2D = sim.world_2d.direct_space_state
 	var seen: Dictionary = {}
-	var pts: PackedVector2Array = AimSolver.arc(p, v, 0.0, -5.0, 9.0, 3)
+	var pts: PackedVector2Array = AimSolver.arc(p, v, wind, -5.0, 9.0, 3)
 	for i: int in pts.size() - 1:
-		if pts[i].x > goal.x + 0.3 and v.x > 0.0:
+		if pts[i].x > goal.x + 0.3 and wind >= 0.0 or pts[i].distance_to(goal) < 0.5:
 			break
 		var q := PhysicsRayQueryParameters2D.create(Units.to_px(pts[i]), Units.to_px(pts[i + 1]))
 		q.collision_mask = SimBody.Layer.PARTS | SimBody.Layer.WORLD
@@ -201,6 +276,12 @@ func _judge(
 			continue
 		seen[hit["collider"]] = true
 		var part := hit["collider"] as SimPart
+		if part != null and part.springy() and str(def.get("material", "")) != "iron":
+			blocked += 5.0
+			break
+		if part != null and (part.freeze and part.held.is_empty()):
+			blocked += 6.0
+			break
 		if part == null:
 			if Units.to_m(hit["position"]).distance_to(goal) > 1.2:
 				blocked += 4.0

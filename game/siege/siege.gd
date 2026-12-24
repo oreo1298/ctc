@@ -12,6 +12,8 @@ const DRAG_PX: float = 14.0
 ## The engine is wound down again this long after a release.
 const FOLLOW_THROUGH: float = 0.75
 const REWIND: float = 1.05
+## How fast he winds with a mirror shining in his eyes.
+const DAZZLED: float = 0.4
 ## Longest the camera stays with the wreckage before going home by itself.
 const LINGER: float = 2.6
 const LINGER_MAX: float = 5.5
@@ -33,6 +35,7 @@ var stones: int = 3
 ## 0-1 while the engine is being wound down; 1 = ready.
 var wound: float = 1.0
 var _rewind: float = REWIND
+var _squinting: bool = false
 
 var _curves: Array[SwingCurve] = []
 var _swing_t: float = 0.0
@@ -217,7 +220,7 @@ func _draw_arc(p: float, hold: float) -> void:
 	guide.aim(
 		sim.launch_position(p),
 		sim.launch_velocity(ammo, stones, p),
-		SimShot.wind_accel_for(castle.wind, Data.ammo_def(ammo)),
+		SimShot.wind_accel_for(castle.wind_at(sim.tick + 1), Data.ammo_def(ammo)),
 		-3.0,
 		hold
 	)
@@ -494,7 +497,11 @@ func _whiff() -> void:
 func _wind_down(dt: float) -> void:
 	if wound >= 1.0 or phase == Phase.SWING:
 		return
-	_since_release += dt
+	var dazzled: bool = sim.dazzled() and _since_release > FOLLOW_THROUGH
+	_since_release += dt * (DAZZLED if dazzled else 1.0)
+	if dazzled and not _squinting and phase == Phase.READY:
+		_squinting = true
+		hud.hint("dazzled")
 	var e: EngineView = stage.engine
 	if _release_phase < 0.0:
 		return
@@ -508,6 +515,9 @@ func _wind_down(dt: float) -> void:
 	if k >= 1.0:
 		wound = 1.0
 		sound.winding(-1.0)
+		if _squinting:
+			_squinting = false
+			hud.hint("")
 		if not sim.has_supply(ammo):
 			pick_ammo("boulder")
 		else:

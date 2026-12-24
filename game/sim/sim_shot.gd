@@ -26,6 +26,8 @@ var lead: bool = true
 ## Which shot of the siege it belongs to. Old stones may still be rolling.
 var volley: int = 0
 var prev_pos: Vector2 = Vector2.ZERO
+## Awnings it has come off so far.
+var bounces: int = 0
 
 var _fx: Dictionary = {}
 var _since_impact: int = 0
@@ -36,6 +38,8 @@ var _trick_now: bool = false
 var _spent: bool = false
 var _fuse: int = -1
 var _void: int = -1
+var _sprung_by: SimPart = null
+var _sprung_n: Vector2 = Vector2.UP
 
 
 func setup(def: Dictionary, id: int, pos_px: Vector2, vel_px: Vector2) -> void:
@@ -130,9 +134,36 @@ func punch_through(easing: float) -> void:
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if not impacted and state.get_contact_count() > 0:
-		impacted = true
-		_hit_now = true
+	for i: int in state.get_contact_count():
+		var p := state.get_contact_collider_object(i) as SimPart
+		if p != null and p.springy() and shape != "flask":
+			_sprung_by = p
+			_sprung_n = state.get_contact_local_normal(i)
+			continue
+		if not impacted:
+			impacted = true
+			_hit_now = true
+			if p != null:
+				_impact_tag = p.blame()
+		if p != null and not p.held.is_empty():
+			var ns: float = state.get_contact_impulse(i).length() / Units.PX_PER_M
+			p.feel(self, ns, state.get_contact_local_position(i))
+
+
+## An awning. Iron and chains go straight through; the rest comes back up, and
+## it does not count as having landed.
+func _bounce() -> void:
+	var p: SimPart = _sprung_by
+	_sprung_by = null
+	if p.gone:
+		return
+	if cutting() >= 2.0:
+		linear_velocity = pre_velocity * 0.94
+		p.break_apart()
+		return
+	if -pre_velocity.dot(_sprung_n) > SimPart.LANDING_PX:
+		linear_velocity = p.fling(self, _sprung_n)
+		bounces += 1
 
 
 func tick_rules() -> void:
@@ -140,6 +171,8 @@ func tick_rules() -> void:
 	if _void >= 0:
 		_void_tick()
 		return
+	if _sprung_by != null:
+		_bounce()
 	if _trick_now:
 		_trick_now = false
 		_do_trick()

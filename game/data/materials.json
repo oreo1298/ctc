@@ -231,6 +231,57 @@
         "hit": "stone_hit",
         "break": "stone_break"
       }
+    },
+    "rocket": {
+      "name": "Rocket",
+      "density": 420,
+      "hp_per_m2": 60,
+      "impact_speed": 1.2,
+      "damage_scale": 1.2,
+      "friction": 0.7,
+      "bounce": 0.05,
+      "flammable": true,
+      "fracture": "splinter",
+      "pattern": "powder",
+      "colors": {
+        "base": "#a8322a",
+        "dark": "#4a1712",
+        "light": "#e0a03c"
+      },
+      "points": 150,
+      "sounds": {
+        "hit": "wood_hit",
+        "break": "wood_break"
+      },
+      "burn_rate": 0.02,
+      "explosive": {
+        "radius": 2.6,
+        "impulse": 3600,
+        "damage": 88
+      },
+      "rocket": true
+    },
+    "sand": {
+      "name": "Sand",
+      "density": 1500,
+      "hp_per_m2": 100000,
+      "impact_speed": 50,
+      "damage_scale": 0.0,
+      "friction": 0.05,
+      "bounce": 0.0,
+      "fracture": "chunks",
+      "pattern": "stone",
+      "colors": {
+        "base": "#c9a468",
+        "dark": "#93733f",
+        "light": "#e6cb95"
+      },
+      "points": 0,
+      "sounds": {
+        "hit": "thatch_hit",
+        "break": "thatch_break"
+      },
+      "grains": true
     }
   }
 }

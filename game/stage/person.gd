@@ -72,6 +72,9 @@ func setup(which: String, seed_value: int) -> void:
 	var file: String = which
 	if which == "knight":
 		file = "knight_" + ["a", "b", "c"][absi(seed_value) % 3]
+	if not ResourceLoader.exists(FOLDER + file + ".glb"):
+		# Somebody from a castle that is newer than its cast.
+		file = "wendel"
 	var rig: Node3D = (load(FOLDER + file + ".glb") as PackedScene).instantiate()
 	add_child(rig)
 	skeleton = rig.find_children("*", "Skeleton3D", true, false)[0]

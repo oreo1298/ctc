@@ -63,6 +63,9 @@ func _sky(m: Dictionary) -> void:
 	mat.set_shader_parameter("tint", Units.color(m["sky_tint"]))
 	mat.set_shader_parameter("horizon", Units.color(m["horizon"]))
 	mat.set_shader_parameter("sun_glow", Units.color(m["sun"]))
+	if m.has("disc"):
+		var d: Array = m["disc"]
+		mat.set_shader_parameter("disc", Vector4(d[0], d[1], d[2], d[3]))
 	sky.sky_material = mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_128
 	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL

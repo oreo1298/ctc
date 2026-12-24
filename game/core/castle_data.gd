@@ -21,6 +21,9 @@ var verdict: String = ""
 ## Its weather (data/looks).
 var look: String = "gloom"
 var wind: float = 0.0
+## A storm that breathes: {"period": s, "speed": m/s on top of `wind`, "calm":
+## share of the period without it}. A shot keeps the wind it was let go in.
+var gusts: Dictionary = {}
 var trebuchet: Vector2 = Vector2.ZERO
 var ground: PackedVector2Array = PackedVector2Array()
 var water: Array[Dictionary] = []
@@ -69,6 +72,8 @@ static func parse(d: Dictionary) -> CastleData:
 	c.verdict = str(d.get("verdict", ""))
 	c.look = str(d.get("look", c.look))
 	c.wind = float(d.get("wind", 0.0))
+	var g: Variant = d.get("gusts", {})
+	c.gusts = g if g is Dictionary else {}
 	c.firm = int(d.get("firm", 0))
 	c.masons_lay = int(d.get("masons_lay", 0))
 	c.trebuchet = Units.vec2(d.get("trebuchet"), Vector2.ZERO)
@@ -175,6 +180,34 @@ func _add_actor(raw: Dictionary, names: Dictionary) -> void:
 		a["pos"] = hs[0]["pos"]
 	bounds = bounds.expand((a["pos"] as Vector2) + Vector2(0.0, 1.8))
 	actors.append(a)
+
+
+## How hard the storm is blowing at a tick, 0-1.
+func gust_at(tick: float) -> float:
+	if gusts.is_empty():
+		return 0.0
+	var t: float = fposmod(tick / Units.TICKS_PER_SECOND / float(gusts["period"]), 1.0)
+	var calm: float = float(gusts.get("calm", 0.5))
+	if t < calm:
+		return 0.0
+	# Up in a fifth of what is left, down in another, steady in between.
+	var u: float = (t - calm) / (1.0 - calm)
+	return smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.8, 1.0, u))
+
+
+func has_gusts() -> bool:
+	return not gusts.is_empty()
+
+
+## Which way the air is going, for sand and flags: -1 towards the trebuchet.
+func gust_heading() -> float:
+	var way: float = wind + float(gusts.get("speed", 0.0))
+	return -1.0 if way < 0.0 else 1.0
+
+
+## Metres a second at a tick; positive blows away from the trebuchet.
+func wind_at(tick: float) -> float:
+	return wind + gust_at(tick) * float(gusts.get("speed", 0.0))
 
 
 func royals() -> int:

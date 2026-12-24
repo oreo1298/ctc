@@ -71,6 +71,91 @@ static func bare_tree(kind: int) -> Mesh:
 	return mesh
 
 
+## A date palm: a ringed trunk that has leaned away from the same wind all its
+## life, live fronds on top and last year's hanging under them.
+static func palm(kind: int) -> Mesh:
+	var key: String = "palm%d%s" % [kind, Data.look_id]
+	if _cache.has(key):
+		return _cache[key]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 90 + kind * 13
+	var tall: float = [5.4, 6.8, 3.9, 6.1][kind]
+	var lean: float = [-0.9, -1.5, -0.5, -2.2][kind]
+	var dead: bool = kind == 3
+	var kit := MeshKit.new()
+	kit.turn_uv = true
+	var path := PackedVector3Array()
+	var steps: int = 9
+	for i: int in steps + 1:
+		var t: float = i / float(steps)
+		path.append(Vector3(lean * t * t, tall * t - 0.3, sin(t * 2.0 + kind) * 0.12))
+	kit.tube(path, 0.19, 8, 0.7)
+	for i: int in 16:
+		var t: float = (i + 0.6) / 17.0
+		var at := Vector3(lean * t * t, tall * t - 0.3, sin(t * 2.0 + kind) * 0.12)
+		kit.rnd = rng.randf()
+		kit.tube(PackedVector3Array([at, at + Vector3(0, 0.13, 0)]), lerpf(0.21, 0.15, t), 7, 1.16)
+	var top: Vector3 = path[-1]
+	kit.lump(top + Vector3(0, 0.05, 0), Vector3(0.22, 0.3, 0.22), 8)
+	var mesh: ArrayMesh = kit.commit(Forge.material("bark"))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n: int = 5 if dead else 15
+	for i: int in n:
+		var a: float = i * 2.399 + rng.randf() * 0.4
+		var lift: float = lerpf(1.15, -0.25, i / float(n)) if not dead else -0.6
+		_frond(st, rng, top, a, lift, rng.randf_range(1.9, 2.5), 0.45 + 0.5 * i / n, 0.0)
+	for i: int in 9:
+		var a: float = i * 2.399 + 1.0
+		_frond(st, rng, top - Vector3(0, 0.12, 0), a, -1.5, rng.randf_range(1.2, 1.7), 0.5, 1.0)
+	mesh = st.commit(mesh)
+	var land: Dictionary = Data.stage["land"]
+	var leaf: ShaderMaterial = _material(
+		Units.color(land["leaf_dark"]), Units.color(land["leaf"]), 0.22, 0.35
+	)
+	leaf.set_shader_parameter("petal", Units.color(land["grass_light"]).darkened(0.35))
+	mesh.surface_set_material(1, leaf)
+	_cache[key] = mesh
+	return mesh
+
+
+## One leaf: a rib that bows under its own weight, with blades on both sides.
+static func _frond(
+	st: SurfaceTool,
+	rng: RandomNumberGenerator,
+	from: Vector3,
+	turn: float,
+	lift: float,
+	length: float,
+	droop: float,
+	dry: float
+) -> void:
+	var out := Vector3(cos(turn), 0.0, sin(turn))
+	var side := Vector3(-sin(turn), 0.0, cos(turn))
+	var at: Vector3 = from
+	var pitch: float = lift
+	var steps: int = 13
+	for i: int in steps:
+		var t: float = i / float(steps)
+		var dir: Vector3 = (out * cos(pitch) + Vector3.UP * sin(pitch)).normalized()
+		var next: Vector3 = at + dir * length / steps
+		pitch -= droop * 2.6 / steps
+		var up: Vector3 = side.cross(dir).normalized()
+		var reach: float = length * 0.24 * sin(PI * clampf(t * 0.86 + 0.12, 0.0, 1.0))
+		for s: float in [-1.0, 1.0]:
+			if rng.randf() < 0.1 + 0.25 * dry:
+				continue
+			var hang: Vector3 = Vector3.DOWN * reach * rng.randf_range(0.25, 0.6 + dry * 0.4)
+			var tip: Vector3 = at + side * s * reach + dir * reach * 0.85 + hang
+			var shade: float = clampf(0.25 + t * 0.4 + rng.randf() * 0.3, 0.0, 1.0)
+			for v: Vector3 in [at, next, tip]:
+				st.set_normal((up + side * s * 0.5).normalized())
+				st.set_uv(Vector2(dry, shade))
+				st.set_color(Color(1, 1, 1, 0.25 + t))
+				st.add_vertex(v)
+		at = next
+
+
 static func _limb(
 	kit: MeshKit,
 	rng: RandomNumberGenerator,

@@ -45,6 +45,15 @@
 					"type": "string",
 					"minLength": 1,
 					"description": "art/scans/sky_<plate>.webp"
+				},
+				"disc": {
+					"type": "array",
+					"description": "The sun behind dust: degrees right, degrees up, width, brightness",
+					"items": {
+						"type": "number"
+					},
+					"minItems": 4,
+					"maxItems": 4
 				}
 			}
 		},
@@ -192,8 +201,50 @@
 				"drizzle",
 				"rain",
 				"snow",
-				"embers"
+				"embers",
+				"sand"
 			]
+		},
+		"grass_share": {
+			"type": "number",
+			"minimum": 0,
+			"maximum": 1
+		},
+		"terrain": {
+			"enum": [
+				"hills",
+				"dunes"
+			],
+			"description": "dunes also bring palms, tombs on the horizon and the storm wall"
+		},
+		"ground": {
+			"type": "object",
+			"description": "art/scans/<name>.webp for each layer of the land",
+			"properties": {
+				"turf": {
+					"type": "string",
+					"minLength": 1
+				},
+				"soil": {
+					"type": "string",
+					"minLength": 1
+				},
+				"drift": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"additionalProperties": false
+		},
+		"storm": {
+			"type": "array",
+			"description": "The storm wall: lit, dark",
+			"items": {
+				"type": "string",
+				"pattern": "^#[0-9a-fA-F]{6}$"
+			},
+			"minItems": 2,
+			"maxItems": 2
 		}
 	},
 	"required": [
