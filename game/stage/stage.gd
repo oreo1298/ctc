@@ -108,7 +108,10 @@ static func mouth_of(from: Node3D) -> Vector3:
 	var a := from as ActorView
 	if a != null:
 		return a.global_position + Vector3(0.0, 1.25 if a.out else a.height * 0.5 + 0.45, 0.3)
-	return from.global_position + Vector3(0.0, 2.1 * from.scale.y, 0.0)
+	var p := from as Person
+	if p != null:
+		return p.mouth() + Vector3(0.0, 0.25, 0.0)
+	return from.global_position + Vector3(0.0, 2.1, 0.0)
 
 
 ## Back to an earlier tick, as if nothing after it had happened yet: for

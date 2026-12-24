@@ -153,6 +153,9 @@ func skin(rings: Array[PackedVector3Array], closed: bool = true, edges: bool = f
 func lathe(profile: PackedVector2Array, at: Vector3, sides: int = 14, squash: float = 1.0) -> void:
 	var i0: int = verts.size()
 	var m: int = profile.size()
+	var widest: float = 0.12
+	for p: Vector2 in profile:
+		widest = maxf(widest, p.x)
 	for r: int in m:
 		var prev: Vector2 = profile[maxi(0, r - 1)]
 		var next: Vector2 = profile[mini(m - 1, r + 1)]
@@ -165,7 +168,7 @@ func lathe(profile: PackedVector2Array, at: Vector3, sides: int = 14, squash: fl
 				at + dir * profile[r].x + Vector3(0, profile[r].y, 0),
 				nrm,
 				Vector3(cos(a), 0.0, -sin(a)),
-				Vector2(a * maxf(0.12, profile[0].x), profile[r].y),
+				Vector2(a * widest, profile[r].y),
 				0.0
 			)
 	for r: int in m - 1:
@@ -224,6 +227,45 @@ func lump(at: Vector3, size: Vector3, sides: int = 10, square: float = 1.0) -> v
 			var a0: int = i0 + r * (sides + 1) + k
 			var b0: int = a0 + sides + 1
 			idx.append_array([a0, b0, a0 + 1, a0 + 1, b0, b0 + 1])
+
+
+## A boulder: a ball with `cuts` flat faces knocked off it.
+func rock(at: Vector3, r: float, rng: RandomNumberGenerator, cuts: int = 16) -> void:
+	const N: int = 9
+	var planes: Array[Plane] = []
+	for i: int in cuts:
+		# Spread evenly, then jittered, so that no side is left round.
+		var y: float = 1.0 - 2.0 * (i + 0.5) / cuts
+		var a: float = i * 2.39996 + rng.randf_range(-0.35, 0.35)
+		var s: float = sqrt(1.0 - y * y)
+		var n := Vector3(cos(a) * s, y + rng.randf_range(-0.15, 0.15), sin(a) * s).normalized()
+		planes.append(Plane(n, r * rng.randf_range(0.8, 0.93)))
+	for side: int in 6:
+		var w: Vector3 = (
+			[Vector3.RIGHT, Vector3.UP, Vector3.BACK][side / 2] * (1.0 - 2.0 * (side % 2))
+		)
+		var u: Vector3 = Vector3(w.y, w.z, w.x)
+		var v: Vector3 = w.cross(u)
+		var shift := Vector2(rng.randf(), rng.randf()) * 3.0
+		var i0: int = verts.size()
+		for j: int in N + 1:
+			for i: int in N + 1:
+				var q := Vector2(
+					tan((i / float(N) - 0.5) * PI * 0.5), tan((j / float(N) - 0.5) * PI * 0.5)
+				)
+				var p: Vector3 = (w + u * q.x + v * q.y).normalized() * r
+				var n: Vector3 = p.normalized()
+				for c: Plane in planes:
+					var over: float = c.distance_to(p)
+					if over > 0.0:
+						p -= c.normal * over
+						n = n.lerp(c.normal, clampf(over / (r * 0.03), 0.0, 0.85))
+				_v(at + p, n.normalized(), u, Vector2(p.dot(u), p.dot(v)) + shift, 0.0)
+		for j: int in N:
+			for i: int in N:
+				var a0: int = i0 + j * (N + 1) + i
+				var b0: int = a0 + N + 1
+				idx.append_array([a0, b0, a0 + 1, a0 + 1, b0, b0 + 1])
 
 
 static func rect(x0: float, y0: float, x1: float, y1: float) -> PackedVector2Array:

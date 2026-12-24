@@ -7,16 +7,16 @@ extends GutTest
 const VOICES: String = "res://art/audio/voices/%s_%s.ogg"
 
 
-func _puppet(look: String) -> Puppet:
-	var p := Puppet.new()
+func _person(look: String) -> Person:
+	var p := Person.new()
 	add_child_autofree(p)
 	p.setup(look, 1)
 	return p
 
 
 func test_every_clip_the_stage_asks_for_exists() -> void:
-	var p: Puppet = _puppet("wendel")
-	var re := RegEx.create_from_string('(?:play|_perform|_do_king)\\(\\s*"([A-Za-z_]+)"')
+	var p: Person = _person("wendel")
+	var re := RegEx.create_from_string('(?:play|_perform|_do_king)\\(\\s*"([A-Za-z_-]+)"')
 	var asked: Dictionary = {}
 	for f: String in DirAccess.get_files_at("res://stage"):
 		if f.ends_with(".gd"):
@@ -29,10 +29,10 @@ func test_every_clip_the_stage_asks_for_exists() -> void:
 
 func test_every_character_has_its_moods() -> void:
 	for mood: StringName in [&"calm", &"alert", &"panic", &"hurt", &"beaten", &"joy"]:
-		assert_true(Puppet.MOODS.has(mood), str(mood))
+		assert_true(Person.MOODS.has(mood), str(mood))
 	for look: String in ["grumbold", "squire", "wendel", "hortensia", "pumble", "knight"]:
-		var p: Puppet = _puppet(look)
-		for mood: StringName in Puppet.MOODS:
+		var p: Person = _person(look)
+		for mood: StringName in Person.MOODS:
 			p.set_mood(mood)
 			p.show_frame(0.1)
 		assert_not_null(p.skeleton, look)

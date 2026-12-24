@@ -20,6 +20,7 @@ func _ready() -> void:
 				_out = a.get_slice("=", 1)
 			"--only":
 				_only = a.get_slice("=", 1)
+	Data.set_look("gloom")
 	_set_up()
 	_shoot.call_deferred()
 
@@ -36,18 +37,18 @@ func _set_up() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_CLEAR_COLOR
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.72, 0.76, 0.95)
-	env.ambient_light_energy = 0.75
+	env.ambient_light_color = Color(0.6, 0.66, 0.74)
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 1.12
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.12
-	env.adjustment_saturation = 1.3
+	env.adjustment_saturation = 1.0
 	world.environment = env
 	_view.add_child(world)
 	for l: Array in [
-		[Vector3(-38, 35, 0), Color(1.0, 0.9, 0.74), 2.6],
-		[Vector3(-10, -150, 0), Color(1.0, 0.8, 0.6), 1.6]
+		[Vector3(-38, 35, 0), Color(1.0, 0.93, 0.84), 2.8],
+		[Vector3(-10, -150, 0), Color(0.75, 0.86, 1.0), 1.8]
 	]:
 		var d := DirectionalLight3D.new()
 		d.rotation_degrees = l[0]
@@ -122,17 +123,23 @@ func _shoot() -> void:
 
 
 func _portrait(look: String, mood: String, file: String) -> void:
-	var p := Puppet.new()
+	var p := Person.new()
 	_view.add_child(p)
 	p.setup(look, 3)
-	p.play("Idle", 1.0, 0.0)
+	p.play("idle-a", 1.0, 0.0)
 	p.set_mood(StringName(mood))
+	if mood == "beaten":
+		p.wear("Crown", false)
+	elif mood == "joy":
+		p.wear("Hat", false)
+		p.wear("Crown", true)
+	p.rotation_degrees.y = 14.0
+	p.gaze = Vector3(0.4, p.tall, 6.0)
 	for k: int in 40:
 		p.show_frame(1.0 / 60.0)
-	p.rotation_degrees.y = -20.0
+	var at: Vector3 = p.mouth()
 	_view.remove_child(p)
-	var head: float = 1.78 if look != "pumble" else 1.66
-	_look(Vector3(0.0, head + 0.04, 0.0), 1.42, 0.0, -4.0)
+	_look(Vector3(at.x, at.y + 0.085, at.z), 0.54, 0.0, -2.0)
 	await _snap(p, file)
 
 

@@ -35,6 +35,11 @@ SURFACES = {
     "bark": ("bark_brown_02", 0),
     "snow": ("snow_02", 0),
     "rust": ("rust_coarse_01", 0),
+    # What the people wear.
+    "linen": ("rough_linen", 0),
+    "wool": ("caban", 0),
+    "velvet": ("velour_velvet", 0),
+    "leather": ("brown_leather", 0),
 }
 # name: (asset, azimuth in the panorama that ends up behind the castle, how much
 # of the way round to use, how much to deepen the clouds)
@@ -63,7 +68,9 @@ def surface(name, cache, out):
     img = {}
     for key in ("Diffuse", "nor_gl", "Displacement"):
         f = get(files[key]["1k"]["jpg"]["url"], cache / f"{asset}_{key}.jpg")
-        img[key] = np.asarray(Image.open(f).convert("RGB"), np.float32) / 255
+        pic = Image.open(f).convert("RGB")
+        pic = pic if pic.size == (1024, 1024) else pic.resize((1024, 1024), Image.LANCZOS)
+        img[key] = np.asarray(pic, np.float32) / 255
     c = img["Diffuse"]
     # Even out broad light and dark, so the tiling does not show from afar.
     size = c.shape[0]

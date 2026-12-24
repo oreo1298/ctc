@@ -21,11 +21,11 @@ func setup(mood: String, tier: Tier) -> void:
 	sun.rotation_degrees = Vector3(-float(m["sun_height"]), float(m["sun_side"]), 0.0)
 	sun.light_color = Units.color(m["sun"])
 	sun.light_energy = float(m["sun_energy"])
-	sun.light_angular_distance = 0.9 if tier == Tier.HIGH else 0.0
+	sun.light_angular_distance = 0.4 if tier == Tier.HIGH else 0.0
 	sun.shadow_enabled = true
 	sun.shadow_blur = 1.3
-	sun.shadow_bias = 0.05
-	sun.shadow_normal_bias = 1.6
+	sun.shadow_bias = 0.1
+	sun.shadow_normal_bias = 2.4
 	sun.directional_shadow_mode = (
 		DirectionalLight3D.SHADOW_ORTHOGONAL
 		if tier == Tier.LOW

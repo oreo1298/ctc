@@ -61,15 +61,15 @@ func _utter(who: StringName, words: String, from: Node3D) -> void:
 	_speaker = from
 	_quiet_for = secs + 2.2
 	_hud.bubble.speak(tr(given), text, secs)
-	if a != null and a.puppet != null:
-		a.puppet.talk(secs)
-	elif from is Puppet:
-		(from as Puppet).talk(secs)
+	if a != null and a.figure != null:
+		a.figure.talk(secs)
+	elif from is Person:
+		(from as Person).talk(secs)
 
 
 ## The King explains why we are here. A tap moves things along.
 func grievance(lines: PackedStringArray) -> void:
-	var king: Puppet = _stage.camp.king
+	var king: Person = _stage.camp.king
 	await _wait(0.7)
 	for l: String in lines:
 		_skip = false

@@ -9,6 +9,8 @@ extends Node3D
 signal says(who: ActorView, what: StringName)
 
 const MEADOW_Z: float = 3.1
+## How far above the bottom of the tub one sits.
+const BATH: float = -0.42
 
 var eid: int = -1
 var kind: String = "royal"
@@ -17,7 +19,7 @@ var look: String = ""
 var role: String = "stand"
 var height: float = 1.6
 var out: bool = false
-var puppet: Puppet
+var figure: Person
 var goat: GoatView
 ## Where the shot is, or INF.
 var threat: Vector3 = Vector3.INF
@@ -58,92 +60,89 @@ func setup(e: Dictionary, backing: Backing) -> void:
 		goat.setup(Vector2(1.25, height))
 		goat.position.y = -height * 0.5
 		return
-	puppet = Puppet.new()
-	add_child(puppet)
-	puppet.setup(look, eid)
-	puppet.scale = Vector3.ONE * _stature() / Puppet.TALL
+	figure = Person.new()
+	add_child(figure)
+	figure.setup(look, eid)
+	figure.scale = Vector3.ONE * _stature() / figure.tall
 	_props()
 	_rest_pose()
 
 
 func _stature() -> float:
-	return {"wendel": 1.78, "hortensia": 1.62, "pumble": 1.5}.get(look, 1.62)
+	return {"wendel": 1.76, "hortensia": 1.62, "pumble": 1.66}.get(look, 1.74)
 
 
 ## What they were doing before we came along.
 func _rest_pose() -> void:
-	if puppet == null:
+	if figure == null:
 		return
-	puppet.position = Vector3(0.0, -height * 0.5, 0.0)
-	puppet.rotation = Vector3(0.0, _face_y, 0.0)
+	figure.position = Vector3(0.0, -height * 0.5, 0.0)
+	figure.rotation = Vector3(0.0, _face_y, 0.0)
 	match role:
 		"sleep":
-			puppet.play("Lie_Idle")
-			# On his side, so that the nose points at the audience.
-			puppet.rotation = Vector3(0.0, PI * 0.5, 1.05)
-			puppet.position = Vector3(0.24, -height * 0.5 + 0.06, 0.06)
-			puppet.set_mood(&"sleep")
+			figure.play("sleeping", 0.7)
+			# On his back, rolled a little towards the audience.
+			figure.rotation = Vector3(0.0, PI * 0.5, 0.3)
+			figure.position = Vector3(0.2, -height * 0.5 + 0.1, 0.12)
+			figure.set_mood(&"sleep")
 		"bathe":
-			puppet.play("Sit_Floor_Idle", 0.7)
-			puppet.position.y = -height * 0.5 - 0.5
-			puppet.position.z = -0.1
-			puppet.rotation.y = -0.55
-			puppet.set_mood(&"calm")
+			figure.play("sit-ground-idle", 0.8)
+			figure.position.y = -height * 0.5 + BATH
+			figure.position.z = -0.05
+			figure.position.x = 0.12
+			figure.rotation.y = -1.25
+			figure.set_mood(&"calm")
 		"fish":
-			puppet.play("Idle", 0.8)
-			puppet.rotation.y = 0.95
+			figure.play("fishing-reel", 0.6)
+			figure.rotation.y = 0.95
 		"guard":
-			puppet.play("Idle")
+			figure.play("polearm-idle")
+		"feast":
+			figure.play("idle-torch", 0.8)
+			figure.set_mood(&"smug")
 		_:
-			puppet.play("Idle")
-			puppet.set_mood(&"smug" if kind == "royal" else &"calm")
+			figure.play("idle-a")
+			figure.set_mood(&"smug" if kind == "royal" else &"calm")
 
 
 func _props() -> void:
 	match role:
 		"feast":
 			var b := Bundle.new()
-			Props.goblet(b, Vector3(0.84, 1.03, 0.03))
-			_extra.append(puppet.piece("hand.l", b))
+			Props.goblet(b, Vector3(0.0, -0.06, 0.0))
+			_extra.append(figure.hold("l", b, true))
 		"guard":
 			var b := Bundle.new()
 			b.on("wood").tube(
-				PackedVector3Array([Vector3(-0.84, 0.0 + 1.1, -1.05), Vector3(-0.84, 1.1, 1.25)]),
-				0.022,
-				7
+				PackedVector3Array([Vector3(0, -0.92, 0), Vector3(0, 1.12, 0)]), 0.016, 8
 			)
-			b.on("steel").lump(Vector3(-0.84, 1.1, 1.36), Vector3(0.05, 0.02, 0.17), 8)
-			_extra.append(puppet.piece("hand.r", b))
+			b.on("steel").lump(Vector3(0, 1.24, 0), Vector3(0.032, 0.17, 0.011), 8)
+			b.on("steel").lump(Vector3(0, 1.1, 0), Vector3(0.021, 0.05, 0.021), 8)
+			_extra.append(figure.hold("r", b))
 		"fish":
 			var b := Bundle.new()
 			b.on("wood").tube(
 				PackedVector3Array(
-					[Vector3(-0.84, 1.06, -0.3), Vector3(-0.84, 1.3, 1.0), Vector3(-0.84, 1.3, 2.1)]
+					[Vector3(0, -0.12, -0.2), Vector3(0, 0.34, 0.9), Vector3(0, 0.42, 1.8)]
 				),
-				0.022,
+				0.016,
 				7,
 				0.4
 			)
 			b.on("rope").tube(
-				PackedVector3Array([Vector3(-0.84, 1.3, 2.1), Vector3(-0.84, -0.6, 2.2)]), 0.006, 4
+				PackedVector3Array([Vector3(0, 0.42, 1.8), Vector3(0, -1.6, 1.85)]), 0.005, 4
 			)
-			b.on("linen", Props.CRIMSON).lump(Vector3(-0.84, -0.62, 2.2), Vector3.ONE * 0.05, 8)
-			_extra.append(puppet.piece("hand.r", b))
+			b.on("linen", Props.CRIMSON).lump(Vector3(0, -1.62, 1.85), Vector3.ONE * 0.04, 8)
+			_extra.append(figure.hold("r", b, true))
 		"sleep":
 			# The blanket belongs to the bed's owner, not the bed.
 			var b := Bundle.new()
-			b.on("linen", Color(0.45, 0.17, 0.4), 0.0).lump(
-				Vector3(0.42, -0.02, 0.1), Vector3(0.62, 0.34, 0.54), 18, 0.7
+			b.on("linen", Color(0.3, 0.16, 0.24), 0.0).lump(
+				Vector3(0.5, -0.02, 0.1), Vector3(0.66, 0.26, 0.56), 18, 0.7
 			)
-			b.on("linen", Color(0.95, 0.9, 0.8), 0.0).lump(
-				Vector3(-0.16, 0.03, 0.12), Vector3(0.1, 0.29, 0.54), 14, 0.65
+			b.on("linen", Color(0.7, 0.66, 0.58), 0.0).lump(
+				Vector3(-0.1, 0.02, 0.12), Vector3(0.09, 0.23, 0.55), 14, 0.65
 			)
-			for k: int in 6:
-				b.on("gold", Color.WHITE, 0.0).lump(
-					Vector3(0.16 + 0.26 * (k % 3), 0.14 - 0.17 * (k / 3), 0.585 + 0.035 * (k / 3)),
-					Vector3(0.04, 0.04, 0.02),
-					6
-				)
 			var mi: MeshInstance3D = b.instance()
 			mi.position.y = -height * 0.5 + 0.22
 			add_child(mi)
@@ -158,27 +157,27 @@ func on_state(e: Dictionary) -> void:
 		return
 	match s:
 		&"falling":
-			_perform("Jump_Idle", &"panic", 9.0)
+			_perform("freefall", &"panic", 9.0)
 			says.emit(self, &"fall")
 		&"down":
-			_perform("Hit_B", &"hurt", 9.0)
+			_perform("hit-knockback", &"hurt", 9.0)
 		&"calm":
 			_act = 0.0
 			_leave_door()
 			if _state == &"hidden":
 				says.emit(self, &"boo")
-				_perform("Cheer", &"smug", 1.5)
+				_perform("insult", &"smug", 1.5)
 			else:
 				_settle()
 		&"shout":
-			_perform("Interact", &"panic", 1.2)
+			_perform("angry", &"panic", 1.2)
 			says.emit(self, &"leave")
 		&"dash":
 			_hurried = true
 			_door = _backing.door_near(position.x, position.y - height * 0.5)
 			_dash = 0.0
-			puppet.play("Running_A", 1.7)
-			puppet.set_mood(&"panic")
+			figure.play("sprint", 1.5)
+			figure.set_mood(&"panic")
 		&"hidden":
 			visible = false
 	_state = s
@@ -189,15 +188,15 @@ func on_hurt() -> void:
 		goat.bleat()
 		says.emit(self, &"baa")
 		return
-	_perform("Hit_A", &"hurt", 0.7)
+	_perform("hit-chest", &"hurt", 0.7)
 	says.emit(self, &"ouch")
 
 
 func on_fired() -> void:
 	if out or _state != &"calm" and _state != &"":
 		return
-	if puppet != null:
-		puppet.set_mood(&"alert" if role != "sleep" else &"sleep")
+	if figure != null:
+		figure.set_mood(&"alert" if role != "sleep" else &"sleep")
 
 
 ## The shot has come to nothing (or not). `hit` = something was damaged.
@@ -211,43 +210,51 @@ func on_shot_over(hit: bool) -> void:
 	if role == "sleep":
 		return
 	if hit:
-		_perform("Interact", &"angry", 1.4)
+		_perform("angry", &"angry", 1.6)
 		if randf() < 0.4:
 			says.emit(self, &"shaken")
 	else:
-		_perform("Cheer", &"joy", 1.9)
+		match randi() % 4:
+			0:
+				_perform("insult", &"smug", 1.9)
+			1:
+				_perform("clapping", &"smug", 1.9)
+			2:
+				_perform("victory-fist-pump", &"joy", 1.9)
+			_:
+				_perform("cheer-two-arms", &"joy", 1.9)
 		if randf() < 0.55:
 			says.emit(self, &"taunt")
 
 
 func _perform(clip: String, mood: StringName, seconds: float) -> void:
-	if puppet == null or out:
+	if figure == null or out:
 		return
 	_act = seconds
 	_act_mood = mood
-	puppet.play(clip, 1.0, 0.12, true)
-	puppet.set_mood(mood)
+	figure.play(clip, 1.0, 0.12, true)
+	figure.set_mood(mood)
 	if role == "sleep" and not _extra.is_empty() and _extra[0].visible:
 		_wake()
 
 
 func _wake() -> void:
 	role = "stand"
-	puppet.position = Vector3(0.0, -height * 0.5, 0.0)
-	puppet.rotation = Vector3(0.0, _face_y, 0.0)
+	figure.position = Vector3(0.0, -height * 0.5, 0.0)
+	figure.rotation = Vector3(0.0, _face_y, 0.0)
 
 
 func _settle() -> void:
-	if puppet != null and not out:
+	if figure != null and not out:
 		_rest_pose()
 
 
 func _leave_door() -> void:
 	visible = true
 	_hurried = false
-	if puppet != null:
-		puppet.position.z = 0.0
-		puppet.rotation.y = _face_y
+	if figure != null:
+		figure.position.z = 0.0
+		figure.rotation.y = _face_y
 
 
 # ---------------------------------------------------------------- the end ---
@@ -257,6 +264,9 @@ func _go_out(e: Dictionary) -> void:
 	_landed = -1.0
 	for n: Node3D in _extra:
 		n.visible = false
+	if figure != null:
+		# It was never his.
+		figure.wear("Crown", false)
 	var v: Vector2 = e.get("v", Vector2.ZERO)
 	var by: StringName = e.get("by", &"")
 	var p: Vector2 = e.get("p", Vector2(position.x, position.y))
@@ -271,10 +281,10 @@ func _go_out(e: Dictionary) -> void:
 		(_goal_x - position.x) / time, up, (MEADOW_Z + 0.5 * (seat % 2) - position.z) / time
 	)
 	_spin = Vector3(2.0, 1.2, (-1.0 if v.x >= 0.0 else 1.0) * 5.5)
-	if puppet != null:
-		puppet.position = Vector3(0, -_stature() * 0.5, 0)
-		puppet.play("Jump_Idle", 1.6)
-		puppet.set_mood(&"panic")
+	if figure != null:
+		figure.position = Vector3(0, -_stature() * 0.5, 0)
+		figure.play("freefall", 1.6)
+		figure.set_mood(&"panic")
 	if goat != null:
 		goat.free_from_cage()
 		goat.mood = &"panic"
@@ -290,9 +300,10 @@ func _go_out(e: Dictionary) -> void:
 func _fly(dt: float) -> void:
 	if _landed >= 0.0:
 		_landed += dt
-		if puppet != null and _landed > 0.5 and _flag == null:
+		if figure != null and _landed > 0.5 and _flag == null:
 			_flag = _white_flag()
-			puppet.set_mood(&"beaten")
+			figure.play("sit-ground-crying", 0.8, 0.5)
+			figure.set_mood(&"beaten")
 		return
 	_vel.y -= 9.8 * dt
 	position += _vel * dt
@@ -301,11 +312,11 @@ func _fly(dt: float) -> void:
 		_landed = 0.0
 		position.y = Diorama.MEADOW_Y - 0.15
 		rotation = Vector3.ZERO
-		if puppet != null:
-			puppet.position = Vector3.ZERO
-			puppet.rotation = Vector3(0.0, -0.25, 0.0)
-			puppet.play("Sit_Floor_Idle", 0.8, 0.08)
-			puppet.set_mood(&"hurt")
+		if figure != null:
+			figure.position = Vector3.ZERO
+			figure.rotation = Vector3(0.0, -0.25, 0.0)
+			figure.play("sit-ground-idle", 1.0, 0.08)
+			figure.set_mood(&"hurt")
 		if goat != null:
 			goat.position = Vector3.ZERO
 			goat.mood = &"calm"
@@ -315,12 +326,12 @@ func _fly(dt: float) -> void:
 func _white_flag() -> Node3D:
 	var b := Bundle.new()
 	b.on("wood").tube(
-		PackedVector3Array([Vector3(0.82, 1.1, -0.15), Vector3(0.82, 1.1, 0.95)]), 0.018, 6
+		PackedVector3Array([Vector3(0, -0.2, 0.02), Vector3(0, 1.02, 0.12)]), 0.013, 6
 	)
-	b.on("linen", Color(1.0, 0.99, 0.95), 0.0).slab(
-		MeshKit.rect(0.84, 1.1, 1.38, 1.45), 0.9, 0.92, 0.005, true
+	b.on("linen", Color(0.95, 0.93, 0.88), 0.0).slab(
+		MeshKit.rect(0.01, 0.62, 0.5, 0.98), 0.1, 0.11, 0.004, true
 	)
-	return puppet.piece("hand.l", b)
+	return figure.hold("l", b, true)
 
 
 # ----------------------------------------------------------------- frame ---
@@ -333,7 +344,7 @@ func show_frame(dt: float) -> void:
 			goat.mood = &"panic"
 		goat.show_frame(dt)
 		return
-	puppet.gaze = threat
+	figure.gaze = threat
 	if not out:
 		if _act > 0.0:
 			_act -= dt
@@ -344,10 +355,10 @@ func show_frame(dt: float) -> void:
 		if _state == &"dash" and _door != null:
 			_run_to_door(dt)
 		if role == "bathe":
-			puppet.position.y = -height * 0.5 - 0.5 + sin(_bob * 1.7) * 0.015
+			figure.position.y = -height * 0.5 + BATH + sin(_bob * 1.7) * 0.012
 		if role == "sleep" and not _extra.is_empty():
 			_extra[0].scale.y = 1.0 + 0.07 * sin(_bob * 1.9)
-	puppet.show_frame(dt)
+	figure.show_frame(dt)
 
 
 func _watch() -> void:
@@ -355,17 +366,17 @@ func _watch() -> void:
 	if role == "sleep":
 		return
 	if d < 7.5:
-		puppet.set_mood(&"panic")
+		figure.set_mood(&"panic")
 		if role != "bathe":
-			puppet.play("Blocking" if d < 4.0 else "Cheer", 1.7)
+			figure.play("defend" if d < 4.0 else "freefall", 1.4)
 	elif d < 24.0:
-		puppet.set_mood(&"alert")
+		figure.set_mood(&"alert")
 
 
 func _run_to_door(dt: float) -> void:
 	_dash += dt
 	var k: float = clampf(_dash / 0.36, 0.0, 1.0)
 	_door.rotation.y = lerpf(0.0, -1.9, clampf(_dash / 0.14, 0.0, 1.0))
-	var target := Vector3(_door.position.x + 0.48 - position.x, puppet.position.y, Backing.Z - 0.3)
-	puppet.position = Vector3(target.x * k, puppet.position.y, target.z * k)
-	puppet.rotation.y = lerp_angle(_face_y, PI, minf(1.0, k * 2.5))
+	var target := Vector3(_door.position.x + 0.48 - position.x, figure.position.y, Backing.Z - 0.3)
+	figure.position = Vector3(target.x * k, figure.position.y, target.z * k)
+	figure.rotation.y = lerp_angle(_face_y, PI, minf(1.0, k * 2.5))

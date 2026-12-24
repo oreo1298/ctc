@@ -7,8 +7,8 @@ extends Node3D
 
 signal says(who: StringName, what: StringName)
 
-var king: Puppet
-var squire: Puppet
+var king: Person
+var squire: Person
 var threat: Vector3 = Vector3.INF
 
 var _act: float = 0.0
@@ -18,25 +18,24 @@ var _post: Vector3 = Vector3(-3.6, 0.0, 1.15)
 
 
 func setup() -> void:
-	king = Puppet.new()
+	king = Person.new()
 	add_child(king)
 	king.setup("grumbold", 1)
-	king.scale = Vector3.ONE * 1.22
+	king.scale = Vector3.ONE * 1.95 / king.tall
 	king.position = _home
 	king.rotation.y = 0.75
+	king.play("idle-foldarms", 1.0, 0.0)
 	king.set_mood(&"angry")
-	squire = Puppet.new()
+	squire = Person.new()
 	add_child(squire)
 	squire.setup("squire", 2)
-	squire.scale = Vector3.ONE * 0.82
+	squire.scale = Vector3.ONE * 1.58 / squire.tall
 	squire.position = _post
 	squire.rotation.y = 1.0
 	var b := Bundle.new()
-	b.on("wood").tube(
-		PackedVector3Array([Vector3(-0.84, 1.1, -0.25), Vector3(-0.84, 1.1, 0.55)]), 0.028, 7
-	)
-	b.on("oak").box(Vector3(-0.98, 0.95, 0.45), Vector3(-0.7, 1.25, 0.72), 0.03, true)
-	squire.piece("hand.r", b)
+	b.on("wood").tube(PackedVector3Array([Vector3(0, 0.12, 0), Vector3(0, -0.62, 0.05)]), 0.018, 8)
+	b.on("oak").box(Vector3(-0.075, -0.72, -0.1), Vector3(0.075, -0.55, 0.2), 0.02, true)
+	squire.hold("r", b, true)
 	_furniture()
 
 
@@ -82,27 +81,29 @@ func _furniture() -> void:
 func on_event(e: Dictionary) -> void:
 	match e["k"]:
 		&"wind":
-			_do_king("Spellcast_Raise", &"alert", 9.0)
-			squire.play("Interact", 1.0, 0.1, true)
-			_busy = 0.6
+			_do_king("cheer-one-arms", &"alert", 9.0)
+			squire.play("hammering", 1.3, 0.1, true)
+			_busy = 1.0
 		&"fired":
-			_do_king("Throw", &"alert", 1.0)
+			_do_king("overhandthrow", &"alert", 1.2)
 			says.emit(&"king", &"loose")
 		&"shot_over":
 			threat = Vector3.INF
 		&"won":
-			_do_king("Cheer", &"joy", 60.0)
-			squire.play("Cheer")
+			_do_king("victory-fist-pump", &"joy", 60.0)
+			squire.play("cheer-two-arms")
 			squire.set_mood(&"joy")
 			_busy = 60.0
 			says.emit(&"king", &"won")
 		&"actor":
 			if e["s"] == &"out" and e.get("kind", "") == "goat":
 				var well: bool = bool(e.get("freed", false))
-				_do_king("Cheer" if well else "Hit_A", &"joy" if well else &"alert", 2.0)
+				_do_king(
+					"cheer-two-arms" if well else "confused", &"joy" if well else &"alert", 2.0
+				)
 				says.emit(&"king", &"goat_free" if well else &"goat_hit")
 			elif e["s"] == &"out":
-				_do_king("Cheer", &"joy", 2.4)
+				_do_king("insult", &"joy", 2.4)
 				says.emit(&"king", &"got_one")
 
 
@@ -110,26 +111,27 @@ func on_result(good: bool) -> void:
 	if _act > 30.0:
 		return
 	if good:
-		_do_king("Cheer", &"joy", 1.8)
+		_do_king("yes", &"joy", 1.8)
 	else:
-		_do_king("Hit_A", &"angry", 1.6)
+		_do_king("reject", &"angry", 1.8)
 		says.emit(&"king", &"missed")
 
 
 ## Pointing at things and shouting, for the opening speech.
 func rant() -> void:
-	_do_king(["Throw", "Interact", "Cheer"][randi() % 3], &"angry", 1.6)
+	_do_king(["angry", "insult", "idle-talking", "reject"][randi() % 4], &"angry", 1.8)
 
 
 ## The crown is back where it belongs, and he is not putting it down.
 func celebrate() -> void:
-	PuppetLooks.crown_king(king)
+	king.wear("Hat", false)
+	king.wear("Crown", true)
 	# To the audience: this is what he came for.
 	threat = Vector3.INF
 	king.rotation.y = -0.42
 	squire.rotation.y = -0.2
-	_do_king("Cheer", &"joy", 1.0e6)
-	squire.play("Cheer")
+	_do_king("cheer-two-arms", &"joy", 1.0e6)
+	squire.play("clapping")
 	squire.set_mood(&"joy")
 	_busy = 1.0e6
 
@@ -150,12 +152,12 @@ func show_frame(dt: float) -> void:
 	if _act > 0.0:
 		_act -= dt
 		if _act <= 0.0:
-			king.play("Idle")
+			king.play("idle-foldarms")
 			king.set_mood(&"angry")
 	if _busy > 0.0:
 		_busy -= dt
 		if _busy <= 0.0:
-			squire.play("Idle")
+			squire.play("idle-a")
 			squire.set_mood(&"calm")
 	king.show_frame(dt)
 	squire.show_frame(dt)

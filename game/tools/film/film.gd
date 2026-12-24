@@ -4,17 +4,17 @@ extends Node
 ## Film strips for reviewing the look of the game without playing it
 ## (docs/ART_REVIEW.md). Runs a siege, then shows chosen moments and saves
 ## them:
-##   scripts/film.sh CASTLE [--shots=…] [--at=tick,tick,…] [--cam=x,y,width]
-##                   [--out=dir] [--tier=0..2]
+##   scripts/film.sh CASTLE [--shots=…] [--at=tick,tick,…] [--out=dir]
+##                   [--cam=x,y,width[,yaw,pitch]/…] [--tier=0..2]
+## Several cameras are separated by "/": each takes every moment.
 
 var out_dir: String = ""
 var at: PackedInt32Array = PackedInt32Array()
 var shots: Array[Dictionary] = []
 var castle_id: String = "greenmantle-keep"
 var tier: int = 2
-var cam: PackedFloat32Array = PackedFloat32Array()
-var yaw: float = -7.0
-var pitch: float = -5.5
+var cams: Array[PackedFloat32Array] = []
+var angle: PackedFloat32Array = PackedFloat32Array([-7.0, -5.5])
 
 
 func _ready() -> void:
@@ -30,11 +30,10 @@ func _ready() -> void:
 				for s: String in v.split(",", false):
 					shots.append(ShotText.parse(s))
 			"cam":
-				for s: String in v.split(","):
-					cam.append(s.to_float())
+				for s: String in v.split("/"):
+					cams.append(_floats(s))
 			"angle":
-				yaw = v.get_slice(",", 0).to_float()
-				pitch = v.get_slice(",", 1).to_float()
+				angle = _floats(v)
 			"out":
 				out_dir = v
 			"look":
@@ -42,6 +41,13 @@ func _ready() -> void:
 			"tier":
 				tier = int(v)
 	_run.call_deferred()
+
+
+func _floats(s: String) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	for x: float in s.split_floats(","):
+		out.append(x)
+	return out
 
 
 func _run() -> void:
@@ -68,24 +74,23 @@ func _run() -> void:
 	c.fov = 24.0
 	c.far = 600.0
 	add_child(c)
-	if cam.is_empty():
-		cam = PackedFloat32Array([21.5, 6.6, 52.0])
-	var aspect: float = get_viewport().get_visible_rect().size.aspect()
-	var dist: float = cam[2] * 0.5 / (tan(deg_to_rad(12.0)) * aspect)
-	c.rotation_degrees = Vector3(pitch, yaw, 0.0)
-	c.position = Vector3(cam[0], cam[1], 0.0) + c.basis.z * dist
+	if cams.is_empty():
+		cams.append(PackedFloat32Array([21.5, 6.6, 52.0]))
 	c.attributes = stage.light.attributes
 	c.make_current()
 	for t: int in at:
 		while stage.cursor < float(t):
 			stage.advance(stage.cursor + 1.0, 1.0 / 60.0)
 		t0 = Time.get_ticks_msec()
-		for i: int in 4:
-			await RenderingServer.frame_post_draw
-		var img: Image = get_viewport().get_texture().get_image()
-		var path: String = out_dir.path_join("%05d.png" % t)
-		img.save_png(path)
-		print("[film] %s (%d ms)" % [path, Time.get_ticks_msec() - t0])
+		for k: int in cams.size():
+			_aim(c, cams[k])
+			for i: int in 4:
+				await RenderingServer.frame_post_draw
+			var img: Image = get_viewport().get_texture().get_image()
+			var id: String = "%05d" % t if cams.size() == 1 else "%05d_%d" % [t, k]
+			var path: String = out_dir.path_join(id + ".png")
+			img.save_png(path)
+			print("[film] %s (%d ms)" % [path, Time.get_ticks_msec() - t0])
 		_count()
 	# Quitting while shaders are still compiling in the background can hang the
 	# engine, so give them a moment with nothing on screen.
@@ -94,6 +99,15 @@ func _run() -> void:
 	while Time.get_ticks_msec() - t0 < 1500:
 		await get_tree().process_frame
 	get_tree().quit()
+
+
+func _aim(c: Camera3D, v: PackedFloat32Array) -> void:
+	var aspect: float = get_viewport().get_visible_rect().size.aspect()
+	var a: PackedFloat32Array = v.slice(3) if v.size() > 4 else angle
+	c.rotation_degrees = Vector3(a[1], a[0], 0.0)
+	c.position = (
+		Vector3(v[0], v[1], 0.0) + c.basis.z * v[2] * 0.5 / (tan(deg_to_rad(12.0)) * aspect)
+	)
 
 
 ## What is on screen, and what it costs in triangles.

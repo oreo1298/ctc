@@ -75,11 +75,12 @@ precedence = "override"
 SPDX-FileCopyrightText = "Poly Haven (https://polyhaven.com) and its artists, named in CREDITS.md"
 SPDX-License-Identifier = "CC0-1.0"
 
-# 2.0: the puppets' skeleton and movements, from KayKit's CC0 character packs.
+# 2.0: people, from Blender Studio's CC0 bodies, Mesh2Motion's CC0 clips and
+# Poly Haven's CC0 cloth.
 [[annotations]]
-path = ["game/art/puppet/moves.glb", "game/art/puppet/moves.glb.import"]
+path = ["game/art/people/**"]
 precedence = "override"
-SPDX-FileCopyrightText = "2024 Kay Lousberg (https://kaylousberg.com)"
+SPDX-FileCopyrightText = ["2026 Siegefall contributors", "Blender Studio (Dan Ulrich)", "Mesh2Motion contributors", "Poly Haven (https://polyhaven.com)"]
 SPDX-License-Identifier = "CC0-1.0"
 
 # 2.0: Hortensia's gibberish comes from a voice trained on CC BY data.

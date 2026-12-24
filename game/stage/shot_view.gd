@@ -36,18 +36,18 @@ static func model(kind: String, r: float) -> Node3D:
 				(
 					b
 					. place(
-						"rubble",
+						"stone",
 						Transform3D(Basis(Vector3(1, 0, 0), a * 1.7), at),
-						Color(1.25, 1.18, 1.05)
+						Color(0.75, 0.72, 0.68)
 					)
-					. lathe(_round(b, r * 0.5), Vector3.ZERO, 10)
+					. rock(Vector3.ZERO, r * 0.56, b.rng, 12)
 				)
 			b.move(Transform3D.IDENTITY)
 			for k: int in 5:
 				var turn := Basis(Vector3(0, 1, 0), PI * k / 5.0)
 				var hoop := PackedVector3Array()
-				for i: int in 17:
-					var a: float = TAU * i / 16.0
+				for i: int in 33:
+					var a: float = TAU * i / 32.0
 					hoop.append(turn * Vector3(cos(a) * r * 1.02, sin(a) * r * 1.02, 0.0))
 				b.on("rope").tube(hoop, r * 0.045, 5)
 			for y: float in [-0.5, 0.05, 0.55]:
@@ -58,7 +58,7 @@ static func model(kind: String, r: float) -> Node3D:
 				)
 			b.on("rope").lump(Vector3(0, r * 1.1, 0), Vector3(r * 0.16, r * 0.2, r * 0.16), 8)
 		"iron":
-			_ball(b, "iron", r, Color.WHITE, 16)
+			_ball(b, "iron", r, Color.WHITE, 28)
 			for a: float in [0.0, PI * 0.5]:
 				(
 					b
@@ -77,8 +77,8 @@ static func model(kind: String, r: float) -> Node3D:
 			mi.rotation.x = 0.5
 			return mi
 		"firepot":
-			b.on("glaze", Color(0.62, 0.27, 0.15)).lathe(
-				PackedVector2Array(
+			b.on("glaze", Color(0.4, 0.21, 0.13)).lathe(
+				_thrown(
 					[
 						Vector2(0.0, -r),
 						Vector2(r * 0.6, -r * 0.9),
@@ -90,13 +90,13 @@ static func model(kind: String, r: float) -> Node3D:
 					]
 				),
 				Vector3.ZERO,
-				14
+				30
 			)
-			b.on("rope").lathe(Props.ring(r * 0.95, -r * 0.2, r * 0.18, 0.015), Vector3.ZERO, 14)
+			b.on("rope").lathe(Props.ring(r * 0.95, -r * 0.2, r * 0.18, 0.015), Vector3.ZERO, 30)
 			Props.flame(b, Vector3(0, r * 0.8, 0), 4.0)
 		"frost":
-			b.on("glaze", Color(0.55, 0.85, 1.0)).lathe(
-				PackedVector2Array(
+			b.on("glaze", Color(0.42, 0.58, 0.66)).lathe(
+				_thrown(
 					[
 						Vector2(0.0, -r),
 						Vector2(r * 0.9, -r * 0.6),
@@ -107,11 +107,11 @@ static func model(kind: String, r: float) -> Node3D:
 					]
 				),
 				Vector3.ZERO,
-				14
+				30
 			)
 		"void":
-			b.on("glaze", Color(0.2, 0.1, 0.32)).lathe(
-				PackedVector2Array(
+			b.on("glaze", Color(0.13, 0.08, 0.2)).lathe(
+				_thrown(
 					[
 						Vector2(0.0, -r),
 						Vector2(r * 0.7, -r * 0.8),
@@ -124,7 +124,7 @@ static func model(kind: String, r: float) -> Node3D:
 					]
 				),
 				Vector3.ZERO,
-				18
+				30
 			)
 			for k: int in 3:
 				var tilt := Basis(Vector3(0.4, 0.2, 1.0).normalized(), k * 1.1)
@@ -142,7 +142,7 @@ static func model(kind: String, r: float) -> Node3D:
 							* 1.01
 						)
 					)
-				b.on("gem", Color(1.5, 0.7, 2.4)).tube(swirl, r * 0.05, 5, 0.3)
+				b.on("gem", Color(0.8, 0.45, 1.3)).tube(swirl, r * 0.05, 5, 0.3)
 			b.on("cask").lump(Vector3(0, r * 1.35, 0), Vector3(r * 0.26, r * 0.2, r * 0.26), 9)
 		"chain":
 			for sx: float in [-1.0, 1.0]:
@@ -153,7 +153,7 @@ static func model(kind: String, r: float) -> Node3D:
 						Transform3D(Basis(), Vector3(sx * 0.65, 0, 0)),
 						Color(1.1, 1.1, 1.15)
 					)
-					. lathe(_round(b, r), Vector3.ZERO, 16)
+					. lathe(_round(b, r), Vector3.ZERO, 24)
 				)
 			b.move(Transform3D.IDENTITY)
 			for i: int in 7:
@@ -171,15 +171,30 @@ static func model(kind: String, r: float) -> Node3D:
 					)
 				b.on("steel").tube(loop, 0.02, 6)
 		_:
-			_ball(b, "rubble", r, Color(1.2, 1.16, 1.08), 14)
+			b.on("stone", Color(0.72, 0.7, 0.67)).rock(Vector3.ZERO, r * 1.08, b.rng)
 	return b.instance()
+
+
+## A pot's outline, smoothed the way a wheel would have.
+static func _thrown(points: Array[Vector2]) -> PackedVector2Array:
+	var n: int = points.size()
+	var out := PackedVector2Array()
+	for i: int in n - 1:
+		for k: int in 5:
+			out.append(
+				points[i].cubic_interpolate(
+					points[i + 1], points[maxi(0, i - 1)], points[mini(n - 1, i + 2)], k / 5.0
+				)
+			)
+	out.append(points[n - 1])
+	return out
 
 
 static func _round(b: Bundle, r: float) -> PackedVector2Array:
 	var prof := PackedVector2Array()
-	for i: int in 10:
-		var a: float = PI * i / 9.0
-		prof.append(Vector2(sin(a) * r * b.rng.randf_range(0.97, 1.03), -cos(a) * r))
+	for i: int in 17:
+		var a: float = PI * i / 16.0
+		prof.append(Vector2(sin(a) * r * b.rng.randf_range(0.99, 1.01), -cos(a) * r))
 	return prof
 
 
