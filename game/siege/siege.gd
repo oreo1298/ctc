@@ -126,7 +126,12 @@ func _exit_tree() -> void:
 ## The curtain goes up once the castle has settled.
 func _arrive() -> void:
 	while sim.warming_up():
+		# Left again before the castle had settled.
+		if not is_inside_tree():
+			return
 		await get_tree().physics_frame
+	if not is_inside_tree():
+		return
 	hud.curtain(false)
 	if Game.seen_intro == castle.id or _haunted and not Game.cli.has("intro"):
 		_get_ready()

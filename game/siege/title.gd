@@ -51,7 +51,12 @@ func _ready() -> void:
 
 func _open() -> void:
 	while _sim.warming_up():
+		# Left again before the castle had settled.
+		if not is_inside_tree():
+			return
 		await get_tree().physics_frame
+	if not is_inside_tree():
+		return
 	_curtain.set_shut(false)
 	_sound.overture()
 
