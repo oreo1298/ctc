@@ -303,10 +303,33 @@ static func _block_figure(b: Bundle, s: Vector2) -> void:
 	_crown(b, head + Vector3(r * 0.12, r * 1.05, 0), r, "stone", SAND * 0.98)
 	# A string line, and a drawing it does not resemble.
 	b.on("linen", Color(0.9, 0.84, 0.7)).box(
-		Vector3(-0.17, -hh + 0.42, 0.53), Vector3(0.2, -hh + 0.92, 0.536), 0.003
+		Vector3(-0.17, -hh + 0.42, 0.53), Vector3(0.2, -hh + 0.94, 0.536), 0.003
 	)
-	b.on("cinder").box(Vector3(-0.02, -hh + 0.5, 0.536), Vector3(0.05, -hh + 0.76, 0.538), 0.002)
-	b.on("cinder").lump(Vector3(0.015, -hh + 0.81, 0.536), Vector3(0.04, 0.045, 0.004), 9)
+	_sketch(b, Vector3(0.015, -hh + 0.67, 0.538))
+
+
+## Charcoal on linen: a king as a child would draw him, which is to say
+## flatteringly.
+static func _sketch(b: Bundle, at: Vector3) -> void:
+	var ink: MeshKit = b.on("cinder", Color.WHITE, 0.0)
+	for line: Array in [
+		[Vector2(0, 0.06), Vector2(0, -0.06)],
+		[Vector2(0, -0.06), Vector2(-0.05, -0.19)],
+		[Vector2(0, -0.06), Vector2(0.055, -0.185)],
+		[Vector2(0, 0.03), Vector2(-0.09, 0.09), Vector2(-0.11, 0.15)],
+		[Vector2(0, 0.03), Vector2(0.09, 0.0), Vector2(0.115, 0.06)],
+		[Vector2(-0.05, 0.155), Vector2(-0.055, 0.215), Vector2(-0.025, 0.18), Vector2(0, 0.225)],
+		[Vector2(0, 0.225), Vector2(0.025, 0.18), Vector2(0.055, 0.215), Vector2(0.05, 0.155)],
+	]:
+		var path := PackedVector3Array()
+		for p: Vector2 in line:
+			path.append(at + Vector3(p.x, p.y, 0.0))
+		ink.tube(path, 0.0065, 4)
+	var ring := PackedVector3Array()
+	for i: int in 13:
+		var a: float = i * TAU / 12.0
+		ring.append(at + Vector3(cos(a) * 0.042, 0.108 + sin(a) * 0.046, 0.0))
+	ink.tube(ring, 0.0065, 4)
 
 
 static func _plinth(b: Bundle, s: Vector2) -> void:

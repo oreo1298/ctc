@@ -61,6 +61,9 @@ const DROPPABLE: Array[StringName] = [
 ## Ancestors one shot has to topple before it counts as the whole family.
 const FAMILY: int = 3
 
+## Metres a house has to slide before anybody mentions it.
+const SLIP: float = 0.5
+
 var points: int = 0
 var styles: Array[StringName] = []
 ## Royals out during the current shot, bangs, and pieces broken.
@@ -72,6 +75,9 @@ var _open_plan: bool = false
 var _bounced: bool = false
 ## Stone relatives still upright when it was let go.
 var _upright: Array[SimPart] = []
+## What a house on sand stands on, and where that was.
+var _raft: SimPart = null
+var _raft_at: Vector2 = Vector2.ZERO
 var _gusty: bool = false
 ## What has been called out during this shot. Nobody needs telling twice.
 var _called: Dictionary[StringName, bool] = {}
@@ -92,8 +98,12 @@ func new_shot() -> void:
 	_gusty = _sim.castle.gust_at(_sim.tick) > 0.5
 	_called.clear()
 	_upright.clear()
+	_raft = null
 	for id: int in _sim.bodies:
 		var p := _sim.bodies[id] as SimPart
+		if p != null and p.tag == &"raft" and p.generation == 0:
+			_raft = p
+			_raft_at = p.position
 		if p != null and p.tag == &"ancestor" and p.generation == 0 and absf(p.rotation) < 0.15:
 			_upright.append(p)
 
@@ -106,8 +116,19 @@ func _fallen() -> int:
 	return n
 
 
+## A house on sand has gone somewhere since this shot was let go.
+func _slipped() -> bool:
+	return (
+		is_instance_valid(_raft)
+		and not _raft.gone
+		and _raft.position.distance_to(_raft_at) > SLIP * Units.PX_PER_M
+	)
+
+
 func bounced(by: SimBody) -> void:
-	_bounced = _bounced or by is SimShot
+	# What drops onto an awning after hitting the wall is only rubble.
+	var shot := by as SimShot
+	_bounced = _bounced or (shot != null and not shot.impacted)
 
 
 func award(style: StringName, at: Vector2) -> void:
@@ -185,8 +206,6 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 			award(&"fireworks", at)
 		&"mirror":
 			award(&"sunburn", at)
-		&"sand":
-			award(&"down_to_earth", at)
 		_:
 			if by in DROPPABLE:
 				award(&"dropped_on", at)
@@ -194,6 +213,8 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 		award(&"no_returns", at)
 	if _fallen() >= FAMILY:
 		award(&"family_tree", at)
+	if _slipped():
+		award(&"down_to_earth", at)
 	if _royals == 2:
 		award(&"two_birds", at)
 	elif _royals == 3:

@@ -79,7 +79,7 @@ for x, y, rad in grains:
 
 # ---------------------------------------------------------------- the house ---
 # A stone raft, two rooms on it, and a tower at the back end.
-c.part(29.2, TOP + 0.2, 8.6, 0.4, "wood", style="floor", id="raft", tag="floor", tough=5, heavy=1.3)
+c.part(29.2, TOP + 0.2, 8.6, 0.4, "wood", style="floor", id="raft", tag="raft", tough=5, heavy=1.3)
 y = TOP + 0.4
 F1 = y
 for x in (25.3, 29.4, 33.1):

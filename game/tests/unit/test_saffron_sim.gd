@@ -165,7 +165,6 @@ func test_royals_are_told_what_hit_them() -> void:
 	var said: Dictionary[StringName, StringName] = {
 		&"rocket": &"fireworks",
 		&"mirror": &"sunburn",
-		&"sand": &"down_to_earth",
 		&"boulder": &"special_delivery",
 	}
 	for by: StringName in said:
@@ -193,6 +192,17 @@ func test_a_family_falls_together() -> void:
 	s.part_named("a2").rotation = 1.5
 	s.actors[0].go_out(&"stone")
 	assert_has(s.score.styles, &"family_tree")
+
+
+func test_a_house_on_sand_is_said_to_have_moved() -> void:
+	var raft: Dictionary = {"id": "r", "material": "wood", "tag": "raft", "pos": [30, 0.2]}
+	raft["size"] = [6, 0.4]
+	var s: Simulation = await _sim(_castle([raft], {"actors": [_royal()]}))
+	s.score.new_shot()
+	assert_false(s.score._slipped())
+	s.part_named("r").position.x -= 90.0
+	s.actors[0].go_out(&"stone")
+	assert_has(s.score.styles, &"down_to_earth")
 
 
 func test_a_rocket_gets_the_credit_for_its_bang() -> void:

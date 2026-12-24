@@ -485,7 +485,8 @@ func show_frame(dt: float) -> void:
 	var q: float = _rack * _rack * (3.0 - 2.0 * _rack)
 	_bottom_box.offset_bottom = lerpf(150.0, 6.0, q)
 	_bottom_box.offset_top = _bottom_box.offset_bottom - _bottom_box.get_combined_minimum_size().y
-	_top.position.y = lerpf(-120.0, 0.0, k)
+	# The wind gauge hangs lower than the rest.
+	_top.position.y = lerpf(-120.0 if _sock == null else -170.0, 0.0, k)
 	_hint.modulate.a = k * (0.9 + 0.1 * sin(Time.get_ticks_msec() * 0.005))
 	_dark = lerpf(_dark, _dark_goal, 1.0 - exp(-dt * 7.0))
 	(_vignette.material as ShaderMaterial).set_shader_parameter("dark", 0.2 + 0.5 * _dark)

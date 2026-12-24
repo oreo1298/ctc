@@ -214,8 +214,12 @@ func feathers(at: Vector3, n: int, color: Color) -> void:
 
 
 func fire_ball(at: Vector3, n: int, r: float) -> void:
+	var low: bool = at.y - r < floor_at(at.x, at.z)
 	for i: int in ceili(n * amount):
 		var d: Vector3 = _spread(1.0).normalized()
+		if low:
+			# The ground gives none of it back.
+			d.y = absf(d.y) * 0.8
 		_puffs.add(
 			at + d * r * 0.12,
 			d * r * _rng.randf_range(1.2, 4.2) + Vector3(0, r * 0.7, 0),
