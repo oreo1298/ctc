@@ -5,8 +5,11 @@ extends Node
 ## does, to see that the designed routes exist and how wide they are.
 ##   --castle=ID --ammo=boulder,keg --loads=1-5 --steps=16 --part=0/4
 ##   --after=boulder:3:0.61    fire this first, then sweep the second shot
+##   --perf                    also say what a tick costs (run it alone)
 
 var _after: PackedStringArray = []
+var _tick_ms: PackedFloat32Array = []
+var _perf: bool = false
 
 
 func _ready() -> void:
@@ -19,6 +22,7 @@ func _run() -> void:
 	}
 	for a: String in OS.get_cmdline_user_args():
 		opt[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
+	_perf = opt.has("perf")
 	if opt.has("after"):
 		_after = str(opt["after"]).split(":")
 	var data := CastleData.load_file("res://data/castles/%s.json" % opt["castle"])
@@ -34,6 +38,19 @@ func _run() -> void:
 				n += 1
 				if n % parts == part:
 					await _shot(data, ammo, load, (k + 0.5) / steps)
+	if _perf:
+		print(
+			(
+				"[sweep] %d ticks: median %.2f ms, 95 %% %.2f, 99 %% %.2f, worst %.2f"
+				% [
+					_tick_ms.size(),
+					PerfProbe.percentile(_tick_ms, 0.5),
+					PerfProbe.percentile(_tick_ms, 0.95),
+					PerfProbe.percentile(_tick_ms, 0.99),
+					PerfProbe.percentile(_tick_ms, 1.0)
+				]
+			)
+		)
 	get_tree().quit()
 
 
@@ -78,7 +95,10 @@ func _shot(data: CastleData, ammo: String, load: int, along: float) -> void:
 func _rest(sim: Simulation, how_long: int) -> void:
 	var quiet: int = 0
 	for i: int in 900:
+		var from: int = Time.get_ticks_usec()
 		await get_tree().physics_frame
+		if _perf and i > 0:
+			_tick_ms.append((Time.get_ticks_usec() - from) / 1000.0)
 		quiet = quiet + 1 if not sim.shot_in_play() and sim.calm() else 0
 		if quiet > how_long:
 			return

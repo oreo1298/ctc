@@ -169,6 +169,10 @@ msgstr ""
 msgid "Back to the main menu (your castle is saved)"
 msgstr ""
 
+#: classic/menu/main_menu.gd
+msgid "Back to the new game"
+msgstr ""
+
 #: data/editor.json
 msgid "Ball"
 msgstr ""

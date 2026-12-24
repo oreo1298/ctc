@@ -23,6 +23,8 @@ var age: int = 0
 var wind_accel: float = 0.0
 ## The one the camera follows (scatter-stones have a lead stone).
 var lead: bool = true
+## Which shot of the siege it belongs to. Old stones may still be rolling.
+var volley: int = 0
 var prev_pos: Vector2 = Vector2.ZERO
 
 var _fx: Dictionary = {}

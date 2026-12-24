@@ -26,6 +26,7 @@ func setup(
 ) -> void:
 	_stage = stage
 	_camera = camera
+	_curve = curves[0]
 	for j: Dictionary in journal:
 		if j["what"] == "fire":
 			_fired = int(j["t"])

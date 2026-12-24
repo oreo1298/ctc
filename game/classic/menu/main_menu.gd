@@ -34,6 +34,7 @@ func _ready() -> void:
 		[tr("Choose level"), Game.goto_levels],
 		[tr("Castle editor"), Game.goto_editor],
 		[tr("Settings"), Game.goto_settings],
+		[tr("Back to the new game"), Game.goto_menu],
 	]:
 		var b := button(str(pair[0]), pair[1] as Callable)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

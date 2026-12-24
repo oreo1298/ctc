@@ -12,6 +12,8 @@ const FALL: float = 9.8
 var castle: CastleData
 var clock: float = 0.0
 ## 0-1: fewer bits on slow machines and with reduced motion.
+## For people who are better off without flashes.
+var gentle: bool = false
 var amount: float = 1.0
 
 var _puffs: Motes
@@ -216,12 +218,13 @@ func water(at: Vector3, n: int, up: float, color: Color) -> void:
 	)
 
 
+## `gentle`: lights still come and go, but never flash.
 func flash(at: Vector3, color: Color, energy: float, reach: float) -> void:
 	var l: OmniLight3D = _flashes[_flash_next]
 	_flash_next = (_flash_next + 1) % _flashes.size()
 	l.position = at + Vector3(0, 0, 1.6)
 	l.light_color = color
-	l.light_energy = energy
+	l.light_energy = minf(energy, 1.6) if gentle else energy
 	l.omni_range = reach
 	l.visible = true
 

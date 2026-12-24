@@ -68,3 +68,19 @@ func test_the_tea_break_ends() -> void:
 	assert_false(get_tree().paused, "so does Esc")
 	siege.tap()
 	assert_eq(siege.phase, Siege.Phase.SWING, "and the siege goes on")
+
+
+func test_a_win_can_be_hurried_along() -> void:
+	for a: SimActor in siege.sim.actors:
+		if a.is_target:
+			a.go_out(&"boulder")
+	await wait_until(func() -> bool: return siege.phase == Siege.Phase.WON, 2.0)
+	assert_eq(siege.phase, Siege.Phase.WON)
+	await wait_seconds(0.8)
+	siege.tap()
+	await wait_until(func() -> bool: return siege.phase == Siege.Phase.REPLAY, 0.5)
+	assert_eq(siege.phase, Siege.Phase.REPLAY, "a tap goes on to the replay")
+	await wait_seconds(1.2)
+	siege.tap()
+	await wait_until(func() -> bool: return siege.phase == Siege.Phase.RESULT, 4.0)
+	assert_eq(siege.phase, Siege.Phase.RESULT, "and another to the dispatch")

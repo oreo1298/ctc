@@ -263,6 +263,11 @@ integrated graphics or an M1 for Low. Neither has been measured yet:** the
 build environment has no graphics card. `make benchmark` measures them on the
 machine it runs on and writes `build/benchmark.md`.
 
+The simulation costs the same on every tier. Greenmantle Keep under fire:
+median 1.5 ms per tick, 99 % under 4.3 ms, worst 9.1 ms, on one 2.3 GHz server
+core, out of the 16.7 ms a tick may take
+(`game/tools/bot/sweep.tscn -- --perf`).
+
 ### 6.5 Looking at our own work
 
 `make strip CODE=SR1…` plays a siege in Forward+ (on a software Vulkan driver
@@ -307,7 +312,7 @@ that no single one wins too easily.
 
 | Castle | Games | Won | Median shots | Best / worst | Won with the first shot | Gold / silver / bronze at par |
 |---|---|---|---|---|---|---|
-| Greenmantle Keep (par 3 / 5 / 8) | 52 | 52 | 4 | 2 / 13 | 0 | 25 % / 65 % / 87 % |
+| Greenmantle Keep (par 3 / 5 / 8) | 48 | 48 | 4 | 2 / 10 | 0 | 33 % / 73 % / 92 % |
 
 ## 8. Promises that outrank everything above
 
@@ -351,7 +356,8 @@ that no single one wins too easily.
 | 2026-12-24 | **Damage was tuned for masonry.** When a piece breaks, its neighbours lose part of their strength a tick later (stone 38 %, thatch 20 %, wood 18 %), so walls come down in cascades instead of leaving single stones hanging. |
 | 2026-12-24 | **One physics world per siege.** A Rapier world that has been used hands out its internal slots in another order, and the same orders then ended differently in the second siege of a session. Each `Simulation` now owns a `World2D`. Found by the replay test. |
 | 2026-12-24 | **Wendel runs from near misses only.** Running after every shot made aiming at him pointless: you were always correcting for a room he had left. |
-| 2026-12-24 | **Par comes from the human bot.** An earlier batch of its games turned out to be the same eight games played four times, because a seed option reached every worker. The seeds no longer overlap, the report refuses duplicates, and the numbers in §7 are from 52 different games. |
+| 2026-12-24 | **Par comes from the human bot.** An earlier batch of its games turned out to be the same eight games played four times, because a seed option reached every worker. The seeds no longer overlap, the report refuses duplicates, and the numbers in §7 are from 48 different games. |
+| 2026-12-24 | **A shot is over when *its own* stones are.** A boulder still rolling from the shot before counted as a hit, so the next shot was declared over 1.3 seconds after release: the camera went home too early and Wendel reacted a shot late. Found on a film strip; each stone now knows its shot. |
 | 2026-12-24 | **The first castle, rebalanced after sweeping 168 first shots:** six of them won outright, all with iron or powder. Lord Pumble got a canopy, the goat is freed by a fall rather than hurt by it, Wendel's second refuge became the bell tower, and a rattled royal surrenders after ten shots. Four of the 168 still win outright, all iron or powder, each a narrow window; the default boulder never does. |
 | 2026-12-24 | **Puppets and furniture are built in code**, not in Blender as first planned: the same kit that builds the masonry builds them, they load as fast, and there is nothing to export. |
 | 2026-12-24 | **Licences:** adapted CC0 photographs stay CC0. Hortensia's voice comes from a model trained on CC BY recordings, so her lines are CC BY 4.0. Everything is in `CREDITS.md` and `REUSE.toml`. |

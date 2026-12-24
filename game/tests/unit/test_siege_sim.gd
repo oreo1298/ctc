@@ -137,3 +137,21 @@ func test_a_rattled_royal_gives_up_in_the_end() -> void:
 	pumble.consider_leaving(close)
 	assert_eq(pumble.out_by, &"surrender")
 	assert_eq(sim.royals_left, 2)
+
+
+func test_a_stone_still_rolling_does_not_end_the_next_shot() -> void:
+	var sim: Simulation = await _quiet_siege()
+	sim.order_fire("boulder", 2, 0.5724)
+	await wait_until(func() -> bool: return sim.shots_fired == 1, 1.0)
+	await wait_until(func() -> bool: return not sim.shot_in_play(), 12.0)
+	var old: int = sim.timeline.count(&"impact")
+	# As if the first one never came to rest.
+	sim.spawn_shot(Data.ammo_def("boulder"), Vector2(500, -300), Vector2.ZERO, 0.0, true)
+	sim._live[-1].impacted = true
+	sim.order_fire("iron", 4, 0.594)
+	await wait_until(func() -> bool: return sim.shots_fired == 2, 1.0)
+	await wait_until(
+		func() -> bool: return not sim.shot_in_play() or sim.timeline.count(&"impact") > old, 12.0
+	)
+	assert_gt(sim.timeline.count(&"impact"), old, "over only once it has hit something")
+	assert_true(sim.shot_in_play())

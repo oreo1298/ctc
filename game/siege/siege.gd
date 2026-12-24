@@ -15,6 +15,8 @@ const REWIND: float = 1.05
 ## Longest the camera stays with the wreckage before going home by itself.
 const LINGER: float = 2.6
 const LINGER_MAX: float = 5.5
+## How long a win is enjoyed before the replay starts.
+const REVEL: float = 2.6
 
 var castle: CastleData
 var sim: Simulation
@@ -74,6 +76,7 @@ func _ready() -> void:
 	stage = Stage.new()
 	add_child(stage)
 	stage.setup(castle, sim.timeline, _tier)
+	stage.effects.gentle = Settings.reduce_flashing
 	stage.shown.connect(_on_shown)
 	camera = StageCamera.new()
 	add_child(camera)
@@ -336,6 +339,10 @@ func tap() -> void:
 				sim.order_trick()
 			else:
 				_come_home()
+		Phase.WON:
+			# Seen enough? On with the replay; the next tap skips that too.
+			if _won_for > 0.5:
+				_won_for = maxf(_won_for, REVEL)
 		Phase.REPLAY:
 			_end_replay()
 
@@ -604,7 +611,7 @@ func _win() -> void:
 
 func _after_win(dt: float) -> void:
 	_won_for += dt
-	if _won_for > 2.6 and _director == null:
+	if _won_for >= REVEL and _director == null:
 		sim.process_mode = Node.PROCESS_MODE_DISABLED
 		_start_replay()
 

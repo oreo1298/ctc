@@ -248,14 +248,14 @@ func shot_in_play() -> bool:
 
 func lead_shot() -> SimShot:
 	for s: SimShot in _live:
-		if s.lead:
+		if s.lead and s.volley == shots_fired:
 			return s
 	return null
 
 
 func can_trick() -> bool:
 	for s: SimShot in _live:
-		if s.can_trick():
+		if s.volley == shots_fired and s.can_trick():
 			return true
 	return false
 
@@ -324,7 +324,7 @@ func launch_velocity(ammo_id: String, stones: int, phase: float) -> Vector2:
 func _carry_out(o: Dictionary) -> void:
 	if o["what"] == "trick":
 		for s: SimShot in _live:
-			if s.can_trick():
+			if s.volley == shots_fired and s.can_trick():
 				s.use_trick()
 				journal.append({"t": tick, "what": "trick"})
 				return
@@ -358,6 +358,7 @@ func spawn_shot(def: Dictionary, pos: Vector2, vel: Vector2, wind_accel: float, 
 	s.sim = self
 	s.setup(def, _take_id(), pos, vel)
 	s.lead = lead
+	s.volley = shots_fired
 	_enter(s)
 	s.set_wind_accel(wind_accel)
 	_live.append(s)
@@ -419,6 +420,8 @@ func _tick_flow() -> void:
 		return
 	var all_done: bool = true
 	for s: SimShot in _live:
+		if s.volley != shots_fired:
+			continue
 		if s.impacted and _since_impact < 0:
 			_since_impact = 0
 		if not s.done:
