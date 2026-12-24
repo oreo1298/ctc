@@ -178,6 +178,11 @@
         "grains": {
           "type": "boolean",
           "description": "Flows; nothing breaks it."
+        },
+        "melts": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seconds near a fire until it is water."
         }
       }
     }

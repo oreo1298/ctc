@@ -4,6 +4,7 @@ extends Node
 ## Runs a castle headless and prints what happens. For castle builders:
 ##   scripts/probe.sh greenmantle-keep [--shots=boulder:3:0.55,keg:4:0.6@1.1]
 ##                    [--aim=x,y] [--ticks=900] [--dump=/path/frames.json]
+##                    [--follow=sledge,roof] where these are, four times a second
 
 var sim: Simulation
 var ticks: int = 600
@@ -11,6 +12,7 @@ var shots: Array[Dictionary] = []
 var dump: String = ""
 var quiet: Array[String] = ["hit", "worn", "part", "gone", "link", "cast"]
 var aim: Vector2 = Vector2.INF
+var follow: PackedStringArray = []
 var _seen: int = 0
 var _t0: int = 0
 var _trick_at: int = -1
@@ -29,6 +31,8 @@ func _ready() -> void:
 				dump = v
 			"aim":
 				aim = Vector2(v.get_slice(",", 0).to_float(), v.get_slice(",", 1).to_float())
+			"follow":
+				follow = v.split(",", false)
 			"loud":
 				quiet.clear()
 			"shots":
@@ -56,6 +60,8 @@ func _physics_process(_delta: float) -> void:
 		_seen += 1
 		if not str(e["k"]) in quiet:
 			print(e)
+	if not follow.is_empty() and sim.tick % 15 == 0:
+		_print_places()
 	if sim.tick == Simulation.WARMUP_TICKS and aim != Vector2.INF:
 		_print_aims()
 	if (
@@ -71,6 +77,20 @@ func _physics_process(_delta: float) -> void:
 		sim.order_trick()
 	if sim.tick >= ticks:
 		_finish()
+
+
+func _print_places() -> void:
+	var line: String = "follow %d" % sim.tick
+	for n: String in follow:
+		var p: SimPart = sim.part_named(n)
+		if p == null:
+			line += "  %s gone" % n
+			continue
+		var v: float = p.linear_velocity.length() / Units.PX_PER_M
+		line += (
+			"  %s %.1f,%.1f at %.1f m/s %.2f rad" % [n, p.pos_m().x, p.pos_m().y, v, -p.rotation]
+		)
+	print(line)
 
 
 func _print_aims() -> void:
@@ -90,6 +110,15 @@ func _print_aims() -> void:
 
 
 func _finish() -> void:
+	for id: int in sim.bodies:
+		var b: SimBody = sim.bodies[id]
+		if not b.freeze and not b.sleeping and b.linear_velocity.length() > 18.0:
+			print(
+				(
+					"restless: %s %d at %s, %.2f m/s"
+					% [b.blame(), id, b.pos_m(), b.linear_velocity.length() / 100.0]
+				)
+			)
 	var moved: int = 0
 	var worst: float = 0.0
 	for id: int in sim.bodies:

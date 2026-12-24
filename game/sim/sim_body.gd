@@ -35,6 +35,16 @@ func write_move(tl: Timeline) -> void:
 	tl.add_move(eid, p.x / Units.PX_PER_M, -p.y / Units.PX_PER_M, -rotation)
 
 
+## Radius (m) of something that rolls; 0 for everything else.
+func ball_radius() -> float:
+	return 0.0
+
+
+## Gets bigger by `dr` metres. Only what rolls does.
+func swell(_dr: float) -> void:
+	pass
+
+
 func pos_m() -> Vector2:
 	return Units.to_m(position)
 

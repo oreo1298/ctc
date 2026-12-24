@@ -5,11 +5,13 @@ extends Node
 ## does, to see that the designed routes exist and how wide they are.
 ##   --castle=ID --ammo=boulder,keg --loads=1-5 --steps=16 --part=0/4
 ##   --after=boulder:3:0.61    fire this first, then sweep the second shot
+##   --count=loose,melt        also count these events
 ##   --perf                    also say what a tick costs (run it alone)
 
 var _after: PackedStringArray = []
 var _tick_ms: PackedFloat32Array = []
 var _perf: bool = false
+var _count: PackedStringArray = []
 
 
 func _ready() -> void:
@@ -23,6 +25,8 @@ func _run() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		opt[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
 	_perf = opt.has("perf")
+	if opt.has("count"):
+		_count = str(opt["count"]).split(",")
 	if opt.has("after"):
 		_after = str(opt["after"]).split(":")
 	var data := CastleData.load_file("res://data/castles/%s.json" % opt["castle"])
@@ -74,6 +78,11 @@ func _shot(data: CastleData, ammo: String, load: int, along: float) -> void:
 		for a: SimActor in sim.actors:
 			if a.is_out():
 				out.append("%s: %s" % [a.actor_name, a.out_by])
+		for what: String in _count:
+			var n: int = 0
+			for e: Dictionary in sim.timeline.events:
+				n += int(e["k"] == StringName(what))
+			out.append("%s %d" % [what, n])
 		print(
 			(
 				"[sweep] %s:%d:%.4f wrecked %.2f out [%s] styles %s code %s"

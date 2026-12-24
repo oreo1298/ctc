@@ -10,6 +10,8 @@ extends Node
 
 const REACH_LIMIT: float = 71.0
 
+const HUNCH: float = 0.5
+
 var castle_id: String = "greenmantle-keep"
 var runs: int = 24
 var first: int = 0
@@ -148,8 +150,52 @@ func _someone_moving(sim: Simulation) -> bool:
 	return false
 
 
+## Every other shot or so, somebody who has read the plaque tries the thing it
+## is about: a rope, a chock, a stack of firewood (the castle's `tells`).
+func _hunch(sim: Simulation, rng: RandomNumberGenerator) -> Dictionary:
+	if sim.castle.tells.is_empty() or rng.randf() > HUNCH:
+		return {}
+	var tell: Dictionary = sim.castle.tells[rng.randi() % sim.castle.tells.size()]
+	var goal: Vector2
+	if tell.has("link"):
+		var k: SimLink = sim.links[int(tell["link"])]
+		if k.cut:
+			return {}
+		goal = Units.to_m(k.anchor_a().lerp(k.anchor_b(), rng.randf_range(0.2, 0.8)))
+	else:
+		var p: SimPart = sim.part_named(str(tell["part"]))
+		if p == null or p.position.distance_to(p.home) > 60.0:
+			return {}
+		goal = p.pos_m()
+	goal += Vector2(rng.randfn(0.0, 0.25), rng.randfn(0.0, 0.25))
+	var best: Dictionary = {}
+	var best_v: float = -INF
+	for ammo: String in sim.supply:
+		if not sim.has_supply(ammo) or (tell.has("ammo") and not ammo in tell["ammo"]):
+			continue
+		var def: Dictionary = Data.ammo_def(ammo)
+		for load: int in range(1, sim.model.load_scales.size() + 1):
+			var scale: float = sim.model.load_scale(load) * float(def.get("speed_scale", 1.0))
+			var wind: float = SimShot.wind_accel_for(sim.castle.wind, def)
+			for f: Dictionary in AimSolver.phases_through(
+				sim.model, sim.castle.trebuchet, scale, wind, goal
+			):
+				if not _curves[load - 1].in_band(f["phase"]):
+					continue
+				var v: float = (
+					_judge(sim, goal, f["phase"], scale, def, ammo, wind) + rng.randfn(0.0, 0.55)
+				)
+				if v > best_v:
+					best_v = v
+					best = {"ammo": ammo, "load": load, "phase": f["phase"], "who": "a hunch"}
+	return best
+
+
 ## Look at the castle, pick somebody, pick an arc that seems to get there.
 func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) -> Dictionary:
+	var hunch: Dictionary = _hunch(sim, rng)
+	if not hunch.is_empty():
+		return hunch
 	var best: Dictionary = {}
 	var best_v: float = -INF
 	var weather: Array[float] = [0.0]

@@ -35,6 +35,14 @@ const STYLES: Dictionary[StringName, int] = {
 	&"fireworks": 1000,
 	&"sunburn": 1200,
 	&"down_to_earth": 1000,
+	&"defrosted": 1000,
+	&"pointed_remark": 1200,
+	&"broke_the_ice": 1200,
+	&"all_downhill": 1200,
+	&"spoke_up": 1200,
+	&"woke_the_lodger": 1000,
+	&"off_with_my_head": 1200,
+	&"last_word": 1500,
 }
 ## What everything else rests on.
 const LOAD_BEARING: Array[StringName] = [&"keystone", &"flyer", &"prop", &"chock"]
@@ -61,6 +69,13 @@ const DROPPABLE: Array[StringName] = [
 ## Ancestors one shot has to topple before it counts as the whole family.
 const FAMILY: int = 3
 
+## Blocks of ice one shot has to melt.
+const THAW: int = 7
+## Floes that have to go adrift together.
+const STRETCH: int = 4
+## Metres a house on runners has to travel.
+const JOURNEY: float = 3.0
+
 ## Metres a house has to slide before anybody mentions it.
 const SLIP: float = 0.5
 
@@ -79,6 +94,9 @@ var _upright: Array[SimPart] = []
 var _raft: SimPart = null
 var _raft_at: Vector2 = Vector2.ZERO
 var _gusty: bool = false
+## The house on runners, and where it was.
+var _sledge: SimPart = null
+var _sledge_at: Vector2 = Vector2.ZERO
 ## What has been called out during this shot. Nobody needs telling twice.
 var _called: Dictionary[StringName, bool] = {}
 
@@ -99,11 +117,15 @@ func new_shot() -> void:
 	_called.clear()
 	_upright.clear()
 	_raft = null
+	_sledge = null
 	for id: int in _sim.bodies:
 		var p := _sim.bodies[id] as SimPart
 		if p != null and p.tag == &"raft" and p.generation == 0:
 			_raft = p
 			_raft_at = p.position
+		if p != null and p.tag == &"sledge" and p.generation == 0:
+			_sledge = p
+			_sledge_at = p.position
 		if p != null and p.tag == &"ancestor" and p.generation == 0 and absf(p.rotation) < 0.15:
 			_upright.append(p)
 
@@ -129,6 +151,28 @@ func bounced(by: SimBody) -> void:
 	# What drops onto an awning after hitting the wall is only rubble.
 	var shot := by as SimShot
 	_bounced = _bounced or (shot != null and not shot.impacted)
+
+
+## Called every tick: what a shot does to a house on runners takes a while.
+func watch() -> void:
+	if (
+		_sledge != null
+		and is_instance_valid(_sledge)
+		and not _sledge.gone
+		and _sledge_at.x - _sledge.position.x > JOURNEY * Units.PX_PER_M
+	):
+		award(&"all_downhill", _sledge.pos_m())
+		_sledge = null
+
+
+func thawed(blocks: int, at: Vector2) -> void:
+	if blocks >= THAW:
+		award(&"defrosted", at)
+
+
+func adrift(floes: int, at: Vector2) -> void:
+	if floes >= STRETCH:
+		award(&"broke_the_ice", at)
 
 
 func award(style: StringName, at: Vector2) -> void:
@@ -202,6 +246,8 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 				award(&"wind_assisted", at)
 			else:
 				award(&"special_delivery", at)
+		&"icicle":
+			award(&"pointed_remark", at)
 		&"rocket":
 			award(&"fireworks", at)
 		&"mirror":

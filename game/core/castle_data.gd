@@ -24,6 +24,8 @@ var wind: float = 0.0
 ## A storm that breathes: {"period": s, "speed": m/s on top of `wind`, "calm":
 ## share of the period without it}. A shot keeps the wind it was let go in.
 var gusts: Dictionary = {}
+## What the cold does here (sim/winter.gd); empty everywhere else.
+var winter: Dictionary = {}
 var trebuchet: Vector2 = Vector2.ZERO
 var ground: PackedVector2Array = PackedVector2Array()
 var water: Array[Dictionary] = []
@@ -40,6 +42,9 @@ var par: Dictionary = {"gold": 3, "silver": 5, "bronze": 8}
 var firm: int = 0
 ## Stones each mason lays between two shots.
 var masons_lay: int = 0
+## What the hook is about, for whoever plays the castle to measure its par:
+## {part | link, ammo}.
+var tells: Array[Dictionary] = []
 ## Everything worth seeing: parts and actors.
 var bounds: Rect2 = Rect2()
 
@@ -74,6 +79,8 @@ static func parse(d: Dictionary) -> CastleData:
 	c.wind = float(d.get("wind", 0.0))
 	var g: Variant = d.get("gusts", {})
 	c.gusts = g if g is Dictionary else {}
+	var w: Variant = d.get("winter", {})
+	c.winter = w if w is Dictionary else {}
 	c.firm = int(d.get("firm", 0))
 	c.masons_lay = int(d.get("masons_lay", 0))
 	c.trebuchet = Units.vec2(d.get("trebuchet"), Vector2.ZERO)
@@ -81,8 +88,8 @@ static func parse(d: Dictionary) -> CastleData:
 		c.grievance.append(str(s))
 	for p: Variant in _list(d.get("ground")):
 		c.ground.append(Units.vec2(p))
-	for w: Variant in _list(d.get("water")):
-		var x: Vector2 = Units.vec2((w as Dictionary).get("x"))
+	for pool: Variant in _list(d.get("water")):
+		var x: Vector2 = Units.vec2((pool as Dictionary).get("x"))
 		(
 			c
 			. water
@@ -90,13 +97,15 @@ static func parse(d: Dictionary) -> CastleData:
 				{
 					"x0": x.x,
 					"x1": x.y,
-					"y": float((w as Dictionary).get("y", 0.0)),
-					"bottom": float((w as Dictionary).get("bottom", -2.0)),
+					"y": float((pool as Dictionary).get("y", 0.0)),
+					"bottom": float((pool as Dictionary).get("bottom", -2.0)),
 				}
 			)
 		)
 	for r: Variant in _list(d.get("rooms")):
 		c.rooms.append(r)
+	for t: Variant in _list(d.get("tells")):
+		c.tells.append(t)
 	for r: Variant in _list(d.get("dressing")):
 		c.dressing.append(r)
 	c.supply = d.get("supply", {"boulder": -1})

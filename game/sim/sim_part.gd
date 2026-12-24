@@ -23,6 +23,8 @@ const BURN_FUSE: int = 48
 const LANDINGS: float = 4.0
 ## Slower than this (px/s) is lying on it, not landing on it.
 const LANDING_PX: float = 60.0
+## How well a ball of snow holds together once it is rolling.
+const LOOSE_TOUGH: float = 5.0
 ## Rockets: ticks of flight, and how fast (m/s) at the end of it.
 const FLIGHT_TICKS: int = 75
 const FLIGHT_SPEED: float = 27.0
@@ -57,6 +59,8 @@ var let_loose: bool = false
 var held: Array[SimPart] = []
 ## Ticks of rocket flight left; -1 on the ground.
 var flight: int = -1
+## Ice on its way to being water.
+var melting: bool = false
 
 var _flown: bool = false
 var _sprung_by: SimPart = null
@@ -226,6 +230,10 @@ func tick_rules() -> void:
 		_sprung_by = null
 	if burning:
 		_burn()
+	if melting:
+		_melt()
+		if gone:
+			return
 	if let_loose and aloof:
 		_join()
 	pre_velocity = linear_velocity
@@ -302,9 +310,54 @@ func damage(amount: float, impulse_ns: float = 0.0, point: Vector2 = Vector2.INF
 	if impulse_ns >= 50.0:
 		sim.emit(&"hit", {"id": eid, "n": impulse_ns, "p": at, "m": material_id, "tag": tag})
 	if hp <= 0.0:
-		break_apart()
+		if bool(spec.get("comes_off", false)) and not held.is_empty():
+			_come_off()
+		else:
+			break_apart()
 		return
 	sim.emit(&"worn", {"id": eid, "d": clampf(1.0 - hp / max_hp, 0.0, 1.0)})
+
+
+## Knocked off rather than to pieces: a head that rolls. Whatever sat on it
+## comes along.
+func _come_off(push: float = 0.0) -> void:
+	let_go()
+	max_hp = float(mat.get("hp_per_m2", 100.0)) * area_m2 * LOOSE_TOUGH
+	hp = max_hp
+	if push == 0.0:
+		push = signf(_striker.pre_velocity.x) if is_instance_valid(_striker) else 1.0
+	linear_velocity = Vector2(push * 330.0, -90.0)
+	sim.emit(&"loose", {"id": eid, "p": pos_m()})
+	sim.score.award(&"off_with_my_head", pos_m())
+	for id: int in sim.bodies.keys():
+		var p := sim.bodies.get(id) as SimPart
+		if p != null and p != self and self in p.held:
+			if bool(p.spec.get("comes_off", false)):
+				p._come_off(push * 1.15)
+			else:
+				p.let_go()
+
+
+func ball_radius() -> float:
+	return float(spec.get("radius", 0.0)) if str(spec.get("shape", "")) == "circle" else 0.0
+
+
+func swell(dr: float) -> void:
+	var was: float = ball_radius()
+	var r: float = was + dr
+	spec = spec.duplicate()
+	spec["radius"] = r
+	spec["size"] = Vector2(r, r) * 2.0
+	reach = r * Units.PX_PER_M
+	area_m2 = PI * r * r
+	mass *= r * r / (was * was)
+	max_hp *= r * r / (was * was)
+	hp = max_hp
+	for c: Node in get_children():
+		var cs := c as CollisionShape2D
+		if cs != null:
+			(cs.shape as CircleShape2D).radius = reach
+	sim.emit(&"grow", {"id": eid, "r": r})
 
 
 func break_apart() -> void:
@@ -396,7 +449,25 @@ func _blades() -> Array[PackedVector2Array]:
 
 
 # --------------------------------------------------------- fire and frost ---
+func can_melt() -> bool:
+	return mat.has("melts") and not melting and not gone and not sim.warming_up()
+
+
+## Melts from wherever the fire is, and takes its load by surprise.
+func _melt() -> void:
+	hp -= max_hp / (float(mat["melts"]) * Units.TICKS_PER_SECOND)
+	if hp > 0.0:
+		return
+	if sim.winter != null:
+		sim.winter.thaw(pos_m())
+	sim.part_broken(self, [] as Array[PackedVector2Array], Vector2.ZERO, "melt")
+
+
 func ignite() -> void:
+	if can_melt():
+		melting = true
+		sim.emit(&"melt", {"id": eid, "on": true, "t": float(mat["melts"]) * hp / max_hp})
+		return
 	if not can_burn() or gone:
 		return
 	burning = true
@@ -417,6 +488,9 @@ func douse() -> void:
 func freeze_solid() -> void:
 	if frozen or gone:
 		return
+	if melting:
+		melting = false
+		sim.emit(&"melt", {"id": eid, "on": false, "t": 0.0})
 	if burning:
 		burning = false
 		sim.emit(&"fire", {"id": eid, "on": false})

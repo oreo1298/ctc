@@ -9,6 +9,8 @@ extends SimBody
 ## Sideways m/s² per m/s of wind, before the ammo's `wind_factor`.
 const WIND_ACCEL: float = 0.35
 const PUNCH: float = 0.8
+## Snow that has been rolled on, kg/m².
+const SNOW: float = 700.0
 const STILL_TICKS: int = 24
 const AFTER_IMPACT_TICKS: int = 170
 const MAX_TICKS: int = 720
@@ -34,6 +36,7 @@ var _since_impact: int = 0
 var _still: int = 0
 var _hit_now: bool = false
 var _impact_tag: StringName = &"ground"
+var _impact_mat: StringName = &"ground"
 var _trick_now: bool = false
 var _spent: bool = false
 var _fuse: int = -1
@@ -86,6 +89,22 @@ func _add_ball(r: float, at: Vector2) -> void:
 	add_child(cs)
 
 
+func ball_radius() -> float:
+	return radius_m if shape == "circle" else 0.0
+
+
+## Snow sticks to it: bigger, and heavier by as much snow.
+func swell(dr: float) -> void:
+	var was: float = radius_m
+	radius_m += dr
+	mass += PI * (radius_m * radius_m - was * was) * SNOW
+	for c: Node in get_children():
+		var cs := c as CollisionShape2D
+		if cs != null:
+			(cs.shape as CircleShape2D).radius = radius_m * Units.PX_PER_M
+	sim.emit(&"grow", {"id": eid, "r": radius_m})
+
+
 func blame() -> StringName:
 	return StringName(str(ammo.get("id", "boulder")).trim_suffix("_part"))
 
@@ -124,6 +143,7 @@ func use_trick() -> void:
 func touched(part: SimPart) -> void:
 	if not impacted:
 		_impact_tag = part.blame()
+		_impact_mat = StringName(part.material_id)
 
 
 ## Broke clean through something: keep part of the speed. `easing` is how
@@ -145,6 +165,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			_hit_now = true
 			if p != null:
 				_impact_tag = p.blame()
+				_impact_mat = StringName(p.material_id)
 		if p != null and not p.held.is_empty():
 			var ns: float = state.get_contact_impulse(i).length() / Units.PX_PER_M
 			p.feel(self, ns, state.get_contact_local_position(i))
@@ -227,6 +248,7 @@ func _do_trick() -> void:
 
 func _first_impact() -> void:
 	sim.scare(pos_m())
+	sim.struck(pos_m(), mass * pre_velocity.length() / Units.PX_PER_M, _impact_mat, _impact_tag)
 	constant_force = Vector2.ZERO
 	(
 		sim

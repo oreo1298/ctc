@@ -173,7 +173,11 @@
 							"powder",
 							"flour",
 							"rocket",
-							"sand"
+							"sand",
+							"ice",
+							"glacier",
+							"snow",
+							"packed"
 						]
 					},
 					"style": {
@@ -307,6 +311,10 @@
 					"beam": {
 						"type": "boolean",
 						"description": "A mirror: throws the sun to its left."
+					},
+					"comes_off": {
+						"type": "boolean",
+						"description": "Is knocked off what holds it instead of to pieces."
 					}
 				},
 				"required": [
@@ -443,6 +451,7 @@
 							"carve",
 							"sweep",
 							"sunbathe",
+							"skate",
 							"polish"
 						]
 					},
@@ -631,6 +640,143 @@
 				"calm"
 			],
 			"additionalProperties": false
+		},
+		"winter": {
+			"type": "object",
+			"description": "What the cold does here (game/sim/winter.gd).",
+			"properties": {
+				"cold": {
+					"const": true,
+					"description": "Icicles and a lake need nothing else said."
+				},
+				"quiet": {
+					"type": "number",
+					"exclusiveMinimum": 0,
+					"description": "Noise the snow above puts up with; a powder keg is 1."
+				},
+				"snow": {
+					"type": "array",
+					"items": {
+						"type": "number"
+					},
+					"minItems": 2,
+					"maxItems": 2,
+					"description": "From where to where rolling things grow."
+				},
+				"slick": {
+					"type": "array",
+					"items": {
+						"type": "number"
+					},
+					"minItems": 2,
+					"maxItems": 2,
+					"description": "From where to where the ground is sheet ice (whole stretches of `ground`)."
+				},
+				"bear": {
+					"type": "object",
+					"properties": {
+						"pos": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"size": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"patience": {
+							"type": "integer",
+							"minimum": 0,
+							"description": "Knocks it sleeps through."
+						},
+						"flip": {
+							"type": "boolean"
+						}
+					},
+					"required": [
+						"pos"
+					],
+					"additionalProperties": false
+				},
+				"reply": {
+					"type": "object",
+					"description": "An engine that throws back after every shot.",
+					"properties": {
+						"frame": {
+							"type": "string",
+							"minLength": 1
+						},
+						"by": {
+							"type": "string",
+							"minLength": 1
+						},
+						"from": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"after": {
+							"type": "integer",
+							"minimum": 30
+						},
+						"aim": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 1,
+							"description": "How far each throw lands from our engine; the last one repeats."
+						},
+						"radius": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						}
+					},
+					"required": [
+						"frame",
+						"by",
+						"from",
+						"aim"
+					],
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		},
+		"tells": {
+			"type": "array",
+			"description": "What the hook is about. The bot that measures par tries these every other shot.",
+			"items": {
+				"type": "object",
+				"properties": {
+					"part": {
+						"type": "string",
+						"minLength": 1
+					},
+					"link": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"ammo": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"minItems": 1
+					}
+				},
+				"additionalProperties": false
+			}
 		}
 	},
 	"required": [

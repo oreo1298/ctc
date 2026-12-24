@@ -39,7 +39,7 @@ const BLAST_BITE: float = 3.4
 const BLAST_REACH: float = 1.2
 ## When a block goes, the mortar round it goes too: the share of their strength
 ## that its neighbours lose, by what they are made of.
-const SHOCK: Dictionary = {"stone": 0.38, "wood": 0.18, "thatch": 0.2}
+const SHOCK: Dictionary = {"stone": 0.38, "wood": 0.18, "thatch": 0.2, "glacier": 0.24}
 const SHOCK_REACH_PX: float = 14.0
 ## A mason needs this long for a stone, and the mortar never quite sets.
 const MASON_TICKS: int = 34
@@ -66,6 +66,8 @@ var won: bool = false
 var won_tick: int = -1
 ## Every order that was carried out: replay codes are made of these.
 var journal: Array[Dictionary] = []
+## Only where it is cold.
+var winter: Winter = null
 
 var _names: Dictionary[String, int] = {}
 var _next_id: int = 1
@@ -125,6 +127,11 @@ func build(data: CastleData) -> void:
 	for p: Dictionary in data.parts:
 		if bool(p.get("planned", false)):
 			_plan.append({"spec": p, "eid": -1})
+	if not data.winter.is_empty():
+		winter = Winter.new(self)
+		winter.built()
+		if data.winter.has("bear"):
+			_let_in_a_bear(data.winter["bear"])
 	for id: int in _first_parts:
 		var p := bodies[id] as SimPart
 		for n: String in p.spec.get("held", []):
@@ -160,6 +167,15 @@ func build(data: CastleData) -> void:
 	_write_frame()
 
 
+func _let_in_a_bear(def: Dictionary) -> void:
+	var b := SimBeast.new()
+	b.sim = self
+	b.setup(def, _take_id())
+	_enter(b)
+	winter.beast = b
+	emit(&"bear", {"id": b.eid, "p": Units.vec2(def.get("pos")), "size": b.half * 2.0})
+
+
 func _take_id() -> int:
 	_next_id += 1
 	return _next_id - 1
@@ -176,15 +192,19 @@ func _enter(b: SimBody) -> void:
 
 
 func _build_ground() -> void:
-	var g := StaticBody2D.new()
-	g.name = "Ground"
-	g.collision_layer = SimBody.Layer.WORLD
-	g.physics_material_override = SimBody.smooth_material(0.85, 0.04)
+	var g: StaticBody2D = _ground_body("Ground", 0.85)
+	var ice: StaticBody2D = null
+	var slick: Array = castle.winter.get("slick", [])
 	for i: int in castle.ground.size() - 1:
 		var p: Vector2 = castle.ground[i]
 		var q: Vector2 = castle.ground[i + 1]
 		if q.x - p.x < 0.001:
 			continue
+		var on: StaticBody2D = g
+		if not slick.is_empty() and p.x > float(slick[0]) - 0.01 and q.x < float(slick[1]) + 0.01:
+			if ice == null:
+				ice = _ground_body("Ice", Winter.SLICK)
+			on = ice
 		var poly := ConvexPolygonShape2D.new()
 		poly.points = PackedVector2Array(
 			[
@@ -196,8 +216,18 @@ func _build_ground() -> void:
 		)
 		var cs := CollisionShape2D.new()
 		cs.shape = poly
-		g.add_child(cs)
+		on.add_child(cs)
 	add_child(g)
+	if ice != null:
+		add_child(ice)
+
+
+func _ground_body(called: String, grip: float) -> StaticBody2D:
+	var g := StaticBody2D.new()
+	g.name = called
+	g.collision_layer = SimBody.Layer.WORLD
+	g.physics_material_override = SimBody.smooth_material(grip, 0.04)
+	return g
 
 
 func _add_part(
@@ -269,6 +299,17 @@ func _notification(what: int) -> void:
 # --------------------------------------------------------------- queries ---
 func emit(kind: StringName, data: Dictionary = {}) -> void:
 	timeline.add_event(tick, kind, data)
+
+
+## Where a part is, or where it was built if it is no more.
+func part_place(n: String) -> Vector2:
+	var p: SimPart = part_named(n)
+	if p != null:
+		return p.pos_m()
+	for s: Dictionary in castle.parts:
+		if str(s.get("id", "")) == n:
+			return s["pos"]
+	return Vector2.ZERO
 
 
 func part_named(n: String) -> SimPart:
@@ -377,6 +418,8 @@ func _carry_out(o: Dictionary) -> void:
 		_close_shot()
 	shots_fired += 1
 	score.new_shot()
+	if winter != null:
+		winter.new_shot()
 	_shot_open = true
 	_since_done = 0
 	_since_impact = -1
@@ -434,6 +477,9 @@ func _physics_process(_delta: float) -> void:
 	_tick_links()
 	_tick_masons()
 	_tick_beams()
+	if winter != null:
+		winter.tick()
+		score.watch()
 	_tick_water()
 	_tick_debris()
 	_tick_flow()
@@ -485,6 +531,8 @@ func _close_shot() -> void:
 	_call_masons()
 	_live = _live.filter(func(s: SimShot) -> bool: return not s.done)
 	emit(&"shot_over", {"n": shots_fired, "left": royals_left})
+	if winter != null:
+		winter.shot_over()
 	for a: SimActor in actors:
 		if not a.is_out():
 			a.consider_leaving(_scares)
@@ -493,6 +541,34 @@ func _close_shot() -> void:
 
 func scare(at_m: Vector2) -> void:
 	_scares.append(at_m)
+
+
+## A stone has struck something: `momentum` in kg m/s, `on` what it rang on.
+func struck(at_m: Vector2, momentum: float, on: StringName, tag: StringName) -> void:
+	if winter != null:
+		winter.struck(at_m, momentum, on, tag)
+
+
+func live_shots() -> Array[SimShot]:
+	return _live
+
+
+func add_thrown(b: SimThrown, n: int) -> void:
+	b.sim = self
+	b.eid = _take_id()
+	bodies[b.eid] = b
+	add_child(b)
+	emit(
+		&"reply",
+		{
+			"id": b.eid,
+			"n": n,
+			"r": b.radius_m,
+			"p": b.pos_m(),
+			"v": b.start_speed(),
+			"t": b.seconds()
+		}
+	)
 
 
 func _tick_water() -> void:
@@ -614,6 +690,8 @@ func part_broken(
 	score.part_broken(p)
 	if p.generation == 0:
 		scare(p.pos_m())
+		if winter != null:
+			winter.broke(p)
 	if not cells.is_empty():
 		_jobs.append(_piece_job(p, cells, impact_local))
 	_shake_neighbours(p)
@@ -857,6 +935,11 @@ func _tick_beams() -> void:
 				_light_link(k)
 
 
+## Snowed under by the other side.
+func buried() -> bool:
+	return winter != null and winter.buried()
+
+
 ## Somebody is shining the sun at our engine.
 func dazzled() -> bool:
 	for id: int in _shine:
@@ -925,6 +1008,8 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 	var dmg: float = float(fx.get("damage", 120.0)) * BLAST_BITE
 	emit(&"blast", {"p": Units.to_m(center), "r": radius / Units.PX_PER_M, "show": show, "by": by})
 	score.bang(Units.to_m(center))
+	if winter != null:
+		winter.hear(Units.to_m(center), show)
 	scare(Units.to_m(center))
 	for b: SimBody in _near(center, radius, skip):
 		var off: Vector2 = b.position - center
@@ -1033,7 +1118,7 @@ func spread_fire(from: SimPart, rng: RandomNumberGenerator) -> void:
 			continue
 		if b is SimPart:
 			var p: SimPart = b
-			if p.can_burn() and hot.intersects(_box(p)) and rng.randf() < 0.5:
+			if (p.can_burn() or p.can_melt()) and hot.intersects(_box(p)) and rng.randf() < 0.5:
 				p.ignite()
 		elif b is SimActor and hot.has_point(b.position):
 			(b as SimActor).hurt(2.5, &"fire")
