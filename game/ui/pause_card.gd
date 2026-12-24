@@ -46,6 +46,7 @@ func _button(v: Control, text: String, type: String, cb: Callable) -> void:
 	var b := Button.new()
 	b.text = text
 	b.theme_type_variation = type
+	b.pressed.connect(Foley.tap.bind("ui_press"))
 	b.pressed.connect(cb)
 	v.add_child(b)
 

@@ -64,6 +64,7 @@ func _rebuild() -> void:
 	var back := Button.new()
 	back.text = tr("Done")
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(Foley.tap.bind("ui_press"))
 	back.pressed.connect(func() -> void: done.emit())
 	_box.add_child(back)
 	back.grab_focus.call_deferred()
@@ -149,6 +150,7 @@ func _sound(v: VBoxContainer) -> void:
 	_slider(v, tr("Everything"), "master_volume", 0.0, 1.0, 0.05)
 	_slider(v, tr("Effects and voices"), "sfx_volume", 0.0, 1.0, 0.05)
 	_slider(v, tr("Music"), "music_volume", 0.0, 1.0, 0.05)
+	_slider(v, tr("Voices"), "voice_volume", 0.0, 1.0, 0.05)
 
 
 func _picture(v: VBoxContainer) -> void:

@@ -25,6 +25,8 @@ var _hold: float = 0.0
 
 
 func _init() -> void:
+	# Redrawn every frame: interpolating it would show nothing at all.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_live_node = _make(DOTS)
 	_live = _live_node.multimesh
 	_past_node = _make(90)

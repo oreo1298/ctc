@@ -53,6 +53,7 @@ func _open() -> void:
 	while _sim.warming_up():
 		await get_tree().physics_frame
 	_curtain.set_shut(false)
+	_sound.overture()
 
 
 func _frame() -> void:
@@ -108,6 +109,7 @@ func _button(text: String, type: String, cb: Callable) -> void:
 
 
 func _go(where: Callable) -> void:
+	Foley.tap("curtain")
 	_curtain.set_shut(true)
 	await _curtain.closed
 	where.call()

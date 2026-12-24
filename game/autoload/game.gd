@@ -57,6 +57,7 @@ func _ready() -> void:
 ## --screenshots=t:file,...  save the viewport t seconds after launch
 ## --quit-after=seconds      quit then (exit 0, or 3 if a level was not won
 ##                           while --level was given)
+## --sound-only              leave out the 3D picture (scripts/record.sh)
 ## --perf                    print frame/physics timings when quitting
 func _setup_dev_options() -> void:
 	if cli.has("screenshots"):
@@ -67,6 +68,8 @@ func _setup_dev_options() -> void:
 		_shots.sort_custom(
 			func(a: Dictionary, b: Dictionary) -> bool: return float(a["t"]) < float(b["t"])
 		)
+	if cli.has("sound-only"):
+		get_viewport().disable_3d = true
 	if cli.has("quit-after"):
 		_quit_after = str(cli["quit-after"]).to_float()
 	if cli.has("perf"):

@@ -45,17 +45,17 @@ func say(who: StringName, line: StringName, from: Node3D) -> void:
 		i = (i + 1) % choices.size()
 	_last[key] = i
 	_rank = rank
-	_utter(who, str(choices[i]), from, line)
+	_utter(who, str(choices[i]), from)
 
 
-func _utter(who: StringName, words: String, from: Node3D, line: StringName = &"") -> void:
+func _utter(who: StringName, words: String, from: Node3D) -> void:
 	var sp: Dictionary = (Data.lines["speakers"] as Dictionary).get(str(who), {})
 	var name_: String = str(sp.get("name", ""))
 	var a := from as ActorView
 	if a != null and a.actor_name != "":
 		name_ = a.actor_name
 	var text: String = tr(words)
-	var secs: float = _sound.voice(who, text, line, from)
+	var secs: float = _sound.voice(who, words, from)
 	_speaker = from
 	_quiet_for = secs + 2.2
 	_hud.bubble.speak(tr(name_), text, secs)
@@ -79,6 +79,7 @@ func grievance(lines: PackedStringArray) -> void:
 			if not is_inside_tree():
 				return
 		_hud.bubble.hush()
+		_sound.shut_up()
 		await _wait(0.12)
 
 

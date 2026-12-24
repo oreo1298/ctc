@@ -25,7 +25,7 @@ var _enabled: bool = true
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_enabled = AudioServer.get_driver_name() != "Dummy"
-	_ensure_buses()
+	Mixer.build()
 	_scan()
 	for i: int in POOL_SIZE:
 		var p := AudioStreamPlayer2D.new()
@@ -43,23 +43,8 @@ func _ready() -> void:
 	Settings.changed.connect(apply_volumes)
 
 
-func _ensure_buses() -> void:
-	for bus: String in ["SFX", "Music", "UI"]:
-		if AudioServer.get_bus_index(bus) < 0:
-			AudioServer.add_bus()
-			var idx: int = AudioServer.bus_count - 1
-			AudioServer.set_bus_name(idx, bus)
-			AudioServer.set_bus_send(idx, "Master")
-
-
 func apply_volumes() -> void:
-	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(Settings.master_volume, 0.0001)))
-	AudioServer.set_bus_volume_db(
-		AudioServer.get_bus_index("SFX"), linear_to_db(maxf(Settings.sfx_volume, 0.0001))
-	)
-	AudioServer.set_bus_volume_db(
-		AudioServer.get_bus_index("Music"), linear_to_db(maxf(Settings.music_volume, 0.0001))
-	)
+	Mixer.volumes()
 
 
 func _scan() -> void:

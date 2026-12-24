@@ -162,6 +162,7 @@ func _round_button(kind: String, tip: String, sig: Signal) -> Button:
 	b.tooltip_text = tip
 	b.custom_minimum_size = Vector2(52, 52)
 	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(Foley.tap.bind("ui_press"))
 	b.pressed.connect(func() -> void: sig.emit())
 	return b
 
@@ -266,6 +267,7 @@ func curtain(shut: bool) -> void:
 
 ## Close the curtain; whoever waits may change the scene, then it opens.
 func wipe() -> void:
+	Foley.tap("curtain")
 	_curtain.set_shut(true)
 	await _curtain.closed
 	_open_soon()

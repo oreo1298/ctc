@@ -109,6 +109,7 @@ func _button(row: Control, text: String, type: String, cb: Callable) -> Button:
 	b.theme_type_variation = type
 	b.add_theme_font_size_override("font_size", roundi(20 * Settings.text_scale))
 	if cb.is_valid():
+		b.pressed.connect(Foley.tap.bind("ui_press"))
 		b.pressed.connect(cb)
 	row.add_child(b)
 	return b
@@ -144,7 +145,7 @@ func _process(delta: float) -> void:
 		var tw: Tween = create_tween()
 		tw.tween_property(_sheet, "scale", Vector2.ONE * 0.985, 0.05)
 		tw.tween_property(_sheet, "scale", Vector2.ONE, 0.14)
-		SiegeSound.stamp()
+		Foley.tap("stamp")
 
 
 static func _grouped(n: int) -> String:
