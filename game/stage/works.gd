@@ -328,10 +328,11 @@ static func _sails(b: Bundle, s: Vector2, blade: float) -> void:
 			for j: int in 5:
 				var t: float = j / 4.0
 				var y: float = lerpf(-half + 0.03, half - 0.03, t)
-				row.append(Vector3(x, y, 0.045 + belly * sin(PI * t)))
+				row.append(Vector3(x, y, 0.075 + belly * sin(PI * t)))
+			row.reverse()
 			rows.append(row)
-		b.place("linen", turn, Color(1.22, 1.12, 0.94)).skin(rows, false)
-		b.place("linen", turn, Color(1.1, 1.0, 0.85)).tube(
+		b.place("linen", turn, Color(1.08, 0.96, 0.76)).skin(rows, false)
+		b.place("linen", turn, Color(0.98, 0.87, 0.68)).tube(
 			PackedVector3Array(
 				[
 					Vector3(end, -half, 0.05),

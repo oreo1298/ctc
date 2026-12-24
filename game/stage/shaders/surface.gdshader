@@ -31,6 +31,7 @@ uniform float wet = 0.0;
 uniform float snow = 0.0;
 
 // 0 = fresh, 1 = about to go.
+uniform bool brittle = false;
 instance uniform float damage = 0.0;
 instance uniform float charred = 0.0;
 instance uniform float frost = 0.0;
@@ -127,6 +128,9 @@ void fragment() {
 		float gap = (1.0 - smoothstep(damage * 0.05, damage * 0.16, near)) * patchy;
 		c = mix(c, c * vec3(0.7, 0.62, 0.52), damage * 0.45 * patchy);
 		c = mix(c, dark * 0.3, gap * 0.9);
+	} else if (damage > 0.02 && !brittle) {
+		// Canvas, slates and iron do not crack. They get dirty.
+		c *= 1.0 - damage * 0.3 * smoothstep(0.35, 0.8, p.a);
 	} else if (damage > 0.02) {
 		vec2 q = local.xy * 2.1 + local.z * 0.7 + UV2.y * 5.0 * 0.0;
 		float near = cracks(q + p.rg * 0.35);

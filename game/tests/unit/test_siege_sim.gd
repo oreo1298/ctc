@@ -161,3 +161,40 @@ func test_a_stone_still_rolling_does_not_end_the_next_shot() -> void:
 	)
 	assert_gt(sim.timeline.count(&"impact"), old, "over only once it has hit something")
 	assert_true(sim.shot_in_play())
+
+
+func _start_hash() -> Array[String]:
+	var sim := Simulation.new()
+	add_child(sim)
+	sim.build(CastleData.load_file("res://data/castles/tumbledown-tower.json"))
+	var out: Array[String] = []
+	while out.size() < 40:
+		var was: int = sim.tick
+		await get_tree().physics_frame
+		if sim.tick > was:
+			out.append("%d %s" % [sim.tick, sim.state_hash()])
+	remove_child(sim)
+	sim.queue_free()
+	return out
+
+
+## A castle built in the middle of a physics frame used to be one step ahead of
+## one built between two, and a replay code from the bot could end differently.
+func test_it_does_not_matter_when_a_castle_is_built() -> void:
+	await get_tree().process_frame
+	var idle: Array[String] = await _start_hash()
+	await get_tree().physics_frame
+	var early: Array[String] = await _start_hash()
+	await get_tree().physics_frame
+	await get_tree().create_timer(0.02, true, true).timeout
+	var late: Array[String] = await _start_hash()
+	assert_eq(idle, early, "between frames, and before the physics of a frame")
+	assert_eq(idle, late, "after the physics of a frame")
+	# The one that used to go wrong: from the message queue, before the step.
+	await get_tree().physics_frame
+	var got: Array = []
+	var later: Callable = func() -> void: got.append(await _start_hash())
+	later.call_deferred()
+	while got.is_empty():
+		await get_tree().physics_frame
+	assert_eq(idle, got[0], "deferred")

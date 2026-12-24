@@ -9,6 +9,8 @@ extends RefCounted
 ## Half-depth of a normal wall. Characters stand at z = 0.
 const DEPTH: float = 1.15
 const MORTAR := Color(0.62, 0.57, 0.5)
+## What shows cracks before it breaks. Anything with a grain splits instead.
+const BRITTLE: Array[String] = ["stone", "rubble", "plaster", "glaze", "bone"]
 
 static var _layouts: Dictionary = {}
 static var _materials: Dictionary = {}
@@ -55,6 +57,7 @@ static func material(id: String) -> ShaderMaterial:
 	m.set_shader_parameter("weather", float(look.get("weather", 1.0)))
 	var grain: Array = look.get("grain", [1.0, 1.0])
 	m.set_shader_parameter("grain", Vector2(float(grain[0]), float(grain[1])))
+	m.set_shader_parameter("brittle", id in BRITTLE)
 	m.set_shader_parameter("emit", float(look.get("emit", 0.0)))
 	m.set_shader_parameter("flicker", float(look.get("flicker", 1.0)))
 	_materials[id] = m
@@ -86,6 +89,13 @@ static func part_mesh(
 	var kit := MeshKit.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(eid * 7919)
+	if spec.has("whole") and Debris.knows(whole, material_id):
+		var bits := Bundle.new()
+		bits.rng.seed = rng.seed
+		var deep: Vector2 = Vector2(-1.0, 1.0) if style == "spire" else depth_of(whole)
+		Debris.build(bits, spec, whole, material_id, uv, _outline(spec), deep)
+		if not bits.kits.is_empty():
+			return bits.commit()
 	if spec.has("whole"):
 		_piece(kit, spec, whole, style, material_id, uv, rng)
 	else:

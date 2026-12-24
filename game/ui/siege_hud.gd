@@ -478,6 +478,7 @@ func show_frame(dt: float) -> void:
 	_bars[1].position = Vector2(0, area.y - h)
 	_bars[1].size = Vector2(area.x, h)
 	_replay_tag.modulate.a = _bar
+	bubble.ceiling = 74.0 if _call == null else 196.0
 	bubble.step(dt)
 	_run_calls(dt)
 

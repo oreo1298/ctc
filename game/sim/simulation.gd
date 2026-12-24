@@ -99,6 +99,10 @@ func build(data: CastleData) -> void:
 	model = TrebuchetModel.from_dict(Data.engine)
 	score = Scorekeeper.new(self)
 	_rng.seed = hash(data.id)
+	# Built during a physics frame, the world would take a step before the first
+	# tick; built between two, it would not. One step is enough to change how a
+	# close shot ends, so the world holds still until tick 1.
+	PhysicsServer2D.space_set_active(world_2d.space, false)
 	_build_ground()
 	for p: Dictionary in data.parts:
 		if bool(p.get("planned", false)):
@@ -400,6 +404,8 @@ func spawn_shot(def: Dictionary, pos: Vector2, vel: Vector2, wind_accel: float, 
 # ------------------------------------------------------------------ tick ---
 func _physics_process(_delta: float) -> void:
 	tick += 1
+	if tick == 1:
+		PhysicsServer2D.space_set_active(world_2d.space, true)
 	if tick == WARMUP_TICKS:
 		_settle_in()
 	for o: Dictionary in _orders:
