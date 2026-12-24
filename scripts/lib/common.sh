@@ -66,7 +66,7 @@ load_identity() {
 	: "${APP_NAME:?app.env must set APP_NAME}" "${APP_ID:?}" "${APP_SLUG:?}" "${APP_VERSION:?}"
 	: "${GODOT_VERSION:?toolchain.lock must set GODOT_VERSION}" "${GODOT_STATUS:?}"
 	GODOT_TAG="${GODOT_VERSION}-${GODOT_STATUS}"
-	# Godot's export template directory name, e.g. 4.7.2.stable
+	# Godot's export template directory name, e.g. 4.8.stable
 	GODOT_TEMPLATE_DIRNAME="${GODOT_VERSION}.${GODOT_STATUS}"
 }
 
@@ -103,7 +103,7 @@ godot_archive_name() {
 	case "${os}/${arch}" in
 	linux/x86_64) printf 'Godot_v%s_linux.x86_64.zip' "${GODOT_TAG}" ;;
 	linux/arm64) printf 'Godot_v%s_linux.arm64.zip' "${GODOT_TAG}" ;;
-	macos/*) printf 'Godot_v%s_macos.universal.zip' "${GODOT_TAG}" ;;
+	macos/x86_64 | macos/arm64) printf 'Godot_v%s_macos.%s.zip' "${GODOT_TAG}" "${arch}" ;;
 	*) return 1 ;;
 	esac
 }
@@ -114,7 +114,8 @@ godot_archive_sha512() {
 	case "${os}/${arch}" in
 	linux/x86_64) printf '%s' "${GODOT_SHA512_LINUX_X86_64:-}" ;;
 	linux/arm64) printf '%s' "${GODOT_SHA512_LINUX_ARM64:-}" ;;
-	macos/*) printf '%s' "${GODOT_SHA512_MACOS:-}" ;;
+	macos/arm64) printf '%s' "${GODOT_SHA512_MACOS_ARM64:-}" ;;
+	macos/x86_64) printf '%s' "${GODOT_SHA512_MACOS_X86_64:-}" ;;
 	*) return 1 ;;
 	esac
 }
@@ -266,7 +267,12 @@ install_rapier_addon() {
 		fi
 		if [[ "${actual}" != "${RAPIER_SHA256}" ]]; then
 			rm -f "${zip}"
-			die "godot-rapier zip does not match the pinned SHA-256 (deleted). Re-run to retry."
+			err "godot-rapier ${RAPIER_VERSION} does not match the SHA-256 pinned in toolchain.lock."
+			err "  expected ${RAPIER_SHA256}"
+			err "  got      ${actual}"
+			err "Re-run once in case the download was cut short. If it fails again, upstream has"
+			err "replaced the release files. Find out why before pinning a new hash."
+			die "godot-rapier zip rejected and deleted"
 		fi
 	fi
 	need_cmd unzip

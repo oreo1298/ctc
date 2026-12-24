@@ -216,6 +216,11 @@ pick_sudo() {
 INSTALL=() REFRESH_CMD=()
 set_install_cmd() {
 	local yes="${YES}"
+	# Without a terminal nobody can answer the package manager's question, and
+	# it would wait forever.
+	if [[ "${yes}" == 0 && "${DRY_RUN}" == 0 && ! -t 0 ]]; then
+		die "no terminal to confirm the package install; re-run with --yes or --skip-packages"
+	fi
 	case "$1" in
 	pacman)
 		REFRESH_CMD=(pacman -Sy)

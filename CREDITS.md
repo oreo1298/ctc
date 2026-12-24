@@ -19,7 +19,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 | Component | Licence | Source |
 |---|---|---|
-| Godot Engine 4.7.2 | MIT | <https://godotengine.org> |
+| Godot Engine 4.8 | MIT | <https://godotengine.org> |
 | godot-rapier 2D v0.36.1 (physics, shipped) | MIT | <https://github.com/appsinacup/godot-rapier-physics> |
 | Rapier physics engine (inside godot-rapier) | Apache-2.0 | <https://rapier.rs> |
 | godot-rust (inside godot-rapier) | MPL-2.0 | <https://godot-rust.github.io> |

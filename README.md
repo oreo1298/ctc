@@ -110,7 +110,7 @@ the 1.3 GB export templates).
 | Silverblue, Kinoite, Bazzite, SteamOS | no package layering: use distrobox (the script prints the exact commands) |
 | anything else | prints the list of what's needed and exits |
 
-The Godot editor (4.7.2-stable, pinned in [`toolchain.lock`](toolchain.lock)) is
+The Godot editor (4.8-stable, pinned in [`toolchain.lock`](toolchain.lock)) is
 downloaded into `~/.cache/siegefall-dev/` and checked against its official
 SHA-512. Export templates go into `~/.local/share/godot/export_templates/`.
 

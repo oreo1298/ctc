@@ -352,8 +352,7 @@ beatable. A full re-search runs when a level's content hash changes.
 
 ### 8.1 Engine
 
-* **Godot 4.7.2-stable**, the latest stable release in Nov 2026 (4.8 is in
-  beta), pinned in [`toolchain.lock`](../toolchain.lock) with SHA-512 sums
+* **Godot 4.8-stable** (released 2026-12-10), pinned in [`toolchain.lock`](../toolchain.lock) with SHA-512 sums
   copied from the official `SHA512-SUMS.txt`. `scripts/bootstrap.sh` refuses
   any download that doesn't match.
 * **GDScript with static typing everywhere.** `untyped_declaration`,
@@ -493,8 +492,8 @@ Decisions made without asking, which are cheap to revisit:
 
 1. **Name:** *Siegefall* is kept as a working title despite the 2015
    Gameloft game. It is a one-line change (§10).
-2. **Godot 4.7.2-stable** is the newest stable. 4.8 is in beta, so we won't
-   chase it before release.
+2. **Godot 4.8-stable** is the newest stable. We move engine versions only
+   after the proofs and determinism tests pass on the new one.
 3. **Units:** 1 m = 100 px; gravity 9.8 m/s² (980 px/s²); design viewport
    1280×720, expanding to any aspect ratio.
 4. **Progress is never gated on medals.** Finishing a level unlocks the next.
@@ -556,3 +555,6 @@ double-check before deciding):
 | 2026-11-09 | Packaging: one staged layout for every format, rendered from `app.env`; executables are never stripped (the pck is appended); AppImage from the pinned type2 runtime + mksquashfs; Nix and the AUR source package build with the same pinned Godot; nothing is published automatically. |
 | 2026-11-09 | Castle editor: settle-on-drop placement instead of a free grid (castles start at rest); par for custom castles comes from the author's own test-play win and travels in the share code. |
 | 2026-11-15 | Expansion: three more realms (Mirefen, Cinderreach, Skyreach), powder stores as a castle material (lit, not broken; fuse counted in physics ticks so proofs replay exactly), and wind as a constant force on a shot until its first impact (scaled per ammo; the validator's arc filter includes it). |
+| 2026-12-24 | **2.0 begins.** The classic game is preserved at commit `84a36bb` (`classic-1.0-rc1`). Work moves to the branch `siegefall-2.0`. |
+| 2026-12-24 | **Why the Rapier pin broke:** upstream released v0.36.1 on 2026-11-08 (commit `c824e6c`), we pinned it on 11-09, and on 11-20 they moved the tag to `7bd25b6` and replaced the zip. Comparing the sources at the two commits shows a macOS signing fix in one CI workflow plus lint clean-ups in three Rust files, and no change in behaviour. So it was a re-release, not tampering. We did not re-pin it; see the next line. |
+| 2026-12-24 | **Godot 4.8-stable and godot-rapier v0.36.2.** v0.36.2 is v0.36.1 rebuilt with the Godot 4.8 bindings, plus 3D-only changes. All 72 classic proofs replay unchanged on the new pair, slow motion stays bit-identical, and 94/94 unit tests pass. 4.8 also brings contact shadows and multi-bounce AO, which the 3D look uses. macOS editor archives are now split by CPU; bootstrap picks the right one. |

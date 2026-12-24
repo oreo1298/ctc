@@ -146,7 +146,7 @@ jobs:
   ios:
     name: iOS (unsigned Xcode build)
     needs: build
-    # Godot 4.7's iOS template links against the iOS 26 SDK (Xcode 26).
+    # Godot 4.8's iOS template links against the iOS 26 SDK (Xcode 26).
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
