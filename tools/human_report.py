@@ -3,6 +3,7 @@
 """Sum up runs of the human-like bot (one JSON object per line on stdin)."""
 import collections
 import json
+import pathlib
 import statistics
 import sys
 
@@ -18,6 +19,12 @@ if shots:
           f"quarter {q(.25)}, three quarters {q(.75)}, worst {shots[-1]}")
     print(f"  won with the first shot: {sum(s == 1 for s in shots)}; suggested par: "
           f"gold {max(1, q(.25))}, silver {q(.5) + 1}, bronze {q(.75) + 3}")
+castle = pathlib.Path(__file__).parent.parent / f"game/data/castles/{sys.argv[1]}.json"
+par = json.loads(castle.read_text(encoding="utf-8")).get("par", {})
+if shots and par:
+    share = lambda m: sum(s <= par[m] for s in shots) / len(runs)
+    print("  medals at today's par:", ", ".join(
+        f"{m} ({par[m]}) {share(m):.0%}" for m in ("gold", "silver", "bronze")))
 print(f"  castle wrecked: median {statistics.median(r['wrecked'] for r in runs):.0%}")
 used = collections.Counter()
 for r in runs:

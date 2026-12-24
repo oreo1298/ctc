@@ -1,0 +1,132 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Siegefall stage",
+	"description": "Painted surfaces, light and land for the 3D picture. Changes how things look, never how they play.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"surfaces": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"properties": {
+					"texture": {
+						"type": "string",
+						"minLength": 1
+					},
+					"dark": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"base": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"light": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"scale": {
+						"type": "number"
+					},
+					"rough": {
+						"type": "number"
+					},
+					"metal": {
+						"type": "number"
+					},
+					"relief": {
+						"type": "number"
+					},
+					"wear": {
+						"type": "number"
+					},
+					"weather": {
+						"type": "number"
+					},
+					"translucent": {
+						"type": "number"
+					},
+					"emit": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"texture",
+					"dark",
+					"base",
+					"light",
+					"scale",
+					"rough"
+				],
+				"additionalProperties": false
+			}
+		},
+		"lights": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"additionalProperties": {
+					"anyOf": [
+						{
+							"type": "string",
+							"pattern": "^#[0-9a-fA-F]{6}$"
+						},
+						{
+							"type": "number"
+						},
+						{
+							"type": "boolean"
+						},
+						{
+							"type": "array",
+							"items": {
+								"type": "string",
+								"pattern": "^#[0-9a-fA-F]{6}$"
+							},
+							"minItems": 1
+						}
+					]
+				}
+			}
+		},
+		"lands": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"additionalProperties": {
+					"anyOf": [
+						{
+							"type": "string",
+							"pattern": "^#[0-9a-fA-F]{6}$"
+						},
+						{
+							"type": "number"
+						},
+						{
+							"type": "boolean"
+						},
+						{
+							"type": "array",
+							"items": {
+								"type": "string",
+								"pattern": "^#[0-9a-fA-F]{6}$"
+							},
+							"minItems": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"required": [
+		"$schema",
+		"surfaces",
+		"lights",
+		"lands"
+	],
+	"additionalProperties": false
+}

@@ -492,7 +492,7 @@ def blaze(_k: int) -> np.ndarray:
     c = scatter(["bfh1_hit_10", "bfh1_wood_breaking_01", "wood_cracking_01"], 60, 12.0, 220, 0.7, 1.4, 1.0)[: len(x)]
     x = x / np.abs(x).max()
     x[: len(c)] += c * 0.25
-    return dsp.loud(dsp.loop(x, 11.0, 2.0), -24)
+    return dsp.limit(dsp.loud(dsp.loop(x, 11.0, 2.0), -24), -3)
 
 
 @recipe("goat", 4)

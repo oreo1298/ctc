@@ -1,0 +1,524 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Siegefall castle (format 2)",
+	"description": "One siege of the 2.0 campaign, in metres, y up. Made by the scripts in tools/castles.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"format": {
+			"const": 2
+		},
+		"id": {
+			"type": "string",
+			"pattern": "^[a-z0-9-]+$"
+		},
+		"realm": {
+			"type": "string",
+			"minLength": 1
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1
+		},
+		"subtitle": {
+			"type": "string",
+			"minLength": 1
+		},
+		"hook": {
+			"type": "string",
+			"minLength": 20,
+			"description": "One sentence no other castle could use."
+		},
+		"grievance": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			},
+			"minItems": 1,
+			"maxItems": 4
+		},
+		"verdict": {
+			"type": "string",
+			"minLength": 1
+		},
+		"light": {
+			"type": "string",
+			"minLength": 1
+		},
+		"wind": {
+			"type": "number"
+		},
+		"trebuchet": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"minItems": 2,
+			"maxItems": 2
+		},
+		"ground": {
+			"type": "array",
+			"items": {
+				"type": "array",
+				"items": {
+					"type": "number"
+				},
+				"minItems": 2,
+				"maxItems": 2
+			},
+			"minItems": 2
+		},
+		"water": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"x": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"y": {
+						"type": "number"
+					},
+					"bottom": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"x",
+					"y",
+					"bottom"
+				],
+				"additionalProperties": false
+			}
+		},
+		"supply": {
+			"type": "object",
+			"description": "Shots per ammo; -1 is unlimited.",
+			"propertyNames": {
+				"enum": [
+					"boulder",
+					"scatter",
+					"iron",
+					"keg",
+					"firepot",
+					"chain",
+					"frost",
+					"void"
+				]
+			},
+			"required": [
+				"boulder"
+			],
+			"properties": {
+				"boulder": {
+					"const": -1
+				}
+			},
+			"additionalProperties": {
+				"type": "integer",
+				"minimum": -1
+			}
+		},
+		"par": {
+			"type": "object",
+			"properties": {
+				"gold": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"silver": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"bronze": {
+					"type": "integer",
+					"minimum": 1
+				}
+			},
+			"required": [
+				"gold",
+				"silver",
+				"bronze"
+			],
+			"additionalProperties": false
+		},
+		"parts": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"minLength": 1
+					},
+					"material": {
+						"enum": [
+							"wood",
+							"stone",
+							"slate",
+							"thatch",
+							"iron",
+							"glass",
+							"cloth",
+							"powder"
+						]
+					},
+					"style": {
+						"type": "string",
+						"minLength": 1
+					},
+					"shape": {
+						"enum": [
+							"box",
+							"tri",
+							"poly",
+							"arch",
+							"circle"
+						]
+					},
+					"pos": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"size": {
+						"type": "array",
+						"items": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"points": {
+						"type": "array",
+						"items": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"minItems": 3
+					},
+					"rot": {
+						"type": "number"
+					},
+					"part": {
+						"enum": [
+							"lower",
+							"upper"
+						]
+					},
+					"tag": {
+						"type": "string",
+						"description": "What the call-outs and the headline call it."
+					},
+					"static": {
+						"type": "boolean"
+					},
+					"tone": {
+						"type": "number"
+					},
+					"depth": {
+						"type": "number"
+					},
+					"z": {
+						"type": "number"
+					},
+					"tough": {
+						"type": "number",
+						"exclusiveMinimum": 0,
+						"description": "Strength as a multiple of what its size and material give it."
+					},
+					"hp": {
+						"type": "number",
+						"exclusiveMinimum": 0,
+						"maximum": 1,
+						"description": "Already cracked: the share of its strength it starts with."
+					},
+					"heavy": {
+						"type": "number",
+						"exclusiveMinimum": 0,
+						"description": "Mass as a multiple of the normal."
+					}
+				},
+				"required": [
+					"material",
+					"pos"
+				],
+				"additionalProperties": false,
+				"anyOf": [
+					{
+						"required": [
+							"size"
+						]
+					},
+					{
+						"required": [
+							"points"
+						]
+					}
+				]
+			},
+			"minItems": 20
+		},
+		"links": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"enum": [
+							"rope",
+							"hinge",
+							"hang"
+						]
+					},
+					"a": {
+						"type": "string",
+						"description": "Part id; leave out for the sky."
+					},
+					"b": {
+						"type": "string",
+						"minLength": 1
+					},
+					"at_a": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"at_b": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"chain": {
+						"type": "boolean"
+					},
+					"tough": {
+						"type": "number"
+					},
+					"length": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"type",
+					"b",
+					"at_a"
+				],
+				"additionalProperties": false
+			}
+		},
+		"actors": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"kind": {
+						"enum": [
+							"royal",
+							"knight",
+							"goat"
+						]
+					},
+					"id": {
+						"type": "string",
+						"minLength": 1
+					},
+					"look": {
+						"type": "string",
+						"minLength": 1
+					},
+					"role": {
+						"enum": [
+							"stand",
+							"feast",
+							"bathe",
+							"sleep",
+							"fish",
+							"guard",
+							"cage"
+						]
+					},
+					"pos": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"flip": {
+						"type": "boolean"
+					},
+					"height": {
+						"type": "number"
+					},
+					"width": {
+						"type": "number"
+					},
+					"mass": {
+						"type": "number"
+					},
+					"hp": {
+						"type": "number"
+					},
+					"impact_speed": {
+						"type": "number"
+					},
+					"hideouts": {
+						"type": "array",
+						"minItems": 2,
+						"items": {
+							"type": "object",
+							"properties": {
+								"pos": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 2,
+									"maxItems": 2
+								},
+								"floor": {
+									"type": "string",
+									"description": "The part it stands on: the room is lost with it."
+								},
+								"room": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"required": [
+								"pos",
+								"room"
+							],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [
+					"name",
+					"kind"
+				],
+				"additionalProperties": false,
+				"anyOf": [
+					{
+						"required": [
+							"pos"
+						]
+					},
+					{
+						"required": [
+							"hideouts"
+						]
+					}
+				]
+			},
+			"minItems": 1
+		},
+		"rooms": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"rect": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 4,
+						"maxItems": 4
+					},
+					"look": {
+						"type": "string",
+						"minLength": 1
+					},
+					"on": {
+						"type": "string",
+						"minLength": 1
+					},
+					"door": {
+						"type": "number"
+					},
+					"window": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"windows": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						}
+					},
+					"torch": {
+						"type": "array"
+					},
+					"banners": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						}
+					},
+					"hearth": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"rect",
+					"look"
+				],
+				"additionalProperties": false
+			}
+		},
+		"dressing": {
+			"type": "array"
+		}
+	},
+	"required": [
+		"$schema",
+		"format",
+		"id",
+		"realm",
+		"name",
+		"subtitle",
+		"hook",
+		"grievance",
+		"verdict",
+		"light",
+		"trebuchet",
+		"ground",
+		"supply",
+		"par",
+		"parts",
+		"actors"
+	],
+	"additionalProperties": false
+}

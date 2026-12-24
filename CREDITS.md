@@ -20,7 +20,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | Component | Licence | Source |
 |---|---|---|
 | Godot Engine 4.8 | MIT | <https://godotengine.org> |
-| godot-rapier 2D v0.36.1 (physics, shipped) | MIT | <https://github.com/appsinacup/godot-rapier-physics> |
+| godot-rapier 2D v0.36.2 (physics, shipped) | MIT | <https://github.com/appsinacup/godot-rapier-physics> |
 | Rapier physics engine (inside godot-rapier) | Apache-2.0 | <https://rapier.rs> |
 | godot-rust (inside godot-rapier) | MPL-2.0 | <https://godot-rust.github.io> |
 | AppImage type2 runtime 20251108 (inside the AppImage) | MIT | <https://github.com/AppImage/type2-runtime> |
@@ -47,3 +47,39 @@ also machine-readable through REUSE.
 
 | `game/audio/sfx/*.wav` (89 files: impacts, breaks, trebuchet, royals, UI, jingles) | Siegefall contributors | CC-BY-SA-4.0 | synthesised by `tools/sfx/generate.py` (noise, filters, inharmonic partials, Karplus-Strong strings); regenerate with `make sfx` |
 | `game/audio/music/*.wav` (menu theme and a loop for each of the six realms) | Siegefall contributors | CC-BY-SA-4.0 | composed and synthesised by `tools/music/compose.py` (seeded, standard-library Python); regenerate with `make music` |
+
+### 2.0
+
+| Asset | Author | Licence | Source / how made |
+|---|---|---|---|
+| `game/art/surfaces/*.webp` (stone, rubble, plaster, wood, thatch, grass, earth, iron, cloth, bark) | [ambientCG](https://ambientcg.com), repainted by Siegefall contributors | CC0-1.0 | Rock030, Rock051, Plaster003, Wood066, ThatchedRoof001A, Grass004, Ground054, Metal021, Fabric030, Bark012, turned into brush strokes by `tools/textures/paint.py` |
+| `game/art/puppet/moves.glb` (skeleton and animations only, no models) | [Kay Lousberg](https://kaylousberg.com) | CC0-1.0 | KayKit Character Pack: Adventurers 1.0, trimmed by `tools/models/moves.py`. The puppets themselves are built in code (`game/stage/puppet_looks.gd`) |
+| `game/art/icons/*.webp` | Siegefall contributors | CC-BY-SA-4.0 | photographs of the game's own models (`scripts/icons.sh`) |
+| `game/art/ui/*.webp` (paper, planks, ribbon, toggles) | Siegefall contributors | CC-BY-SA-4.0 | computed by `tools/ui/paper.py` |
+| `game/art/audio/music/**` (five layers and six stings per realm) | Siegefall contributors | CC-BY-SA-4.0 | composed and arranged in `tools/audio/band.py`, played on the sampled instruments below |
+| `game/art/audio/foley/*.ogg` (about 130 effects) | Siegefall contributors | CC-BY-SA-4.0 | layered by `tools/audio/foley.py` from the recordings below |
+| `game/art/audio/voices/{king,wendel,pumble,knight}_*.ogg` | Siegefall contributors | CC-BY-SA-4.0 | gibberish by `tools/audio/voices.py` with the [Piper](https://github.com/rhasspy/piper) voices `en_US-john`, `en_US-bryce` and `en_US-norman` (trained on public-domain LibriVox readings) |
+| `game/art/audio/voices/hortensia_*.ogg` | Siegefall contributors; voice of Cori Samuel | CC-BY-4.0 | the same with the Piper voice `en_GB-cori`, trained on the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) (Bakhturina, Lavrukhin, Ginsburg and Zhang, NVIDIA; CC BY 4.0). Changed: words replaced by nonsense, pitch and speed altered |
+
+#### Instruments and recordings used in the 2.0 sound
+
+None of these are shipped as they are; all are CC0, and all are named here
+anyway because they deserve it.
+
+| Recordings | By | Source |
+|---|---|---|
+| VSCO 2 Community Edition; Versilian Community Sample Library | Versilian Studios | <https://github.com/sgossner/VSCO-2-CE>, <https://github.com/sgossner/VCSL> |
+| 75 breaking, falling and hit sounds; 100 sounds (two sets); 100 metal and wood sounds; 80 RPG sounds; 25 bangs and fireworks; 40 water splashes | rubberduck | [OpenGameArt](https://opengameart.org/users/rubberduck) |
+| 35 wooden cracks, hits and destructions; 5 break, crunch impacts | qubodup, from the Independent NU ljudbank | OpenGameArt |
+| Cave-in; Crowd shouting and speaking ambience | StarNinjas | OpenGameArt |
+| Breaking rock | themightyglider | OpenGameArt |
+| Chunky explosion | Joth | OpenGameArt |
+| Applause in a large hall or church | eXpl0it3r | OpenGameArt |
+| Park ambiences; Battle at sea | Thimras | OpenGameArt |
+| Creaky door hinge | wforster1 | OpenGameArt |
+| Sheep baa (who plays Bernard) | AntumDeluge | OpenGameArt |
+| Chain and winch sounds | bart | OpenGameArt |
+| Swishes sound pack | artisticdude | OpenGameArt |
+| Fireplace sound loop | PagDev | OpenGameArt |
+| Opening and closing a map | Spring Spring | OpenGameArt |
+| Air whoosh | Pyranostudios | OpenGameArt |

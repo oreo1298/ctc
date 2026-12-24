@@ -1,4 +1,5 @@
 {
+	"$schema": "schemas/lines.schema.json",
 	"speakers": {
 		"king": {"name": "King Grumbold", "portrait": "king_angry", "pitch": 34, "rate": 1.0, "timbre": "bear"},
 		"squire": {"name": "Pip", "portrait": "", "pitch": 78, "rate": 1.15, "timbre": "boy"},

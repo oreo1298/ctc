@@ -21,7 +21,7 @@ class Castle:
         self.id = cid
         self.rng = random.Random(seed)
         self.d = {
-            "format": 2, "id": cid, "parts": [], "links": [], "actors": [],
+            "$schema": "../schemas/castle.schema.json", "format": 2, "id": cid, "parts": [], "links": [], "actors": [],
             "rooms": [], "dressing": [], "water": [],
         }
 

@@ -13,27 +13,34 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "%d characters"
 msgstr "%d characters"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "%d m"
 msgstr "%d m"
+
+#: ui/result_card.gd
+#, c-format
+msgid "%d%% of the castle no longer standing"
+msgstr "%d%% of the castle no longer standing"
 
 #: ui/hud.gd
 #, c-format
 msgid "%s (gold ≤ %d)"
 msgstr "%s (gold ≤ %d)"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 #, c-format
 msgid "50%"
 msgstr "50%"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 #, c-format
 msgid "75%"
 msgstr "75%"
@@ -42,21 +49,33 @@ msgstr "75%"
 msgid "A Taller Tower"
 msgstr "A Taller Tower"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "A code or file for friends"
 msgstr "A code or file for friends"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "A fresh hill. Pick a block on the left to start."
 msgstr "A fresh hill. Pick a block on the left to start."
 
-#: scenes/menu/settings_menu.gd
+#: data/lines.json
+msgid "A knight"
+msgstr "A knight"
+
+#: classic/menu/settings_menu.gd
 msgid "A meter showing the arm's position and your last release."
 msgstr "A meter showing the arm's position and your last release."
 
-#: scenes/menu/main_menu.gd
+#: siege/title.gd
+msgid "A petty king, a large trebuchet, and a list of relatives."
+msgstr "A petty king, a large trebuchet, and a list of relatives."
+
+#: classic/menu/main_menu.gd
 msgid "A petty king. A trebuchet. Your timing."
 msgstr "A petty king. A trebuchet. Your timing."
+
+#: ui/result_card.gd
+msgid "A replay code. Paste it on the title screen to watch this siege."
+msgstr "A replay code. Paste it on the title screen to watch this siege."
 
 #: data/ammo.json
 msgid "A sack of five stones. Tap in flight to fan them out; they burst on impact anyway."
@@ -66,20 +85,28 @@ msgstr "A sack of five stones. Tap in flight to fan them out; they burst on impa
 msgid "A trusty lump of rock. Goes where you send it."
 msgstr "A trusty lump of rock. Goes where you send it."
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Access"
 msgstr "Access"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "Added “%s” to your castles."
 msgstr "Added “%s” to your castles."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Afternoon"
 msgstr "Afternoon"
 
-#: scenes/editor/editor.gd
+#: ui/result_card.gd
+msgid "Again"
+msgstr "Again"
+
+#: ui/settings_card.gd
+msgid "All the way"
+msgstr "All the way"
+
+#: classic/editor/editor.gd
 msgid "Anchor: never moves or breaks (A)"
 msgstr "Anchor: never moves or breaks (A)"
 
@@ -87,7 +114,8 @@ msgstr "Anchor: never moves or breaks (A)"
 msgid "Ash Steps"
 msgstr "Ash Steps"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Automatic"
 msgstr "Automatic"
 
@@ -95,13 +123,14 @@ msgstr "Automatic"
 msgid "Avalanche"
 msgstr "Avalanche"
 
-#: scenes/editor/editor.gd
-#: scenes/menu/level_select.gd
-#: scenes/menu/settings_menu.gd
+#: classic/editor/editor.gd
+#: classic/menu/level_select.gd
+#: classic/menu/settings_menu.gd
+#: siege/title.gd
 msgid "Back"
 msgstr "Back"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Back to the main menu (your castle is saved)"
 msgstr "Back to the main menu (your castle is saved)"
 
@@ -133,11 +162,20 @@ msgstr "Baroness Steelbrow wears iron underwear. Allegedly. Find out."
 msgid "Beam"
 msgstr "Beam"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Beat it in Test to set its medals."
 msgstr "Beat it in Test to set its medals."
 
-#: scenes/editor/editor.gd
+#: data/castles/greenmantle-keep.json
+#: data/lines.json
+msgid "Bernard"
+msgstr "Bernard"
+
+#: siege/title.gd
+msgid "Besiege Greenmantle Keep"
+msgstr "Besiege Greenmantle Keep"
+
+#: classic/editor/editor.gd
 msgid "Bigger"
 msgstr "Bigger"
 
@@ -149,11 +187,11 @@ msgstr "Black stone, red skies and powder magazines. Everything here is one spar
 msgid "Block"
 msgstr "Block"
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Blocks"
 msgstr "Blocks"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "Blocks: %d · People: %d"
 msgstr "Blocks: %d · People: %d"
@@ -183,23 +221,31 @@ msgstr "Bronze"
 msgid "Bronze ≤ %d"
 msgstr "Bronze ≤ %d"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Calm"
 msgstr "Calm"
+
+#: ui/settings_card.gd
+msgid "Calm camera"
+msgstr "Calm camera"
+
+#: ui/pause_card.gd
+msgid "Carry on"
+msgstr "Carry on"
 
 #: data/editor.json
 msgid "Cask"
 msgstr "Cask"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Castle"
 msgstr "Castle"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Castle deleted."
 msgstr "Castle deleted."
 
-#: scenes/menu/main_menu.gd
+#: classic/menu/main_menu.gd
 msgid "Castle editor"
 msgstr "Castle editor"
 
@@ -207,7 +253,7 @@ msgstr "Castle editor"
 msgid "Castle flattened!"
 msgstr "Castle flattened!"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Castles"
 msgstr "Castles"
 
@@ -223,7 +269,15 @@ msgstr "Chain Reaction"
 msgid "Chain shot"
 msgstr "Chain shot"
 
-#: scenes/menu/main_menu.gd
+#: ui/settings_card.gd
+msgid "Chalk arc while aiming"
+msgstr "Chalk arc while aiming"
+
+#: ui/settings_card.gd
+msgid "Chalk marks of the last shot"
+msgstr "Chalk marks of the last shot"
+
+#: classic/menu/main_menu.gd
 #: tests/unit/test_level_flow.gd
 #: ui/hud.gd
 msgid "Choose level"
@@ -241,6 +295,10 @@ msgstr "Cinderreach"
 msgid "Cinderreach Citadel"
 msgstr "Cinderreach Citadel"
 
+#: ui/siege_hud.gd
+msgid "Click or press Space to swing"
+msgstr "Click or press Space to swing"
+
 #: data/levels/skyreach/skyreach-02.json
 msgid "Cliffhanger"
 msgstr "Cliffhanger"
@@ -249,7 +307,7 @@ msgstr "Cliffhanger"
 msgid "Cloth"
 msgstr "Cloth"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Code copied."
 msgstr "Code copied."
 
@@ -261,23 +319,33 @@ msgstr "Cold Reception"
 msgid "Cold towers, colder hearts, and the coldest shoulder in the kingdom."
 msgstr "Cold towers, colder hearts, and the coldest shoulder in the kingdom."
 
-#: scenes/menu/main_menu.gd
+#: ui/settings_card.gd
+msgid "Comfort"
+msgstr "Comfort"
+
+#: classic/menu/main_menu.gd
 msgid "Continue"
 msgstr "Continue"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Controls"
 msgstr "Controls"
 
-#: scenes/editor/editor.gd
+#: ui/result_card.gd
+msgid "Copied"
+msgstr "Copied"
+
+#: classic/editor/editor.gd
 msgid "Copy (Ctrl+D)"
 msgstr "Copy (Ctrl+D)"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
+#: ui/result_card.gd
 msgid "Copy code"
 msgstr "Copy code"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Couldn't save there. Try another folder?"
 msgstr "Couldn't save there. Try another folder?"
 
@@ -289,9 +357,22 @@ msgstr "Count Heron perches on stilts and looks down his beak at everyone. Bring
 msgid "Count Orlo's palisade is so thick, he says nothing gets through. We'll see."
 msgstr "Count Orlo's palisade is so thick, he says nothing gets through. We'll see."
 
+#: ui/load_picker.gd
+msgid "Counterweight"
+msgstr "Counterweight"
+
+#: ui/load_picker.gd
+msgid "Counterweight: more stones throw further"
+msgstr "Counterweight: more stones throw further"
+
 #: data/levels/frostfang/frostfang-09.json
 msgid "Countess Vey's castle uses every material. Every. Single. One."
 msgstr "Countess Vey's castle uses every material. Every. Single. One."
+
+#: data/castles/greenmantle-keep.json
+#: data/lines.json
+msgid "Cousin Wendel"
+msgstr "Cousin Wendel"
 
 #: data/editor.json
 msgid "Cube"
@@ -301,43 +382,49 @@ msgstr "Cube"
 msgid "Damp Squib"
 msgstr "Damp Squib"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Dawn"
 msgstr "Dawn"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Delete"
 msgstr "Delete"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Delete (Del)"
 msgstr "Delete (Del)"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Delete castle"
 msgstr "Delete castle"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Delete castle?"
 msgstr "Delete castle?"
 
-#: scenes/editor/editor.gd
+#: ui/result_card.gd
+#, c-format
+msgid "Dispatch from %s"
+msgstr "Dispatch from %s"
+
+#: classic/editor/editor.gd
+#: ui/settings_card.gd
 msgid "Done"
 msgstr "Done"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Drag a point to shape the ground. Click the ground to add a point."
 msgstr "Drag a point to shape the ground. Click the ground to add a point."
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Drag empty space to move around; pinch to zoom."
 msgstr "Drag empty space to move around; pinch to zoom."
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Drag the ground's points; click the ground to add one (G)"
 msgstr "Drag the ground's points; click the ground to add one (G)"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Dusk"
 msgstr "Dusk"
 
@@ -345,15 +432,19 @@ msgstr "Dusk"
 msgid "Earl Brask built on a hill so he could look down on me. Literally."
 msgstr "Earl Brask built on a hill so he could look down on me. Literally."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Edit"
 msgstr "Edit"
 
-#: scenes/level/level.gd
+#: classic/level/level.gd
 msgid "Edit castle"
 msgstr "Edit castle"
 
-#: scenes/menu/settings_menu.gd
+#: ui/settings_card.gd
+msgid "Effects and voices"
+msgstr "Effects and voices"
+
+#: classic/menu/settings_menu.gd
 msgid "Effects volume"
 msgstr "Effects volume"
 
@@ -369,11 +460,15 @@ msgstr "Esc or Start resumes"
 msgid "Every stall at the Saffron market sells my portrait. Upside down."
 msgstr "Every stall at the Saffron market sells my portrait. Upside down."
 
+#: ui/settings_card.gd
+msgid "Everything"
+msgstr "Everything"
+
 #: data/levels/skyreach/skyreach-04.json
 msgid "Eyrie"
 msgstr "Eyrie"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Face the other way (F)"
 msgstr "Face the other way (F)"
 
@@ -413,7 +508,8 @@ msgstr "Frostfang"
 msgid "Frostfang Peaks"
 msgstr "Frostfang Peaks"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Fullscreen"
 msgstr "Fullscreen"
 
@@ -421,7 +517,7 @@ msgstr "Fullscreen"
 msgid "Gale Force"
 msgstr "Gale Force"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Ghost of last shot"
 msgstr "Ghost of last shot"
 
@@ -441,12 +537,12 @@ msgstr "Goes off a moment after it lands. Tap to light it early."
 msgid "Gold"
 msgstr "Gold"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "Gold in %d"
 msgstr "Gold in %d"
 
-#: scenes/menu/level_select.gd
+#: classic/menu/level_select.gd
 msgid "Gold · Silver · Bronze medals"
 msgstr "Gold · Silver · Bronze medals"
 
@@ -455,7 +551,7 @@ msgstr "Gold · Silver · Bronze medals"
 msgid "Gold ≤ %d"
 msgstr "Gold ≤ %d"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Golden hour"
 msgstr "Golden hour"
 
@@ -463,9 +559,14 @@ msgstr "Golden hour"
 msgid "Grand Duke Varn's fortress is iron, stone and ego. Swallow it whole."
 msgstr "Grand Duke Varn's fortress is iron, stone and ego. Swallow it whole."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Grass"
 msgstr "Grass"
+
+#: data/castles/greenmantle-keep.json
+#: data/lines.json
+msgid "Great-Aunt Hortensia"
+msgstr "Great-Aunt Hortensia"
 
 #: data/realms/greenmantle.json
 msgid "Greenmantle"
@@ -475,16 +576,17 @@ msgstr "Greenmantle"
 msgid "Greenmantle Hills"
 msgstr "Greenmantle Hills"
 
+#: data/castles/greenmantle-keep.json
 #: data/levels/greenmantle/greenmantle-12.json
 msgid "Greenmantle Keep"
 msgstr "Greenmantle Keep"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Grievance"
 msgstr "Grievance"
 
-#: scenes/editor/editor.gd
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor.gd
+#: classic/editor/editor_palette.gd
 msgid "Ground"
 msgstr "Ground"
 
@@ -496,11 +598,15 @@ msgstr "Hall of Mirrors"
 msgid "Hanging Gardens"
 msgstr "Hanging Gardens"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #: ui/hud.gd
 #, c-format
 msgid "Headwind %d m/s"
 msgstr "Headwind %d m/s"
+
+#: ui/settings_card.gd
+msgid "Heavier counterweight"
+msgstr "Heavier counterweight"
 
 #: data/levels/greenmantle/greenmantle-09.json
 msgid "Heavy Heart"
@@ -514,11 +620,12 @@ msgstr "Heavy and dense. Punches straight through wood."
 msgid "Heron's Nest"
 msgstr "Heron's Nest"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "High"
 msgstr "High"
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Home: frame the castle."
 msgstr "Home: frame the castle."
 
@@ -562,7 +669,7 @@ msgstr "Iron ball"
 msgid "Jarl Ingmar's hall is built on ice. On purpose. Help him slide."
 msgstr "Jarl Ingmar's hall is built on ice. On purpose. Help him slide."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Keep it"
 msgstr "Keep it"
 
@@ -573,6 +680,10 @@ msgstr "Keeps on pillars above the clouds, where the wind never stops and the dr
 #: data/enemies.json
 msgid "King"
 msgstr "King"
+
+#: data/lines.json
+msgid "King Grumbold"
+msgstr "King Grumbold"
 
 #: data/levels/greenmantle/greenmantle-07.json
 msgid "King of the Hill"
@@ -594,7 +705,8 @@ msgstr "Lady Smoulder built her palace across a lava gorge to avoid my visits. V
 msgid "Lady Vane's banners are brighter than mine. Make them flutter. Downwards."
 msgstr "Lady Vane's banners are brighter than mine. Make them flutter. Downwards."
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Language"
 msgstr "Language"
 
@@ -602,9 +714,26 @@ msgstr "Language"
 msgid "Lantern Row"
 msgstr "Lantern Row"
 
+#: ui/pause_card.gd
+msgid "Leave the field"
+msgstr "Leave the field"
+
+#: ui/siege_hud.gd
+msgid "Let go before the arm comes over"
+msgstr "Let go before the arm comes over"
+
 #: ui/hud.gd
 msgid "Levels"
 msgstr "Levels"
+
+#: ui/settings_card.gd
+msgid "Lighter counterweight"
+msgstr "Lighter counterweight"
+
+#: ui/settings_card.gd
+#: ui/siege_hud.gd
+msgid "Look closer"
+msgstr "Look closer"
 
 #: data/levels/greenmantle/greenmantle-02.json
 msgid "Lord Ashby's tower is taller than mine. Shorten it. From the top."
@@ -622,7 +751,13 @@ msgstr "Lord Mossgrave keeps powder in his cellar and his mother-in-law in the a
 msgid "Lord Perch built his house hanging off a cliff. He calls it bold. I call it a head start."
 msgstr "Lord Perch built his house hanging off a cliff. He calls it bold. I call it a head start."
 
-#: scenes/menu/settings_menu.gd
+#: data/castles/greenmantle-keep.json
+#: data/lines.json
+msgid "Lord Pumble"
+msgstr "Lord Pumble"
+
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Low"
 msgstr "Low"
 
@@ -643,17 +778,21 @@ msgstr "Margrave Kettle hid behind an iron wall and said I'd never see him again
 msgid "Market Day"
 msgstr "Market Day"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Master volume"
 msgstr "Master volume"
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Material"
 msgstr "Material"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Material patterns"
 msgstr "Material patterns"
+
+#: ui/settings_card.gd
+msgid "Medium"
+msgstr "Medium"
 
 #: data/levels/saffron/saffron-11.json
 msgid "Minarets"
@@ -679,11 +818,15 @@ msgstr "Mirefen Marsh"
 msgid "Mixed Blessings"
 msgstr "Mixed Blessings"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Morning"
 msgstr "Morning"
 
-#: scenes/menu/settings_menu.gd
+#: ui/settings_card.gd
+msgid "Music"
+msgstr "Music"
+
+#: classic/menu/settings_menu.gd
 msgid "Music volume"
 msgstr "Music volume"
 
@@ -691,15 +834,15 @@ msgstr "Music volume"
 msgid "My cousin Wendel claims the Greenmantle crown. My crown. Flatten his keep."
 msgstr "My cousin Wendel claims the Greenmantle crown. My crown. Flatten his keep."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Name"
 msgstr "Name"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Name, sky, scenery and size"
 msgstr "Name, sky, scenery and size"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Narrower"
 msgstr "Narrower"
 
@@ -712,7 +855,7 @@ msgstr "New ammo unlocked: %s"
 msgid "New best!"
 msgstr "New best!"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "New castle"
 msgstr "New castle"
 
@@ -720,15 +863,16 @@ msgstr "New castle"
 msgid "Next"
 msgstr "Next"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Next ammo"
 msgstr "Next ammo"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Night"
 msgstr "Night"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "No castles yet. Everything you build is kept here."
 msgstr "No castles yet. Everything you build is kept here."
 
@@ -736,11 +880,16 @@ msgstr "No castles yet. Everything you build is kept here."
 msgid "No medal"
 msgstr "No medal"
 
-#: scenes/editor/editor.gd
+#: ui/settings_card.gd
+msgid "None"
+msgstr "None"
+
+#: classic/editor/editor.gd
 msgid "Noon"
 msgstr "Noon"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Normal"
 msgstr "Normal"
 
@@ -756,19 +905,31 @@ msgstr "Old Lord Rime boasts his stone never breaks. Ice it, then break it."
 msgid "On Stilts"
 msgstr "On Stilts"
 
-#: scenes/menu/settings_menu.gd
+#: ui/siege_hud.gd
+msgid "Once more, for the King  ·  tap to skip"
+msgstr "Once more, for the King  ·  tap to skip"
+
+#: classic/menu/settings_menu.gd
 msgid "One button does everything: tap to shoot, hold to change ammo."
 msgstr "One button does everything: tap to shoot, hold to change ammo."
 
-#: scenes/menu/settings_menu.gd
+#: ui/settings_card.gd
+msgid "One-button menus"
+msgstr "One-button menus"
+
+#: classic/menu/settings_menu.gd
 msgid "One-button mode"
 msgstr "One-button mode"
 
-#: scenes/editor/editor.gd
+#: ui/result_card.gd
+msgid "Onwards"
+msgstr "Onwards"
+
+#: classic/editor/editor.gd
 msgid "Open code"
 msgstr "Open code"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Open file…"
 msgstr "Open file…"
 
@@ -784,16 +945,22 @@ msgstr "Over the Edge"
 msgid "Overhang"
 msgstr "Overhang"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Paste"
 msgstr "Paste"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Paste a castle code (SF1.…)"
 msgstr "Paste a castle code (SF1.…)"
 
-#: scenes/menu/settings_menu.gd
+#: siege/title.gd
+msgid "Paste a replay code"
+msgstr "Paste a replay code"
+
+#: classic/menu/settings_menu.gd
 #: ui/hud.gd
+#: ui/settings_card.gd
+#: ui/siege_hud.gd
 msgid "Pause"
 msgstr "Pause"
 
@@ -805,7 +972,7 @@ msgstr "Paused"
 msgid "Peak Watch"
 msgstr "Peak Watch"
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "People"
 msgstr "People"
 
@@ -813,13 +980,17 @@ msgstr "People"
 msgid "Pharaoh-ish Pteran built a pyramid. I didn't even know we had pyramids."
 msgstr "Pharaoh-ish Pteran built a pyramid. I didn't even know we had pyramids."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Pick a block on the left, then click to place it."
 msgstr "Pick a block on the left, then click to place it."
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Pick, drag and edit pieces (V)"
 msgstr "Pick, drag and edit pieces (V)"
+
+#: ui/settings_card.gd
+msgid "Picture"
+msgstr "Picture"
 
 #: data/editor.json
 msgid "Pillar"
@@ -828,6 +999,10 @@ msgstr "Pillar"
 #: data/levels/cinderreach/cinderreach-06.json
 msgid "Pillar of Fire"
 msgstr "Pillar of Fire"
+
+#: data/lines.json
+msgid "Pip"
+msgstr "Pip"
 
 #: core/editor_model.gd
 #: tests/unit/test_editor_model.gd
@@ -842,13 +1017,14 @@ msgstr "Plank"
 msgid "Plank Walk"
 msgstr "Plank Walk"
 
-#: scenes/editor/editor.gd
-#: scenes/menu/main_menu.gd
-#: scenes/menu/settings_menu.gd
+#: classic/editor/editor.gd
+#: classic/menu/main_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Play"
 msgstr "Play"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Play your castle (F5)"
 msgstr "Play your castle (F5)"
 
@@ -868,15 +1044,17 @@ msgstr "Powder keg"
 msgid "Powder store"
 msgstr "Powder store"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Press a key…"
 msgstr "Press a key…"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Press, then press the new key or gamepad button (replaces the binding of that device type)."
 msgstr "Press, then press the new key or gamepad button (replaces the binding of that device type)."
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Previous ammo"
 msgstr "Previous ammo"
 
@@ -892,11 +1070,12 @@ msgstr "Prince Zephyr built his fort of glass and silk because it 'catches the l
 msgid "Princess Glimm's hall of mirrors reflects my face. Repeatedly. Stop it."
 msgstr "Princess Glimm's hall of mirrors reflects my face. Repeatedly. Stop it."
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Q/E: turn. Del: delete. Ctrl+Z: undo."
 msgstr "Q/E: turn. Del: delete. Ctrl+Z: undo."
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Quality"
 msgstr "Quality"
 
@@ -908,24 +1087,26 @@ msgstr "Queen"
 msgid "Queen Trellis grows roses on shelves up a cliff. She threw one at me. Thorns first."
 msgstr "Queen Trellis grows roses on shelves up a cliff. She threw one at me. Thorns first."
 
-#: scenes/menu/main_menu.gd
+#: classic/menu/main_menu.gd
+#: siege/title.gd
 msgid "Quit"
 msgstr "Quit"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "Ready to test. Blocks: %d · People: %d"
 msgstr "Ready to test. Blocks: %d · People: %d"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Redo"
 msgstr "Redo"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Redo (Ctrl+Y)"
 msgstr "Redo (Ctrl+Y)"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Reduce flashing"
 msgstr "Reduce flashing"
 
@@ -933,12 +1114,18 @@ msgstr "Reduce flashing"
 msgid "Reed Roofs"
 msgstr "Reed Roofs"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 #, c-format
 msgid "Renderer: %s"
 msgstr "Renderer: %s"
 
-#: scenes/menu/settings_menu.gd
+#: ui/result_card.gd
+msgid "Replay"
+msgstr "Replay"
+
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Reset controls"
 msgstr "Reset controls"
 
@@ -947,7 +1134,7 @@ msgstr "Reset controls"
 msgid "Restart"
 msgstr "Restart"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Restart level"
 msgstr "Restart level"
 
@@ -960,11 +1147,11 @@ msgstr "Resume"
 msgid "Retry"
 msgstr "Retry"
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Right-click or Esc: back to Select."
 msgstr "Right-click or Esc: back to Select."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Rock"
 msgstr "Rock"
 
@@ -984,7 +1171,7 @@ msgstr "Saffron"
 msgid "Saffron Reach"
 msgstr "Saffron Reach"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Sand"
 msgstr "Sand"
 
@@ -996,11 +1183,11 @@ msgstr "Sandstone Steps"
 msgid "Sandstone, silk awnings and a sultan who won't return King Grumbold's letters."
 msgstr "Sandstone, silk awnings and a sultan who won't return King Grumbold's letters."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Save file…"
 msgstr "Save file…"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "Saved %s"
 msgstr "Saved %s"
@@ -1013,7 +1200,7 @@ msgstr "Scatter-stones"
 msgid "Scattered Thoughts"
 msgstr "Scattered Thoughts"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Scenery"
 msgstr "Scenery"
 
@@ -1022,24 +1209,27 @@ msgstr "Scenery"
 msgid "Score %d"
 msgstr "Score %d"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Screen shake"
 msgstr "Screen shake"
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Select"
 msgstr "Select"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Send this code to a friend. They open it with Castles, then Open code. No internet needed."
 msgstr "Send this code to a friend. They open it with Castles, then Open code. No internet needed."
 
-#: scenes/menu/main_menu.gd
-#: scenes/menu/settings_menu.gd
+#: classic/menu/main_menu.gd
+#: classic/menu/settings_menu.gd
+#: siege/title.gd
+#: ui/pause_card.gd
 msgid "Settings"
 msgstr "Settings"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Share"
 msgstr "Share"
 
@@ -1047,7 +1237,11 @@ msgstr "Share"
 msgid "Shatters into flames. Wood, thatch and cloth keep burning."
 msgstr "Shatters into flames. Wood, thatch and cloth keep burning."
 
-#: scenes/editor/editor.gd
+#: ui/settings_card.gd
+msgid "Short"
+msgstr "Short"
+
+#: classic/editor/editor.gd
 msgid "Shorter"
 msgstr "Shorter"
 
@@ -1056,7 +1250,11 @@ msgstr "Shorter"
 msgid "Shots: %d"
 msgstr "Shots: %d"
 
-#: scenes/editor/editor.gd
+#: ui/settings_card.gd
+msgid "Shows where a release right now would go. Takes effect at the next siege."
+msgstr "Shows where a release right now would go. Takes effect at the next siege."
+
+#: classic/editor/editor.gd
 msgid "Siegefall castle"
 msgstr "Siegefall castle"
 
@@ -1068,6 +1266,18 @@ msgstr "Silver"
 #, c-format
 msgid "Silver ≤ %d"
 msgstr "Silver ≤ %d"
+
+#: data/castles/greenmantle-keep.json
+msgid "Sir Cuthbert"
+msgstr "Sir Cuthbert"
+
+#: data/castles/greenmantle-keep.json
+msgid "Sir Dunstan"
+msgstr "Sir Dunstan"
+
+#: data/castles/greenmantle-keep.json
+msgid "Sir Osric"
+msgstr "Sir Osric"
 
 #: data/levels/greenmantle/greenmantle-04.json
 msgid "Sir Pellam's picnic was lovely. I wasn't invited. Scatter it."
@@ -1081,7 +1291,7 @@ msgstr "Sir Squelch's fort is mostly mud. The good parts are stone. The best par
 msgid "Sir Tobble's gatehouse has a portcullis. Mine has a curtain."
 msgstr "Sir Tobble's gatehouse has a portcullis. Mine has a curtain."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Sky"
 msgstr "Sky"
 
@@ -1093,19 +1303,24 @@ msgstr "Skyreach"
 msgid "Slag Heap"
 msgstr "Slag Heap"
 
+#: data/materials.json
+msgid "Slate"
+msgstr "Slate"
+
 #: data/levels/frostfang/frostfang-02.json
 msgid "Slippery Slope"
 msgstr "Slippery Slope"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Slow motion on big hits"
 msgstr "Slow motion on big hits"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Smaller"
 msgstr "Smaller"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Snow"
 msgstr "Snow"
 
@@ -1117,13 +1332,19 @@ msgstr "Some blocks overlap (red). They will jump apart when play starts."
 msgid "Something is past the edge of the world (dashed line)."
 msgstr "Something is past the edge of the world (dashed line)."
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Sound"
 msgstr "Sound"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Stamps a pattern on each material so they can be told apart without colour."
 msgstr "Stamps a pattern on each material so they can be told apart without colour."
+
+#: ui/pause_card.gd
+#: ui/settings_card.gd
+msgid "Start again"
+msgstr "Start again"
 
 #: data/materials.json
 msgid "Stone"
@@ -1137,52 +1358,74 @@ msgstr "Storm Wall"
 msgid "Sunken Chapel"
 msgstr "Sunken Chapel"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Swing / release / ability"
 msgstr "Swing / release / ability"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Swing gauge"
 msgstr "Swing gauge"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Swing speed"
 msgstr "Swing speed"
 
-#: scenes/editor/editor.gd
+#: ui/settings_card.gd
+msgid "Swing, release, set off"
+msgstr "Swing, release, set off"
+
+#: classic/editor/editor.gd
 #: ui/hud.gd
 #, c-format
 msgid "Tailwind %d m/s"
 msgstr "Tailwind %d m/s"
 
-#: scenes/editor/editor.gd
+#: ui/settings_card.gd
+msgid "Takes effect at the next siege."
+msgstr "Takes effect at the next siege."
+
+#: classic/editor/editor.gd
 msgid "Taller"
 msgstr "Taller"
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Tap Select to pick up and drag pieces."
 msgstr "Tap Select to pick up and drag pieces."
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Tap a piece, then tap to place it."
 msgstr "Tap a piece, then tap to place it."
 
-#: scenes/level/level.gd
+#: ui/siege_hud.gd
+msgid "Tap to swing"
+msgstr "Tap to swing"
+
+#: classic/level/level.gd
 msgid "Tap to swing, tap again to let go"
 msgstr "Tap to swing, tap again to let go"
 
-#: scenes/editor/editor.gd
+#: ui/pause_card.gd
+msgid "Tea break"
+msgstr "Tea break"
+
+#: classic/editor/editor.gd
 msgid "Test"
 msgstr "Test"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
+#: ui/settings_card.gd
 msgid "Text size"
 msgstr "Text size"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "That castle can't be played yet: %s"
 msgstr "That castle can't be played yet: %s"
+
+#: siege/title.gd
+msgid "That castle is not in this version of the game."
+msgstr "That castle is not in this version of the game."
 
 #: core/share_code.gd
 msgid "That code is too long."
@@ -1408,6 +1651,10 @@ msgstr "The Wider Moat"
 msgid "The Wind King built a wall to keep out the weather. And me. Mostly me."
 msgstr "The Wind King built a wall to keep out the weather. And me. Mostly me."
 
+#: siege/title.gd
+msgid "The classic campaign"
+msgstr "The classic campaign"
+
 #: core/share_code.gd
 msgid "The code is damaged or incomplete. Copy it again?"
 msgstr "The code is damaged or incomplete. Copy it again?"
@@ -1424,9 +1671,17 @@ msgstr "The code is damaged."
 msgid "The code uses a newer format than this version of the game."
 msgstr "The code uses a newer format than this version of the game."
 
+#: ui/settings_card.gd
+msgid "The highlight moves by itself; the fire button presses it."
+msgstr "The highlight moves by itself; the fire button presses it."
+
 #: data/levels/frostfang/frostfang-12.json
 msgid "The last of my rivals sits in the coldest castle of all. Warm him up. Then down."
 msgstr "The last of my rivals sits in the coldest castle of all. Warm him up. Then down."
+
+#: ui/pause_card.gd
+msgid "The siege is adjourned."
+msgstr "The siege is adjourned."
 
 #: data/levels/saffron/saffron-05.json
 msgid "The timber baron of Saffron sells wood to my enemies. Light up his life."
@@ -1448,11 +1703,11 @@ msgstr "Thunderhead"
 msgid "Tin Cans"
 msgstr "Tin Cans"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Tip: beat your castle in Test first, so friends get medals to aim for."
 msgstr "Tip: beat your castle in Test first, so friends get medals to aim for."
 
-#: scenes/level/level.gd
+#: classic/level/level.gd
 msgid "Tip: tap while the castle settles to load the next shot sooner"
 msgstr "Tip: tap while the castle settles to load the next shot sooner"
 
@@ -1466,11 +1721,11 @@ msgstr "Too many blocks: %d is the most a castle can have."
 msgid "Too many people: %d is the most."
 msgstr "Too many people: %d is the most."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Turn left (Q)"
 msgstr "Turn left (Q)"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Turn right (E)"
 msgstr "Turn right (E)"
 
@@ -1498,11 +1753,11 @@ msgstr "Two Thrones"
 msgid "Two iron balls on a chain, spinning. Tap to snap the chain and send them apart."
 msgstr "Two iron balls on a chain, spinning. Tap to snap the chain and send them apart."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Undo"
 msgstr "Undo"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Undo (Ctrl+Z)"
 msgstr "Undo (Ctrl+Z)"
 
@@ -1511,23 +1766,39 @@ msgstr "Undo (Ctrl+Z)"
 msgid "Version %s"
 msgstr "Version %s"
 
-#: scenes/menu/settings_menu.gd
+#: ui/settings_card.gd
+msgid "Vibration (phones and gamepads)"
+msgstr "Vibration (phones and gamepads)"
+
+#: classic/menu/settings_menu.gd
 msgid "Vibration (phones)"
 msgstr "Vibration (phones)"
 
-#: scenes/menu/settings_menu.gd
+#: classic/menu/settings_menu.gd
 msgid "Video"
 msgstr "Video"
+
+#: ui/settings_card.gd
+msgid "Voices"
+msgstr "Voices"
 
 #: data/ammo.json
 msgid "Void flask"
 msgstr "Void flask"
 
+#: siege/title.gd
+msgid "Watch"
+msgstr "Watch"
+
+#: siege/title.gd
+msgid "Watch a replay code"
+msgstr "Watch a replay code"
+
 #: data/editor.json
 msgid "Wedge"
 msgstr "Wedge"
 
-#: scenes/editor/editor_palette.gd
+#: classic/editor/editor_palette.gd
 msgid "Wheel: zoom. Right-drag: pan."
 msgstr "Wheel: zoom. Right-drag: pan."
 
@@ -1535,19 +1806,19 @@ msgstr "Wheel: zoom. Right-drag: pan."
 msgid "Where King Grumbold's grudges grow greenest."
 msgstr "Where King Grumbold's grudges grow greenest."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Why must this castle fall?"
 msgstr "Why must this castle fall?"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Wider"
 msgstr "Wider"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Width"
 msgstr "Width"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "Wind"
 msgstr "Wind"
 
@@ -1555,11 +1826,15 @@ msgstr "Wind"
 msgid "Wood"
 msgstr "Wood"
 
-#: scenes/editor/editor.gd
+#: ui/result_card.gd
+msgid "Your best yet"
+msgstr "Your best yet"
+
+#: classic/editor/editor.gd
 msgid "Your castles, and opening shared ones"
 msgstr "Your castles, and opening shared ones"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 msgid "open now"
 msgstr "open now"
 
@@ -1567,34 +1842,40 @@ msgstr "open now"
 msgid "— King Grumbold the Petty"
 msgstr "— King Grumbold the Petty"
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "“%s” will be gone for good."
 msgstr "“%s” will be gone for good."
 
-#: scenes/menu/level_select.gd
+#: ui/siege_hud.gd
+msgid "…and again to let go"
+msgstr "…and again to let go"
+
+#: classic/menu/level_select.gd
 #: ui/hud.gd
+#: ui/result_card.gd
+#: ui/siege_hud.gd
 #, c-format
 msgid "%d shot"
 msgid_plural "%d shots"
 msgstr[0] "%d shot"
 msgstr[1] "%d shots"
 
-#: scenes/level/level.gd
+#: classic/level/level.gd
 #, c-format
 msgid "New record! Players need %d shot for gold."
 msgid_plural "New record! Players need %d shots for gold."
 msgstr[0] "New record! Players need %d shot for gold."
 msgstr[1] "New record! Players need %d shots for gold."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "Your record goes with it: gold in %d shot."
 msgid_plural "Your record goes with it: gold in %d shots."
 msgstr[0] "Your record goes with it: gold in %d shot."
 msgstr[1] "Your record goes with it: gold in %d shots."
 
-#: scenes/editor/editor.gd
+#: classic/editor/editor.gd
 #, c-format
 msgid "Your record: %d shot"
 msgid_plural "Your record: %d shots"

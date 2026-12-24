@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Greenmantle Keep, the first castle of 2.0 (docs/DESIGN.md §4.2).
 
-Hook: Cousin Wendel will not stay put. After every shot he bolts through a
-door and pops up in another room, so you have to run him out of rooms.
+Hook: Cousin Wendel will not stay put. When a shot lands near him he bolts
+through a door and pops up in another room, and he never goes back to one he
+fled, so you have to run him out of rooms.
 
 From left to right: moat, gatehouse, great hall over the powder cellar, the
 keep with the bath on top, and the bell tower.
@@ -15,8 +16,8 @@ d = c.d
 d["realm"] = "greenmantle"
 d["name"] = "Greenmantle Keep"
 d["subtitle"] = "In which Cousin Wendel refuses to stay put"
-d["hook"] = ("Cousin Wendel will not stay put: after every shot he bolts through a "
-             "door and pops up in another room.")
+d["hook"] = ("Cousin Wendel will not stay put: when a shot lands near him he bolts "
+             "through a door into another room, until he runs out of rooms.")
 d["grievance"] = [
     "Cousin Wendel is wearing my crown.",
     "He also has my goat.",
@@ -25,6 +26,8 @@ d["grievance"] = [
 d["verdict"] = "The crown was always too big for him."
 d["light"] = "golden"
 d["wind"] = 0
+# From 32 sieges by the human-like bot (make human): it wins in 3 to 7.
+d["par"] = {"gold": 3, "silver": 5, "bronze": 8}
 d["trebuchet"] = [0, 0]
 d["ground"] = [
     [-60, 0], [16.9, 0], [17.3, -2.6], [21.4, -2.6], [21.8, 0], [27.0, 0],

@@ -1,0 +1,77 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Siegefall dialogue",
+	"description": "Who says what, when. tools/audio/voices.py records every line.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"speakers": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"portrait": {
+						"type": "string"
+					},
+					"pitch": {
+						"type": "number"
+					},
+					"rate": {
+						"type": "number"
+					},
+					"timbre": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": [
+					"name"
+				],
+				"additionalProperties": false
+			}
+		},
+		"chance": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "number",
+				"minimum": 0,
+				"maximum": 1
+			}
+		},
+		"rank": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "integer"
+			}
+		},
+		"lines": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"additionalProperties": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"minLength": 1
+					},
+					"minItems": 1
+				}
+			}
+		}
+	},
+	"required": [
+		"$schema",
+		"speakers",
+		"chance",
+		"rank",
+		"lines"
+	],
+	"additionalProperties": false
+}
