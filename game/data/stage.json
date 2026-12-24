@@ -11,6 +11,32 @@
 			"wear": 0.12,
 			"scan": "stone"
 		},
+		"sand": {
+			"dark": "#6e5434",
+			"base": "#a98556",
+			"light": "#d2b07c",
+			"scale": 0.45,
+			"rough": 1.0,
+			"relief": 1.6,
+			"wear": 0.0,
+			"weather": 0.0,
+			"scan": "dune",
+			"tint": "#f2d9c0"
+		},
+		"mirror": {
+			"dark": "#b8925a",
+			"base": "#ffe2ae",
+			"light": "#fff6e0",
+			"scale": 0.5,
+			"rough": 0.12,
+			"relief": 0.0,
+			"metal": 0.6,
+			"wear": 0.0,
+			"weather": 0.0,
+			"emit": 0.5,
+			"flicker": 0.0,
+			"texture": "plaster"
+		},
 		"rubble": {
 			"dark": "#51483b",
 			"base": "#8f8068",

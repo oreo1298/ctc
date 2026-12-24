@@ -22,6 +22,10 @@ const PLASTER: Dictionary = {
 	"cottage": [0.16, Color(1.05, 0.98, 0.84)],
 	"counting": [0.42, Color(0.86, 0.72, 0.6)],
 	"ledger": [0.1, Color(0.9, 0.9, 0.86)],
+	"tiled": [0.0, Color(0.98, 0.92, 0.82)],
+	"throne": [0.0, Color(0.9, 0.74, 0.62)],
+	"study": [0.0, Color(0.9, 0.9, 0.84)],
+	"bazaar": [0.3, Color(1.0, 0.9, 0.76)],
 }
 ## Nothing leans on these.
 const LOOSE: Array[String] = [
@@ -59,6 +63,9 @@ class Patch:
 	var vel: Vector3
 	var spin: Vector3
 	var rest: float = -1.0
+	## The floor it stands on, if the room moves house along with it.
+	var raft: int = -1
+	var built: Transform3D
 
 
 var patches: Array[Patch] = []
@@ -71,6 +78,12 @@ var _falling: int = 0
 var _lights: Array[OmniLight3D] = []
 ## A room in a leaning tower leans with it.
 var _tilt: Transform3D = Transform3D.IDENTITY
+## Room being built: the part that carries it.
+var _raft: PartView
+## Part a piece of wall leans on -> the raft both of them ride on.
+var _raft_of: Dictionary[int, int] = {}
+var _rafts: Dictionary[int, PartView] = {}
+var _ridden: Dictionary[int, Transform3D] = {}
 
 
 func setup(data: CastleData, parts: Dictionary[int, Node3D], tier: StageLight.Tier) -> void:
@@ -90,6 +103,13 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier)
 	box = box.grow_individual(0.25, 0.1, 0.25, 0.12)
 	var look: String = str(r.get("look", "hall"))
 	_tilt = Transform3D.IDENTITY
+	_raft = null
+	if r.has("on"):
+		for v: Node3D in parts.values():
+			if v is PartView and str((v as PartView).spec.get("id", "")) == str(r["on"]):
+				_raft = v as PartView
+				_rafts[_raft.eid] = _raft
+				_ridden[_raft.eid] = Transform3D.IDENTITY
 	if r.has("lean"):
 		var pivot := Vector3(float(r["lean"][0]), float(r["lean"][1]), 0.0)
 		_tilt = Transform3D(Basis(Vector3(0, 0, 1), deg_to_rad(float(r["lean"][2]))), pivot)
@@ -115,7 +135,7 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier)
 		else Forge._stones(
 			box.size.x,
 			box.size.y,
-			"rubble" if look in ["cellar", "brewhouse", "rough"] else "",
+			"rubble" if look in ["cellar", "brewhouse", "rough", "cistern", "powder_works"] else "",
 			hash(str(q))
 		)
 	)
@@ -162,7 +182,7 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier)
 			_door(h)
 		elif look == "nave":
 			_stained_glass(h, parts)
-	_fittings(r, box, look, parts, tier)
+	_fittings(r, box, look, holes, parts, tier)
 
 
 func _wall_piece(
@@ -178,9 +198,13 @@ func _wall_piece(
 		w.slab(poly, -0.1, out, 0.01, false)
 		return
 	match look:
-		"cellar", "brewhouse":
+		"cellar", "brewhouse", "powder_works":
 			surface = "rubble"
 			tint = tint * 0.82
+		"cistern":
+			# Damp up to here.
+			surface = "rubble"
+			tint = tint * (Color(0.5, 0.58, 0.55) if up < 0.45 else Color(0.8, 0.8, 0.76))
 		"rough":
 			# Not pointed yet. Nor will it be this year.
 			surface = "rubble"
@@ -316,6 +340,10 @@ func _surround(h: Rect2, is_door: bool, parts: Dictionary[int, Node3D]) -> void:
 			Vector3(r + 0.2, -h.size.y * 0.5 + 0.02, 0.16),
 			0.03
 		)
+		if Data.look_id == "dust":
+			_lattice(b, h)
+			_patch(b, Vector3(c.x, c.y, Z), parts)
+			return
 		b.on("iron").box(
 			Vector3(-0.018, -h.size.y * 0.5, -0.2),
 			Vector3(0.018, h.size.y * 0.5, -0.165),
@@ -327,6 +355,33 @@ func _surround(h: Rect2, is_door: bool, parts: Dictionary[int, Node3D]) -> void:
 				Vector3(-r, y - 0.015, -0.2), Vector3(r, y + 0.015, -0.17), 0.008, true
 			)
 	_patch(b, Vector3(c.x, c.y, Z), parts)
+
+
+## Turned wood in place of glass: lets the breeze in and the relatives out of
+## sight.
+func _lattice(b: Bundle, h: Rect2) -> void:
+	var w: float = h.size.x * 0.5
+	var step: float = 0.13
+	for way: float in [-1.0, 1.0]:
+		var d := Vector2(1.0, way).normalized()
+		var n := Vector2(-d.y, d.x)
+		for k: int in range(-14, 15):
+			var line: Vector2 = n * step * k
+			var hit := Vector2(INF, -INF)
+			for i: int in 41:
+				var p: Vector2 = line + d * lerpf(-1.4, 1.4, i / 40.0)
+				var arch: float = h.size.y * 0.5 - w + sqrt(maxf(0.0, w * w - p.x * p.x))
+				if absf(p.x) < w and p.y > -h.size.y * 0.5 and p.y < arch:
+					var t: float = lerpf(-1.4, 1.4, i / 40.0)
+					hit = Vector2(minf(hit.x, t), maxf(hit.y, t))
+			if hit.y - hit.x < 0.08:
+				continue
+			var a: Vector2 = line + d * hit.x
+			var c: Vector2 = line + d * hit.y
+			var z: float = -0.19 + 0.012 * way
+			b.on("oak", Color(0.7, 0.55, 0.45), 0.08).tube(
+				PackedVector3Array([Vector3(a.x, a.y, z), Vector3(c.x, c.y, z)]), 0.013, 5
+			)
 
 
 func _door(h: Rect2) -> void:
@@ -398,7 +453,12 @@ func door_near(x: float, y: float) -> Node3D:
 
 # -------------------------------------------------------------- fittings ---
 func _fittings(
-	r: Dictionary, box: Rect2, look: String, parts: Dictionary[int, Node3D], tier: StageLight.Tier
+	r: Dictionary,
+	box: Rect2,
+	look: String,
+	holes: Array[Rect2],
+	parts: Dictionary[int, Node3D],
+	tier: StageLight.Tier
 ) -> void:
 	for x: Variant in r.get("torch", []):
 		var at := Vector3(float(x), box.position.y + minf(2.0, box.size.y * 0.66), Z)
@@ -439,6 +499,8 @@ func _fittings(
 			x = way + (1.15 if box.end.x - way > way - box.position.x else -1.15)
 		if x > box.position.x + 0.45 and x < box.end.x - 0.45:
 			_shelf(Vector3(x, box.position.y + 1.55, Z), look == "ledger", parts)
+	if look in Decor.ROOMS:
+		Decor.furnish(self, r, box, look, holes, parts)
 	if look == "cottage" or look == "brewhouse":
 		_hang(box, look == "brewhouse", parts)
 	if look == "outhouse":
@@ -822,7 +884,7 @@ func _patch(b: Bundle, at: Vector3, parts: Dictionary[int, Node3D]) -> Patch:
 		var v: PartView = parts[id] as PartView
 		if v == null or v.generation > 0 or not v.spec.has("size"):
 			continue
-		if v.style in LOOSE or v.style in Furniture.KNOWN:
+		if v.style in LOOSE or v.style in Furniture.KNOWN or v.style in Bazaar.KNOWN:
 			continue
 		var half: Vector2 = (v.spec["size"] as Vector2) * 0.5
 		var off := Vector2(absf(at.x - v.position.x), absf(at.y - v.position.y)) - half
@@ -830,12 +892,48 @@ func _patch(b: Bundle, at: Vector3, parts: Dictionary[int, Node3D]) -> Patch:
 		if d < best:
 			best = d
 			p.host = id
+	p.built = p.node.transform
+	if _raft != null:
+		p.raft = _raft.eid
+		_raft_of[p.host] = _raft.eid
 	patches.append(p)
 	return p
 
 
+## How far a raft has carried its rooms from where they were built.
+static func _carried(raft: PartView) -> Transform3D:
+	var was := Transform3D(Basis(Vector3(0, 0, 1), raft.home_turn), raft.home)
+	return Transform3D(raft.basis.orthonormalized(), raft.position) * was.affine_inverse()
+
+
+## True once a part is no longer where the wall behind it needs it.
+func strayed(v: PartView) -> bool:
+	var at: Vector3 = v.home
+	var raft: PartView = _rafts.get(_raft_of.get(v.eid, -1))
+	if raft != null:
+		if absf(raft.rotation.z - raft.home_turn) > 0.3:
+			return true
+		at = _carried(raft) * at
+	return v.position.distance_squared_to(at) > 0.2
+
+
+func _ride() -> void:
+	for raft: int in _rafts:
+		var by: Transform3D = _carried(_rafts[raft])
+		if by.is_equal_approx(_ridden[raft]):
+			continue
+		_ridden[raft] = by
+		for p: Patch in patches:
+			if p.raft == raft and not p.loose and p.node != null:
+				p.node.transform = by * p.built
+
+
 ## The part `id` has broken or left its place.
 func let_go(id: int, push: Vector3 = Vector3.ZERO) -> void:
+	if _rafts.erase(id):
+		for host: int in _raft_of:
+			if _raft_of[host] == id and host != id:
+				let_go(host, push)
 	if not _by_host.has(id):
 		return
 	for p: Patch in _by_host[id]:
@@ -858,6 +956,7 @@ func show_frame(dt: float) -> void:
 			l.light_energy = (
 				float(l.get_meta(&"e")) * (0.86 + 0.1 * sin(t * 9.1) + 0.07 * sin(t * 23.0))
 			)
+	_ride()
 	if _falling <= 0:
 		return
 	for p: Patch in patches:

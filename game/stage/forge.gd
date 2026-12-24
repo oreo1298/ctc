@@ -101,16 +101,28 @@ static func part_mesh(
 	else:
 		if Props.knows(style):
 			return Props.build(style, spec, eid)
-		if style in Furniture.KNOWN or style in Works.KNOWN:
+		if _has_shape(style):
 			var b := Bundle.new()
 			b.rng.seed = hash(eid * 31 + 7)
 			if style in Works.KNOWN:
 				Works.build(b, spec, depth_of(spec))
+			elif style in Bazaar.KNOWN:
+				Bazaar.build(b, spec)
+			elif style in Palace.KNOWN:
+				Palace.build(b, spec, depth_of(spec))
 			else:
 				Furniture.build(b, style, spec["size"])
 			return b.commit()
 		_whole(kit, spec, style, material_id, eid, rng)
 	return kit.commit(material(surface_for(material_id, style)))
+
+
+## Styles that are more than a wall or a plank.
+static func _has_shape(style: String) -> bool:
+	for known: Array[String] in [Furniture.KNOWN, Works.KNOWN, Bazaar.KNOWN, Palace.KNOWN]:
+		if style in known:
+			return true
+	return false
 
 
 static func depth_of(whole: Dictionary) -> Vector2:
@@ -165,6 +177,26 @@ static func depth_of(whole: Dictionary) -> Vector2:
 				"scale_pan": 1.9,
 				"prop": 1.6,
 				"chock": 1.8,
+				"stall": 1.7,
+				"melon": 1.2,
+				"carpet_roll": 2.0,
+				"jar": 1.0,
+				"divan": 0.95,
+				"lamp": 0.6,
+				"throne": 1.0,
+				"rocket": 0.2,
+				"rocket_big": 0.34,
+				"rocket_rack": 1.7,
+				"rocket_trough": 0.7,
+				"wind_wheel": 0.2,
+				"mirror": 1.6,
+				"mirror_frame": 2.9,
+				"ancestor": 1.3,
+				"block_figure": 1.0,
+				"ram": 1.8,
+				"sarcophagus": 1.0,
+				"dome": 2.8,
+				"finial": 0.5,
 			}
 			. get(style, DEPTH * 2.0)
 		)

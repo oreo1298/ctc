@@ -14,11 +14,15 @@ var size_m: float = 0.3
 var spec: Dictionary = {}
 ## Where it stood when the siege began.
 var home: Vector3 = Vector3.ZERO
+var home_turn: float = 0.0
 var burning: bool = false
 ## The room wall behind it has been told that it is gone.
 var let_go: bool = false
 
 var _worn: float = 0.0
+## A stretched cloth that something has just landed on.
+var _twang: float = 0.0
+var _since: float = 0.0
 var _char: float = 0.0
 var _frost: float = 0.0
 
@@ -37,6 +41,7 @@ func setup(e: Dictionary) -> void:
 	position = Vector3(p.x, p.y, 0.0)
 	rotation.z = float(e["rot"])
 	home = position
+	home_turn = rotation.z
 	_worn = float(e.get("worn", 0.0))
 	_push()
 	if style == "chandelier" and generation == 0 and Data.look.has("lamps"):
@@ -80,6 +85,24 @@ func age(dt: float) -> void:
 	if burning and _char < 1.0:
 		_char = minf(1.0, _char + dt / 5.0)
 		_push()
+
+
+func twang(hard: float) -> void:
+	_twang = clampf(hard * 9.0, 1.5, 7.0)
+	_since = 0.0
+
+
+## Down with it, and back, and back again.
+func show_twang(dt: float) -> void:
+	if _twang <= 0.0:
+		return
+	_since += dt
+	var k: float = _twang * exp(-_since * 3.4)
+	if k < 0.05:
+		_twang = 0.0
+		scale.y = 1.0
+		return
+	scale.y = 1.0 + k * absf(cos(_since * 19.0)) * (1.0 if cos(_since * 19.0) > 0.0 else -0.55)
 
 
 func _push() -> void:

@@ -20,7 +20,6 @@ const KNOWN: Array[String] = [
 	"bathtub",
 	"bell",
 	"chandelier",
-	"awning",
 	"tester",
 ]
 
@@ -54,8 +53,6 @@ static func build(style: String, spec: Dictionary, eid: int) -> ArrayMesh:
 			_bell(b, s)
 		"chandelier":
 			_chandelier(b, s)
-		"awning":
-			_awning(b, s)
 		"tester":
 			_tester(b, s)
 	return b.commit()
@@ -642,42 +639,3 @@ static func flame(b: Bundle, at: Vector3, size: float) -> void:
 		var o: Vector2 = c * Vector2(0.05, 0.17) * size
 		k._v(at + Vector3(o.x, o.y - 0.004 * size, 0), Vector3.BACK, Vector3.RIGHT, c, 0.0)
 	k.idx.append_array([from, from + 1, from + 2, from, from + 2, from + 3])
-
-
-static func _awning(b: Bundle, s: Vector2) -> void:
-	var hw: float = s.x * 0.5
-	var n: int = 9
-	for k: int in n:
-		var x0: float = lerpf(-hw, hw, k / float(n))
-		var x1: float = lerpf(-hw, hw, (k + 1) / float(n))
-		# Sun-bleached and never washed.
-		var c: Color = CRIMSON * 0.75 if k % 2 == 0 else CREAM * 0.68
-		var cloth: MeshKit = b.on("linen", c, 0.02)
-		var rings: Array[PackedVector3Array] = []
-		# Ridge at the back, scalloped valance at the front.
-		for q: Vector2 in [
-			Vector2(-1.0, 0.0), Vector2(-0.35, 0.2), Vector2(0.3, 0.12), Vector2(1.02, -0.02)
-		]:
-			rings.append(PackedVector3Array([Vector3(x0, q.y, q.x), Vector3(x1, q.y, q.x)]))
-		rings.reverse()
-		cloth.skin(rings, false)
-		var m: float = (x0 + x1) * 0.5
-		cloth.slab(
-			PackedVector2Array(
-				[
-					Vector2(x0, -0.02),
-					Vector2(x0, -0.17),
-					Vector2(lerpf(x0, m, 0.5), -0.26),
-					Vector2(m, -0.29),
-					Vector2(lerpf(m, x1, 0.5), -0.26),
-					Vector2(x1, -0.17),
-					Vector2(x1, -0.02)
-				]
-			),
-			1.0,
-			1.025,
-			0.005,
-			true
-		)
-	for z: float in [-1.0, 1.0]:
-		b.on("wood").box(Vector3(-hw, -0.06, z - 0.03), Vector3(hw, 0.0, z + 0.03), 0.015, true)

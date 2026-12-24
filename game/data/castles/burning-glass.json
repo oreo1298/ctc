@@ -42,7 +42,6 @@
     {"material": "iron", "pos": [34.0, 7.94], "size": [0.9, 1.1], "style": "finial", "shape": "tri", "heavy": 0.3},
     {"material": "iron", "pos": [33.1, 2.7], "size": [0.7, 0.5], "style": "lamp", "id": "lamp_0", "tag": "lamp", "heavy": 0.8},
     {"material": "iron", "pos": [35.2, 2.7], "size": [0.7, 0.5], "style": "lamp", "id": "lamp_1", "tag": "lamp", "heavy": 0.8},
-    {"material": "wood", "pos": [35.6, 0.75], "size": [1.0, 1.5], "style": "throne"},
     {"material": "wood", "pos": [32.3, 0.4], "size": [1.1, 0.8], "style": "table"},
     {"material": "stone", "pos": [39.05, 0.5667], "size": [0.85, 1.1333], "tough": 1.7, "heavy": 1.35, "style": "ashlar"},
     {"material": "stone", "pos": [39.05, 1.7], "size": [0.85, 1.1333], "tough": 1.7, "heavy": 1.35, "style": "ashlar"},
@@ -84,7 +83,7 @@
   "rooms": [
     {"rect": [20.15, 0.0, 22.65, 3.0], "look": "passage"},
     {"rect": [25.25, 0.0, 28.75, 2.7], "look": "cellar"},
-    {"rect": [31.4, 0.0, 36.6, 4.2], "look": "throne", "torch": [32.0], "windows": [34.0]},
+    {"rect": [31.4, 0.0, 36.6, 4.2], "look": "throne", "torch": [32.0], "seat": 34.3},
     {"rect": [39.48, 0.0, 41.72, 3.4], "look": "rough"},
     {"rect": [39.48, 3.76, 41.72, 6.96], "look": "study", "on": "mirror_0", "windows": [40.6]},
     {"rect": [39.48, 7.32, 41.72, 10.32], "look": "tiled", "on": "mirror_1", "windows": [40.6]}

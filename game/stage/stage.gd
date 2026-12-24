@@ -41,6 +41,8 @@ var _hits: int = 0
 ## Catching up silently after a rewind.
 var _quiet: bool = false
 var _meshes: Dictionary[int, Mesh] = {}
+var _sand: SandHeap
+var _beams: Dictionary[int, BeamView] = {}
 
 
 func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
@@ -124,7 +126,8 @@ func rewind(to_tick: int) -> void:
 	_castle_root = Node3D.new()
 	add_child(_castle_root)
 	backing = null
-	for d: Dictionary in [things, ropes, actors, _pos, _to, _holding, _cast]:
+	_sand = null
+	for d: Dictionary in [things, ropes, actors, _pos, _to, _holding, _cast, _beams]:
 		d.clear()
 	effects.clear()
 	_lead = -1
@@ -158,6 +161,9 @@ func advance(to_cursor: float, dt: float) -> void:
 			_castle_root.add_child(backing)
 			backing.setup(castle, things, tier)
 			backing.landed.connect(effects.on_landed)
+			_sand = SandHeap.over(castle, things)
+			if _sand != null:
+				_castle_root.add_child(_sand)
 			if float(Data.look.get("snow", 0.0)) > 0.0:
 				_find_shelter()
 			for id: int in actors:
@@ -171,11 +177,16 @@ func advance(to_cursor: float, dt: float) -> void:
 		if v != null:
 			if v.burning:
 				v.age(dt)
-			if v.generation == 0 and not v.let_go and v.position.distance_squared_to(v.home) > 0.2:
+			v.show_twang(dt)
+			if v.generation == 0 and not v.let_go and backing.strayed(v):
 				v.let_go = true
 				backing.let_go(id, (v.position - v.home) * 3.0)
 	for id: int in ropes:
 		ropes[id].show_frame(dt)
+	if _sand != null:
+		_sand.show_frame()
+	for id: int in _beams:
+		effects.scorch(_beams[id].show_frame(dt), dt)
 	var threat: Vector3 = threat_point()
 	for id: int in actors:
 		actors[id].threat = threat
@@ -299,6 +310,16 @@ func _apply(e: Dictionary) -> void:
 			var v: PartView = things.get(int(e["id"])) as PartView
 			if v != null:
 				v.set_worn(float(e["d"]))
+		&"boing":
+			var v: PartView = things.get(int(e["id"])) as PartView
+			if v != null:
+				v.twang(float(e["n"]))
+		&"beam":
+			if not _beams.has(int(e["id"])):
+				var bv := BeamView.new()
+				_castle_root.add_child(bv)
+				_beams[int(e["id"])] = bv
+			_beams[int(e["id"])].on_event(e)
 		&"fire":
 			var v: PartView = things.get(int(e["id"])) as PartView
 			if v != null:

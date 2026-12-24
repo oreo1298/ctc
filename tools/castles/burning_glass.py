@@ -66,7 +66,6 @@ c.part(33.1, 2.7, 0.7, 0.5, "iron", style="lamp", id="lamp_0", tag="lamp", heavy
 c.link("rope", "lamp_0", [33.1, 4.2], [33.1, 2.95], a="lintel")
 c.part(35.2, 2.7, 0.7, 0.5, "iron", style="lamp", id="lamp_1", tag="lamp", heavy=0.8)
 c.link("rope", "lamp_1", [35.2, 4.2], [35.2, 2.95], a="lintel")
-c.on(35.6, 0, 1.0, 1.5, "wood", style="throne")
 c.on(32.3, 0, 1.1, 0.8, "wood", style="table")
 
 # ------------------------------------------------------- the mirror's tower ---
@@ -94,7 +93,7 @@ c.actor("Cousin Casimir", "royal", TX + 0.3, floors[2], look="casimir", role="po
 c.actor("Sir Anselm", "knight", 21.4, 3.32, look="knight", role="guard", height=1.6)
 c.room(20.15, 0.0, 22.65, 3.0, "passage", None)
 c.room(25.25, 0.0, 28.75, 2.7, "cellar", None)
-c.room(31.4, 0.0, 36.6, 4.2, "throne", None, torch=[32.0], windows=[34.0])
+c.room(31.4, 0.0, 36.6, 4.2, "throne", None, torch=[32.0], seat=34.3)
 c.room(TX - 1.12, 0.0, TX + 1.12, 3.4, "rough", None)
 c.room(TX - 1.12, floors[1], TX + 1.12, floors[1] + 3.2, "study", "mirror_0", windows=[TX])
 c.room(TX - 1.12, floors[2], TX + 1.12, floors[2] + 3.0, "tiled", "mirror_1", windows=[TX])

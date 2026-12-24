@@ -25,6 +25,9 @@ var _flash_next: int = 0
 var _trails: Dictionary[int, Trail] = {}
 var _voids: Dictionary[int, Node3D] = {}
 var _burn_debt: float = 0.0
+var _scorch_debt: float = 0.0
+## Rockets on their way: part id -> seconds of fire left.
+var _rockets: Dictionary[int, float] = {}
 
 
 func setup(data: CastleData, light: StageLight, tier: StageLight.Tier) -> void:
@@ -78,6 +81,7 @@ func clear() -> void:
 	for id: int in _voids:
 		_voids[id].queue_free()
 	_voids.clear()
+	_rockets.clear()
 
 
 func show_frame(dt: float, things: Dictionary[int, Node3D], breeze: float) -> void:
@@ -94,8 +98,35 @@ func show_frame(dt: float, things: Dictionary[int, Node3D], breeze: float) -> vo
 			_trails[id].queue_free()
 			_trails.erase(id)
 	_burn(dt, things, breeze)
+	for id: int in _rockets.keys():
+		_jet(id, things.get(id), dt)
 	for id: int in _voids:
 		_voids[id].rotation.z -= dt * 5.0
+
+
+## Sparks and a rope of smoke out of its tail.
+func _jet(id: int, n: Node3D, dt: float) -> void:
+	_rockets[id] -= dt
+	if n == null or _rockets[id] < -0.4:
+		_rockets.erase(id)
+		return
+	var tail: Vector3 = -n.global_transform.basis.y
+	var at: Vector3 = n.position + tail * 0.55
+	sparks(at, 5, tail * 7.0, 1.5)
+	dust(at + tail * 0.3, 2, SMOKE, tail * 2.0, 0.35, 0.36, 1.5)
+	fire_ball(at, 1, 0.16)
+
+
+## Where a beam of sunlight has settled.
+func scorch(at: Vector3, dt: float) -> void:
+	if not at.is_finite():
+		return
+	_scorch_debt += dt * 14.0
+	while _scorch_debt > 1.0:
+		_scorch_debt -= 1.0
+		if _rng.randf() < 0.45:
+			sparks(at, 1, Vector3(0, 2.0, 0.6), 0.9)
+		dust(at, 1, SMOKE, Vector3(0.2, 1.7, 0.2), 0.15, 0.24, 1.3)
 
 
 # ------------------------------------------------------------ ingredients ---
@@ -258,6 +289,10 @@ func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
 			_blast(e)
 		&"burst":
 			_burst(e)
+		&"rocket":
+			_rockets[int(e["id"])] = float(e["n"]) / Units.TICKS_PER_SECOND
+			dust(_at(e["p"]), 12, SMOKE, Vector3(0, 0.6, 0.5), 1.6, 0.7, 1.7)
+			flash(_at(e["p"], 1.0), Color(1.0, 0.7, 0.35), 3.0, 7.0)
 		&"void":
 			_void(e)
 		&"laid":
