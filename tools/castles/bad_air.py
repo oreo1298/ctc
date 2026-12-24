@@ -36,8 +36,8 @@ BRICK = {"style": "brick"}
 for x in (22.7, 24.7):
     c.on(x, 0, 0.4, 5.2, "wood", style="post", id=f"pole_{round(x)}", tough=1.8, heavy=1.6)
 c.on(24.5, 5.2, 4.2, 0.3, "wood", style="beam", id="arm", tough=2, heavy=1.2)
-c.part(26.0, 3.9, 0.5, 0.7, "glass", style="lantern", tag="lantern", id="lamp", stiff=2, heavy=0.15)
-c.link("rope", "lamp", (26.0, 5.2), (26.0, 4.25), a="arm", tough=1)
+c.part(26.3, 3.9, 0.5, 0.7, "glass", style="lantern", tag="lantern", id="lamp", stiff=2, heavy=0.15)
+c.link("rope", "lamp", (26.3, 5.2), (26.3, 4.25), a="arm", tough=1)
 
 # ------------------------------------------------------------- the old house ---
 A = (28.0, 32.2, 36.4)
@@ -79,8 +79,8 @@ c.actor("Uncle Cornelis", "royal", 42.4, B3, look="cornelis", role="stand", heig
 c.actor("Sir Diederik", "knight", 38.0, 0, look="knight", role="guard", height=1.6)
 d["tells"] = [{"part": "vault_0", "ammo": ["firepot"]}, {"part": "vault_0", "ammo": ["firepot", "keg"]}, {"link": 0}]
 d["marsh"] = {"gas": [
-    {"at": [31.0, 1.0], "first": 0.9, "grow": 0.75, "most": 3.9},
-    {"at": [41.8, 1.0], "first": 0.6, "grow": 0.65, "most": 3.5},
+    {"at": [30.0, 1.0], "first": 1.1, "grow": 0.8, "most": 4.0},
+    {"at": [41.6, 1.0], "first": 0.8, "grow": 0.7, "most": 3.6},
 ]}
 c.room(A[0] + 0.55, 0, A[1] - 0.55, 2.2, "cellar", "vault_0")
 c.room(A[1] + 0.55, 0, A[2] - 0.55, 2.2, "cellar", "vault_1")

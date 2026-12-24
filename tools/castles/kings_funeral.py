@@ -97,7 +97,7 @@ c.on(b + 1.93, D, 0.6, 0.7, "wood", style="barrel")
 c.actor("Aunt Griet", "royal", b - 2.25, D, look="griet", role="stand", height=1.6)
 c.actor("Sir Diederik", "knight", 11.6, 0, look="knight", role="guard", height=1.6)
 # The landing, where they set out from. It has been a long service.
-for x in (55.2, 57.0):
+for x in (57.0, 58.6):
     c.on(x, -4.5, 0.4, 4.9, "wood", style="post", static=True)
 
 d["tells"] = [{"part": f"hull_{n}"} for n in range(4)] + [{"link": 0, "ammo": ["iron", "scatter"]}]
