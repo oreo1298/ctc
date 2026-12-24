@@ -198,3 +198,24 @@ func test_it_does_not_matter_when_a_castle_is_built() -> void:
 	while got.is_empty():
 		await get_tree().physics_frame
 	assert_eq(idle, got[0], "deferred")
+
+
+## The benchmark plays a siege that somebody won. Castles change, and then it
+## would quietly measure something else.
+func test_the_benchmark_siege_still_ends_in_a_win() -> void:
+	var bench: GDScript = load("res://tools/benchmark/benchmark.gd")
+	var code: Dictionary = ReplayCode.decode(str(bench.get_script_constant_map()["CODE"]))
+	assert_eq(str(code["error"]), "")
+	var sim := Simulation.new()
+	add_child_autofree(sim)
+	sim.build(CastleData.load_file("res://data/castles/%s.json" % code["castle"]))
+	var queue: Array[Dictionary] = code["journal"]
+	while sim.tick < 1500 and not sim.won:
+		while not queue.is_empty() and sim.tick >= int(queue[0]["t"]) - 1:
+			var o: Dictionary = queue.pop_front()
+			if o["what"] == "trick":
+				sim.order_trick()
+			else:
+				sim.order_fire(str(o["ammo"]), int(o["load"]), float(o["phase"]))
+		await get_tree().physics_frame
+	assert_true(sim.won)

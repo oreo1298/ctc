@@ -217,7 +217,7 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 		award(&"down_to_earth", at)
 	if _royals == 2:
 		award(&"two_birds", at)
-	elif _royals == 3:
+	elif _royals == 3 and &"full_house" not in styles:
 		award(&"full_house", at)
 
 

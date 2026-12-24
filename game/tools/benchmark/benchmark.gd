@@ -8,7 +8,7 @@ extends Node
 ##   --seconds=N               stop each run early (for trying the tool out)
 ##   --out=FILE                where the report goes
 
-const CODE: String = "SR1.greenmantle-keep.91keg5_5332-439fir4_6533-164sca3_6393.b15952"
+const CODE: String = "SR1.greenmantle-keep.91keg5_5332-439fir3_6387-193iro3_6223.f77d02"
 ## Goals from docs/DESIGN.md §6.4: tier -> [frames per second, where].
 const GOALS: Dictionary = {
 	"high": [120.0, "4K on an RTX 4090"],

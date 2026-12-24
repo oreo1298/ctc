@@ -3,18 +3,24 @@ SPDX-FileCopyrightText: 2026 Siegefall contributors
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
-# Art review: Greenmantle Keep
+# Art review
 
-Film strips of the real game, looked at with an unkind eye. Make your own with
-`make strip CODE=SR1…`; the code of any siege is on its victory screen.
+Film strips of the real game, looked at with an unkind eye. Every castle gets
+one before it counts as finished. Make your own with `make strip CODE=SR1…`;
+the code of any siege is on its victory screen.
 
-![The hall comes down](screenshots/2.0/strip-hall.webp)
+![Greenmantle Keep](screenshots/2.0/strip-keep.webp)
 
-*Two shots. Swing, flight, impact, collapse, win, replay, final blow, dispatch.*
+*Greenmantle Keep, third shot. Aim, flight, impact, collapse, win, replay,
+final blow, dispatch. The chandelier had dinner plans.*
 
-![Rung out of his own tower](screenshots/2.0/strip-bell.webp)
+![The Avenue of Ancestors](screenshots/2.0/strip-ancestors.webp)
 
-*A near miss chases Cousin Wendel to the bell tower. Then the bell follows.*
+*The Avenue of Ancestors. One iron ball, three ancestors, half a gallery.*
+
+![The Burning Glass](screenshots/2.0/strip-mirror.webp)
+
+*The Burning Glass, and what became of it.*
 
 These were drawn in Forward+ at the High tier by a software renderer. A real
 graphics card draws the same picture; how *fast* is not known yet.
@@ -23,14 +29,15 @@ graphics card draws the same picture; how *fast* is not known yet.
 
 | Seen in a strip | Done |
 |---|---|
-| The predicted arc could not be seen | Solid chalk discs with an ink rim, which shrink instead of fading |
+| Black squares in the sky near a sunbeam | The power of a negative number is undefined, and one such pixel is smeared into a square by the lens blur. Three shaders had it |
+| Statues that leaned on each other instead of falling | Slimmer, lighter and further apart (DESIGN.md §10) |
+| Sand looked like potatoes | One skin over the whole heap; only grains in the air are clods |
+| Lamps and wall hangings stayed in the air when a house slid away | They belong to a floor and go with it |
+| An explosion burned under the ground | Fire near the floor only goes up |
+| The wind gauge stuck out of the top of the replay | It leaves with the rest |
+| An unfinished statue had an information sign on it | It was the sculptor's drawing. It is a better drawing now |
 | Broken thatch looked like golden cobblestones | Straw and timber part along the grain; torn-off lumps bristle |
 | Rubble was blue-white plastic | The chips were lit from random directions and their colours were read as light instead of paint |
-| Fire was cream-coloured blobs | Tapering tongues, half as bright |
-| Bath foam was made of ice cubes | It is foam |
-| Bernard's saddle cloth was a box | It drapes, with a gold hem; his portrait looks at you |
-| Grumbold cheered when his own goat was hit | He minds. He cheers when it gets away |
-| The chalk marks of the last shot hung over the wreckage | They wait until you are aiming again |
 
 ## What still falls short
 
@@ -46,7 +53,7 @@ Things a paying player could fairly complain about, worst first.
 4. **Mouths are not lip-synced.** People have moods, blinks and a gaze, and
    their jaws move while they speak, but not in time with the syllables.
 5. **The far landscape is plainer than the castle.** It has weather, dead
-   trees and the marks of a siege, and little else to discover.
+   trees, ruins and the marks of a siege, and little else to discover.
 6. **Water is the weakest surface.** It has ripples and splashes, no real
    reflections.
 7. **Clothes do not move by themselves.** They were draped with a cloth
