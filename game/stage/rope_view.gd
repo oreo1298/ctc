@@ -70,15 +70,15 @@ static func _link_mesh(is_chain: bool) -> Mesh:
 
 
 func anchor_a() -> Vector2:
-	return _world(a, la)
+	return _world(a if is_instance_valid(a) else null, la)
 
 
 func anchor_b() -> Vector2:
-	return _world(b, lb)
+	return _world(b if is_instance_valid(b) else null, lb)
 
 
 static func _world(n: Node3D, l: Vector2) -> Vector2:
-	if n == null or not is_instance_valid(n):
+	if n == null:
 		return l
 	var p: Vector2 = Vector2(n.position.x, n.position.y) + l.rotated(n.rotation.z)
 	return p

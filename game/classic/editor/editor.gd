@@ -782,7 +782,7 @@ func _test_play() -> void:
 
 func _go_back() -> void:
 	_save_now()
-	Game.goto_menu()
+	Game.goto_classic()
 
 
 # --------------------------------------------------------------- modals ---

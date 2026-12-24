@@ -103,7 +103,7 @@ func _play(data: CastleData, seed_: int) -> Dictionary:
 				sim.shots_fired, plan["ammo"], plan["load"], phase, plan["who"], sim.royals_left, sim.wrecked()])
 	var result: Dictionary = {
 		"seed": seed_, "won": sim.won, "shots": sim.shots_fired, "wrecked": snappedf(sim.wrecked(), 0.01),
-		"ammo": used, "score": sim.score.total if "total" in sim.score else 0,
+		"code": ReplayCode.encode(data.id, sim.journal), "ammo": used, "score": sim.score.points,
 	}
 	remove_child(sim)
 	sim.queue_free()

@@ -311,6 +311,8 @@ func _carry_out(o: Dictionary) -> void:
 	var phase: float = o["phase"]
 	if int(supply.get(ammo_id, 0)) > 0:
 		supply[ammo_id] = int(supply[ammo_id]) - 1
+	if _shot_open:
+		_close_shot()
 	shots_fired += 1
 	score.new_shot()
 	_shot_open = true
@@ -404,6 +406,11 @@ func _tick_flow() -> void:
 		return
 	if _since_impact >= 0 and _since_impact < 45:
 		return
+	_close_shot()
+
+
+## The shot has had its say: whoever is left may move about.
+func _close_shot() -> void:
 	_shot_open = false
 	_live = _live.filter(func(s: SimShot) -> bool: return not s.done)
 	emit(&"shot_over", {"n": shots_fired, "left": royals_left})

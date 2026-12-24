@@ -237,4 +237,4 @@ func _input(event: InputEvent) -> void:
 func go_back() -> void:
 	if not _waiting_action.is_empty():
 		return
-	Game.goto_menu()
+	Game.goto_classic()

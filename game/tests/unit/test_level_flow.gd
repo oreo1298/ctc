@@ -42,7 +42,7 @@ func test_pause_menu_works_while_paused() -> void:
 		assert_true(b.can_process(), "%s can be pressed while paused" % (b as Button).text)
 	for want: String in [tr("Resume"), tr("Restart"), tr("Choose level"), tr("Main menu")]:
 		assert_has(labels, want)
-	assert_true(lv.hud.main_menu_pressed.is_connected(Game.goto_menu), "Main menu leads home")
+	assert_true(lv.hud.main_menu_pressed.is_connected(Game.goto_classic), "Main menu leads home")
 	var esc := InputEventAction.new()
 	esc.action = "pause"
 	esc.pressed = true

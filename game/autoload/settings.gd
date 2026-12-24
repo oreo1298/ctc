@@ -15,6 +15,7 @@ const KEYS: Array[String] = [
 	"swing_speed",
 	"show_ghost_trail",
 	"show_swing_gauge",
+	"aim_guide",
 	"one_button",
 	"text_scale",
 	"master_volume",
@@ -33,6 +34,8 @@ var material_glyphs: bool = false
 var swing_speed: float = 1.0
 var show_ghost_trail: bool = true
 var show_swing_gauge: bool = true
+## The chalk arc while aiming: "short", "long" or "off".
+var aim_guide: String = "short"
 var one_button: bool = false
 var text_scale: float = 1.0
 var master_volume: float = 0.8

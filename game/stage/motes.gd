@@ -24,13 +24,18 @@ func setup(mesh_: Mesh, shader: Shader, count: int) -> void:
 	mm.use_custom_data = true
 	mm.mesh = mesh_
 	mm.instance_count = count
-	for i: int in count:
-		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(0, -900, 0)))
-		mm.set_instance_custom_data(i, Color(-100.0, 0.01, 0.0, 0.0))
 	multimesh = mm
+	clear()
 	material_override = _material
 	custom_aabb = AABB(Vector3(-200, -60, -200), Vector3(500, 260, 400))
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Sweep up.
+func clear() -> void:
+	for i: int in _size:
+		multimesh.set_instance_transform(i, Transform3D(Basis(), Vector3(0, -900, 0)))
+		multimesh.set_instance_custom_data(i, Color(-100.0, 0.01, 0.0, 0.0))
 
 
 func tick(now: float) -> void:

@@ -78,7 +78,7 @@ func _ready() -> void:
 		data = Data.load_level(Game.current_level_id)
 	if not data.is_valid():
 		push_error("level failed to load: %s" % "; ".join(data.errors))
-		Game.goto_menu()
+		Game.goto_classic()
 		return
 	_parse_dev_options()
 	_build()
@@ -248,7 +248,7 @@ func _build() -> void:
 	hud.pause_pressed.connect(toggle_pause)
 	hud.resume_pressed.connect(toggle_pause)
 	hud.menu_pressed.connect(Game.leave_level)
-	hud.main_menu_pressed.connect(Game.goto_menu)
+	hud.main_menu_pressed.connect(Game.goto_classic)
 	hud.next_pressed.connect(_go_next)
 	hud.ammo_cycle.connect(cycle_ammo)
 
@@ -732,7 +732,7 @@ func _go_next() -> void:
 		return
 	var nxt: String = Game.next_level_id(data.id)
 	if nxt.is_empty():
-		Game.goto_menu()
+		Game.goto_classic()
 	else:
 		Game.play_level(nxt)
 

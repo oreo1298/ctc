@@ -17,6 +17,8 @@ var editor: Dictionary = {}
 var engine: Dictionary = {}
 ## How the 2.0 stage paints things (surfaces, lights).
 var stage: Dictionary = {}
+## Who says what (lines.json).
+var lines: Dictionary = {}
 ## Realms sorted by "order".
 var realms: Array[Dictionary] = []
 var realm_by_id: Dictionary = {}
@@ -37,6 +39,7 @@ func reload() -> void:
 	time_of_day = _dict(load_json("time_of_day.json").get("grades", {}))
 	editor = load_json("editor.json")
 	stage = load_json("stage.json")
+	lines = load_json("lines.json")
 	engine = load_json("engine.json")
 	ammo.clear()
 	ammo_by_id.clear()

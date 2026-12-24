@@ -55,6 +55,12 @@ func _route() -> void:
 	set_process(false)
 	if Game.cli.has("level"):
 		Game.play_level(str(Game.cli["level"]))
+	elif Game.cli.has("replay"):
+		Game.watch_replay(ReplayCode.decode(str(Game.cli["replay"])))
+	elif Game.cli.has("castle") or Game.cli.has("demo"):
+		Game.besiege(str(Game.cli.get("castle", "greenmantle-keep")))
+	elif Game.cli.get("screen", "") == "classic":
+		Game.goto_classic()
 	elif Game.cli.get("screen", "") == "levels":
 		Game.goto_levels()
 	elif Game.cli.get("screen", "") == "settings":

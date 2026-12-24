@@ -89,6 +89,20 @@ func on_result(good: bool) -> void:
 		says.emit(&"king", &"missed")
 
 
+## Pointing at things and shouting, for the opening speech.
+func rant() -> void:
+	_do_king(["Throw", "Interact", "Cheer"][randi() % 3], &"angry", 1.6)
+
+
+## The crown is back where it belongs, and he is not putting it down.
+func celebrate() -> void:
+	PuppetLooks.crown_king(king)
+	_do_king("Cheer", &"joy", 1.0e6)
+	squire.play("Cheer")
+	squire.set_mood(&"joy")
+	_busy = 1.0e6
+
+
 func speak(seconds: float) -> void:
 	king.talk(seconds)
 

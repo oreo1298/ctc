@@ -6,8 +6,11 @@ extends RefCounted
 ## Pure data + JSON (de)serialisation; file IO lives in the Game autoload.
 
 const FORMAT_SUFFIX: String = "-save"
-const VERSION: int = 1
+const VERSION: int = 2
 
+## 2.0 castles: id -> {"medal", "best_shots", "best_score", "styles"}.
+var castles: Dictionary = {}
+## The classic campaign, kept as a record of its own:
 ## level id -> {"medal": String, "best_shots": int, "best_score": int}
 var levels: Dictionary = {}
 ## Ammo ids the player has unlocked (also derivable from levels; cached).
@@ -26,6 +29,7 @@ func to_dict() -> Dictionary:
 	return {
 		"format": format_name(),
 		"version": VERSION,
+		"castles": castles,
 		"levels": levels,
 		"unlocked_ammo": Array(unlocked_ammo),
 		"last_level": last_level,
@@ -50,6 +54,19 @@ static func from_dict(d: Dictionary, errs: PackedStringArray) -> SaveGame:
 					"best_shots": int(ed.get("best_shots", 0)),
 					"best_score": int(ed.get("best_score", 0)),
 				}
+	var cs: Variant = migrated.get("castles", {})
+	if cs is Dictionary:
+		for k: Variant in cs:
+			var e: Variant = (cs as Dictionary)[k]
+			if e is Dictionary:
+				var ed: Dictionary = e
+				var st: Variant = ed.get("styles", [])
+				s.castles[str(k)] = {
+					"medal": str(ed.get("medal", "none")),
+					"best_shots": int(ed.get("best_shots", 0)),
+					"best_score": int(ed.get("best_score", 0)),
+					"styles": st if st is Array else [],
+				}
 	var ua: Variant = migrated.get("unlocked_ammo", ["boulder"])
 	if ua is Array:
 		s.unlocked_ammo = PackedStringArray(ua as Array)
@@ -70,7 +87,9 @@ static func migrate(d: Dictionary, errs: PackedStringArray) -> Dictionary:
 		return d
 	var out: Dictionary = d.duplicate(true)
 	while v < VERSION:
-		# Add `_v1_to_v2(out)` etc. here as the format evolves.
+		if v == 1:
+			# 2.0 has castles of its own; the old levels stay as they are.
+			out["castles"] = {}
 		v += 1
 	out["version"] = VERSION
 	return out
@@ -98,6 +117,27 @@ func record_win(level_id: String, shots: int, medal: Scoring.Medal, score: int) 
 		improved = true
 	levels[level_id] = entry
 	return improved
+
+
+## Keep the best of each; true if the score is a new record.
+func record_castle(id: String, result: Dictionary) -> bool:
+	var had: Dictionary = castles.get(id, {})
+	var styles: Array = (had.get("styles", []) as Array).duplicate()
+	for st: Variant in result.get("styles", []):
+		if not str(st) in styles:
+			styles.append(str(st))
+	var medal_now: Scoring.Medal = Scoring.medal_from_key(str(result.get("medal", "none")))
+	var medal_had: Scoring.Medal = Scoring.medal_from_key(str(had.get("medal", "none")))
+	var shots: int = int(result.get("shots", 0))
+	var best_shots: int = int(had.get("best_shots", 0))
+	var better: bool = int(result.get("score", 0)) > int(had.get("best_score", -1))
+	castles[id] = {
+		"medal": Scoring.medal_key(maxi(medal_now, medal_had) as Scoring.Medal),
+		"best_shots": shots if best_shots == 0 else mini(shots, best_shots),
+		"best_score": maxi(int(result.get("score", 0)), int(had.get("best_score", 0))),
+		"styles": styles,
+	}
+	return better
 
 
 func is_completed(level_id: String) -> bool:

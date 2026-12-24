@@ -1,0 +1,80 @@
+{
+	"speakers": {
+		"king": {"name": "King Grumbold", "portrait": "king_angry", "pitch": 34, "rate": 1.0, "timbre": "bear"},
+		"squire": {"name": "Pip", "portrait": "", "pitch": 78, "rate": 1.15, "timbre": "boy"},
+		"wendel": {"name": "Cousin Wendel", "portrait": "wendel", "pitch": 62, "rate": 1.1, "timbre": "reed"},
+		"hortensia": {"name": "Great-Aunt Hortensia", "portrait": "hortensia", "pitch": 72, "rate": 0.86, "timbre": "dame"},
+		"pumble": {"name": "Lord Pumble", "portrait": "pumble", "pitch": 40, "rate": 0.78, "timbre": "walrus"},
+		"knight": {"name": "A knight", "portrait": "knight", "pitch": 48, "rate": 1.0, "timbre": "tin"},
+		"goat": {"name": "Bernard", "portrait": "goat", "pitch": 60, "rate": 1.0, "timbre": "goat"}
+	},
+	"chance": {
+		"loose": 0.3, "missed": 0.75, "got_one": 1.0, "won": 1.0, "whiff": 1.0,
+		"taunt": 0.7, "shaken": 0.6, "ouch": 0.35, "fall": 0.6, "boo": 1.0, "leave": 1.0,
+		"beaten": 1.0, "splash": 1.0, "landed": 0.8, "baa": 1.0
+	},
+	"rank": {
+		"won": 9, "got_one": 6, "beaten": 7, "splash": 7, "whiff": 5, "leave": 5, "boo": 5, "baa": 4,
+		"taunt": 3, "missed": 3, "landed": 4, "shaken": 2, "fall": 2, "ouch": 2, "loose": 1
+	},
+	"lines": {
+		"king": {
+			"loose": ["Have some of that!", "Special delivery!", "Loose!", "Mind the goat!"],
+			"missed": [
+				"I was aiming for that hedge.",
+				"Closer. Closer than Tuesday, anyway.",
+				"The wind did that.",
+				"Pip! Write down that I meant it.",
+				"We are softening the lawn first.",
+				"Nobody saw that. Nobody SAW that."
+			],
+			"got_one": ["Got one!", "Off my cushions!", "That is what you get!", "And stay out of it!", "Write that down, Pip!"],
+			"won": ["MY CROWN!", "Mine! Mine again!", "Victory! Where is the goat?"],
+			"whiff": ["You have to let GO of it.", "And… nothing. Lovely.", "The release, usually, is the good part."]
+		},
+		"wendel": {
+			"taunt": ["Missed! It looks better on me!", "Is that ALL, cousin?", "I shall have it taken in at the sides!", "Do try the left a bit!"],
+			"shaken": ["That was a load-bearing wall!", "I only just moved in!"],
+			"ouch": ["Ow! My everything!", "Not the velvet!"],
+			"fall": ["Floor! FLOOR!", "Whose idea were stairs?"],
+			"leave": ["Not in here, thank you!", "Other room! Other room!", "I have left something in the oven!"],
+			"boo": ["Ha! Over here!", "Guess who!", "Much nicer in here."],
+			"beaten": ["Fine! It ITCHES anyway!", "I want my mother!"],
+			"splash": ["It is FREEZING in here!"],
+			"landed": ["I yield, I yield.", "May I keep the cloak?"]
+		},
+		"hortensia": {
+			"taunt": ["Young man, I am BATHING.", "Your aim is as poor as your manners.", "A little hotter, if you are passing."],
+			"shaken": ["You have cracked my tiles!", "I shall be writing to your mother."],
+			"ouch": ["How DARE you!", "My good soap!"],
+			"fall": ["Avert your eyes!"],
+			"beaten": ["Not without my TOWEL!", "Well, I never!"],
+			"splash": ["Now THAT is a bath."],
+			"landed": ["Somebody fetch a towel."]
+		},
+		"pumble": {
+			"taunt": ["Mm? Is it breakfast?", "Five more minutes."],
+			"shaken": ["Come in, it is open.", "Tell them I am asleep."],
+			"ouch": ["Is it morning?", "Who moved the bed?"],
+			"fall": ["A very odd dream."],
+			"beaten": ["I was having a lovely nap!", "Mind the pillow!"],
+			"splash": ["Has the bath run over?"],
+			"landed": ["Quite comfortable, actually."]
+		},
+		"knight": {
+			"taunt": ["You could not hit a barn!", "We are the barn, and you missed!", "I get paid either way!"],
+			"shaken": ["I did not sign up for masonry.", "That is coming out of my wages."],
+			"ouch": ["Clang!", "Right in the visor!"],
+			"fall": ["Tell the fish I loved them!"],
+			"beaten": ["I am going on leave!", "Worth it for the view!"],
+			"splash": ["Armour! Heavy! Glub!"],
+			"landed": ["I shall just lie here, then."]
+		},
+		"goat": {
+			"baa": ["Meh.", "MEH-EH-EH!"],
+			"beaten": ["MEH-EH-EH-EH!"],
+			"landed": ["Meh. (Grass!)"],
+			"splash": ["Meh-glub."]
+		}
+	}
+}

@@ -14,10 +14,13 @@ const ACTIONS: Dictionary = {
 	"ammo_prev":
 	[["key", KEY_Q], ["joy", JOY_BUTTON_LEFT_SHOULDER], ["mouse", MOUSE_BUTTON_WHEEL_UP]],
 	"next_level": [["key", KEY_N]],
+	"load_more": [["key", KEY_W], ["key", KEY_UP], ["joy", JOY_BUTTON_DPAD_UP]],
+	"load_less": [["key", KEY_S], ["key", KEY_DOWN], ["joy", JOY_BUTTON_DPAD_DOWN]],
+	"look": [["key", KEY_Z], ["key", KEY_TAB], ["joy", JOY_BUTTON_Y]],
 }
 
 ## Actions shown (and remappable) in Settings, in order.
-const REMAPPABLE: Array[String] = ["fire", "restart", "pause", "ammo_next", "ammo_prev"]
+const REMAPPABLE: Array[String] = ["fire", "restart", "pause", "ammo_next", "ammo_prev", "load_more", "load_less", "look"]
 
 
 func _ready() -> void:

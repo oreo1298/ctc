@@ -8,6 +8,9 @@ extends Node3D
 
 ## Something in the timeline has just been shown.
 signal shown(event: Dictionary)
+## Somebody has something to say: who (a look, or "king"), which line, and
+## the node to hang the words on.
+signal said(who: StringName, line: StringName, from: Node3D)
 
 var castle: CastleData
 var timeline: Timeline
@@ -34,6 +37,9 @@ var _castle_root: Node3D
 var _cast: Dictionary[int, Dictionary] = {}
 var _lead: int = -1
 var _hits: int = 0
+## Catching up silently after a rewind.
+var _quiet: bool = false
+var _meshes: Dictionary[int, Mesh] = {}
 
 
 func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
@@ -65,6 +71,52 @@ func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
 	camp.position = engine.position
 	add_child(camp)
 	camp.setup()
+	camp.says.connect(
+		func(who: StringName, what: StringName) -> void:
+			_speak(who, what, camp.king if who == &"king" else camp.squire)
+	)
+
+
+func _speak(who: StringName, what: StringName, from: Node3D) -> void:
+	if not _quiet:
+		said.emit(who, what, from)
+
+
+## Where to hang a speech bubble for `from`.
+static func mouth_of(from: Node3D) -> Vector3:
+	var a := from as ActorView
+	if a != null:
+		return a.global_position + Vector3(0.0, 1.25 if a.out else a.height * 0.5 + 0.45, 0.3)
+	return from.global_position + Vector3(0.0, 2.1 * from.scale.y, 0.0)
+
+
+## Back to an earlier tick, as if nothing after it had happened yet: for
+## replays. The land, the engine and the camp stay as they are.
+func rewind(to_tick: int) -> void:
+	_quiet = true
+	if backing != null:
+		backing.landed.disconnect(effects.on_landed)
+	_castle_root.queue_free()
+	_castle_root = Node3D.new()
+	add_child(_castle_root)
+	backing = null
+	for d: Dictionary in [things, ropes, actors, _pos, _to, _holding, _cast]:
+		d.clear()
+	effects.clear()
+	_lead = -1
+	_hits = 0
+	_next_event = 0
+	_frame = -1
+	cursor = 0.0
+	advance(float(to_tick), 0.0)
+	# Let whatever had already come down finish coming down.
+	for i: int in 60:
+		backing.show_frame(0.1)
+		for id: int in actors:
+			if actors[id].out:
+				actors[id].show_frame(0.1)
+	effects.clear()
+	_quiet = false
 
 
 ## Move the show to `to_cursor` (never backwards; see `restart`). `dt` is the
@@ -116,7 +168,8 @@ func _play_events(t: int) -> void:
 			break
 		_next_event += 1
 		_apply(e)
-		shown.emit(e)
+		if not _quiet:
+			shown.emit(e)
 	for id: int in _holding.keys():
 		if t > _holding[id]:
 			_holding.erase(id)
@@ -150,8 +203,9 @@ func threat_point() -> Vector3:
 
 
 func _apply(e: Dictionary) -> void:
-	camp.on_event(e)
-	effects.on_event(e, things)
+	if not _quiet:
+		camp.on_event(e)
+		effects.on_event(e, things)
 	match e["k"]:
 		&"cast":
 			var a := ActorView.new()
@@ -159,6 +213,9 @@ func _apply(e: Dictionary) -> void:
 			actors[int(e["id"])] = a
 			things[int(e["id"])] = a
 			_cast[int(e["id"])] = e
+			a.says.connect(
+				func(who: ActorView, what: StringName) -> void: _speak(StringName(who.look), what, who)
+			)
 			a.seat = actors.size()
 		&"actor":
 			actors[int(e["id"])].on_state(e)
@@ -187,7 +244,8 @@ func _apply(e: Dictionary) -> void:
 			_lead = -1
 			for id: int in actors:
 				actors[id].on_shot_over(_hits > 0)
-			camp.on_result(_hits > 0)
+			if not _quiet:
+				camp.on_result(_hits > 0)
 		&"part":
 			_add_part(e)
 		&"broken":
@@ -223,7 +281,9 @@ func _apply(e: Dictionary) -> void:
 func _add_part(e: Dictionary) -> void:
 	var v := PartView.new()
 	v.setup(e)
-	v.mesh = Forge.part_mesh(v.spec, v.material_id, e["uv"], v.eid)
+	if not _meshes.has(v.eid):
+		_meshes[v.eid] = Forge.part_mesh(v.spec, v.material_id, e["uv"], v.eid)
+	v.mesh = _meshes[v.eid]
 	_castle_root.add_child(v)
 	things[v.eid] = v
 	_pos[v.eid] = Vector3(v.position.x, v.position.y, v.rotation.z)

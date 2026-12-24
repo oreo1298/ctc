@@ -6,7 +6,9 @@ extends Node
 signal save_changed
 
 const SAVE_PATH: String = "user://save.json"
-const MENU_SCENE: String = "res://classic/menu/main_menu.tscn"
+const TITLE_SCENE: String = "res://siege/title.tscn"
+const SIEGE_SCENE: String = "res://siege/siege.tscn"
+const CLASSIC_MENU_SCENE: String = "res://classic/menu/main_menu.tscn"
 const LEVEL_SCENE: String = "res://classic/level/level.tscn"
 const LEVEL_SELECT_SCENE: String = "res://classic/menu/level_select.tscn"
 const SETTINGS_SCENE: String = "res://classic/menu/settings.tscn"
@@ -15,6 +17,11 @@ const FADE_TIME: float = 0.22
 
 var save: SaveGame = SaveGame.new()
 var current_level_id: String = ""
+## The castle under siege, and the one whose grievance we have heard.
+var castle_id: String = ""
+var seen_intro: String = ""
+## A replay code waiting to be watched.
+var replay: Dictionary = {}
 ## Level built from data outside the campaign (editor test-play, share code).
 var custom_level: Dictionary = {}
 ## The castle editor's document and undo history; it outlives the editor
@@ -72,8 +79,9 @@ func _process(delta: float) -> void:
 	if _perf != null:
 		_perf.sample()
 	if not _shots.is_empty():
-		# Skip rendering until just before the next capture (fast on llvmpipe).
-		RenderingServer.render_loop_enabled = _dev_time >= float(_shots[0]["t"]) - 0.3
+		# Skip the costly part until just before the next capture (llvmpipe).
+		# Not the whole render loop: a backlog of redraws hangs lavapipe.
+		get_viewport().disable_3d = _dev_time < float(_shots[0]["t"]) - 0.06
 		while not _shots.is_empty() and _dev_time >= float(_shots[0]["t"]):
 			var file: String = str(_shots[0]["file"])
 			_shots.remove_at(0)
@@ -82,7 +90,7 @@ func _process(delta: float) -> void:
 			img.save_png(file)
 			print("[screenshot] %s" % file)
 		if _shots.is_empty():
-			RenderingServer.render_loop_enabled = true
+			get_viewport().disable_3d = false
 	if _quit_after > 0.0 and _dev_time >= _quit_after:
 		var code: int = 0
 		if cli.has("level") and cli.has("autoplay") and not last_level_won:
@@ -112,7 +120,37 @@ func _build_fade() -> void:
 
 # ------------------------------------------------------------------ flow ---
 func goto_menu() -> void:
-	_change_scene(MENU_SCENE)
+	_change_scene(TITLE_SCENE)
+
+
+func goto_classic() -> void:
+	_change_scene(CLASSIC_MENU_SCENE)
+
+
+func besiege(id: String) -> void:
+	castle_id = id
+	replay = {}
+	_change_scene(SIEGE_SCENE)
+
+
+func watch_replay(decoded: Dictionary) -> void:
+	castle_id = str(decoded["castle"])
+	replay = decoded
+	_change_scene(SIEGE_SCENE)
+
+
+## Straight back to the first stone; nobody has to hear the speech again.
+func restart_siege() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(SIEGE_SCENE)
+
+
+## Keep the best of every siege. Adds "best": true to a new record.
+func record_castle(id: String, result: Dictionary) -> void:
+	result["best"] = save.record_castle(id, result)
+	last_level_won = true
+	write_save()
+	save_changed.emit()
 
 
 func goto_levels() -> void:

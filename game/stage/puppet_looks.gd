@@ -176,15 +176,11 @@ static func _grumbold(p: Puppet) -> void:
 			PackedVector3Array([Vector3(s * 0.02, y - 0.13, 0.4), Vector3(s * 0.13, y - 0.15, 0.4), Vector3(s * 0.24, y - 0.13, 0.33), Vector3(s * 0.33, y - 0.03, 0.27)]), 0.055, 8, 0.2
 		)
 		_strands(h, fire * 0.95, Vector3(s * 0.31, y + 0.04, 0.02), Vector3(0.02, 0, 0.16), Vector3(s * 0.05, -0.22, 0), 4, 0.05, 6)
-	# His crown is on someone else's head. This is a saucepan.
-	var pan := Transform3D(Basis(Vector3(0, 0, 1), -0.13) * Basis(Vector3(1, 0, 0), -0.06), Vector3(0.0, y + 0.22, -0.01))
-	h.place("iron", pan, Color(1.25, 1.2, 1.15)).lathe(
-		PackedVector2Array([Vector2(0.275, 0.0), Vector2(0.295, 0.0), Vector2(0.3, 0.03), Vector2(0.27, 0.05), Vector2(0.26, 0.2), Vector2(0.235, 0.235), Vector2(0.0, 0.25)]), Vector3.ZERO, 20
-	)
-	h.place("iron", pan).tube(PackedVector3Array([Vector3(-0.25, 0.1, 0.05), Vector3(-0.42, 0.13, 0.08), Vector3(-0.62, 0.16, 0.1)]), 0.026, 7)
-	h.place("iron", pan).lump(Vector3(0.1, 0.17, 0.2), Vector3(0.06, 0.05, 0.03), 8)
 	h.move(Transform3D.IDENTITY)
 	p.piece("head", h)
+	var pot := Bundle.new()
+	_saucepan(pot, y)
+	p.piece("head", pot).name = "Hat"
 	p.face(Vector3(0, y + 0.075, size.z * 0.9), 0.115, 0.092, fire * 0.85, 0.36, RUDDY)
 	p.mouth(Vector3(0, y - 0.215, 0.395), 0.08)
 	_cape(p, PLUM * 0.8, ERMINE, 1.0)
@@ -195,6 +191,30 @@ static func _grumbold(p: Puppet) -> void:
 	sc.on("gold").lump(Vector3(0.84, 1.1, 0.4), Vector3(0.05, 0.05, 0.02), 9)
 	sc.on("gem", Color(0.5, 0.1, 0.6), 0.0).lump(Vector3(0.84, 1.1, 0.585), Vector3.ONE * 0.035, 8)
 	p.piece("hand.l", sc)
+
+
+static func _saucepan(h: Bundle, y: float) -> void:
+	# His crown is on someone else's head. This is a saucepan.
+	var pan := Transform3D(Basis(Vector3(0, 0, 1), -0.13) * Basis(Vector3(1, 0, 0), -0.06), Vector3(0.0, y + 0.22, -0.01))
+	h.place("iron", pan, Color(1.25, 1.2, 1.15)).lathe(
+		PackedVector2Array([Vector2(0.275, 0.0), Vector2(0.295, 0.0), Vector2(0.3, 0.03), Vector2(0.27, 0.05), Vector2(0.26, 0.2), Vector2(0.235, 0.235), Vector2(0.0, 0.25)]), Vector3.ZERO, 20
+	)
+	h.place("iron", pan).tube(PackedVector3Array([Vector3(-0.25, 0.1, 0.05), Vector3(-0.42, 0.13, 0.08), Vector3(-0.62, 0.16, 0.1)]), 0.026, 7)
+	h.place("iron", pan).lump(Vector3(0.1, 0.17, 0.2), Vector3(0.06, 0.05, 0.03), 8)
+	h.move(Transform3D.IDENTITY)
+
+
+## Swap the saucepan for the real thing.
+static func crown_king(p: Puppet) -> void:
+	for n: Node in p.find_children("Hat", "MeshInstance3D", true, false):
+		n.name = "OldHat"
+		n.queue_free()
+	if p.has_meta(&"crowned"):
+		return
+	p.set_meta(&"crowned", true)
+	var b := Bundle.new()
+	crown(b, Vector3(0.0, Puppet.NECK + 0.35 * 0.92 + 0.19, -0.01), 0.3, 0.32)
+	p.piece("head", b)
 
 
 static func _cape(p: Puppet, c: Color, trim: Color, wide: float) -> void:

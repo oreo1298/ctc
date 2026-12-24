@@ -23,3 +23,6 @@ used = collections.Counter()
 for r in runs:
     used.update(r["ammo"])
 print("  ammo fired:", ", ".join(f"{k} {v}" for k, v in used.most_common()))
+if won and "--codes" in sys.argv:
+    for r in sorted(won, key=lambda r: r["shots"])[:4]:
+        print(f"  {r['shots']} shots: {r['code']}")

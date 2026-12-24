@@ -3,16 +3,18 @@
 # SPDX-License-Identifier: MIT
 #
 # Let a human-like bot play a castle many times and report how it goes.
-#   scripts/human.sh CASTLE [--runs=24] [--error=20] [--ammo=boulder,...]
+#   scripts/human.sh CASTLE [--runs=24] [--error=20] [--ammo=boulder,...] [--codes]
 set -Eeuo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 castle="${1:?usage: scripts/human.sh CASTLE [options]}"
 shift
 runs=24
 rest=()
+codes=()
 for a in "$@"; do
 	case "$a" in
 		--runs=*) runs="${a#*=}" ;;
+		--codes) codes=(--codes) ;;
 		*) rest+=("$a") ;;
 	esac
 done
@@ -28,4 +30,4 @@ for ((j = 0; j < jobs; j++)); do
 done
 wait
 grep -hE "ERROR|error:|  shot" "$tmp"/* | head -80 || true
-grep -h "^\[run\]" "$tmp"/* | sed 's/^\[run\] //' | python3 tools/human_report.py "$castle"
+grep -h "^\[run\]" "$tmp"/* | sed 's/^\[run\] //' | python3 tools/human_report.py "$castle" "${codes[@]}"

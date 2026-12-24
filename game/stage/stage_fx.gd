@@ -54,6 +54,17 @@ func setup(data: CastleData, light: StageLight, tier: StageLight.Tier) -> void:
 		_flashes.append(l)
 
 
+func clear() -> void:
+	_puffs.clear()
+	_chips.clear()
+	for id: int in _trails:
+		_trails[id].queue_free()
+	_trails.clear()
+	for id: int in _voids:
+		_voids[id].queue_free()
+	_voids.clear()
+
+
 func show_frame(dt: float, things: Dictionary[int, Node3D], breeze: float) -> void:
 	clock += dt
 	_puffs.tick(clock)

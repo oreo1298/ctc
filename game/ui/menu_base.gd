@@ -71,7 +71,7 @@ func button(text: String, cb: Callable, variation: String = "") -> Button:
 
 ## Override to handle "back" (Esc, gamepad B/Back).
 func go_back() -> void:
-	Game.goto_menu()
+	Game.goto_classic()
 
 
 func _unhandled_input(event: InputEvent) -> void:
