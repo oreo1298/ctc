@@ -10,6 +10,10 @@ extends SimBody
 
 const MAX_GENERATION: int = 2
 ## Pieces smaller than this (m²) become effects instead of bodies.
+## How much harder than its bare momentum a thrown thing bites, and how much
+## harder parts hurt each other (and the ground hurts them) in a collapse.
+const SHOT_FORCE: float = 2.3
+const CRASH_FORCE: float = 1.5
 const MIN_PIECE_M2: float = 0.018
 ## Powder: ticks from 0 HP to the bang, so that chains ripple outwards; and
 ## from catching fire.
@@ -39,6 +43,7 @@ var calm_ticks: int = 0
 var _pending: float = 0.0
 var _pending_impulse: float = 0.0
 var _pending_point: Vector2 = Vector2.ZERO
+var _striker: SimShot = null
 var _hit_local: Vector2 = Vector2.ZERO
 var _burn_ticks: int = 0
 var _rng := RandomNumberGenerator.new()
@@ -109,11 +114,16 @@ func tick_rules() -> void:
 	if _pending > 0.0:
 		var dmg: float = _pending
 		var imp: float = _pending_impulse
+		var had: float = hp
 		_pending = 0.0
 		_pending_impulse = 0.0
 		damage(dmg, imp, _pending_point)
 		if gone:
+			if _striker != null and not _striker.gone:
+				_striker.punch_through(clampf(1.0 - had / dmg, 0.0, 1.0))
+			_striker = null
 			return
+		_striker = null
 	if burning:
 		_burn()
 	pre_velocity = linear_velocity
@@ -131,12 +141,13 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			continue
 		var other := state.get_contact_collider_object(i) as SimBody
 		var other_v := Vector2.ZERO
-		var mult: float = 1.0
+		var mult: float = CRASH_FORCE
 		if other != null:
 			other_v = other.pre_velocity
 			if other is SimShot:
-				mult = (other as SimShot).damage_multiplier(material_id)
+				mult = (other as SimShot).damage_multiplier(material_id) * SHOT_FORCE
 				(other as SimShot).touched(self)
+				_striker = other
 		var approach: float = absf((other_v - pre_velocity).dot(state.get_contact_local_normal(i)))
 		if approach < threshold:
 			continue

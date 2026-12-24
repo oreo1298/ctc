@@ -8,6 +8,7 @@ extends SimBody
 
 ## Sideways m/s² per m/s of wind, before the ammo's `wind_factor`.
 const WIND_ACCEL: float = 0.35
+const PUNCH: float = 0.8
 const STILL_TICKS: int = 24
 const AFTER_IMPACT_TICKS: int = 170
 const MAX_TICKS: int = 720
@@ -117,6 +118,13 @@ func use_trick() -> void:
 func touched(part: SimPart) -> void:
 	if not impacted:
 		_impact_tag = part.blame()
+
+
+## Broke clean through something: keep part of the speed. `ease_` is how
+## little the thing resisted, 0-1.
+func punch_through(ease_: float) -> void:
+	if not done:
+		linear_velocity = linear_velocity.lerp(pre_velocity, ease_ * PUNCH)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:

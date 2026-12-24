@@ -27,6 +27,8 @@ const DEPTH_M: float = -14.0
 const WARMUP_TICKS: int = 90
 ## Launch velocities are rounded to this so that a replay code never depends
 ## on the last bit of a sine.
+const BLAST_SHOVE: float = 2.6
+const BLAST_BITE: float = 2.6
 const LAUNCH_SNAP: float = 1.0 / 1024.0
 
 var castle: CastleData
@@ -657,8 +659,8 @@ func _near(center: Vector2, radius_px: float, skip: SimBody = null) -> Array[Sim
 
 func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: StringName) -> void:
 	var radius: float = float(fx.get("radius", 3.5)) * Units.PX_PER_M
-	var impulse: float = float(fx.get("impulse", 5000.0)) * Units.PX_PER_M
-	var dmg: float = float(fx.get("damage", 120.0))
+	var impulse: float = float(fx.get("impulse", 5000.0)) * Units.PX_PER_M * BLAST_SHOVE
+	var dmg: float = float(fx.get("damage", 120.0)) * BLAST_BITE
 	emit(&"blast", {"p": Units.to_m(center), "r": radius / Units.PX_PER_M, "show": show, "by": by})
 	score.bang(Units.to_m(center))
 	for b: SimBody in _near(center, radius, skip):
