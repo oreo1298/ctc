@@ -76,9 +76,19 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Siegefall contributors", "Blender Studio (Dan Ulrich)", "Mesh2Motion contributors", "Poly Haven (https://polyhaven.com)"]
 SPDX-License-Identifier = "CC0-1.0"
 
-# 2.0: Hortensia's gibberish comes from a voice trained on CC BY data.
+# 2.0: this gibberish comes from a voice trained on CC BY data.
 [[annotations]]
-path = ["game/art/audio/voices/hortensia_*"]
+path = [
+	"game/art/audio/voices/hortensia_*",
+	"game/art/audio/voices/sybil_*",
+	"game/art/audio/voices/agnes_*",
+	"game/art/audio/voices/griselda_*",
+	"game/art/audio/voices/wilf_*",
+	"game/art/audio/voices/prudence_*",
+	"game/art/audio/voices/constance_*",
+	"game/art/audio/voices/matilda_*",
+	"game/art/audio/voices/ermintrude_*",
+]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Siegefall contributors", "2021 Cori Samuel, LibriVox and NVIDIA (Hi-Fi Multi-Speaker English TTS Dataset)"]
 SPDX-License-Identifier = "CC-BY-4.0"

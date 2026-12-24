@@ -272,6 +272,10 @@ def paint(body, faces, uv, look, width=WIDE):
     c = mix(c, (.62, .52, .36), smooth(.62, .85, noise(p, 38, seed + 21)) * .12)       # sallow patches
     sock = G(ax - .033, .019) * G(z - 1.560, .011) + .6 * G(ax - .020, .007) * G(z - 1.578, .010)
     c = mix(c, np.array(L["tone"]) * (.55, .42, .46), sock * front * (.35 + .35 * age))
+    # Lashes, or at least the dark line they make from any distance.
+    q = np.stack([ax - .03285, y + .12138, z - 1.57369], 1); r = np.linalg.norm(q, axis=1); phi = np.degrees(np.arctan2(q[:, 2], -q[:, 1])); rim = smooth(.0158, .0130, r) * (q[:, 1] < 0) * (1 - inn)
+    c = mix(c, np.array(L["hair"]) * .16 + .02, rim * np.maximum(smooth(16, 24, phi) * smooth(46, 34, phi), .5 * smooth(-32, -38, phi) * smooth(-56, -46, phi)))
+    c = mix(c, np.array(L["tone"]) * (.50, .36, .36), rim * smooth(30, 48, phi) * smooth(80, 56, phi) * .55)
     lipsk = np.maximum(G(z - 1.508, .0052) * smooth(.028, .020, ax), G(z - 1.4955, .0062) * smooth(.026, .016, ax)) * smooth(-.137, -.143, y)
     c = mix(c, L["lips"], lipsk * .85); c = mix(c, (.20, .06, .06), G(z - 1.5024 - .10 * (ax - .012) ** 2, .0016) * smooth(.029, .024, ax) * smooth(-.135, -.140, y) * .9)
     c = mix(c, np.array(L["tone"]) * (.45, .30, .28), G(ax - .0085, .004) * G(z - 1.5305, .0035) * smooth(-.14, -.148, y) * .9)     # nostrils

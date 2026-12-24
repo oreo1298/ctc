@@ -6,7 +6,6 @@
 set -Eeuo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export SCENE=res://tools/film/icons.tscn SIZE=320x200
-for part in ammo,stone,seal king,goat wendel,hortensia,pumble,knight; do
-	scripts/film.sh "${1:-game/art/icons}" "--only=${part}" &
-done
-wait
+parts="${ONLY:-ammo,stone,seal king,goat,wendel,hortensia,pumble,knight odo,sybil,edwin,agnes,tobias,griselda,hob
+	wilf,barnaby,prudence,osbert,osgar,constance,humphrey matilda,mason,ermintrude,theobald}"
+xargs -n 1 <<<"${parts}" | xargs -P 3 -I{} scripts/film.sh "${1:-game/art/icons}" --only={}

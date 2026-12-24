@@ -67,11 +67,15 @@ func _look(at: Vector3, tall: float, yaw: float, pitch: float) -> void:
 	_cam.position = at + _cam.basis.z * tall * 0.5 / tan(deg_to_rad(10.0))
 
 
+func _wanted(file: String) -> bool:
+	return (
+		_only == ""
+		or Array(_only.split(",")).any(func(o: String) -> bool: return file.begins_with(o))
+	)
+
+
 func _snap(n: Node3D, file: String) -> void:
-	if (
-		_only != ""
-		and not Array(_only.split(",")).any(func(o: String) -> bool: return file.begins_with(o))
-	):
+	if not _wanted(file):
 		n.free()
 		return
 	_view.add_child(n)
@@ -98,8 +102,10 @@ func _shoot() -> void:
 	await _snap(stone.instance(), "stone")
 	for m: String in ["angry", "joy", "alert", "smug", "beaten"]:
 		await _portrait("grumbold", m, "king_" + m)
-	for who: String in ["wendel", "hortensia", "pumble", "knight"]:
-		await _portrait(who, "smug", who)
+	var people: PackedStringArray = ["knight", "mason_a", "mason_b"]
+	people.append_array(PackedStringArray(ActorView.STATURE.keys()))
+	for who: String in people:
+		await _portrait(who, "poised", who)
 		await _portrait(who, "beaten", who + "_out")
 	var goat := GoatView.new()
 	goat.setup(Vector2(1.25, 1.3))
@@ -115,10 +121,12 @@ func _shoot() -> void:
 	]:
 		_look(Vector3.ZERO, 2.5, 0.0, 0.0)
 		await _snap(_seal(tone[1]), "seal_" + str(tone[0]))
-	get_tree().quit()
+	OS.kill(OS.get_process_id())
 
 
 func _portrait(look: String, mood: String, file: String) -> void:
+	if not _wanted(file):
+		return
 	var p := Person.new()
 	_view.add_child(p)
 	p.setup(look, 3)
@@ -135,7 +143,8 @@ func _portrait(look: String, mood: String, file: String) -> void:
 		p.show_frame(1.0 / 60.0)
 	var at: Vector3 = p.mouth()
 	_view.remove_child(p)
-	_look(Vector3(at.x, at.y + 0.085, at.z), 0.54, 0.0, -2.0)
+	var tall: float = 0.54 if look == "theobald" else 0.46
+	_look(Vector3(at.x, at.y + tall * 0.157, at.z), tall, 0.0, -2.0)
 	await _snap(p, file)
 
 

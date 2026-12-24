@@ -56,6 +56,7 @@ static func material(id: String) -> ShaderMaterial:
 	var grain: Array = look.get("grain", [1.0, 1.0])
 	m.set_shader_parameter("grain", Vector2(float(grain[0]), float(grain[1])))
 	m.set_shader_parameter("emit", float(look.get("emit", 0.0)))
+	m.set_shader_parameter("flicker", float(look.get("flicker", 1.0)))
 	_materials[id] = m
 	return m
 
@@ -68,7 +69,10 @@ static func surface_for(material_id: String, style: String) -> String:
 		return "stone"
 	if material_id == "powder":
 		return "cask"
-	if style in ["drawbridge", "beam", "planks", "floor", "post"]:
+	if (
+		style
+		in ["drawbridge", "beam", "planks", "floor", "post", "timber", "planking", "crane", "prop"]
+	):
 		return "oak"
 	return material_id
 
@@ -87,6 +91,14 @@ static func part_mesh(
 	else:
 		if Props.knows(style):
 			return Props.build(style, spec, eid)
+		if style in Furniture.KNOWN or style in Works.KNOWN:
+			var b := Bundle.new()
+			b.rng.seed = hash(eid * 31 + 7)
+			if style in Works.KNOWN:
+				Works.build(b, spec, depth_of(spec))
+			else:
+				Furniture.build(b, style, spec["size"])
+			return b.commit()
 		_whole(kit, spec, style, material_id, eid, rng)
 	return kit.commit(material(surface_for(material_id, style)))
 
@@ -94,7 +106,7 @@ static func part_mesh(
 static func depth_of(whole: Dictionary) -> Vector2:
 	var style: String = str(whole.get("style", ""))
 	var d: float = float(whole.get("depth", 0.0))
-	var z: float = float(whole.get("z", 0.0))
+	var z: float = float(whole.get("z", Works.FORWARD.get(style, 0.0)))
 	if d <= 0.0:
 		d = (
 			{
@@ -119,6 +131,30 @@ static func depth_of(whole: Dictionary) -> Vector2:
 				"bracket": 1.9,
 				"strap": 0.6,
 				"grate": 1.9,
+				"chest": 0.72,
+				"strongbox": 0.84,
+				"counter": 0.8,
+				"desk": 0.76,
+				"shelves": 0.55,
+				"table_small": 0.84,
+				"cot": 0.9,
+				"chair": 0.5,
+				"throne_old": 0.7,
+				"sack": 1.3,
+				"copper": 1.5,
+				"cask_end": 1.84,
+				"altar": 1.22,
+				"cake": 0.7,
+				"organ": 1.4,
+				"hopper": 0.9,
+				"millstone": 1.7,
+				"sails": 0.2,
+				"crane": 0.8,
+				"counterweight": 1.4,
+				"scale_beam": 0.44,
+				"scale_pan": 1.9,
+				"prop": 1.6,
+				"chock": 1.8,
 			}
 			. get(style, DEPTH * 2.0)
 		)
@@ -171,7 +207,7 @@ static func _whole(
 		"crate":
 			_crate(kit, s, z, rng)
 		"merlon":
-			_masonry(kit, spec, _outline(spec), eid, z, rng)
+			_masonry(kit, spec, _outline(spec), eid, z)
 			_vary(kit, rng)
 			var hw: float = s.x * 0.5 + 0.05
 			kit.slab(
@@ -188,12 +224,12 @@ static func _whole(
 				0.03
 			)
 		"cornice", "flags":
-			_masonry(kit, spec, _outline(spec), eid, z + Vector2(-0.05, 0.05), rng)
+			_masonry(kit, spec, _outline(spec), eid, z + Vector2(-0.05, 0.05))
 			if style == "cornice":
 				_corbels(kit, s, z, rng)
 		_:
 			if mat == "stone":
-				_masonry(kit, spec, _outline(spec), eid, z, rng)
+				_masonry(kit, spec, _outline(spec), eid, z)
 			else:
 				_vary(kit, rng)
 				kit.turn_uv = s.y > s.x
@@ -361,17 +397,17 @@ static func _stones(w: float, h: float, style: String, seed_value: int) -> Array
 
 
 static func _masonry(
-	kit: MeshKit,
-	spec: Dictionary,
-	outline: PackedVector2Array,
-	eid: int,
-	z: Vector2,
-	rng: RandomNumberGenerator
+	kit: MeshKit, spec: Dictionary, outline: PackedVector2Array, eid: int, z: Vector2
 ) -> void:
 	var s: Vector2 = spec["size"]
 	if str(spec["shape"]) != "rect":
-		_vary(kit, rng)
-		kit.slab(outline, z.x, z.y, 0.05)
+		kit.tint = MORTAR
+		kit.moss = 0.0
+		kit.slab(MeshKit.inset(outline, 0.012), z.x + 0.05, z.y - 0.05, 0.01)
+		for st: Dictionary in _stones(s.x, s.y, str(spec.get("style", "")), eid):
+			var cut: PackedVector2Array = MeshKit.clip(st["poly"], outline)
+			if cut.size() >= 3 and MeshKit.area(cut) > 0.004:
+				_lay(kit, st, cut, z.x, z.y, float(spec.get("damp", 0.0)))
 		return
 	# Mortar core, set back from the faces of the stones.
 	kit.tint = MORTAR
@@ -645,7 +681,7 @@ static func _thatch(
 ) -> void:
 	_vary(kit, rng, 0.05)
 	kit.turn_uv = false
-	kit.slab(o, z.x, z.y, 0.16, false, 0.05)
+	kit.slab(o, z.x, z.y, 0.09, false, 0.05)
 	# Straw ends: along the bottom edge, and shaggy layers down the front.
 	var lo: float = INF
 	var hi: float = -INF
@@ -656,24 +692,43 @@ static func _thatch(
 	for l: int in layers + 1:
 		var y: float = lerpf(lo + 0.02, hi - 0.1, l / float(layers))
 		var span: Vector2 = _span(o, y)
-		if span.y - span.x < 0.1:
+		if span.y - span.x < 0.3:
 			continue
-		var n: int = int((span.y - span.x) / 0.05)
-		for k: int in n:
-			var x: float = lerpf(span.x, span.y, (k + rng.randf()) / n)
-			_vary(kit, rng, 0.2)
-			var w: float = rng.randf_range(0.018, 0.04)
-			var length_m: float = rng.randf_range(0.18, 0.34)
-			var zz: float = z.y - 0.02 + rng.randf() * 0.05
-			var tip := Vector3(x + rng.randf_range(-0.06, 0.06), y - length_m * 0.6, zz + 0.09)
-			kit.quad(
-				Vector3(x - w, y + length_m * 0.4, zz - 0.02),
-				tip + Vector3(-w * 0.4, 0, 0),
-				tip + Vector3(w * 0.4, 0, 0),
-				Vector3(x + w, y + length_m * 0.4, zz - 0.02),
-				0.0,
-				0.0
-			)
+		# In from a sloping edge, so that the rake stays straight.
+		var up: Vector2 = _span(o, minf(y + 0.2, hi - 0.01))
+		span += Vector2(
+			0.05 if absf(up.x - span.x) > 0.02 else 0.0,
+			-0.05 if absf(up.y - span.y) > 0.02 else 0.0
+		)
+		for k: int in int((span.y - span.x) / 0.05):
+			_straw(kit, Vector2(lerpf(span.x, span.y, rng.randf()), y), z.y, rng)
+	# Knitted to the next bundle all the way up.
+	for side: int in 2:
+		var y: float = lo
+		while y < hi - 0.1:
+			var here: float = _span(o, y + 0.05)[side]
+			if absf(here - _span(o, y + 0.15)[side]) < 0.005:
+				for k: int in 3:
+					var x: float = here + rng.randf_range(-0.13, 0.13)
+					_straw(kit, Vector2(x, y + rng.randf() * 0.1), z.y, rng)
+			y += 0.1
+
+
+static func _straw(kit: MeshKit, at: Vector2, z: float, rng: RandomNumberGenerator) -> void:
+	_vary(kit, rng, 0.2)
+	var w: float = rng.randf_range(0.018, 0.04)
+	var length_m: float = rng.randf_range(0.18, 0.34)
+	var zz: float = z - 0.02 + rng.randf() * 0.05
+	var tip := Vector3(at.x + rng.randf_range(-0.06, 0.06), at.y - length_m * 0.6, zz + 0.09)
+	var root := Vector3(at.x, at.y + length_m * 0.4, zz - 0.02)
+	kit.quad(
+		root + Vector3(-w, 0, 0),
+		tip + Vector3(-w * 0.4, 0, 0),
+		tip + Vector3(w * 0.4, 0, 0),
+		root + Vector3(w, 0, 0),
+		0.0,
+		0.0
+	)
 
 
 static func _span(o: PackedVector2Array, y: float) -> Vector2:

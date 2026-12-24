@@ -93,9 +93,7 @@ func _ready() -> void:
 		await RenderingServer.frame_post_draw
 	var id: String = o["name"] if o["name"] != "" else "lineup"
 	get_viewport().get_texture().get_image().save_png(str(o["out"]).path_join(id + ".png"))
-	visible = false
-	await get_tree().create_timer(1.5).timeout
-	get_tree().quit()
+	OS.kill(OS.get_process_id())
 
 
 func _goat(x: float, turn: float) -> void:

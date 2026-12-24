@@ -11,6 +11,61 @@ signal says(who: ActorView, what: StringName)
 const MEADOW_Z: float = 3.1
 ## How far above the bottom of the tub one sits.
 const BATH: float = -0.42
+const STATURE: Dictionary = {
+	"wendel": 1.76,
+	"hortensia": 1.62,
+	"pumble": 1.66,
+	"odo": 1.72,
+	"sybil": 1.6,
+	"edwin": 1.7,
+	"agnes": 1.54,
+	"tobias": 1.68,
+	"griselda": 1.68,
+	"hob": 1.7,
+	"wilf": 1.66,
+	"barnaby": 1.78,
+	"prudence": 1.7,
+	"osbert": 1.6,
+	"osgar": 1.6,
+	"constance": 1.64,
+	"humphrey": 1.72,
+	"matilda": 1.66,
+	"ermintrude": 1.64,
+	"theobald": 1.62,
+}
+## role: [clip, speed, mood, which way they face if not at us].
+const ROLES: Dictionary = {
+	"stand": ["idle-a", 1.0, "smug"],
+	"fish": ["fishing-reel", 0.6, "calm", 0.95],
+	"guard": ["polearm-idle", 1.0, "calm"],
+	"feast": ["idle-torch", 0.8, "smug"],
+	"collect": ["idle-torch", 0.7, "smug"],
+	"read": ["idle-torch", 0.6, "calm"],
+	"stargaze": ["idle-torch", 0.6, "calm"],
+	"throne": ["sitting-idle", 0.6, "beaten", -0.5],
+	"mill": ["idle-foldarms", 0.9, "smug"],
+	"brew": ["idle-torch", 0.9, "joy"],
+	"preach": ["idle-talking", 1.0, "angry"],
+	"weigh": ["idle-foldarms", 0.9, "smug"],
+	"build": ["hammering", 0.8, "calm", -1.1],
+	"wait": ["idle-torch", 0.4, "beaten"],
+	"wed": ["idle-subtle", 0.9, "joy"],
+	"attend": ["idle-listening", 0.8, "smug"],
+	"play": ["drumming", 0.7, "joy", -1.75],
+}
+## What is in which hand (see Handful).
+const HANDS: Dictionary = {
+	"feast": {"l": "goblet"},
+	"guard": {"r": "polearm"},
+	"fish": {"r": "rod"},
+	"collect": {"l": "purse"},
+	"read": {"l": "ledger"},
+	"stargaze": {"l": "astrolabe"},
+	"brew": {"l": "tankard"},
+	"preach": {"l": "psalter"},
+	"build": {"r": "mallet"},
+	"wait": {"l": "hourglass"},
+}
 
 var eid: int = -1
 var kind: String = "royal"
@@ -66,10 +121,11 @@ func setup(e: Dictionary, backing: Backing) -> void:
 	figure.scale = Vector3.ONE * _stature() / figure.tall
 	_props()
 	_rest_pose()
+	figure.snap(fposmod(float(eid) * 0.618, 1.0))
 
 
 func _stature() -> float:
-	return {"wendel": 1.76, "hortensia": 1.62, "pumble": 1.66}.get(look, 1.74)
+	return STATURE.get(look, 1.74)
 
 
 ## What they were doing before we came along.
@@ -92,61 +148,44 @@ func _rest_pose() -> void:
 			figure.position.x = 0.12
 			figure.rotation.y = -1.25
 			figure.set_mood(&"calm")
-		"fish":
-			figure.play("fishing-reel", 0.6)
-			figure.rotation.y = 0.95
-		"guard":
-			figure.play("polearm-idle")
-		"feast":
-			figure.play("idle-torch", 0.8)
-			figure.set_mood(&"smug")
 		_:
-			figure.play("idle-a")
-			figure.set_mood(&"smug" if kind == "royal" else &"calm")
+			var r: Array = ROLES.get(role, ROLES["stand"])
+			figure.play(str(r[0]), float(r[1]))
+			figure.set_mood(StringName(str(r[2])) if kind == "royal" else &"calm")
+			if r.size() > 3:
+				figure.rotation.y = float(r[3])
+			if role == "weigh":
+				# Each keeps an eye on the other.
+				figure.rotation.y = 0.75 if _face_y > -0.8 else -0.75
 
 
 func _props() -> void:
-	match role:
-		"feast":
-			var b := Bundle.new()
-			Props.goblet(b, Vector3(0.0, -0.06, 0.0))
-			_extra.append(figure.hold("l", b, true))
-		"guard":
-			var b := Bundle.new()
-			b.on("wood").tube(
-				PackedVector3Array([Vector3(0, -0.92, 0), Vector3(0, 1.12, 0)]), 0.016, 8
-			)
-			b.on("steel").lump(Vector3(0, 1.24, 0), Vector3(0.032, 0.17, 0.011), 8)
-			b.on("steel").lump(Vector3(0, 1.1, 0), Vector3(0.021, 0.05, 0.021), 8)
-			_extra.append(figure.hold("r", b))
-		"fish":
-			var b := Bundle.new()
-			b.on("wood").tube(
-				PackedVector3Array(
-					[Vector3(0, -0.12, -0.2), Vector3(0, 0.34, 0.9), Vector3(0, 0.42, 1.8)]
-				),
-				0.016,
-				7,
-				0.4
-			)
-			b.on("rope").tube(
-				PackedVector3Array([Vector3(0, 0.42, 1.8), Vector3(0, -1.6, 1.85)]), 0.005, 4
-			)
-			b.on("linen", Props.CRIMSON).lump(Vector3(0, -1.62, 1.85), Vector3.ONE * 0.04, 8)
-			_extra.append(figure.hold("r", b, true))
-		"sleep":
-			# The blanket belongs to the bed's owner, not the bed.
-			var b := Bundle.new()
-			b.on("linen", Color(0.3, 0.16, 0.24), 0.0).lump(
-				Vector3(0.5, -0.02, 0.1), Vector3(0.66, 0.26, 0.56), 18, 0.7
-			)
-			b.on("linen", Color(0.7, 0.66, 0.58), 0.0).lump(
-				Vector3(-0.1, 0.02, 0.12), Vector3(0.09, 0.23, 0.55), 14, 0.65
-			)
-			var mi: MeshInstance3D = b.instance()
-			mi.position.y = -height * 0.5 + 0.22
-			add_child(mi)
-			_extra.append(mi)
+	if role == "sleep":
+		_blanket()
+		return
+	for side: String in ["l", "r"]:
+		var what: String = str((HANDS.get(role, {}) as Dictionary).get(side, ""))
+		if look == "ermintrude" and side == "l":
+			what = "bouquet"
+		elif look == "knight" and role == "wed":
+			what = ""
+		if what != "":
+			_extra.append(figure.hold(side, Handful.of(what), what not in ["polearm", "mallet"]))
+
+
+## It belongs to the bed's owner, not the bed.
+func _blanket() -> void:
+	var b := Bundle.new()
+	b.on("linen", Color(0.3, 0.16, 0.24), 0.0).lump(
+		Vector3(0.5, -0.02, 0.1), Vector3(0.66, 0.26, 0.56), 18, 0.7
+	)
+	b.on("linen", Color(0.7, 0.66, 0.58), 0.0).lump(
+		Vector3(-0.1, 0.02, 0.12), Vector3(0.09, 0.23, 0.55), 14, 0.65
+	)
+	var mi: MeshInstance3D = b.instance()
+	mi.position.y = -height * 0.5 + 0.22
+	add_child(mi)
+	_extra.append(mi)
 
 
 # ---------------------------------------------------------------- events ---

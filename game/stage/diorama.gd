@@ -85,6 +85,18 @@ func height(x: float, z: float) -> float:
 	return y
 
 
+## The same, but on the sheet as it is drawn: far away its rows are metres
+## apart, and a tree on the formula would hang in the air between two of them.
+func _drawn_height(x: float, z: float) -> float:
+	var zs: PackedFloat32Array = _rows()
+	for r: int in range(1, zs.size()):
+		if z >= zs[r]:
+			var y0: float = height(x, zs[r - 1])
+			var y1: float = height(x, zs[r])
+			return lerpf(y0, y1, (z - zs[r - 1]) / (zs[r] - zs[r - 1]))
+	return height(x, z)
+
+
 func _make_columns() -> void:
 	var xs: Array[float] = []
 	var x: float = -46.0
@@ -421,7 +433,7 @@ func _trees() -> void:
 			Basis(Vector3.UP, _rng.randf() * TAU).scaled(
 				Vector3(s, s * _rng.randf_range(0.9, 1.15), s)
 			),
-			Vector3(x, height(x, z) - 0.15, z)
+			Vector3(x, _drawn_height(x, z) - 0.25, z)
 		)
 		xf[k].append(t)
 		var v: float = _rng.randf_range(0.82, 1.12)

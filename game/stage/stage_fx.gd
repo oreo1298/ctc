@@ -7,6 +7,7 @@ extends Node3D
 const STONE_DUST := Color(0.93, 0.85, 0.7, 0.75)
 const EARTH_DUST := Color(0.6, 0.47, 0.34, 0.8)
 const SMOKE := Color(0.26, 0.24, 0.25, 0.72)
+const FLOUR := Color(1.0, 0.97, 0.9, 0.8)
 const FALL: float = 9.8
 
 var castle: CastleData
@@ -258,6 +259,11 @@ func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
 			_burst(e)
 		&"void":
 			_void(e)
+		&"laid":
+			# Mortar, a knock, and somebody pleased with himself.
+			var p: Vector3 = _at(e["p"], 0.8)
+			dust(p, 6, FLOUR, Vector3(0, 0.3, 0.4), 0.8, 0.3, 0.9)
+			chips(p, 9, Color(0.75, 0.73, 0.68), Vector3(0, 1.4, 0.8), 1.2, 0.035, 2.0)
 		&"trick":
 			var p: Vector3 = _at(e["p"])
 			dust(p, 7, Color(1, 0.97, 0.88, 0.8), Vector3.ZERO, 2.2, 0.35, 0.5)
@@ -389,7 +395,12 @@ func _broken(e: Dictionary) -> void:
 				0.55 + s * 0.45,
 				2.1
 			)
+	if str(e["m"]) == "flour":
+		dust(p, 26, FLOUR, push * 0.5 + Vector3(0, 0.8, 0.6), 1.3, 0.7, 2.8)
 	match str(e["tag"]):
+		"cake":
+			chips(p, 90, Color(1.0, 0.96, 0.88), push + Vector3(0, 3.0, 1.0), 2.6, 0.08, 1.4, box)
+			dust(p, 10, FLOUR, push * 0.4, 1.0, 0.4, 1.2)
 		"bed":
 			feathers(p + Vector3(0, 0.4, 0), 90, Color(1.0, 0.99, 0.96))
 		"bathtub":
@@ -428,6 +439,9 @@ func _splash(e: Dictionary) -> void:
 func _blast(e: Dictionary) -> void:
 	var p: Vector3 = _at(e["p"])
 	var r: float = float(e["r"]) * float(e.get("show", 1.0))
+	if str(e.get("by", "")) == "flour":
+		# First the cloud, then the cloud catches.
+		dust(p, 60, FLOUR, Vector3(0, 1.4, 0.8), r * 1.5, r * 0.4, 3.2)
 	flash(p, Color(1.0, 0.72, 0.36), 26.0, r * 5.0)
 	fire_ball(p, 46, r * 0.62)
 	sparks(p, 90, Vector3(0, 2.0, 0.5), r * 2.4)

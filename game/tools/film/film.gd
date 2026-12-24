@@ -93,12 +93,8 @@ func _run() -> void:
 			print("[film] %s (%d ms)" % [path, Time.get_ticks_msec() - t0])
 		_count()
 	# Quitting while shaders are still compiling in the background can hang the
-	# engine, so give them a moment with nothing on screen.
-	stage.hide()
-	t0 = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - t0 < 1500:
-		await get_tree().process_frame
-	get_tree().quit()
+	# engine for good. Everything is saved, so leave by the window.
+	OS.kill(OS.get_process_id())
 
 
 func _aim(c: Camera3D, v: PackedFloat32Array) -> void:

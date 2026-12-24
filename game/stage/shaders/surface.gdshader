@@ -18,6 +18,7 @@ uniform float relief_depth = 1.0;
 uniform float wear = 0.35;
 uniform float translucent = 0.0;
 uniform float emit = 0.0;
+uniform float flicker = 1.0;
 uniform float weather = 1.0;
 // How damage runs: (1, 1) cracks like stone, anything else splits along the
 // grain, in cells this many times narrower along u and v.
@@ -157,7 +158,7 @@ void fragment() {
 		depth *= 1.0 - lie * 0.7;
 	}
 	if (emit > 0.0) {
-		EMISSION += c * emit * (0.85 + 0.15 * sin(TIME * 13.0 + UV2.y * 40.0));
+		EMISSION += c * emit * (1.0 - flicker * (0.15 - 0.15 * sin(TIME * 13.0 + UV2.y * 40.0)));
 	}
 	ALBEDO = c;
 	ROUGHNESS = clamp(r, 0.08, 1.0);

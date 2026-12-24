@@ -63,8 +63,8 @@ also machine-readable through REUSE.
 | `game/art/ui/*.webp` (paper, planks, ribbon, toggles) | Siegefall contributors | CC-BY-SA-4.0 | computed by `tools/ui/paper.py` |
 | `game/art/audio/music/**` (five layers and six stings per realm) | Siegefall contributors | CC-BY-SA-4.0 | composed and arranged in `tools/audio/band.py`, played on the sampled instruments below |
 | `game/art/audio/foley/*.ogg` (about 130 effects) | Siegefall contributors | CC-BY-SA-4.0 | layered by `tools/audio/foley.py` from the recordings below |
-| `game/art/audio/voices/{king,wendel,pumble,knight}_*.ogg` | Siegefall contributors | CC-BY-SA-4.0 | gibberish by `tools/audio/voices.py` with the [Piper](https://github.com/rhasspy/piper) voices `en_US-john`, `en_US-bryce` and `en_US-norman` (trained on public-domain LibriVox readings) |
-| `game/art/audio/voices/hortensia_*.ogg` | Siegefall contributors; voice of Cori Samuel | CC-BY-4.0 | the same with the Piper voice `en_GB-cori`, trained on the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) (Bakhturina, Lavrukhin, Ginsburg and Zhang, NVIDIA; CC BY 4.0). Changed: words replaced by nonsense, pitch and speed altered |
+| `game/art/audio/voices/*.ogg` (everybody not named in the next row) | Siegefall contributors | CC-BY-SA-4.0 | gibberish by `tools/audio/voices.py` with the [Piper](https://github.com/rhasspy/piper) voices `en_US-john`, `en_US-bryce` and `en_US-norman` (trained on public-domain LibriVox readings) |
+| `game/art/audio/voices/{hortensia,sybil,agnes,griselda,wilf,prudence,constance,matilda,ermintrude}_*.ogg` | Siegefall contributors; voice of Cori Samuel | CC-BY-4.0 | the same with the Piper voice `en_GB-cori`, trained on the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) (Bakhturina, Lavrukhin, Ginsburg and Zhang, NVIDIA; CC BY 4.0). Changed: words replaced by nonsense, pitch and speed altered |
 
 #### Instruments and recordings used in the 2.0 sound
 

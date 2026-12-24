@@ -34,6 +34,25 @@ ONSETS = {
     "hortensia": "h pr m r t kw f sh d l".split(),
     "pumble": "m b w l h m bl f n".split(),
     "knight": "k t b d kl st sk r g tr".split(),
+    "odo": "t tw p k n s kw t".split(),
+    "sybil": "s t l p sk n t z".split(),
+    "edwin": "w m v s h th l n".split(),
+    "agnes": "d b m n w dr l".split(),
+    "tobias": "b d w h m gr j".split(),
+    "griselda": "gr g sk w t br h".split(),
+    "hob": "m h n w m b".split(),
+    "wilf": "w y l m f n z".split(),
+    "barnaby": "b br bl h r w g d".split(),
+    "prudence": "t pr s st k v".split(),
+    "osbert": "y n t p l kw w".split(),
+    "osgar": "y n t p l kw w".split(),
+    "constance": "h v s d t w r".split(),
+    "humphrey": "h m w f l v".split(),
+    "matilda": "t d m k v l tr".split(),
+    "mason_a": "g d b w l n".split(),
+    "mason_b": "j w y d l r".split(),
+    "ermintrude": "v l n p f w tr".split(),
+    "theobald": "v m l d gl s th".split(),
 }
 VOWELS = {
     "king": "o u a oo or um ar".split(),
@@ -42,6 +61,25 @@ VOWELS = {
     "hortensia": "or ee ah ay oo er".split(),
     "pumble": "o u um oo er oh".split(),
     "knight": "a i o ar u e".split(),
+    "odo": "i e ee a ay".split(),
+    "sybil": "i ee e ay i".split(),
+    "edwin": "oo or ah oh ee".split(),
+    "agnes": "a o u ee ay".split(),
+    "tobias": "o u oy er a".split(),
+    "griselda": "o a u or ar".split(),
+    "hob": "o u er um".split(),
+    "wilf": "i u ay oo e".split(),
+    "barnaby": "ar oh or um a".split(),
+    "prudence": "i ee e ay oo".split(),
+    "osbert": "ee i oo a e".split(),
+    "osgar": "ee i oo a e".split(),
+    "constance": "or ah ay oo ee".split(),
+    "humphrey": "oh er oo um or".split(),
+    "matilda": "a ee i oh ay".split(),
+    "mason_a": "u o ar er ow".split(),
+    "mason_b": "oy u er i ow".split(),
+    "ermintrude": "ee oo i ay ah".split(),
+    "theobald": "oh or ah er oo".split(),
 }
 # Nonsense must stay nonsense.
 RUDE = re.compile(r"f[uo]+c?k|sh[iey]+t|[ck]u+n+t|d[iy]+c?k|c[oa]+c?k|k[oa]+c?k|t[iy]+tt?s?$|n[iey]+g|f[ae]+g|p[uo]+ss|b[iey]+t?ch|[ck]u+m|w[ae]n?k|"
@@ -55,6 +93,25 @@ CAST = {
     "hortensia": ("en_GB-cori-medium", None, 0.93, 1.12, 0.95),
     "pumble": ("en_US-norman-medium", None, 0.82, 1.22, 0.7),
     "knight": ("en_US-norman-medium", None, 1.02, 0.94, 0.9),
+    "odo": ("en_US-bryce-medium", None, 1.28, 0.86, 0.8),
+    "sybil": ("en_GB-cori-medium", None, 1.10, 0.90, 0.6),
+    "edwin": ("en_US-john-medium", None, 1.10, 1.14, 1.0),
+    "agnes": ("en_GB-cori-medium", None, 1.02, 0.94, 1.0),
+    "tobias": ("en_US-bryce-medium", None, 0.96, 0.96, 1.0),
+    "griselda": ("en_GB-cori-medium", None, 0.84, 0.94, 0.9),
+    "hob": ("en_US-norman-medium", None, 0.90, 1.18, 0.5),
+    "wilf": ("en_GB-cori-medium", None, 1.24, 1.16, 0.7),
+    "barnaby": ("en_US-john-medium", None, 0.78, 0.98, 1.0),
+    "prudence": ("en_GB-cori-medium", None, 1.18, 0.98, 0.7),
+    "osbert": ("en_US-bryce-medium", None, 1.22, 0.88, 1.0),
+    "osgar": ("en_US-bryce-medium", None, 1.18, 0.88, 1.0),
+    "constance": ("en_GB-cori-medium", None, 0.90, 1.24, 0.8),
+    "humphrey": ("en_US-norman-medium", None, 0.94, 1.30, 0.8),
+    "matilda": ("en_GB-cori-medium", None, 0.98, 0.86, 0.9),
+    "mason_a": ("en_US-john-medium", None, 0.92, 0.94, 0.8),
+    "mason_b": ("en_US-norman-medium", None, 1.12, 0.90, 0.9),
+    "ermintrude": ("en_GB-cori-medium", None, 1.16, 0.88, 1.0),
+    "theobald": ("en_US-norman-medium", None, 0.86, 1.10, 0.8),
 }
 
 
@@ -89,8 +146,14 @@ def ring(x: np.ndarray, peaks: list[tuple[float, float, float]]) -> np.ndarray:
     return out
 
 
+# Whose voice is built the same way, near enough.
+KIN = {"barnaby": "king", "mason_a": "king", "osbert": "wendel", "osgar": "wendel", "odo": "wendel",
+       "constance": "hortensia", "edwin": "hortensia", "hob": "pumble"}
+
+
 def dress(who: str, x: np.ndarray) -> np.ndarray:
     t = np.arange(len(x)) / SR
+    who = KIN.get(who, who)
     if who == "king":
         # A big chest, and gravel when he gets going.
         x = x + 0.5 * band(x, None, 260) + 0.22 * band(dsp.soft(x * 6.0, 1.5), 300, 2600)
@@ -117,6 +180,14 @@ def dress(who: str, x: np.ndarray) -> np.ndarray:
             a[0], a[n] = 1.0, -g
             y = y + 0.4 * lfilter([1.0], a, band(x, 260, 4200), axis=0)
         x = ring(y, [(780, 9.0, 0.8), (1910, 12.0, 0.5)])
+    elif who in ("sybil", "prudence"):
+        # Through a very straight nose.
+        x = ring(band(x, 240), [(1500, 3.0, 0.8), (3100, 5.0, 0.5)])
+    elif who == "theobald":
+        # There is a church in it wherever he goes.
+        x = dsp.reverb(x + 0.4 * band(x, None, 300), dsp.room(1.8, 0.03, 3000.0, 4), -11)
+    elif who in ("tobias", "griselda"):
+        x = x + 0.35 * band(x, None, 320)
     return x
 
 

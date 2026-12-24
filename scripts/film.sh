@@ -33,4 +33,8 @@ driver=()
 [[ ${method} == gl_compatibility ]] && driver=(--rendering-driver opengl3)
 scripts/godot.sh --display-driver x11 --audio-driver Dummy --rendering-method "${method}" \
 	"${driver[@]}" --resolution "${size}" --fixed-fps 60 --path game \
-	"${SCENE:-res://tools/film/film.tscn}" -- "--out=${out}" "$@"
+	"${SCENE:-res://tools/film/film.tscn}" -- "--out=${out}" "$@" || {
+	# 137: the film scene ends itself once its last picture is saved.
+	code=$?
+	((code == 137)) || exit "${code}"
+}

@@ -10,6 +10,7 @@ extends Node3D
 const MOODS: Dictionary = {
 	&"calm": {"frown": 0.15},
 	&"smug": {"smile": 0.55, "squint": 0.55, "brow_up": 0.25},
+	&"poised": {"smile": 0.35, "brow_up": 0.3, "wide": 0.45},
 	&"alert": {"brow_up": 0.7, "wide": 0.6, "jaw": 0.14},
 	&"panic": {"brow_up": 0.5, "brow_sad": 0.9, "wide": 1.0, "jaw": 0.95, "frown": 0.35},
 	&"hurt": {"brow_down": 1.0, "squint": 1.0, "blink": 0.75, "frown": 0.4, "jaw": 0.45},
@@ -256,6 +257,12 @@ func play(clip: String, speed: float = 1.0, blend: float = 0.22, from_start: boo
 	if from_start:
 		player.seek(0.0)
 	player.speed_scale = speed
+
+
+## Take up the pose at once, `k` (0-1) of the way through the movement.
+func snap(k: float = 0.0) -> void:
+	player.play(_clip, 0.0)
+	player.seek(k * player.current_animation_length, true)
 
 
 func clip_name() -> String:

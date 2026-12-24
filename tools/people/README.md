@@ -13,8 +13,10 @@ results are in `game/art/people`.
 | `base.py` | Reads two bodies with the same topology, finds their joints, and works out skin weights |
 | `clips.py`, `decode.mjs` | Turn motion clips into one small library on that skeleton |
 | `body.py` | One person: shape, face, expressions, painted skin |
-| `wardrobe.py` | Cuts clothes, drapes them with Blender's cloth simulation, combs hair, writes the file |
-| `cast.py` | Who there is, and what they are wearing |
+| `wardrobe.py` | Cuts clothes, shapes folds and sleeves, drapes skirts and cloaks with Blender's cloth simulation, combs hair |
+| `cast.py` | The King, his squire, the knights and the first castle's household, and what they are wearing |
+| `relatives.py` | The rest of the King's relatives, and the masons |
+| `slim.py` | Packs a finished file to about two thirds of its size, with no visible change |
 | `goat.py` | Bernard: sculpted, combed and given a rug |
 | `textures.py` | Draws chainmail and strands of hair |
 | `rig.py` | The shared skeleton and a small glTF writer |
@@ -41,7 +43,7 @@ SKIN=2048 PYTHONPATH=LIB blender -b --factory-startup --python-use-system-env \
     --python tools/people/cast.py -- base.npz skeleton.json game/art/people wendel
 ```
 
-That takes about 40 seconds a person. `SKIN` is the width of the skin's
+That takes about 10 seconds a person. `SKIN` is the width of the skin's
 picture; 1024 is enough for soldiers. Look at the result with
 
 ```bash
@@ -51,7 +53,10 @@ SCENE=res://tools/film/lineup.tscn scripts/film.sh OUT --look=gloom \
 
 A shape is a handful of numbers from about -1 to 1 (`fat`, `hook`, `sag`, …),
 listed at the top of `Body.__init__`. Clothes are described by where they are:
-a function that is above 0 inside the garment.
+a function that is above 0 inside the garment. An apron, a surcoat or the other
+half of a two-coloured tunic is an `overlay`: a second piece laid on the first.
+
+When somebody has changed, take their portrait again with `make icons`.
 
 ## Movements
 

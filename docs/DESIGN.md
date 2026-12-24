@@ -380,3 +380,6 @@ that no single one wins too easily.
 | 2026-12-24 | **People are made, not downloaded.** Finished CC0 characters all look like the pack they come from. Ours start as plain anatomical bodies and get their shape, faces, clothes and hair from scripts in `tools/people`, so a new relative costs 40 seconds and nobody else has them. |
 | 2026-12-24 | **Realm weather is data, not code.** A castle names a look and the stage lays it over the shared materials. `--look=` still forces one for trying things out; the F6 preview is gone. |
 | 2026-12-24 | **Fire is a card that turns to the camera**, not a solid shape. It costs two triangles, and it is the first thing anyone looks at in a dark room. |
+| 2026-12-24 | **The relatives are made, not bought.** Twenty more people come from the same scripts as the first six, each with their own shape, clothes, voice, portrait and lines. Torsos and sleeves are shaped by rule, because simulated cloth tore at the elbow and rucked at the chest; only skirts and cloaks are simulated. |
+| 2026-12-24 | People files store 16-bit indices and normals and only the parts of a face that move: 122 MB became 76 MB, with no difference in the pictures. |
+| 2026-12-24 | Unit tests run at a fixed 60 steps a second, so a busy machine cannot change what a test sees. |

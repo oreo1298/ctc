@@ -1,27 +1,237 @@
 {
 	"$schema": "schemas/lines.schema.json",
 	"speakers": {
-		"king": {"name": "King Grumbold", "portrait": "king_angry", "pitch": 34, "rate": 1.0, "timbre": "bear"},
-		"squire": {"name": "Pip", "portrait": "", "pitch": 78, "rate": 1.15, "timbre": "boy"},
-		"wendel": {"name": "Cousin Wendel", "portrait": "wendel", "pitch": 62, "rate": 1.1, "timbre": "reed"},
-		"hortensia": {"name": "Great-Aunt Hortensia", "portrait": "hortensia", "pitch": 72, "rate": 0.86, "timbre": "dame"},
-		"pumble": {"name": "Lord Pumble", "portrait": "pumble", "pitch": 40, "rate": 0.78, "timbre": "walrus"},
-		"knight": {"name": "A knight", "portrait": "knight", "pitch": 48, "rate": 1.0, "timbre": "tin"},
-		"goat": {"name": "Bernard", "portrait": "goat", "pitch": 60, "rate": 1.0, "timbre": "goat"}
+		"king": {
+			"name": "King Grumbold",
+			"portrait": "king_angry",
+			"pitch": 34,
+			"rate": 1.0,
+			"timbre": "bear"
+		},
+		"squire": {
+			"name": "Pip",
+			"portrait": "",
+			"pitch": 78,
+			"rate": 1.15,
+			"timbre": "boy"
+		},
+		"wendel": {
+			"name": "Cousin Wendel",
+			"portrait": "wendel",
+			"pitch": 62,
+			"rate": 1.1,
+			"timbre": "reed"
+		},
+		"hortensia": {
+			"name": "Great-Aunt Hortensia",
+			"portrait": "hortensia",
+			"pitch": 72,
+			"rate": 0.86,
+			"timbre": "dame"
+		},
+		"pumble": {
+			"name": "Lord Pumble",
+			"portrait": "pumble",
+			"pitch": 40,
+			"rate": 0.78,
+			"timbre": "walrus"
+		},
+		"knight": {
+			"name": "A knight",
+			"portrait": "knight",
+			"pitch": 48,
+			"rate": 1.0,
+			"timbre": "tin"
+		},
+		"goat": {
+			"name": "Bernard",
+			"portrait": "goat",
+			"pitch": 60,
+			"rate": 1.0,
+			"timbre": "goat"
+		},
+		"odo": {
+			"name": "Cousin Odo",
+			"portrait": "odo",
+			"pitch": 60,
+			"rate": 1.05,
+			"timbre": "reed"
+		},
+		"sybil": {
+			"name": "Cousin Sybil",
+			"portrait": "sybil",
+			"pitch": 70,
+			"rate": 1.05,
+			"timbre": "dame"
+		},
+		"edwin": {
+			"name": "Great-Uncle Edwin",
+			"portrait": "edwin",
+			"pitch": 52,
+			"rate": 0.85,
+			"timbre": "walrus"
+		},
+		"agnes": {
+			"name": "Dame Agnes",
+			"portrait": "agnes",
+			"pitch": 68,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"tobias": {
+			"name": "Cousin Tobias",
+			"portrait": "tobias",
+			"pitch": 50,
+			"rate": 0.95,
+			"timbre": "reed"
+		},
+		"griselda": {
+			"name": "Aunt Griselda",
+			"portrait": "griselda",
+			"pitch": 60,
+			"rate": 1.0,
+			"timbre": "dame"
+		},
+		"hob": {
+			"name": "Uncle Hob",
+			"portrait": "hob",
+			"pitch": 42,
+			"rate": 0.85,
+			"timbre": "bear"
+		},
+		"wilf": {
+			"name": "Cousin Wilf",
+			"portrait": "wilf",
+			"pitch": 74,
+			"rate": 0.9,
+			"timbre": "boy"
+		},
+		"barnaby": {
+			"name": "Uncle Barnaby",
+			"portrait": "barnaby",
+			"pitch": 38,
+			"rate": 1.0,
+			"timbre": "bear"
+		},
+		"prudence": {
+			"name": "Aunt Prudence",
+			"portrait": "prudence",
+			"pitch": 74,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"osbert": {
+			"name": "Cousin Osbert",
+			"portrait": "osbert",
+			"pitch": 58,
+			"rate": 1.05,
+			"timbre": "reed"
+		},
+		"osgar": {
+			"name": "Cousin Osgar",
+			"portrait": "osgar",
+			"pitch": 58,
+			"rate": 1.05,
+			"timbre": "reed"
+		},
+		"constance": {
+			"name": "Great-Aunt Constance",
+			"portrait": "constance",
+			"pitch": 70,
+			"rate": 0.8,
+			"timbre": "dame"
+		},
+		"humphrey": {
+			"name": "Lord Humphrey",
+			"portrait": "humphrey",
+			"pitch": 46,
+			"rate": 0.75,
+			"timbre": "walrus"
+		},
+		"matilda": {
+			"name": "Dame Matilda",
+			"portrait": "matilda",
+			"pitch": 64,
+			"rate": 1.1,
+			"timbre": "dame"
+		},
+		"mason_a": {
+			"name": "Mason Wat",
+			"portrait": "mason_a",
+			"pitch": 44,
+			"rate": 1.0,
+			"timbre": "bear"
+		},
+		"mason_b": {
+			"name": "Mason Jory",
+			"portrait": "mason_b",
+			"pitch": 50,
+			"rate": 1.0,
+			"timbre": "bear"
+		},
+		"ermintrude": {
+			"name": "Cousin Ermintrude",
+			"portrait": "ermintrude",
+			"pitch": 76,
+			"rate": 1.05,
+			"timbre": "dame"
+		},
+		"theobald": {
+			"name": "Bishop Theobald",
+			"portrait": "theobald",
+			"pitch": 48,
+			"rate": 0.85,
+			"timbre": "walrus"
+		}
 	},
 	"chance": {
-		"loose": 0.3, "missed": 0.75, "got_one": 1.0, "won": 1.0, "whiff": 1.0,
-		"taunt": 0.7, "shaken": 0.6, "ouch": 0.35, "fall": 0.6, "boo": 1.0, "leave": 1.0,
-		"beaten": 1.0, "splash": 1.0, "landed": 0.8, "baa": 1.0,
-		"goat_free": 1.0, "goat_hit": 1.0, "yield": 1.0
+		"loose": 0.3,
+		"missed": 0.75,
+		"got_one": 1.0,
+		"won": 1.0,
+		"whiff": 1.0,
+		"taunt": 0.7,
+		"shaken": 0.6,
+		"ouch": 0.35,
+		"fall": 0.6,
+		"boo": 1.0,
+		"leave": 1.0,
+		"beaten": 1.0,
+		"splash": 1.0,
+		"landed": 0.8,
+		"baa": 1.0,
+		"goat_free": 1.0,
+		"goat_hit": 1.0,
+		"yield": 1.0
 	},
 	"rank": {
-		"won": 9, "goat_hit": 8, "yield": 8, "goat_free": 7, "got_one": 6, "beaten": 7, "splash": 7, "whiff": 5, "leave": 5, "boo": 5, "baa": 4,
-		"taunt": 3, "missed": 3, "landed": 4, "shaken": 2, "fall": 2, "ouch": 2, "loose": 1
+		"won": 9,
+		"goat_hit": 8,
+		"yield": 8,
+		"goat_free": 7,
+		"got_one": 6,
+		"beaten": 7,
+		"splash": 7,
+		"whiff": 5,
+		"leave": 5,
+		"boo": 5,
+		"baa": 4,
+		"taunt": 3,
+		"missed": 3,
+		"landed": 4,
+		"shaken": 2,
+		"fall": 2,
+		"ouch": 2,
+		"loose": 1
 	},
 	"lines": {
 		"king": {
-			"loose": ["Have some of that!", "Special delivery!", "Loose!", "Mind the goat!"],
+			"loose": [
+				"Have some of that!",
+				"Special delivery!",
+				"Loose!",
+				"Mind the goat!"
+			],
 			"missed": [
 				"I was aiming for that hedge.",
 				"Closer. Closer than Tuesday, anyway.",
@@ -30,58 +240,645 @@
 				"We are softening the lawn first.",
 				"Nobody saw that. Nobody SAW that."
 			],
-			"got_one": ["Got one!", "Off my cushions!", "That is what you get!", "And stay out of it!", "Write that down, Pip!"],
-			"goat_free": ["Run, Bernard! Run like the wind!", "The goat is out! Everybody act natural.", "He will want feeding, of course."],
-			"goat_hit": ["I said MIND the goat!", "Not Bernard! He was an only kid!", "Nobody tell the goat's mother."],
-			"won": ["MY CROWN!", "Mine! Mine again!", "Victory! Where is the goat?"],
-			"whiff": ["You have to let GO of it.", "And… nothing. Lovely.", "The release, usually, is the good part."]
+			"got_one": [
+				"Got one!",
+				"Off my cushions!",
+				"That is what you get!",
+				"And stay out of it!",
+				"Write that down, Pip!"
+			],
+			"goat_free": [
+				"Run, Bernard! Run like the wind!",
+				"The goat is out! Everybody act natural.",
+				"He will want feeding, of course."
+			],
+			"goat_hit": [
+				"I said MIND the goat!",
+				"Not Bernard! He was an only kid!",
+				"Nobody tell the goat's mother."
+			],
+			"won": [
+				"MY CROWN!",
+				"Mine! Mine again!",
+				"Victory! Where is the goat?"
+			],
+			"whiff": [
+				"You have to let GO of it.",
+				"And… nothing. Lovely.",
+				"The release, usually, is the good part."
+			]
 		},
 		"wendel": {
-			"taunt": ["Missed! It looks better on me!", "Is that ALL, cousin?", "I shall have it taken in at the sides!", "Do try the left a bit!"],
-			"shaken": ["That was a load-bearing wall!", "I only just moved in!"],
-			"ouch": ["Ow! My everything!", "Not the velvet!"],
-			"fall": ["Floor! FLOOR!", "Whose idea were stairs?"],
-			"leave": ["Not in here, thank you!", "Other room! Other room!", "I have left something in the oven!"],
-			"boo": ["Ha! Over here!", "Guess who!", "Much nicer in here."],
-			"yield": ["All right! ALL RIGHT! Take it!", "I give up! It is draughty in here now!"],
-			"beaten": ["Fine! It ITCHES anyway!", "I want my mother!"],
-			"splash": ["It is FREEZING in here!"],
-			"landed": ["I yield, I yield.", "May I keep the cloak?"]
+			"taunt": [
+				"Missed! It looks better on me!",
+				"Is that ALL, cousin?",
+				"I shall have it taken in at the sides!",
+				"Do try the left a bit!"
+			],
+			"shaken": [
+				"That was a load-bearing wall!",
+				"I only just moved in!"
+			],
+			"ouch": [
+				"Ow! My everything!",
+				"Not the velvet!"
+			],
+			"fall": [
+				"Floor! FLOOR!",
+				"Whose idea were stairs?"
+			],
+			"leave": [
+				"Not in here, thank you!",
+				"Other room! Other room!",
+				"I have left something in the oven!"
+			],
+			"boo": [
+				"Ha! Over here!",
+				"Guess who!",
+				"Much nicer in here."
+			],
+			"yield": [
+				"All right! ALL RIGHT! Take it!",
+				"I give up! It is draughty in here now!"
+			],
+			"beaten": [
+				"Fine! It ITCHES anyway!",
+				"I want my mother!"
+			],
+			"splash": [
+				"It is FREEZING in here!"
+			],
+			"landed": [
+				"I yield, I yield.",
+				"May I keep the cloak?"
+			]
 		},
 		"hortensia": {
-			"taunt": ["Young man, I am BATHING.", "Your aim is as poor as your manners.", "A little hotter, if you are passing."],
-			"shaken": ["You have cracked my tiles!", "I shall be writing to your mother."],
-			"ouch": ["How DARE you!", "My good soap!"],
-			"fall": ["Avert your eyes!"],
-			"yield": ["Enough! The water has gone cold."],
-			"beaten": ["Not without my TOWEL!", "Well, I never!"],
-			"splash": ["Now THAT is a bath."],
-			"landed": ["Somebody fetch a towel."]
+			"taunt": [
+				"Young man, I am BATHING.",
+				"Your aim is as poor as your manners.",
+				"A little hotter, if you are passing."
+			],
+			"shaken": [
+				"You have cracked my tiles!",
+				"I shall be writing to your mother."
+			],
+			"ouch": [
+				"How DARE you!",
+				"My good soap!"
+			],
+			"fall": [
+				"Avert your eyes!"
+			],
+			"yield": [
+				"Enough! The water has gone cold."
+			],
+			"beaten": [
+				"Not without my TOWEL!",
+				"Well, I never!"
+			],
+			"splash": [
+				"Now THAT is a bath."
+			],
+			"landed": [
+				"Somebody fetch a towel."
+			]
 		},
 		"pumble": {
-			"taunt": ["Mm? Is it breakfast?", "Five more minutes."],
-			"shaken": ["Come in, it is open.", "Tell them I am asleep."],
-			"ouch": ["Is it morning?", "Who moved the bed?"],
-			"fall": ["A very odd dream."],
-			"yield": ["One cannot sleep in this. I surrender."],
-			"beaten": ["I was having a lovely nap!", "Mind the pillow!"],
-			"splash": ["Has the bath run over?"],
-			"landed": ["Quite comfortable, actually."]
+			"taunt": [
+				"Mm? Is it breakfast?",
+				"Five more minutes."
+			],
+			"shaken": [
+				"Come in, it is open.",
+				"Tell them I am asleep."
+			],
+			"ouch": [
+				"Is it morning?",
+				"Who moved the bed?"
+			],
+			"fall": [
+				"A very odd dream."
+			],
+			"yield": [
+				"One cannot sleep in this. I surrender."
+			],
+			"beaten": [
+				"I was having a lovely nap!",
+				"Mind the pillow!"
+			],
+			"splash": [
+				"Has the bath run over?"
+			],
+			"landed": [
+				"Quite comfortable, actually."
+			]
 		},
 		"knight": {
-			"taunt": ["You could not hit a barn!", "We are the barn, and you missed!", "I get paid either way!"],
-			"shaken": ["I did not sign up for masonry.", "That is coming out of my wages."],
-			"ouch": ["Clang!", "Right in the visor!"],
-			"fall": ["Tell the fish I loved them!"],
-			"beaten": ["I am going on leave!", "Worth it for the view!"],
-			"splash": ["Armour! Heavy! Glub!"],
-			"landed": ["I shall just lie here, then."]
+			"taunt": [
+				"You could not hit a barn!",
+				"We are the barn, and you missed!",
+				"I get paid either way!"
+			],
+			"shaken": [
+				"I did not sign up for masonry.",
+				"That is coming out of my wages."
+			],
+			"ouch": [
+				"Clang!",
+				"Right in the visor!"
+			],
+			"fall": [
+				"Tell the fish I loved them!"
+			],
+			"beaten": [
+				"I am going on leave!",
+				"Worth it for the view!"
+			],
+			"splash": [
+				"Armour! Heavy! Glub!"
+			],
+			"landed": [
+				"I shall just lie here, then."
+			]
 		},
 		"goat": {
-			"baa": ["Meh.", "MEH-EH-EH!"],
-			"beaten": ["MEH-EH-EH-EH!"],
-			"landed": ["Meh. (Grass!)"],
-			"splash": ["Meh-glub."]
+			"baa": [
+				"Meh.",
+				"MEH-EH-EH!"
+			],
+			"beaten": [
+				"MEH-EH-EH-EH!"
+			],
+			"landed": [
+				"Meh. (Grass!)"
+			],
+			"splash": [
+				"Meh-glub."
+			]
+		},
+		"odo": {
+			"taunt": [
+				"That boulder owes me tuppence.",
+				"Boulders are fourpence. Each way.",
+				"I shall need to see a receipt for that."
+			],
+			"shaken": [
+				"Somebody is paying for that arch!",
+				"Mind the till!"
+			],
+			"ouch": [
+				"That is extra!",
+				"Ow! Surcharge!"
+			],
+			"fall": [
+				"I had the exact change!"
+			],
+			"beaten": [
+				"Take the money! Leave the stamps!",
+				"The bridge is closed!"
+			],
+			"splash": [
+				"This side is a penny!"
+			],
+			"landed": [
+				"No refunds.",
+				"I counted all the way down."
+			]
+		},
+		"sybil": {
+			"taunt": [
+				"Missed. I have written that down.",
+				"One boulder, wasted. Carried forward.",
+				"Do keep going. I have a column for it."
+			],
+			"shaken": [
+				"Not the ledgers!",
+				"You have smudged the whole of March!"
+			],
+			"ouch": [
+				"That will show in the accounts!"
+			],
+			"fall": [
+				"Subtract! Subtract!"
+			],
+			"beaten": [
+				"This does not balance!",
+				"I resign. In triplicate."
+			],
+			"splash": [
+				"The ink! It runs!"
+			],
+			"landed": [
+				"Total: one bookkeeper."
+			]
+		},
+		"edwin": {
+			"taunt": [
+				"You have missed me by one tower and a goat.",
+				"I saw that coming. In March.",
+				"The stars said Thursday."
+			],
+			"shaken": [
+				"It always does that.",
+				"Was that me or the tower?"
+			],
+			"ouch": [
+				"Ow! Saturn!"
+			],
+			"fall": [
+				"Oh! There goes the horizon."
+			],
+			"beaten": [
+				"I told you all it leaned!",
+				"I predicted this. Roughly."
+			],
+			"landed": [
+				"Fascinating. The ground is closer than I had it.",
+				"From here it looks quite straight."
+			]
+		},
+		"agnes": {
+			"taunt": [
+				"You can hit it as much as you like, dear, he won't fix it.",
+				"Mind my beans!",
+				"Thirty years I have asked for that to come down."
+			],
+			"shaken": [
+				"That was the good dresser!",
+				"Edwin! Your tower is in my kitchen!"
+			],
+			"ouch": [
+				"I have only just swept!"
+			],
+			"fall": [
+				"I TOLD him!"
+			],
+			"beaten": [
+				"I would like it noted that I moved OUT.",
+				"Well, that's supper."
+			],
+			"landed": [
+				"Has anybody seen my goat?"
+			]
+		},
+		"tobias": {
+			"taunt": [
+				"Occupied!",
+				"Can a man not have ONE quiet morning?",
+				"Come back in ten minutes!"
+			],
+			"shaken": [
+				"I am hurrying!",
+				"Who builds a latrine under a tower?"
+			],
+			"ouch": [
+				"Ow! Of all the places!"
+			],
+			"fall": [
+				"Not like THIS!"
+			],
+			"beaten": [
+				"I was not finished!",
+				"Nobody look!"
+			],
+			"landed": [
+				"We shall never speak of this.",
+				"I would like to go home now."
+			]
+		},
+		"griselda": {
+			"taunt": [
+				"A light throw. I would know.",
+				"Was that a full boulder? It looked short.",
+				"You weigh your stones like I weigh flour!"
+			],
+			"shaken": [
+				"That is ground for a complaint!",
+				"Mind the sails, they are paid for!"
+			],
+			"ouch": [
+				"Right on the thumb!"
+			],
+			"fall": [
+				"Sixteen ounces! It was SIXTEEN OUNCES!"
+			],
+			"beaten": [
+				"All right! Fourteen!",
+				"It was the scales! It was always the scales!"
+			],
+			"landed": [
+				"I may have been a little short with people."
+			]
+		},
+		"hob": {
+			"taunt": [
+				"Nope.",
+				"Bit to the left.",
+				"She'll not like that."
+			],
+			"shaken": [
+				"That'll want sweeping.",
+				"Hm."
+			],
+			"ouch": [
+				"Oof."
+			],
+			"fall": [
+				"Here we go, then."
+			],
+			"beaten": [
+				"About time.",
+				"I only carry the sacks."
+			],
+			"landed": [
+				"Nice and quiet down here."
+			]
+		},
+		"wilf": {
+			"taunt": [
+				"Is it morning?",
+				"I am up! I am up."
+			],
+			"shaken": [
+				"I didn't touch anything!",
+				"Was that thunder?"
+			],
+			"ouch": [
+				"Ow! I was working! Sort of!"
+			],
+			"fall": [
+				"I am having the falling one again!"
+			],
+			"beaten": [
+				"Can I have the day off?",
+				"It wasn't me!"
+			],
+			"landed": [
+				"Five more minutes.",
+				"This is comfier than the sacks."
+			]
+		},
+		"barnaby": {
+			"taunt": [
+				"I will drink to that!",
+				"Another round! On the house! On YOUR house!",
+				"Ha! Missed the barrel, missed the man!"
+			],
+			"shaken": [
+				"Not the ninety-eight!",
+				"Steady! It wants to rest!"
+			],
+			"ouch": [
+				"Right in the malt!"
+			],
+			"fall": [
+				"Down the hatch!"
+			],
+			"beaten": [
+				"I have been rolled over by my own stock!",
+				"Last orders!"
+			],
+			"landed": [
+				"Is anybody else spinning?",
+				"It is a lively little vintage."
+			]
+		},
+		"prudence": {
+			"taunt": [
+				"That is what comes of drink.",
+				"I said it would end in barrels.",
+				"You there! Stand up straight when you besiege people!"
+			],
+			"shaken": [
+				"A judgement! And about time!",
+				"I shall say this only forty times."
+			],
+			"ouch": [
+				"I never touched a drop!"
+			],
+			"fall": [
+				"This is NOT how I meant to go up in the world!"
+			],
+			"beaten": [
+				"I blame the brewery.",
+				"I forgive you. Loudly."
+			],
+			"landed": [
+				"Not one word about this at chapel."
+			]
+		},
+		"osbert": {
+			"taunt": [
+				"He is heavier! Aim at him!",
+				"I have had a small breakfast!",
+				"Look! I am up! I am UP!"
+			],
+			"shaken": [
+				"Osgar! Sit still!",
+				"You are tipping it!"
+			],
+			"ouch": [
+				"That does not count as weight!"
+			],
+			"fall": [
+				"I win! I wi..."
+			],
+			"beaten": [
+				"Best of three!",
+				"He was leaning on it!"
+			],
+			"landed": [
+				"I landed first."
+			]
+		},
+		"osgar": {
+			"taunt": [
+				"He has stones in his pockets!",
+				"Mother likes me better!",
+				"Do him first, he had more pudding!"
+			],
+			"shaken": [
+				"Osbert! That was you!",
+				"You did that on purpose!"
+			],
+			"ouch": [
+				"I felt that more than he would!"
+			],
+			"fall": [
+				"That is NOT level!"
+			],
+			"beaten": [
+				"I demand a recount!",
+				"He pushed!"
+			],
+			"landed": [
+				"I landed harder."
+			]
+		},
+		"constance": {
+			"taunt": [
+				"They get it from their father.",
+				"Kindly do not encourage them.",
+				"I know which one is heavier. I shall take it to my grave."
+			],
+			"shaken": [
+				"Boys! What have you done?",
+				"I felt that in my good knee."
+			],
+			"ouch": [
+				"In front of the children!"
+			],
+			"fall": [
+				"Oh, REALLY."
+			],
+			"beaten": [
+				"I had them weighed at birth, you know.",
+				"I am not angry. I am disappointed."
+			],
+			"landed": [
+				"It was Osgar. There. I have said it."
+			]
+		},
+		"humphrey": {
+			"taunt": [
+				"You may as well. Nobody else is working on it.",
+				"Is that the plumber?",
+				"They said Michaelmas."
+			],
+			"shaken": [
+				"Was that wall one of the new ones?",
+				"Is it finished?"
+			],
+			"ouch": [
+				"Now I shall need TWO new hips!"
+			],
+			"fall": [
+				"I have not even seen the kitchen!"
+			],
+			"beaten": [
+				"Forty years. Forty years!",
+				"I should have rented."
+			],
+			"landed": [
+				"You know, I never liked the view."
+			]
+		},
+		"matilda": {
+			"taunt": [
+				"That is within tolerance.",
+				"Put it back where you found it!",
+				"I allowed for that. In the second drawing."
+			],
+			"shaken": [
+				"That was DRYING!",
+				"Who authorised an opening there?"
+			],
+			"ouch": [
+				"That is not in the plans!"
+			],
+			"fall": [
+				"The stairs were going to go HERE!"
+			],
+			"beaten": [
+				"It would have been worth it!",
+				"You will be hearing from my guild."
+			],
+			"landed": [
+				"Give me two weeks and some string."
+			]
+		},
+		"mason_a": {
+			"taunt": [
+				"You break it, we build it. Lovely.",
+				"Keep 'em coming. We're on day rate."
+			],
+			"shaken": [
+				"That's another fortnight's work, that."
+			],
+			"ouch": [
+				"Mind the hat!"
+			],
+			"fall": [
+				"I'm not insured for this!"
+			],
+			"beaten": [
+				"Right. Tea.",
+				"Down tools!"
+			],
+			"landed": [
+				"Is this overtime?"
+			]
+		},
+		"mason_b": {
+			"taunt": [
+				"Ooh. Who put that in for you?",
+				"You want to use a bigger stone."
+			],
+			"shaken": [
+				"We only just did that bit."
+			],
+			"ouch": [
+				"That's a sit-down, that is!"
+			],
+			"fall": [
+				"Watch the scaffo...!"
+			],
+			"beaten": [
+				"We'll have to come back Tuesday.",
+				"That's me done for the week."
+			],
+			"landed": [
+				"I'd have done that differently."
+			]
+		},
+		"ermintrude": {
+			"taunt": [
+				"Did you even RSVP?",
+				"You are NOT ruining this!",
+				"If this is about the seating plan...!"
+			],
+			"shaken": [
+				"NOT THE CAKE!",
+				"Keep going, Bishop! KEEP GOING!"
+			],
+			"ouch": [
+				"The DRESS!"
+			],
+			"fall": [
+				"I do! I DO!"
+			],
+			"beaten": [
+				"This was supposed to be the happy day!",
+				"I want the presents back!"
+			],
+			"landed": [
+				"Does this count as something blue?"
+			]
+		},
+		"theobald": {
+			"taunt": [
+				"If anyone objects, a letter would do.",
+				"Dearly beloved. Duck.",
+				"I did say speak now."
+			],
+			"shaken": [
+				"That was not in the liturgy.",
+				"Skipping ahead..."
+			],
+			"ouch": [
+				"Forgive me, that was a very short word."
+			],
+			"fall": [
+				"In sickness and in heeeealth!"
+			],
+			"beaten": [
+				"The ceremony is, on balance, adjourned.",
+				"I do funerals as well."
+			],
+			"landed": [
+				"Amen."
+			]
 		}
 	}
 }

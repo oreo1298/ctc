@@ -81,6 +81,9 @@ def normals(v, t):
 
 
 class Person:
+    # Shirts shaped rather than simulated: no cloth to slide down a raised arm.
+    sewn = True
+
     def __init__(self, base, rest, body: Body, seed=1):
         self.base, self.rest, self.b, self.parts, self.seed = base, rest, body, [], seed
         self.rng = np.random.default_rng(seed); self.J = body.J
@@ -169,7 +172,7 @@ class Person:
         a, b = (q, q[:, ::-1]) if out > 0 else (q[:, ::-1], q)
         self.add(mat, v + nn * out * .004, a, uv, W, tint, d); self.add(lining[0] if lining else mat, v - nn * out * .004, b, uv, W, lining[1] if lining else np.array(tint) * .75, d)
 
-    def tight(self, mat, pick, off, tint=(1, 1, 1), folds=0.0, puff=None, calm=3, clip=None, hem=.006, dirt=0.0, group="Body", shapes=False, loose=0.0, tie=None):
+    def tight(self, mat, pick, off, tint=(1, 1, 1), folds=0.0, puff=None, calm=3, clip=None, hem=.006, dirt=0.0, group="Body", shapes=False, loose=0.0, tie=None, hull="all", clear=0.0):
         """The body's own surface, further out, cut cleanly where `pick(canonical, weights)` falls below 0."""
         b = self.b; F = np.asarray(pick(b.C, b.W), float); m = (F[b.Q] > 0).any(1); q = b.Q[m]; used, inv = np.unique(q, return_inverse=True); q = inv.reshape(-1, 4)
         v = b.co[used].copy(); n = b.n[used]; c = b.C[used]; F = F[used]; core = used[F > .045]
@@ -179,12 +182,16 @@ class Person:
         for _ in range(calm):
             s = np.zeros_like(v); np.add.at(s, ee[:, 0], v[ee[:, 1]]); v = np.where(hold[:, None], v, v * .5 + .5 * s / np.maximum(deg, 1))
         if clip is not None: v = clip(v, c)
+        if clear: v = self.outside(v, clear)
         data = [v, normals(v, t), b.W[used]] + ([d[used] for d in b.shapes.values()] if shapes else [])
         if loose:
             # Too much cloth for the body it is on, which is what a fold is.
-            t, F, *data = finer(t, F, *data); e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); key, cnt = np.unique(np.sort(e, 1), axis=0, return_counts=True); pin = np.clip(1 - (F - .004) / .010, 0, 1); pin[key[cnt == 1]] = 1
+            t, F, *data = finer(t, F, *data); arm = data[2][:, [rig.NAMES.index(f"{x}_{e}") for x in ("upperarm", "lowerarm", "hand") for e in "lr"]].sum(1); data[0] = data[0] + data[1] * self.sleeve(data[0], data[1], arm)[:, None]; e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); key, cnt = np.unique(np.sort(e, 1), axis=0, return_counts=True); pin = np.clip(1 - (F - .004) / .010, 0, 1); pin[key[cnt == 1]] = 1
             if tie: pin = np.maximum(pin, np.clip(2 - abs(data[0][:, 2] - tie) / .012, 0, 1))
-            data[0] = self.drape(data[0], t, pin, 18, 3.0, "all", .3, loose); data[0] = self.press(data[0], t, pin, 5); data[1] = normals(data[0], t)
+            # Gravity pulls a sleeve down a raised arm and tears it off the elbow.
+            pin = np.maximum.reduce([pin, smooth(.10, .45, arm), smooth(1.14, 1.30, data[0][:, 2] - self.J["upperarm_l"][2] + 1.375)])
+            if self.sewn: data[0] = data[0] + data[1] * (self.blouse(data[0], tie, loose) * (1 - smooth(.10, .5, arm)))[:, None]; data[0] = np.where(data[0][:, 2:] > (tie or 0) - .006, self.outside(data[0], off * .7), data[0]); data[1] = normals(data[0], t)
+            else: data[0] = self.drape(data[0], t, pin, 18, 3.0, hull, .3, loose); data[0] = self.press(data[0], t, pin, 5); data[1] = normals(data[0], t)
         t, data = cut(t, F, data); v, nn, W = data[:3]
         e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); _, idx, cnt = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True); be = e[idx[cnt == 1]]; border = np.unique(be)
         # Turn the edge in, so that it has a thickness.
@@ -200,8 +207,47 @@ class Person:
         inside = np.zeros(len(b.C), bool); inside[core] = True; self.hidden |= inside[b.Q].all(1)
         return self.parts[-1]
 
+    def sleeve(self, v, n, arm):
+        """How far a sleeve stands off the arm: slack underneath, gathered at the elbow and the wrist, creased across."""
+        out = np.zeros(len(v))
+        for e, sg in (("l", 1), ("r", -1)):
+            a, b, c = (self.J[f"{x}_{e}"] for x in ("upperarm", "lowerarm", "hand")); m = (arm > .02) & (v[:, 0] * sg > 0); q = v[m]
+            u, w = unit(b - a), unit(c - b); s1, s2 = (q - a) @ u, (q - b) @ w; low = s2 > 0; L1, L2 = np.linalg.norm(b - a), np.linalg.norm(c - b); s = np.where(low, L1 + s2, s1); r = q - np.where(low[:, None], b + w * s2[:, None], a + u * s1[:, None])
+            bunch = .35 + np.exp(-((s - L1) / .045) ** 2) + .9 * np.exp(-((s - L1 - L2 + .045) / .035) ** 2)
+            warp = fbm(q, 14, self.seed + 3) * .055; crease = np.abs(noise(np.column_stack([(s + warp) * 34, r[:, 1] * 9, r[:, 2] * 9 + self.seed]), 1) * 2 - 1); crease = 1 - np.sqrt(np.clip(crease, 0, 1))
+            slack = .007 * smooth(.03, .10, s) * smooth(L1 + L2 - .005, L1 + L2 - .06, s) * (.5 + np.clip(-n[m][:, 2], 0, 1))
+            out[m] = (slack + .0085 * bunch * crease) * smooth(.05, .5, arm[m])
+        return out
+
+    def blouse(self, v, tie, loose):
+        """How far a shirt stands off the trunk: it spills over the belt and is gathered into it."""
+        a = np.arctan2(v[:, 0], -(v[:, 1] - .01)); h = v[:, 2] - (tie or .98); warp = fbm(v * (1, 1, .5), 9, self.seed + 7)
+        fold = lambda k, w, up: 1 - np.sqrt(np.clip(np.abs(noise(np.column_stack([np.sin(a) * k + warp * w, np.cos(a) * k, h * up + self.seed]), 1) * 2 - 1), 0, 1))
+        out = .0060 * (fold(5.0, .5, 3.0) - .3) * smooth(.36, .10, h) + .0040 * (fbm(v * (1, 1, 1.6), 13, self.seed) - .5) * 2
+        if not tie: return out + loose * .4 * smooth(.40, .05, h)
+        out += loose * smooth(.0, .035, h) * smooth(.30, .04, h) + .0085 * fold(9.0, .4, 1.2) * smooth(.004, .02, h) * smooth(.16, .03, h)
+        # What is tucked under the belt stays under the skirt.
+        return np.where(h < 0, -.010 * smooth(0, -.02, h), out)
+
+    def overlay(self, part, f, off, tint, mat=None, dirt=None):
+        """A second piece of cloth over part of a garment, with an edge as straight as `f` = 0."""
+        t, (v, n, uv, w, c) = cut(part["t"], np.asarray(f(part["v"]), float), [part["v"], part["n"], part["uv"], part["w"], part["c"]]); n = unit(n); side = np.sign((n * v * [1, 1, 0]).sum(1).mean()) or 1
+        e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); _, idx, cnt = np.unique(np.sort(weld(v)[e], 1), axis=0, return_index=True, return_counts=True); be = e[idx[cnt == 1]]; border = np.unique(be)
+        at = np.full(len(v), -1); at[border] = len(v) + np.arange(len(border)); t = np.concatenate([t, np.stack([be[:, 1], be[:, 0], at[be[:, 0]]], 1), np.stack([be[:, 1], at[be[:, 0]], at[be[:, 1]]], 1)])
+        out = np.concatenate([v + n * off * side, v[border] - n[border] * .002 * side]); g = lambda x: np.concatenate([x, x[border]])
+        return self.add(mat or part["mat"], out, t, g(uv), g(w), tint, g(c[:, 3]) if dirt is None else dirt, n=g(n), group=part["group"])
+
+    def girth(self, R, clear=.004):
+        """Pushes rings around the trunk outside everything sewn so far."""
+        n = R.shape[1]; lo, hi = R[..., 2].min() - .012, R[..., 2].max() + .012; far = np.zeros(n); arms = [rig.NAMES.index(f"{x}_{e}") for x in ("upperarm", "lowerarm", "hand") for e in "lr"]
+        for q in self.parts:
+            m = (q["v"][:, 2] > lo) & (q["v"][:, 2] < hi) & (q["w"][:, arms].sum(1) < .3); d = q["v"][m] - (0, .01, 0)
+            if len(d): np.maximum.at(far, np.round(np.arctan2(d[:, 0], -d[:, 1]) / math.tau * n).astype(int) % n, np.linalg.norm(d[:, :2], axis=1) + clear)
+        far = np.maximum(far, np.maximum(np.roll(far, 1), np.roll(far, -1))); far = (np.roll(far, 1) + 2 * far + np.roll(far, -1)) / 4
+        d = R - (0, .01, 0); r = np.linalg.norm(d[..., :2], axis=2); k = np.maximum(1, far[None] / r); return np.concatenate([d[..., :2] * k[..., None] + (0, .01), R[..., 2:]], 2)
+
     def belt(self, z, off=.03, tall=.042, tint=(1, 1, 1), buckle="bronze", n=72):
-        R = self.round(np.array([z + tall / 2 - .002, z + tall / 2, z - tall / 2, z - tall / 2 + .002]), n, 0); R[[1, 2]] += 0; c = R.mean(1, keepdims=True); u = unit((R - c) * (1, 1, 0)); R += u * np.array([off - .006, off, off, off - .006])[:, None, None]
+        R = self.round(np.array([z + tall / 2 - .002, z + tall / 2, z - tall / 2, z - tall / 2 + .002]), n, 0); c = R.mean(1, keepdims=True); u = unit((R - c) * (1, 1, 0)); R += u * np.array([off - .006, off, off, off - .006])[:, None, None]; R[1:3] = self.girth(R[1:3])
         v, q, uv = grid(R); w = self.relax(self.cling(v, self.torso, self.tw), v, tris(q), 6); self.add("leather", v, q, uv, w, tint)
         if buckle:
             p = R[1:3, 0].mean(0) + (0, -.004, 0); self.box(buckle, p, (.050, .006, tall + .016), "spine_01", hole=True)
@@ -227,10 +273,10 @@ class Person:
     # -------------------------------------------------------------- simulation ---
     def _hull(self, kind):
         if kind in self.colliders: return self.colliders[kind]
-        b = self.b; q = b.Q if kind == "all" else b.Q[self.armface < .35]; me = bpy.data.meshes.new(kind); me.from_pydata(b.co.tolist(), [], [list(dict.fromkeys(x)) for x in q.tolist()]); me.update()
+        b = self.b; q = b.Q if kind != "legs" else b.Q[self.armface < .35]; me = bpy.data.meshes.new(kind); me.from_pydata(b.co.tolist(), [], [list(dict.fromkeys(x)) for x in q.tolist()]); me.update()
         o = bpy.data.objects.new(kind, me); bpy.context.scene.collection.objects.link(o); d = o.modifiers.new("d", "DECIMATE"); d.ratio = .25
         me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = me
-        o.modifiers.new("c", "COLLISION"); o.collision.thickness_outer = .012 if kind == "legs" else .032; self.colliders[kind] = o
+        o.modifiers.new("c", "COLLISION"); o.collision.thickness_outer = {"legs": .012, "skin": .012, "veil": .010}.get(kind, .032); self.colliders[kind] = o
         return o
 
     def press(self, v, t, pin, times, off=.007):
@@ -238,10 +284,32 @@ class Person:
         e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); e = np.unique(np.concatenate([e, e[:, ::-1]]), axis=0); deg = np.bincount(e[:, 0], minlength=len(v))[:, None]
         for _ in range(times):
             s = np.zeros_like(v); np.add.at(s, e[:, 0], v[e[:, 1]]); v = v + (s / np.maximum(deg, 1) - v) * .55 * (1 - pin[:, None])
+        return self.outside(v, off)
+
+    def outside(self, v, off):
+        """Nothing nearer to the skin than `off`."""
+        v = v.copy(); off = np.broadcast_to(off, len(v))
         for i, p in enumerate(v):
             loc, nor, _, _ = self.tree.find_nearest(Vector(p)); h = np.dot(p - np.array(loc), nor)
-            if h < off: v[i] = p + np.array(nor) * (off - h)
+            if h < off[i]: v[i] = p + np.array(nor) * (off[i] - h)
         return v
+
+    def veil(self, mat, tint, hem=1.27, front=62, off=.012, frames=34, n=72, m=44, flare=.05, tail=0.0, over=None):
+        """A cloth laid over the head that falls to the shoulders; the face is `front` degrees either way."""
+        b = self.b; head = b.co[(b.headw > .5) & (b.C[:, 2] > 1.60)]; top = head[:, 2].max(); cy = (head[:, 1].max() + head[:, 1].min()) / 2; w = (head[:, 0].max() + off, (head[:, 1].max() - head[:, 1].min()) / 2 + off); rings = []
+        for i, k in enumerate(np.linspace(0, 1, m)):
+            # All the way round over the crown, then open at the face, then straight down.
+            g = 1 + (front - 1) * smooth(.16, .32, k); a = np.radians(np.linspace(g, 360 - g, n)); d = np.stack([np.sin(a), -np.cos(a)], 1); f = max(0, (k - .30) / .70)
+            if k < .30: q = math.pi / 2 * k / .30; z = top - .100 + (.100 + off) * math.cos(q); rx, ry = w[0] * math.sin(q) ** .8 + .002, w[1] * math.sin(q) ** .8 + .002
+            else: z = top - .100 - (top - .100 - hem) * f; rx, ry = w[0] + flare * f, w[1] + flare * .8 * f
+            low = np.zeros(n) if k < .30 else tail * f * np.maximum(0, -np.cos(a))
+            rings.append(np.stack([d[:, 0] * rx * (1 + .03 * np.sin(np.arange(n) * .8) * k), d[:, 1] * ry + cy + .012 * f, 0 * a + z - low], 1))
+        v, q, uv = grid(rings, False); v = self.outside(v, off * .7); v = self.drape(v, q, (v[:, 2] > top - .075).astype(float), frames, .3, "veil", .3); t = tris(q); v = self.outside(v, .006 if over is None else np.interp(v[:, 2], (1.40, 1.46), over[::-1]))
+        # It moves with the head at the top and lies on the shoulders below.
+        W = self.cling(v); at = rig.NAMES.index; k = smooth(1.40, 1.52, v[:, 2])[:, None]; H = np.zeros_like(W); H[:, at("head")] = 1; back = np.zeros_like(W); back[:, at("spine_03")] = 1; arm = sum(W[:, i] for i, x in enumerate(rig.NAMES) if x.split("_")[0] in ("upperarm", "lowerarm", "hand"))[:, None]
+        W = W * (1 - np.clip(arm, 0, 1)) + back * np.clip(arm, 0, 1); W = W / W.sum(1, keepdims=True); W = self.relax(W * (1 - k) + H * k, v, t, 6); nn = normals(v, t); out = np.sign((nn * (v - v.mean(0)) * [1, 1, 0]).sum(1).mean()) or 1
+        a, c = (q, q[:, ::-1]) if out > 0 else (q[:, ::-1], q); tint = np.array(tint)
+        self.add(mat, v + nn * out * .002, a, uv, W, tint); return self.add(mat, v - nn * out * .002, c, uv, W, tint * .72)
 
     def drape(self, v, q, pin, frames, stiff, on, mass, grow=0.0):
         S = bpy.context.scene; hull = self._hull(on)

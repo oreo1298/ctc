@@ -317,6 +317,32 @@
 			"relief": 0.0,
 			"wear": 0.0,
 			"weather": 0.0
+		},
+		"glass": {
+			"texture": "plaster",
+			"dark": "#8a8a8a",
+			"base": "#c8c8c8",
+			"light": "#f0f0f0",
+			"scale": 2,
+			"rough": 0.12,
+			"relief": 0.3,
+			"wear": 0.0,
+			"emit": 0.9,
+			"flicker": 0.0,
+			"weather": 0.0
+		},
+		"sky": {
+			"texture": "plaster",
+			"dark": "#9fb0c4",
+			"base": "#b4c4d6",
+			"light": "#d0dcea",
+			"scale": 1,
+			"rough": 1.0,
+			"relief": 0.0,
+			"wear": 0.0,
+			"emit": 0.8,
+			"flicker": 0.0,
+			"weather": 0.0
 		}
 	},
 	"light": {

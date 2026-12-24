@@ -5,10 +5,10 @@
 Axes here are Blender's (x to the figure's left, -y to the front, z up)
 until something is written; `up()` turns them into glTF's.
 """
-import json
-import struct
 
 import numpy as np
+
+import slim
 
 SIDES = ("l", "r")
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
@@ -151,6 +151,4 @@ class Glb:
         j = {k: v for k, v in self.j.items() if v != []}
         while len(self.bin) % 4: self.bin.append(0)
         j["buffers"] = [{"byteLength": len(self.bin)}]
-        t = json.dumps(j, separators=(",", ":")).encode(); t += b" " * (-len(t) % 4)
-        with open(path, "wb") as f:
-            f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(t) + len(self.bin)) + struct.pack("<I4s", len(t), b"JSON") + t + struct.pack("<I4s", len(self.bin), b"BIN\0") + bytes(self.bin))
+        slim.write(path, *slim.slim(j, bytes(self.bin)))

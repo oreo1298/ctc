@@ -69,11 +69,16 @@ def hose(p, tint, mat="wool"):
     p.tight(mat, lambda c, W: AND(legs(c, W), c[:, 2] - .06), .006, tint, .004, dirt=lambda v: .6 * smooth(.45, .1, v[:, 2]))
 
 
-def top(p, mat, tint, off=.020, sleeves=True, collar=1.40, folds=.006, low=.94, puff=None, wide=9.0, loose=.018, apart=None, tie=None):
+def top(p, mat, tint, off=.020, sleeves=True, collar=1.40, folds=.006, low=.94, puff=None, wide=9.0, loose=.018, apart=None, tie=None, hull="all"):
     low = tie - .035 if tie else low
     pick = lambda c, W: shirt(c, W, low, collar) if sleeves else AND(trunk(c, W), c[:, 2] - low, collar - c[:, 2], wide - abs(c[:, 0]))
     if apart: pick = lambda c, W: AND(shirt(c, W, 1.12, collar), .025 - apart(c, W))
-    p.tight(mat, pick, off, tint, folds, puff=puff, calm=24, loose=loose, tie=tie)
+    p.tight(mat, pick, off, tint, folds, puff=puff, calm=24, loose=loose, tie=tie, hull=hull)
+
+
+def surcoat(wide, waist):
+    """No sleeves, and armholes that curve in towards the shoulder."""
+    return lambda v: np.minimum(wide - .030 * smooth(1.22, 1.36, v[:, 2]) + .10 * np.clip(1.20 - v[:, 2], 0, .3) - abs(v[:, 0]), v[:, 2] - waist + .030)
 
 
 def head_shape(p):
@@ -165,15 +170,13 @@ def knight(base, rest, v=0):
             dict(shape=dict(wide=.3, hollow=1.0, hook=1.0, nose_long=.8, chin=.5, sag=.5, lids=8), tone=(.62, .43, .32), hair=(.10, .08, .07), stubble=.9, age=.6)][v]
     p = Person(base, rest, Body(base, **look["shape"]), 9 + v); steel = (.52, .53, .55); mail = (.55, .55, .57); red = (.40, .17, .14)
     hose(p, (.26, .21, .17)); shoe(p, (.38, .27, .19), .22)
-    coat = lambda c, W: AND(trunk(c, W) + .3, c[:, 2] - 1.015, 1.355 - c[:, 2], .132 + .3 * np.clip(1.15 - c[:, 2], 0, .3) - abs(c[:, 0]))
-    p.tight("mail", lambda c, W: AND(shirt(c, W, 1.12, 1.42), .03 - coat(c, W)), .011, mail, .003, calm=6)
-    p.tight("wool", coat, .022, red, .006, calm=40, loose=.018, tie=1.05)
+    top(p, "mail", mail, .013, folds=.003, tie=1.05, loose=.010); p.overlay(p.parts[-1], surcoat(.150, 1.05), .009, red, "wool", .25)
     p.skirt("wool", 1.04, .62, .036, .095, 10, red); p.under("mail", p.parts[-1], .80, .075, tuple(np.array(mail) * .8)); p.belt(1.05, .038, .040, (.29, .20, .14))
     p.tight("leather", hands, .0035, (.44, .32, .22), 0, calm=1)
     p.tight("mail", lambda c, W: AND(c[:, 2] - 1.375, OR(SUM(W, "head", "neck") - .5, c[:, 2] - 1.40), -face_hole(c)), .012, mail, .002, calm=10, clip=flat_ears(p, .008))
     s = p.J["upperarm_l"]; a = 2 * np.pi * np.arange(56) / 56; R = [np.stack([np.sin(a) * x, .012 - np.cos(a) * y - .010 * (np.cos(a) > 0), 0 * a + z - .030 * np.maximum(0, np.cos(a)) * k], 1) for x, y, z, k in ((.082, .078, 1.435, 0), (.107, .102, 1.420, .3), (.155, .126, 1.404, .6), (.192, .145, 1.372, .9), (.210, .158, 1.322, 1.1), (.212, .159, 1.320, 1.1))]
     from wardrobe import grid
-    vv, q, uv = grid(R); p.add("mail", vv, q, uv, p.relax(p.cling(vv), vv, np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]), 5), mail)
+    vv, q, uv = grid(R); vv = np.where(vv[:, 2:] < 1.415, p.outside(vv, .040), vv); p.add("mail", vv, q, uv, p.relax(p.cling(vv), vv, np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]), 5), mail)
     c, w, d, t = head_shape(p); c = c + (0, -.002, 0)
     if v == 1:      # a kettle hat
         w, d = w + .024, d + .024
@@ -212,7 +215,7 @@ def wendel(base, rest):
 def hortensia(base, rest):
     """Dowager Hortensia, at her bath, in a chemise like a decent person."""
     p = Person(base, rest, Body(base, 1.0, fat=.75, belly=.35, wide=.2, bust=.3, neck=.6, cheeks=1.0, double=.7, sag=.9, nose_long=.5, bulb=.5, lids=6, lips=.3), 6)
-    top(p, "linen", (.70, .68, .62), .024, folds=.010, low=1.19, puff=lambda c: .012 * smooth(.20, .30, abs(c[:, 0]))); p.skirt("linen", 1.235, .16, .034, .10, 14, (.70, .68, .62), m=52, dirt=.2)
+    top(p, "linen", (.70, .68, .62), .022, folds=.007, tie=1.17); p.skirt("linen", 1.17, .16, .022, .10, 14, (.70, .68, .62), m=52, dirt=.2)
     hair = (.62, .59, .55); c, w, d, t = head_shape(p)
     # Hair up in a wrapped towel.
     p.tight("linen", lambda cc, W: AND(SUM(W, "head") - .5, cc[:, 2] - 1.628 + 1.25 * np.clip(cc[:, 1] + .09, 0, .10)), .014, (.62, .30, .28), .003, calm=8, clip=flat_ears(p, .012))
@@ -227,7 +230,7 @@ def hortensia(base, rest):
 def pumble(base, rest):
     """Lord Pumble, asleep, and a great deal of him."""
     p = Person(base, rest, Body(base, fat=1.0, belly=1.5, wide=.5, neck=1.6, limbs=.8, head=.05, cheeks=1.6, double=1.6, bulb=1.0, nose_wide=.9, sag=1.0, lids=8, ears=.8), 7); grey = (.60, .57, .52); sheet = (.74, .71, .62)
-    top(p, "linen", sheet, .026, folds=.010, low=1.20); p.skirt("linen", 1.245, .30, .036, .06, 13, sheet, dirt=.2, m=46)
+    top(p, "linen", sheet, .024, folds=.007, tie=1.20); p.skirt("linen", 1.20, .30, .024, .06, 13, sheet, dirt=.2, m=46)
     c, w, d, t = head_shape(p); cap = (.35, .36, .36)
     p.tight("wool", lambda cc, W: AND(SUM(W, "head") - .5, cc[:, 2] - 1.625 + 1.0 * np.clip(cc[:, 1] + .09, 0, .10)), .010, cap, .002, calm=8, clip=flat_ears(p, .006))
     p.lathe("wool", [(1.0, -.016), (1.10, -.012), (1.12, .004), (1.06, .014), (1.0, .012)], c + (0, .006, 1.632), "head", (.30, .31, .31), 40, w + .008, d + .010, rot("x", -12))
@@ -243,8 +246,7 @@ def squire(base, rest):
     """The squire: sixteen, underpaid, carries the mallet."""
     p = Person(base, rest, Body(base, .30, wide=-.4, limbs=-.6, neck=-.8, head=.09, ears=1.3, bulb=.35, cheeks=.2, lids=-3), 8); hair = (.40, .24, .11); green = (.29, .29, .20)
     hose(p, (.33, .26, .19)); shoe(p, (.36, .26, .18), .10)
-    coat = lambda c, W: AND(trunk(c, W) + .3, c[:, 2] - .985, 1.37 - c[:, 2], .138 + .3 * np.clip(1.15 - c[:, 2], 0, .3) - abs(c[:, 0]))
-    top(p, "linen", (.60, .56, .47), .020, folds=.008, apart=coat); p.tight("wool", coat, .026, green, .006, calm=36, loose=.018, tie=1.02); p.skirt("wool", 1.02, .66, .030, .10, 9, green); p.belt(1.02, .038, .030, (.30, .21, .15))
+    top(p, "linen", (.60, .56, .47), .020, folds=.008, tie=1.02); p.overlay(p.parts[-1], surcoat(.138, 1.02), .008, green, "wool", .25); p.skirt("wool", 1.02, .66, .030, .10, 9, green); p.belt(1.02, .038, .030, (.30, .21, .15))
     # Hood down round the shoulders.
     s = p.J["upperarm_l"]; line = [(math.sin(a) * (s[0] - .035), .015 - math.cos(a) * .088, s[2] + .052 - .025 * max(0, math.cos(a))) for a in np.linspace(0, math.tau, 40)]; p.tube("wool", line, [.026 + .010 * (math.cos(a) < 0) + .004 * math.sin(a * 5) for a in np.linspace(0, math.tau, 40)], "spine_03", (.38, .27, .18), 12)
     mop(p, 620, .085, hair); brows(p, tuple(np.array(hair) * .8), 50, .014, .005)
@@ -255,6 +257,8 @@ def squire(base, rest):
 CAST = {"grumbold": grumbold, "wendel": wendel, "hortensia": hortensia, "pumble": pumble, "squire": squire, "knight_a": knight, "knight_b": lambda b, r: knight(b, r, 1), "knight_c": lambda b, r: knight(b, r, 2)}
 
 if __name__ == "__main__":
+    import relatives  # noqa: E402
+    CAST |= relatives.CAST
     src, skel, out, *names = sys.argv[sys.argv.index("--") + 1:]
     base = dict(np.load(src)); rest = json.load(open(skel))
     for name in names or CAST:
