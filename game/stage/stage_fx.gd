@@ -1,0 +1,382 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+class_name StageFx
+extends Node3D
+## Dust, splinters, fire, water and flashes, in answer to timeline events.
+
+const STONE_DUST := Color(0.93, 0.85, 0.7, 0.75)
+const EARTH_DUST := Color(0.6, 0.47, 0.34, 0.8)
+const SMOKE := Color(0.26, 0.24, 0.25, 0.72)
+const FALL: float = 9.8
+
+var castle: CastleData
+var clock: float = 0.0
+## 0-1: fewer bits on slow machines and with reduced motion.
+var amount: float = 1.0
+
+var _puffs: Motes
+var _chips: Motes
+var _rng := RandomNumberGenerator.new()
+var _flashes: Array[OmniLight3D] = []
+var _flash_next: int = 0
+var _trails: Dictionary[int, Trail] = {}
+var _voids: Dictionary[int, Node3D] = {}
+var _burn_debt: float = 0.0
+
+
+func setup(data: CastleData, light: StageLight, tier: StageLight.Tier) -> void:
+	castle = data
+	_rng.seed = 11
+	amount = [0.45, 0.75, 1.0][tier]
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2, 2)
+	_puffs = Motes.new()
+	add_child(_puffs)
+	_puffs.setup(quad, preload("res://stage/shaders/puff.gdshader"), int(1400 * amount))
+	_puffs.sorting_offset = 20.0
+	_puffs.set_param(&"sun_color", light.sun.light_color * 1.05)
+	_puffs.set_param(&"shade_color", light.env.ambient_light_color * 0.62)
+	var kit := MeshKit.new()
+	kit.slab(
+		PackedVector2Array([Vector2(-1, -0.7), Vector2(0.3, -0.95), Vector2(1.0, -0.2), Vector2(0.6, 0.85), Vector2(-0.7, 0.75)]),
+		-0.6, 0.6, 0.3, true
+	)
+	_chips = Motes.new()
+	add_child(_chips)
+	_chips.setup(kit.commit(null), preload("res://stage/shaders/chip.gdshader"), int(1800 * amount))
+	_chips.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for i: int in 3:
+		var l := OmniLight3D.new()
+		l.light_energy = 0.0
+		l.omni_range = 16.0
+		l.visible = false
+		add_child(l)
+		_flashes.append(l)
+
+
+func show_frame(dt: float, things: Dictionary[int, Node3D], breeze: float) -> void:
+	clock += dt
+	_puffs.tick(clock)
+	_chips.tick(clock)
+	for l: OmniLight3D in _flashes:
+		if l.visible:
+			l.light_energy *= exp(-dt * 7.0)
+			l.visible = l.light_energy > 0.05
+	for id: int in _trails.keys():
+		var n: Node3D = things.get(id)
+		if not _trails[id].follow(n, dt):
+			_trails[id].queue_free()
+			_trails.erase(id)
+	_burn(dt, things, breeze)
+	for id: int in _voids:
+		_voids[id].rotation.z -= dt * 5.0
+
+
+# ------------------------------------------------------------ ingredients ---
+func _spread(s: float) -> Vector3:
+	return Vector3(_rng.randfn(), _rng.randfn(), _rng.randfn()) * s
+
+
+func dust(at: Vector3, n: int, color: Color, push: Vector3, spread: float, size: float, life: float) -> void:
+	for i: int in ceili(n * amount):
+		var s: float = size * _rng.randf_range(0.6, 1.3)
+		_puffs.add(
+			at + _spread(size * 0.35), push * _rng.randf_range(0.3, 1.1) + _spread(spread),
+			life * _rng.randf_range(0.6, 1.25), Vector2(s * 0.45, s * 1.7), color * Color(1, 1, 1, _rng.randf_range(0.6, 1.0)),
+			Vector3(2.6, -0.22, -99.0), Vector3(_rng.randf_range(-0.6, 0.6), _rng.randf(), 1.0)
+		)
+
+
+func chips(
+	at: Vector3, n: int, color: Color, push: Vector3, spread: float, size: float, stretch: float,
+	box: Vector2 = Vector2.ZERO
+) -> void:
+	for i: int in ceili(n * amount):
+		var p: Vector3 = at + Vector3(_rng.randf_range(-0.5, 0.5) * box.x, _rng.randf_range(-0.5, 0.5) * box.y, _rng.randf_range(-0.9, 1.0))
+		var v: float = _rng.randf_range(0.75, 1.15)
+		_chips.add(
+			p, push * _rng.randf_range(0.2, 1.1) + _spread(spread) + Vector3(0, spread * 0.6, spread * 0.35),
+			_rng.randf_range(2.2, 4.5), Vector2.ONE * size * _rng.randf_range(0.45, 1.25),
+			Color(color.r * v, color.g * v, color.b * v, 1.0), Vector3(0.35, FALL, floor_at(p.x, p.z) + size * 0.4),
+			Vector3(_rng.randf_range(-16, 16), _rng.randf(), stretch)
+		)
+
+
+func sparks(at: Vector3, n: int, push: Vector3, spread: float) -> void:
+	for i: int in ceili(n * amount):
+		_chips.add(
+			at, push * _rng.randf() + _spread(spread) + Vector3(0, spread * 0.4, 0), _rng.randf_range(0.35, 1.0),
+			Vector2(0.07, 0.03), Color(1, 1, 1, 2.0), Vector3(0.9, FALL * 0.7, floor_at(at.x, at.z)), Vector3(0, _rng.randf(), 1.0)
+		)
+
+
+func feathers(at: Vector3, n: int, color: Color) -> void:
+	for i: int in ceili(n * amount):
+		_chips.add(
+			at + _spread(0.35), _spread(2.4) + Vector3(0, 4.0, 0.8), _rng.randf_range(4.0, 7.5), Vector2(0.075, 0.07),
+			Color(color.r, color.g, color.b, -1.0), Vector3(3.4, 0.55, floor_at(at.x, 0.0) + 0.05),
+			Vector3(_rng.randf_range(-3, 3), _rng.randf(), 2.4)
+		)
+
+
+func fire_ball(at: Vector3, n: int, r: float) -> void:
+	for i: int in ceili(n * amount):
+		var d: Vector3 = _spread(1.0).normalized()
+		_puffs.add(
+			at + d * r * 0.12, d * r * _rng.randf_range(1.2, 4.2) + Vector3(0, r * 0.7, 0), _rng.randf_range(0.7, 1.7),
+			Vector2(r * 0.22, r * _rng.randf_range(0.45, 0.8)), Color(SMOKE.r, SMOKE.g, SMOKE.b, 1.9),
+			Vector3(3.8, -1.3, -99.0), Vector3(_rng.randf_range(-1.3, 1.3), _rng.randf(), 1.0)
+		)
+
+
+func water(at: Vector3, n: int, up: float, color: Color) -> void:
+	for i: int in ceili(n * amount):
+		_chips.add(
+			at + Vector3(_rng.randf_range(-0.4, 0.4), 0, _rng.randf_range(-0.6, 0.6)),
+			Vector3(_rng.randfn() * up * 0.22, up * _rng.randf_range(0.35, 1.0), _rng.randfn() * up * 0.18),
+			_rng.randf_range(1.0, 1.8), Vector2(0.09, 0.05), Color(color.r, color.g, color.b, 1.0),
+			Vector3(0.3, FALL, at.y - 0.1), Vector3(4.0, _rng.randf(), 1.0)
+		)
+	dust(at + Vector3(0, 0.3, 0), n / 4, Color(0.92, 0.98, 1.0, 0.6), Vector3(0, up * 0.45, 0), up * 0.12, 0.55, 0.9)
+
+
+func flash(at: Vector3, color: Color, energy: float, reach: float) -> void:
+	var l: OmniLight3D = _flashes[_flash_next]
+	_flash_next = (_flash_next + 1) % _flashes.size()
+	l.position = at + Vector3(0, 0, 1.6)
+	l.light_color = color
+	l.light_energy = energy
+	l.omni_range = reach
+	l.visible = true
+
+
+## Where falling bits come to rest.
+func floor_at(x: float, z: float) -> float:
+	return Diorama.MEADOW_Y if z > Diorama.FACE else castle.ground_y(x)
+
+
+# ----------------------------------------------------------------- events ---
+func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
+	match e["k"]:
+		&"shot":
+			var t := Trail.new()
+			add_child(t)
+			t.setup(float(e["r"]), str(e["ammo"]))
+			_trails[int(e["id"])] = t
+		&"impact":
+			_impact(e)
+		&"broken":
+			_broken(e)
+		&"hit":
+			_hit(e)
+		&"splash":
+			_splash(e)
+		&"blast":
+			_blast(e)
+		&"burst":
+			_burst(e)
+		&"void":
+			_void(e)
+		&"trick":
+			var p: Vector3 = _at(e["p"])
+			dust(p, 7, Color(1, 0.97, 0.88, 0.8), Vector3.ZERO, 2.2, 0.35, 0.5)
+			sparks(p, 12, Vector3.ZERO, 3.0)
+		&"cut":
+			var p: Vector3 = _at(e["p"])
+			chips(p, 10, Color(0.75, 0.6, 0.36), Vector3.ZERO, 1.6, 0.03, 5.0)
+			if e["how"] == &"shot":
+				sparks(p, 10, Vector3.ZERO, 2.4)
+		&"fuse":
+			var n: Node3D = things.get(int(e["id"]))
+			if n != null:
+				sparks(n.position + Vector3(0.1, 0.4, 0.3), 16, Vector3(0, 1.5, 0.6), 1.3)
+		&"actor":
+			if e["s"] == &"out":
+				var p: Vector3 = _at(e["p"])
+				dust(p, 9, Color(1.0, 0.97, 0.9, 0.85), Vector3(0, 1.0, 0.8), 1.8, 0.5, 0.7)
+				chips(p, 14, Color(1.0, 0.8, 0.25), Vector3(0, 3.0, 1.2), 2.2, 0.055, 1.0)
+		&"gone":
+			var n: Node3D = things.get(int(e["id"]))
+			if n != null and e["how"] == &"crumble":
+				dust(n.position, 2, STONE_DUST, Vector3.ZERO, 0.3, 0.3, 0.8)
+
+
+static func _at(v: Variant, z: float = 0.0) -> Vector3:
+	var p: Vector2 = v
+	return Vector3(p.x, p.y, z)
+
+
+func _impact(e: Dictionary) -> void:
+	var p: Vector3 = _at(e["p"])
+	var d2: Vector2 = e["dir"]
+	var dir := Vector3(d2.x, d2.y, 0.0)
+	var v: float = float(e["v"])
+	var k: float = clampf(v / 20.0, 0.2, 1.4)
+	p += dir * float(e["r"])
+	match e["on"]:
+		&"ground":
+			dust(p, int(16 * k), EARTH_DUST, Vector3(dir.x * 1.5, 3.6 * k, 0.6), 1.5, 0.8, 1.5)
+			chips(p, int(34 * k), Color(0.33, 0.23, 0.15), Vector3(dir.x * 2.5, 4.8 * k, 0.5), 1.7, 0.075, 1.0)
+			chips(p, int(16 * k), Color(0.42, 0.55, 0.2), Vector3(dir.x * 2.0, 4.2 * k, 0.5), 1.6, 0.045, 3.5)
+		&"thatch":
+			chips(p, int(80 * k), Color(0.83, 0.63, 0.27), -dir * 3.0 + Vector3(0, 2.5, 0.5), 2.2, 0.045, 8.0)
+			dust(p, int(9 * k), Color(0.9, 0.75, 0.45, 0.6), -dir * 1.6, 1.2, 0.7, 1.4)
+		&"wood", &"drawbridge":
+			chips(p, int(36 * k), Color(0.6, 0.42, 0.25), -dir * 3.4, 2.2, 0.06, 5.0)
+			dust(p, int(7 * k), STONE_DUST, -dir * 1.5, 1.0, 0.5, 0.9)
+		_:
+			dust(p, int(17 * k), STONE_DUST, -dir * 2.4 + Vector3(0, 0.8, 0.8), 1.7, 0.75, 1.4)
+			chips(p, int(40 * k), Color(0.72, 0.64, 0.5), -dir * 4.0, 2.4, 0.06, 1.2)
+			sparks(p, int(14 * k), -dir * 4.0, 2.4)
+	if v > 8.0:
+		# A thin ring of dust runs outwards: the punch behind the hit.
+		for i: int in int(22 * amount):
+			var a: float = TAU * i / 22.0
+			var out := Vector3(cos(a), sin(a), 0.0)
+			_puffs.add(p + out * 0.2, out * (8.0 * k), 0.4, Vector2(0.12, 0.34), Color(1, 0.96, 0.86, 0.6), Vector3(5.0, 0, -99), Vector3(0, _rng.randf(), 1))
+
+
+func _broken(e: Dictionary) -> void:
+	var p: Vector3 = _at(e["p"])
+	var v2: Vector2 = e["v"]
+	var push := Vector3(v2.x, v2.y, 0.0).limit_length(6.0) * 0.5
+	var area: float = float(e["area"])
+	var s: float = sqrt(area)
+	var n: float = clampf(area * 14.0, 2.0, 24.0)
+	var box := Vector2(s, s)
+	match e["m"]:
+		&"wood", "wood":
+			chips(p, int(n * 1.6), Color(0.58, 0.4, 0.23), push, 2.0, 0.055, 6.0, box)
+			dust(p, int(n * 0.35), STONE_DUST, push * 0.5, 0.8, 0.45 + s * 0.2, 1.0)
+		&"thatch", "thatch":
+			chips(p, int(n * 3.5), Color(0.83, 0.63, 0.27), push + Vector3(0, 1.5, 0), 2.0, 0.045, 8.0, box)
+			dust(p, int(n * 0.5), Color(0.9, 0.75, 0.45, 0.6), push * 0.4, 0.9, 0.7, 1.7)
+		&"cloth", "cloth":
+			chips(p, 10, Color(0.7, 0.12, 0.14), push + Vector3(0, 1.0, 0), 1.4, 0.08, 2.0, box)
+		&"iron", "iron":
+			sparks(p, 22, push, 2.6)
+			chips(p, int(n), Color(0.3, 0.32, 0.36), push, 1.8, 0.05, 2.0, box)
+		_:
+			chips(p, int(n * 1.8), Color(0.74, 0.66, 0.52), push, 1.8, 0.065, 1.2, box)
+			dust(p, int(n * 0.75), STONE_DUST, push * 0.6 + Vector3(0, 0.3, 0.5), 1.0, 0.55 + s * 0.45, 2.1)
+	match str(e["tag"]):
+		"bed":
+			feathers(p + Vector3(0, 0.4, 0), 90, Color(1.0, 0.99, 0.96))
+		"bathtub":
+			water(p, 90, 6.5, Color(0.8, 0.94, 0.98))
+			for i: int in 26:
+				_chips.add(p + _spread(0.4), _spread(1.6) + Vector3(0, 4.0, 1.0), 3.5, Vector2(0.12, 0.05), Color(1, 1, 1, 1), Vector3(1.2, 6.0, castle.ground_y(p.x)), Vector3(1, _rng.randf(), 1))
+
+
+func _hit(e: Dictionary) -> void:
+	var j: float = float(e["n"])
+	if j < 900.0:
+		return
+	var p: Vector3 = _at(e["p"], 0.6)
+	dust(p, clampi(int(j / 900.0), 1, 6), STONE_DUST, Vector3(0, 0.3, 0.5), 0.7, 0.4, 1.1)
+
+
+func _splash(e: Dictionary) -> void:
+	var p: Vector3 = _at(e["p"])
+	for w: Dictionary in castle.water:
+		if p.x > float(w["x0"]) and p.x < float(w["x1"]):
+			p.y = float(w["y"])
+	var k: float = clampf(float(e["v"]) * sqrt(float(e["mass"])) / 90.0, 0.25, 1.6)
+	water(p, int(80 * k), 3.0 + 5.0 * k, Color(0.78, 0.92, 0.96))
+
+
+func _blast(e: Dictionary) -> void:
+	var p: Vector3 = _at(e["p"])
+	var r: float = float(e["r"]) * float(e.get("show", 1.0))
+	flash(p, Color(1.0, 0.72, 0.36), 26.0, r * 5.0)
+	fire_ball(p, 46, r * 0.62)
+	sparks(p, 90, Vector3(0, 2.0, 0.5), r * 2.4)
+	chips(p, 60, Color(0.16, 0.13, 0.12), Vector3(0, 3.0, 0.6), r * 1.5, 0.07, 2.0)
+	# Smoke that hangs about afterwards.
+	for i: int in int(26 * amount):
+		_puffs.add(
+			p + _spread(r * 0.22), _spread(r * 0.28) + Vector3(0, r * _rng.randf_range(0.3, 1.0), 0), _rng.randf_range(2.6, 5.0),
+			Vector2(r * 0.22, r * 0.75), Color(0.42, 0.39, 0.39, 0.6), Vector3(1.3, -0.3, -99.0),
+			Vector3(_rng.randf_range(-0.4, 0.4), _rng.randf(), 1.0), _rng.randf_range(0.1, 0.45)
+		)
+	# The ground jumps.
+	for i: int in int(40 * amount):
+		var a: float = _rng.randf_range(-1.0, 1.0)
+		_puffs.add(
+			Vector3(p.x + a, castle.ground_y(p.x) + 0.2, 0.8), Vector3(signf(a) * _rng.randf_range(4.0, 12.0), 0.5, 0.6), 1.4,
+			Vector2(0.3, 1.0), STONE_DUST, Vector3(2.2, -0.1, -99.0), Vector3(0.3, _rng.randf(), 1.0)
+		)
+
+
+func _burst(e: Dictionary) -> void:
+	var p: Vector3 = _at(e["p"])
+	var r: float = float(e["r"])
+	if e["what"] == &"fire" or str(e["what"]) == "fire":
+		flash(p, Color(1.0, 0.55, 0.2), 10.0, r * 6.0)
+		fire_ball(p, 24, r * 0.75)
+		sparks(p, 44, Vector3(0, 2.0, 0), 3.6)
+		chips(p, 16, Color(0.62, 0.27, 0.15), Vector3(0, 2.0, 0.5), 2.6, 0.06, 1.4)
+	else:
+		flash(p, Color(0.5, 0.8, 1.0), 8.0, r * 6.0)
+		dust(p, 34, Color(0.85, 0.95, 1.05, 0.85), Vector3.ZERO, r * 1.4, r * 0.45, 1.8)
+		chips(p, 60, Color(0.75, 0.93, 1.0), Vector3(0, 1.5, 0.4), 3.4, 0.055, 3.0)
+
+
+func _void(e: Dictionary) -> void:
+	var id: int = int(e["id"])
+	if not bool(e["on"]):
+		if _voids.has(id):
+			var p: Vector3 = _voids[id].position
+			_voids[id].queue_free()
+			_voids.erase(id)
+			flash(p, Color(0.7, 0.4, 1.0), 14.0, 14.0)
+			dust(p, 20, Color(0.5, 0.35, 0.7, 0.8), Vector3.ZERO, 4.0, 0.7, 0.9)
+		return
+	var b := Bundle.new()
+	b.on("cinder", Color(0.1, 0.05, 0.16), 0.0).lump(Vector3.ZERO, Vector3.ONE * 0.8, 18)
+	for k: int in 14:
+		var a: float = TAU * k / 14.0
+		b.on("flame", Color(0.55, 0.25, 1.0), 0.0).tube(
+			PackedVector3Array([Vector3(cos(a), sin(a), 0) * 0.85, Vector3(cos(a + 0.5), sin(a + 0.5), 0) * 1.25, Vector3(cos(a + 1.1), sin(a + 1.1), 0) * 1.5]), 0.05, 5, 0.1
+		)
+	var n: MeshInstance3D = b.instance()
+	n.position = _at(e["p"])
+	add_child(n)
+	_voids[id] = n
+
+
+func on_landed(at: Vector3, size: float) -> void:
+	dust(at, 4, STONE_DUST, Vector3(0, 0.6, 0.6), 0.8, size * 0.7, 1.5)
+	chips(at, 5, Color(0.72, 0.64, 0.5), Vector3(0, 1.4, 0.4), 1.2, 0.06, 1.2)
+
+
+# ------------------------------------------------------------------- fire ---
+func _burn(dt: float, things: Dictionary[int, Node3D], breeze: float) -> void:
+	_burn_debt += dt
+	if _burn_debt < 0.07:
+		return
+	var steps: int = mini(4, int(_burn_debt / 0.07))
+	_burn_debt = 0.0
+	for id: int in things:
+		var v := things[id] as PartView
+		if v == null or not v.burning:
+			continue
+		var s: float = clampf(v.size_m, 0.2, 2.2)
+		for i: int in steps:
+			var half: Vector2 = Vector2.ONE * s * 0.5
+			if v.spec.has("size"):
+				half = (v.spec["size"] as Vector2) * 0.5
+			var o := Vector2(_rng.randf_range(-1, 1) * half.x, _rng.randf_range(-0.5, 1) * half.y).rotated(v.rotation.z)
+			var p: Vector3 = v.position + Vector3(o.x, o.y, _rng.randf_range(0.2, 1.15))
+			var f: float = clampf(s * 0.42, 0.16, 0.6) * _rng.randf_range(0.7, 1.3)
+			_puffs.add(
+				p, Vector3(breeze * 0.5 + _rng.randfn() * 0.25, _rng.randf_range(1.0, 2.2), 0.15), _rng.randf_range(0.6, 1.15),
+				Vector2(f, f * 1.25), Color(0.3, 0.27, 0.27, 1.8), Vector3(0.6, -0.9, -99.0), Vector3(_rng.randf_range(-1, 1), _rng.randf(), 1.0)
+			)
+			if _rng.randf() < 0.3:
+				_puffs.add(
+					p + Vector3(0, 0.8, 0), Vector3(breeze + 0.3, 1.9, 0), 3.2, Vector2(0.3, 1.2), Color(0.3, 0.28, 0.3, 0.42),
+					Vector3(0.25, -0.12, -99.0), Vector3(0.4, _rng.randf(), 1.0), 0.35
+				)
+			if _rng.randf() < 0.22:
+				sparks(p, 1, Vector3(breeze, 2.6, 0.3), 0.7)

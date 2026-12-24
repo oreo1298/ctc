@@ -17,6 +17,7 @@ var land: Diorama
 var backing: Backing
 var engine: EngineView
 var camp: Camp
+var effects: StageFx
 var actors: Dictionary[int, ActorView] = {}
 
 ## Where the show is, in ticks (fractions between two ticks).
@@ -57,6 +58,9 @@ func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
 	engine.position = Vector3(data.trebuchet.x, data.trebuchet.y, 0.0)
 	add_child(engine)
 	engine.setup(TrebuchetModel.from_dict(Data.engine))
+	effects = StageFx.new()
+	add_child(effects)
+	effects.setup(data, light, tier)
 	camp = Camp.new()
 	camp.position = engine.position
 	add_child(camp)
@@ -77,6 +81,7 @@ func advance(to_cursor: float, dt: float) -> void:
 			backing = Backing.new()
 			_castle_root.add_child(backing)
 			backing.setup(castle, things, tier)
+			backing.landed.connect(effects.on_landed)
 			for id: int in actors:
 				actors[id].setup(_cast[id], backing)
 	_to.clear()
@@ -100,6 +105,7 @@ func advance(to_cursor: float, dt: float) -> void:
 	camp.threat = threat
 	camp.show_frame(dt)
 	backing.show_frame(dt)
+	effects.show_frame(dt, things, castle.wind * 0.3)
 	engine.show_frame(dt, true)
 
 
@@ -144,8 +150,8 @@ func threat_point() -> Vector3:
 
 
 func _apply(e: Dictionary) -> void:
-	if camp != null:
-		camp.on_event(e)
+	camp.on_event(e)
+	effects.on_event(e, things)
 	match e["k"]:
 		&"cast":
 			var a := ActorView.new()
