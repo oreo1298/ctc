@@ -283,6 +283,10 @@
 					"brittle": {
 						"type": "boolean",
 						"description": "Crumbles instead of cracking, so that nothing wedges."
+					},
+					"planned": {
+						"type": "boolean",
+						"description": "Not there yet: masons add it when nothing needs mending."
 					}
 				},
 				"required": [
@@ -408,7 +412,12 @@
 							"hold",
 							"stargaze",
 							"throne",
-							"graze"
+							"graze",
+							"preach",
+							"wed",
+							"attend",
+							"play",
+							"wait"
 						]
 					},
 					"pos": {

@@ -22,11 +22,31 @@ const STYLES: Dictionary[StringName, int] = {
 	&"free_range": 600,
 	&"rubble": 1500,
 	&"one_shot": 2500,
+	&"load_bearing": 900,
+	&"bottoms_up": 1000,
+	&"self_raising": 1200,
+	&"found_wanting": 1200,
+	&"topping_out": 1500,
+	&"grist": 1200,
+	&"downed_tools": 700,
 }
+## What everything else rests on.
+const LOAD_BEARING: Array[StringName] = [&"keystone", &"flyer", &"prop", &"chock"]
 ## Pieces of castle a single shot has to bring down to be worth a ribbon.
 const OPEN_PLAN: int = 24
 const DROPPABLE: Array[StringName] = [
-	&"bell", &"chandelier", &"cage", &"portcullis", &"drawbridge", &"bathtub", &"bed"
+	&"bell",
+	&"chandelier",
+	&"cage",
+	&"portcullis",
+	&"drawbridge",
+	&"bathtub",
+	&"bed",
+	&"cask",
+	&"pan",
+	&"hung_stone",
+	&"sails",
+	&"millstone",
 ]
 
 var points: int = 0
@@ -36,6 +56,8 @@ var _royals: int = 0
 var _bangs: int = 0
 var _broken: int = 0
 var _open_plan: bool = false
+## What has been called out during this shot. Nobody needs telling twice.
+var _called: Dictionary[StringName, bool] = {}
 
 var _sim: Simulation
 
@@ -49,11 +71,15 @@ func new_shot() -> void:
 	_bangs = 0
 	_broken = 0
 	_open_plan = false
+	_called.clear()
 
 
 func award(style: StringName, at: Vector2) -> void:
 	var pts: int = int(STYLES.get(style, 0))
 	points += pts
+	if _called.has(style):
+		return
+	_called[style] = true
 	styles.append(style)
 	_sim.emit(&"style", {"what": style, "points": pts, "p": at})
 
@@ -62,6 +88,8 @@ func part_broken(part: SimPart) -> void:
 	points += Scoring.block_points(int(part.mat.get("points", 50)), part.area_m2)
 	if part.generation > 0:
 		return
+	if part.tag in LOAD_BEARING and _sim.shots_fired > 0:
+		award(&"load_bearing", part.pos_m())
 	_broken += 1
 	if _broken >= OPEN_PLAN and not _open_plan:
 		_open_plan = true
@@ -88,6 +116,8 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 			points -= 1500
 		return
 	points += 1000 if actor.is_target else 250
+	if actor.kind == "mason":
+		award(&"downed_tools", at)
 	if not actor.is_target:
 		return
 	_royals += 1
@@ -96,6 +126,16 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 			award(&"saved_by_the_bell", at)
 		&"chandelier":
 			award(&"let_there_be_light", at)
+		&"cask":
+			award(&"bottoms_up", at)
+		&"pan":
+			award(&"found_wanting", at)
+		&"hung_stone":
+			award(&"topping_out", at)
+		&"sails", &"millstone":
+			award(&"grist", at)
+		&"flour":
+			award(&"self_raising", at)
 		&"water":
 			award(&"swimming_lesson", at)
 		&"powder", &"keg":
@@ -120,8 +160,15 @@ func _culprit(actor: SimActor, by: StringName) -> StringName:
 		var p := _sim.bodies[id] as SimPart
 		if p == null or p.tag not in DROPPABLE:
 			continue
-		var fell: float = p.position.y - p.home.y
-		if fell > 180.0 and p.position.distance_to(actor.position) < 260.0:
+		# A splinter of a cask came down the hill as much as the cask did.
+		var whole: Dictionary = p.spec.get("whole", {})
+		var from: Vector2 = Units.to_px(whole["pos"]) if whole.has("pos") else p.home
+		# Casks bring the house down from the outside.
+		var near: float = 520.0 if p.tag == &"cask" else 260.0
+		if (
+			p.position.y - from.y > 180.0
+			and p.position.distance_to(actor.position) < near + p.reach
+		):
 			return p.tag
 	return by
 

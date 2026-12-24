@@ -101,12 +101,18 @@ func build(data: CastleData) -> void:
 	_rng.seed = hash(data.id)
 	_build_ground()
 	for p: Dictionary in data.parts:
+		if bool(p.get("planned", false)):
+			continue
 		var part: SimPart = _add_part(p, Data.material(str(p["material"])))
 		_first_parts.append(part.eid)
 		if p.has("id"):
 			_names[str(p["id"])] = part.eid
 		if bool(p.get("mend", false)):
 			_plan.append({"spec": p, "eid": part.eid})
+	# Repairs come first, then whatever is only on paper so far.
+	for p: Dictionary in data.parts:
+		if bool(p.get("planned", false)):
+			_plan.append({"spec": p, "eid": -1})
 	for a: Dictionary in data.actors:
 		var actor := SimActor.new()
 		actor.sim = self
@@ -860,7 +866,7 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 				p.ignite()
 			p.damage(dmg * f * f * factor, impulse * f / 100.0, center)
 		elif b is SimActor:
-			(b as SimActor).hurt(dmg * f * f * 0.6, &"powder")
+			(b as SimActor).hurt(dmg * f * f * 0.6, &"flour" if by == &"flour" else &"powder")
 	for k: SimLink in links:
 		if k.cut or not k.visible_line():
 			continue

@@ -57,6 +57,10 @@ msgstr "A code or file for friends"
 msgid "A crown, neatly recovered"
 msgstr "A crown, neatly recovered"
 
+#: siege/verdict.gd
+msgid "A fair and balanced victory"
+msgstr "A fair and balanced victory"
+
 #: classic/editor/editor.gd
 msgid "A fresh hill. Pick a block on the left to start."
 msgstr "A fresh hill. Pick a block on the left to start."
@@ -64,6 +68,10 @@ msgstr "A fresh hill. Pick a block on the left to start."
 #: data/lines.json
 msgid "A knight"
 msgstr "A knight"
+
+#: siege/verdict.gd
+msgid "A light and even rise"
+msgstr "A light and even rise"
 
 #: data/lines.json
 msgid "A little hotter, if you are passing."
@@ -151,12 +159,17 @@ msgid "At night. In my nightshirt."
 msgstr "At night. In my nightshirt."
 
 #: data/castles/short-weight-mill.json
+#: data/castles/the-wedding.json
 msgid "Aunt Griselda"
 msgstr "Aunt Griselda"
 
 #: data/castles/short-weight-mill.json
 msgid "Aunt Griselda sells me flour by the pound."
 msgstr "Aunt Griselda sells me flour by the pound."
+
+#: data/castles/barnabys-brewery.json
+msgid "Aunt Prudence"
+msgstr "Aunt Prudence"
 
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
@@ -189,6 +202,10 @@ msgstr "Back to the new game"
 #: data/editor.json
 msgid "Ball"
 msgstr "Ball"
+
+#: data/castles/barnabys-brewery.json
+msgid "Barnaby's Brewery"
+msgstr "Barnaby's Brewery"
 
 #: data/levels/mirefen/mirefen-01.json
 msgid "Baron Bogg keeps his gunpowder under his throne. Someone should tell him why that's a bad idea."
@@ -232,6 +249,10 @@ msgstr "Besiege Greenmantle Keep"
 msgid "Bigger"
 msgstr "Bigger"
 
+#: data/castles/the-wedding.json
+msgid "Bishop Theobald"
+msgstr "Bishop Theobald"
+
 #: data/looks/frost.json
 msgid "Black Winter"
 msgstr "Black Winter"
@@ -264,6 +285,10 @@ msgstr "Bog-towns on stilts, reed roofs, and barons who keep their gunpowder in 
 #: ui/siege_hud.gd
 msgid "Boom!"
 msgstr "Boom!"
+
+#: ui/siege_hud.gd
+msgid "Bottoms up"
+msgstr "Bottoms up"
 
 #: data/ammo.json
 msgid "Boulder"
@@ -305,6 +330,10 @@ msgstr "Cask"
 #: classic/editor/editor.gd
 msgid "Castle"
 msgstr "Castle"
+
+#: data/castles/castle-perpetual.json
+msgid "Castle Perpetual"
+msgstr "Castle Perpetual"
 
 #: classic/editor/editor.gd
 msgid "Castle deleted."
@@ -408,6 +437,10 @@ msgstr "Come in, it is open."
 msgid "Comfort"
 msgstr "Comfort"
 
+#: siege/verdict.gd
+msgid "Construction is now complete"
+msgstr "Construction is now complete"
+
 #: classic/menu/main_menu.gd
 msgid "Continue"
 msgstr "Continue"
@@ -454,6 +487,11 @@ msgstr "Counterweight: more stones throw further"
 msgid "Countess Vey's castle uses every material. Every. Single. One."
 msgstr "Countess Vey's castle uses every material. Every. Single. One."
 
+#: data/castles/the-wedding.json
+msgid "Cousin Ermintrude"
+msgstr "Cousin Ermintrude"
+
+#: data/castles/the-wedding.json
 #: data/castles/toll-bridge.json
 msgid "Cousin Odo"
 msgstr "Cousin Odo"
@@ -462,10 +500,19 @@ msgstr "Cousin Odo"
 msgid "Cousin Odo charges a toll on this bridge."
 msgstr "Cousin Odo charges a toll on this bridge."
 
+#: data/castles/weigh-house.json
+msgid "Cousin Osbert"
+msgstr "Cousin Osbert"
+
+#: data/castles/weigh-house.json
+msgid "Cousin Osgar"
+msgstr "Cousin Osgar"
+
 #: data/castles/toll-bridge.json
 msgid "Cousin Sybil"
 msgstr "Cousin Sybil"
 
+#: data/castles/barnabys-brewery.json
 #: data/castles/tumbledown-tower.json
 msgid "Cousin Tobias"
 msgstr "Cousin Tobias"
@@ -480,6 +527,7 @@ msgid "Cousin Wendel is wearing my crown."
 msgstr "Cousin Wendel is wearing my crown."
 
 #: data/castles/short-weight-mill.json
+#: data/castles/the-wedding.json
 msgid "Cousin Wilf"
 msgstr "Cousin Wilf"
 
@@ -487,9 +535,14 @@ msgstr "Cousin Wilf"
 msgid "Cube"
 msgstr "Cube"
 
+#: data/castles/the-wedding.json
 #: data/castles/tumbledown-tower.json
 msgid "Dame Agnes"
 msgstr "Dame Agnes"
+
+#: data/castles/castle-perpetual.json
+msgid "Dame Matilda"
+msgstr "Dame Matilda"
 
 #: data/levels/mirefen/mirefen-01.json
 msgid "Damp Squib"
@@ -540,6 +593,10 @@ msgstr "Drag empty space to move around; pinch to zoom."
 #: classic/editor/editor_palette.gd
 msgid "Drag the ground's points; click the ground to add one (G)"
 msgstr "Drag the ground's points; click the ground to add one (G)"
+
+#: siege/verdict.gd
+msgid "Drinks are on the house. So is the cellar"
+msgstr "Drinks are on the house. So is the cellar"
 
 #: classic/editor/editor.gd
 msgid "Dusk"
@@ -605,6 +662,10 @@ msgstr "File not found."
 msgid "Fine! It ITCHES anyway!"
 msgstr "Fine! It ITCHES anyway!"
 
+#: data/castles/castle-perpetual.json
+msgid "Finished at last. The masons have sent a bill."
+msgstr "Finished at last. The masons have sent a bill."
+
 #: data/levels/saffron/saffron-05.json
 msgid "Fire Sale"
 msgstr "Fire Sale"
@@ -632,6 +693,14 @@ msgstr "Flour"
 #: data/levels/greenmantle/greenmantle-08.json
 msgid "Flying Colours"
 msgstr "Flying Colours"
+
+#: ui/siege_hud.gd
+msgid "Found wanting"
+msgstr "Found wanting"
+
+#: data/castles/weigh-house.json
+msgid "Found wanting. Both of them, by exactly the same amount."
+msgstr "Found wanting. Both of them, by exactly the same amount."
 
 #: ui/siege_hud.gd
 msgid "Free-range goat"
@@ -720,11 +789,16 @@ msgstr "Grand Duke Varn's fortress is iron, stone and ego. Swallow it whole."
 msgid "Grass"
 msgstr "Grass"
 
+#: data/castles/weigh-house.json
+msgid "Great-Aunt Constance"
+msgstr "Great-Aunt Constance"
+
 #: data/castles/greenmantle-keep.json
 #: data/lines.json
 msgid "Great-Aunt Hortensia"
 msgstr "Great-Aunt Hortensia"
 
+#: data/castles/the-wedding.json
 #: data/castles/tumbledown-tower.json
 msgid "Great-Uncle Edwin"
 msgstr "Great-Uncle Edwin"
@@ -753,6 +827,10 @@ msgstr "Grievance"
 #: data/castles/short-weight-mill.json
 msgid "Grind her mill. Coarsely."
 msgstr "Grind her mill. Coarsely."
+
+#: ui/siege_hud.gd
+msgid "Grist to the mill"
+msgstr "Grist to the mill"
 
 #: classic/editor/editor.gd
 #: classic/editor/editor_palette.gd
@@ -813,6 +891,10 @@ msgstr "Heavy Heart"
 msgid "Heavy and dense. Punches straight through wood."
 msgstr "Heavy and dense. Punches straight through wood."
 
+#: data/castles/castle-perpetual.json
+msgid "Help him finish."
+msgstr "Help him finish."
+
 #: data/castles/short-weight-mill.json
 msgid "Her pounds are lighter than other people's."
 msgstr "Her pounds are lighter than other people's."
@@ -862,6 +944,10 @@ msgstr "I give up! It is draughty in here now!"
 msgid "I have left something in the oven!"
 msgstr "I have left something in the oven!"
 
+#: data/castles/weigh-house.json
+msgid "I inherited a saucepan. Tip them out."
+msgstr "I inherited a saucepan. Tip them out."
+
 #: data/lines.json
 msgid "I only just moved in!"
 msgstr "I only just moved in!"
@@ -886,6 +972,10 @@ msgstr "I shall just lie here, then."
 msgid "I shall not be using the bridge. Nobody shall."
 msgstr "I shall not be using the bridge. Nobody shall."
 
+#: data/castles/barnabys-brewery.json
+msgid "I should like to return it. All of it."
+msgstr "I should like to return it. All of it."
+
 #: data/lines.json
 msgid "I want my mother!"
 msgstr "I want my mother!"
@@ -897,6 +987,10 @@ msgstr "I was aiming for that hedge."
 #: data/lines.json
 msgid "I was having a lovely nap!"
 msgstr "I was having a lovely nap!"
+
+#: data/castles/the-wedding.json
+msgid "I was told so by the squire. He was invited."
+msgstr "I was told so by the squire. He was invited."
 
 #: data/lines.json
 msgid "I yield, I yield."
@@ -910,6 +1004,10 @@ msgstr "Ice"
 msgid "In which Cousin Wendel refuses to stay put"
 msgstr "In which Cousin Wendel refuses to stay put"
 
+#: data/castles/weigh-house.json
+msgid "In which a fair balance is struck"
+msgstr "In which a fair balance is struck"
+
 #: data/castles/toll-bridge.json
 msgid "In which a king is asked for exact change"
 msgstr "In which a king is asked for exact change"
@@ -918,9 +1016,21 @@ msgstr "In which a king is asked for exact change"
 msgid "In which a loaf is examined closely"
 msgstr "In which a loaf is examined closely"
 
+#: data/castles/castle-perpetual.json
+msgid "In which completion is expected shortly"
+msgstr "In which completion is expected shortly"
+
 #: data/castles/tumbledown-tower.json
 msgid "In which gravity is owed thirty years"
 msgstr "In which gravity is owed thirty years"
+
+#: data/castles/barnabys-brewery.json
+msgid "In which the vintage is brought down"
+msgstr "In which the vintage is brought down"
+
+#: data/castles/the-wedding.json
+msgid "In which there has been some mistake with the invitations"
+msgstr "In which there has been some mistake with the invitations"
 
 #: data/levels/frostfang/frostfang-07.json
 msgid "Into the Void"
@@ -954,13 +1064,25 @@ msgstr "Is it morning?"
 msgid "Is that ALL, cousin?"
 msgstr "Is that ALL, cousin?"
 
+#: data/castles/castle-perpetual.json
+msgid "It has spoiled my view in eleven different ways."
+msgstr "It has spoiled my view in eleven different ways."
+
 #: data/lines.json
 msgid "It is FREEZING in here!"
 msgstr "It is FREEZING in here!"
 
+#: data/castles/barnabys-brewery.json
+msgid "It is flat. It says so on the label."
+msgstr "It is flat. It says so on the label."
+
 #: siege/verdict.gd
 msgid "It was a long siege"
 msgstr "It was a long siege"
+
+#: data/castles/the-wedding.json
+msgid "It was a lovely service. Short."
+msgstr "It was a lovely service. Short."
 
 #: data/castles/tumbledown-tower.json
 msgid "It would have fallen anyway. It just needed company."
@@ -1015,6 +1137,10 @@ msgstr "Language"
 msgid "Lantern Row"
 msgstr "Lantern Row"
 
+#: data/castles/barnabys-brewery.json
+msgid "Last orders."
+msgstr "Last orders."
+
 #: ui/pause_card.gd
 msgid "Leave the field"
 msgstr "Leave the field"
@@ -1055,6 +1181,14 @@ msgstr "Lord Ashby's tower is taller than mine. Shorten it. From the top."
 #: data/levels/cinderreach/cinderreach-10.json
 msgid "Lord Cauldron lives in the crater of his own volcano. Who does that? He does. For now."
 msgstr "Lord Cauldron lives in the crater of his own volcano. Who does that? He does. For now."
+
+#: data/castles/castle-perpetual.json
+msgid "Lord Humphrey"
+msgstr "Lord Humphrey"
+
+#: data/castles/castle-perpetual.json
+msgid "Lord Humphrey began his castle before I was born."
+msgstr "Lord Humphrey began his castle before I was born."
 
 #: data/levels/mirefen/mirefen-03.json
 msgid "Lord Mossgrave keeps powder in his cellar and his mother-in-law in the attic. Mind the attic."
@@ -1102,6 +1236,14 @@ msgstr "Margrave Kettle hid behind an iron wall and said I'd never see him again
 #: data/levels/saffron/saffron-03.json
 msgid "Market Day"
 msgstr "Market Day"
+
+#: data/castles/castle-perpetual.json
+msgid "Mason Jory"
+msgstr "Mason Jory"
+
+#: data/castles/castle-perpetual.json
+msgid "Mason Wat"
+msgstr "Mason Wat"
 
 #: classic/menu/settings_menu.gd
 msgid "Master volume"
@@ -1675,6 +1817,14 @@ msgstr "Screen shake"
 msgid "Select"
 msgstr "Select"
 
+#: ui/siege_hud.gd
+msgid "Self-raising"
+msgstr "Self-raising"
+
+#: data/castles/the-wedding.json
+msgid "Send a present. Something heavy."
+msgstr "Send a present. Something heavy."
+
 #: classic/editor/editor.gd
 msgid "Send this code to a friend. They open it with Castles, then Open code. No internet needed."
 msgstr "Send this code to a friend. They open it with Castles, then Open code. No internet needed."
@@ -1728,6 +1878,7 @@ msgstr "Silver"
 msgid "Silver ≤ %d"
 msgstr "Silver ≤ %d"
 
+#: data/castles/castle-perpetual.json
 #: data/castles/greenmantle-keep.json
 #: data/castles/toll-bridge.json
 msgid "Sir Cuthbert"
@@ -1737,8 +1888,10 @@ msgstr "Sir Cuthbert"
 msgid "Sir Dunstan"
 msgstr "Sir Dunstan"
 
+#: data/castles/barnabys-brewery.json
 #: data/castles/greenmantle-keep.json
 #: data/castles/short-weight-mill.json
+#: data/castles/the-wedding.json
 msgid "Sir Osric"
 msgstr "Sir Osric"
 
@@ -1751,6 +1904,7 @@ msgid "Sir Squelch's fort is mostly mud. The good parts are stone. The best part
 msgstr "Sir Squelch's fort is mostly mud. The good parts are stone. The best parts are gunpowder."
 
 #: data/castles/toll-bridge.json
+#: data/castles/weigh-house.json
 msgid "Sir Tancred"
 msgstr "Sir Tancred"
 
@@ -1953,6 +2107,10 @@ msgstr "That is what you get!"
 #: data/lines.json
 msgid "That was a load-bearing wall!"
 msgstr "That was a load-bearing wall!"
+
+#: ui/siege_hud.gd
+msgid "That was load-bearing"
+msgstr "That was load-bearing"
 
 #: data/materials.json
 msgid "Thatch"
@@ -2158,6 +2316,14 @@ msgstr "The Twin Minarets of Zahir are so tall they shade my garden. At noon."
 msgid "The Vizier's glass palace sparkles at me every morning. Rude."
 msgstr "The Vizier's glass palace sparkles at me every morning. Rude."
 
+#: data/castles/the-wedding.json
+msgid "The Wedding"
+msgstr "The Wedding"
+
+#: data/castles/weigh-house.json
+msgid "The Weigh House"
+msgstr "The Weigh House"
+
 #: data/levels/greenmantle/greenmantle-01.json
 msgid "The Wider Moat"
 msgstr "The Wider Moat"
@@ -2230,13 +2396,25 @@ msgstr "The siege is adjourned."
 msgid "The timber baron of Saffron sells wood to my enemies. Light up his life."
 msgstr "The timber baron of Saffron sells wood to my enemies. Light up his life."
 
+#: data/castles/weigh-house.json
+msgid "The twins inherited everything equally."
+msgstr "The twins inherited everything equally."
+
 #: data/lines.json
 msgid "The wind did that."
 msgstr "The wind did that."
 
+#: data/castles/the-wedding.json
+msgid "There is a wedding today. Everybody was invited."
+msgstr "There is a wedding today. Everybody was invited."
+
 #: siege/verdict.gd
 msgid "There used to be a castle here"
 msgstr "There used to be a castle here"
+
+#: data/castles/weigh-house.json
+msgid "They have been checking it ever since."
+msgstr "They have been checking it ever since."
 
 #: data/levels/skyreach/skyreach-01.json
 msgid "Thin Air"
@@ -2275,6 +2453,14 @@ msgstr "Too many blocks: %d is the most a castle can have."
 #, c-format
 msgid "Too many people: %d is the most."
 msgstr "Too many people: %d is the most."
+
+#: ui/siege_hud.gd
+msgid "Tools down"
+msgstr "Tools down"
+
+#: ui/siege_hud.gd
+msgid "Topping out"
+msgstr "Topping out"
 
 #: data/castles/tumbledown-tower.json
 msgid "Tumbledown Tower"
@@ -2319,6 +2505,15 @@ msgstr "Two iron balls on a chain, spinning. Tap to snap the chain and send them
 #: data/castles/toll-bridge.json
 msgid "Two pennies. Three for kings."
 msgstr "Two pennies. Three for kings."
+
+#: data/castles/barnabys-brewery.json
+#: data/castles/the-wedding.json
+msgid "Uncle Barnaby"
+msgstr "Uncle Barnaby"
+
+#: data/castles/barnabys-brewery.json
+msgid "Uncle Barnaby named a beer after me."
+msgstr "Uncle Barnaby named a beer after me."
 
 #: data/castles/short-weight-mill.json
 msgid "Uncle Hob"

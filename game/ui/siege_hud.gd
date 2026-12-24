@@ -30,6 +30,13 @@ const STYLE_NAMES: Dictionary = {
 	&"free_range": "Free-range goat",
 	&"rubble": "Nothing but rubble",
 	&"one_shot": "One and done",
+	&"load_bearing": "That was load-bearing",
+	&"bottoms_up": "Bottoms up",
+	&"self_raising": "Self-raising",
+	&"found_wanting": "Found wanting",
+	&"topping_out": "Topping out",
+	&"grist": "Grist to the mill",
+	&"downed_tools": "Tools down",
 }
 
 var bubble: SpeechBubble

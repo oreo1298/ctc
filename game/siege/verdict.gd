@@ -42,6 +42,14 @@ static func _headline(sim: Simulation, medal: Scoring.Medal) -> String:
 	var st: Array[StringName] = sim.score.styles
 	if &"one_shot" in st:
 		return I18n.tr_noop("One stone. One. Tell everybody.")
+	if &"topping_out" in st:
+		return I18n.tr_noop("Construction is now complete")
+	if &"self_raising" in st:
+		return I18n.tr_noop("A light and even rise")
+	if &"found_wanting" in st:
+		return I18n.tr_noop("A fair and balanced victory")
+	if &"bottoms_up" in st:
+		return I18n.tr_noop("Drinks are on the house. So is the cellar")
 	if &"full_house" in st:
 		return I18n.tr_noop("All of them at once!")
 	if &"saved_by_the_bell" in st:
