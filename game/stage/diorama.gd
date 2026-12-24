@@ -12,6 +12,11 @@ const FACE: float = 1.75
 const PACED_FROM: float = -40.0
 const BACK: float = -150.0
 const MEADOW_Y: float = -4.6
+## Outside these nobody aims, but the camera looks along the land behind every
+## shot: the country goes on, and comes round towards the lens at both ends
+## until it closes the view.
+const EDGES := Vector2(-36.0, 92.0)
+const ENDS := Vector2(-280.0, 340.0)
 
 var castle: CastleData
 var tier: StageLight.Tier = StageLight.Tier.HIGH
@@ -68,15 +73,35 @@ func _lid(x: float) -> float:
 	return maxf(y, minf(left, right))
 
 
+## Metres past the part that matters.
+func _outside(x: float) -> float:
+	return maxf(0.0, maxf(EDGES.x - x, x - EDGES.y))
+
+
+## Rising ground out there.
+func _beyond(x: float) -> float:
+	var out: float = _outside(x)
+	if out <= 0.0:
+		return 0.0
+	var tall: float = 0.55 + _noise.get_noise_2d(x * 0.9, 40.0)
+	return smoothstep(0.0, 98.0, out) * tall * (5.0 if _sandy else 13.0)
+
+
+## How far towards us the ground reaches there.
+func _round(x: float) -> float:
+	return 70.0 * pow(smoothstep(0.0, 168.0, _outside(x)), 1.4)
+
+
 ## Height of the land at (x, z).
 func height(x: float, z: float) -> float:
 	var sim_y: float = castle.ground_y(x)
 	if z > -1.35:
-		return sim_y
+		return sim_y + _beyond(x)
 	# The moat swings away behind the castle instead of running straight.
 	var bend: float = maxf(0.0, -z - 3.0)
 	var y: float = _lid(x + bend * bend * 0.011 * lerpf(1.0, 0.6, smoothstep(18.0, 42.0, x)))
 	var far: float = smoothstep(4.0, 34.0, -z)
+	y += _beyond(x) * (1.0 - far * 0.6)
 	if _sandy:
 		return y + far * _dunes(x, z) + _fine.get_noise_2d(x, z) * 0.12 * smoothstep(1.4, 4.0, -z)
 	var hills: float = (_noise.get_noise_2d(x * 1.1, z * 1.6) + 0.12) * 9.0
@@ -118,10 +143,10 @@ func _drawn_height(x: float, z: float) -> float:
 
 func _make_columns() -> void:
 	var xs: Array[float] = []
-	var x: float = -46.0
-	while x <= 100.0:
+	var x: float = ENDS.x
+	while x <= ENDS.y:
 		xs.append(x)
-		x += 0.6 if x > -8.0 and x < 56.0 else 1.6
+		x += 7.0 if _outside(x + 7.0) > 0.0 else 0.6 if x > -8.0 and x < 56.0 else 1.6
 	for p: Vector2 in castle.ground:
 		if p.x > -46.0 and p.x < 100.0:
 			xs.append(p.x)
@@ -178,7 +203,8 @@ func _ground_sheet() -> void:
 			var worn: float = _trodden(fx, zs[r])
 			st.set_color(Color(dug, worn, smoothstep(30.0, 130.0, -zs[r]), 1.0))
 			st.set_uv(Vector2(_paced(fx), zs[r]))
-			st.add_vertex(Vector3(fx, y, zs[r]))
+			var near: float = maxf(0.0, (zs[r] + 1.34) / (FACE + 1.34))
+			st.add_vertex(Vector3(fx, y, zs[r] + _round(fx) * near))
 	for r: int in zs.size() - 1:
 		for k: int in n - 1:
 			var a: int = r * n + k
@@ -248,14 +274,14 @@ func _cut_face() -> void:
 	var rows: int = 12
 	for r: int in rows + 1:
 		for x: float in _xs:
-			var top: float = castle.ground_y(x)
+			var top: float = castle.ground_y(x) + _beyond(x)
 			var y: float = lerpf(top, MEADOW_Y - 0.6, r / float(rows))
 			var out: float = (
 				FACE + 0.02 + (0.35 * r / rows) + _fine.get_noise_2d(x * 3.0, y * 3.0) * 0.12
 			)
 			st.set_uv(Vector2(x, y))
-			st.set_uv2(Vector2(top - y, _lid(x) - y))
-			st.add_vertex(Vector3(x, y, out if r > 0 else FACE))
+			st.set_uv2(Vector2(top - y, _lid(x) + _beyond(x) - y))
+			st.add_vertex(Vector3(x, y, (out if r > 0 else FACE) + _round(x)))
 	for r: int in rows:
 		for k: int in n - 1:
 			var a: int = r * n + k
@@ -282,10 +308,14 @@ func _cut_face() -> void:
 func _meadow() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var zs := PackedFloat32Array([FACE - 0.5, 2.6, 3.6, 5.0, 7.0, 10.0, 14.0, 20.0, 28.0])
+	var zs := PackedFloat32Array([FACE - 0.5, 2.6, 3.6, 5.0, 7.0, 10.0, 14.0, 20.0, 28.0, 70.0])
 	var xs := PackedFloat32Array()
+	for k: int in 32:
+		xs.append(ENDS.x + k * 7.3)
 	for k: int in 80:
 		xs.append(-46.0 + k * 1.85)
+	for k: int in 32:
+		xs.append(xs[-1] + 7.0)
 	for z: float in zs:
 		for x: float in xs:
 			var y: float = MEADOW_Y + _fine.get_noise_2d(x * 0.6, z) * 0.5 - (z - 2.0) * 0.12

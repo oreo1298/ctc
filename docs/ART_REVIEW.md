@@ -22,6 +22,14 @@ final blow, dispatch. The chandelier had dinner plans.*
 
 *The Burning Glass, and what became of it.*
 
+![The Lodger](screenshots/2.0/strip-lodger.webp)
+
+*The Lodger. The third knock was one too many.*
+
+![The Likeness](screenshots/2.0/strip-likeness.webp)
+
+*The Likeness. The King calls it his best side.*
+
 These were drawn in Forward+ at the High tier by a software renderer. A real
 graphics card draws the same picture; how *fast* is not known yet.
 
@@ -29,6 +37,8 @@ graphics card draws the same picture; how *fast* is not known yet.
 
 | Seen in a strip | Done |
 |---|---|
+| The land stopped at a straight edge behind the castle, like the end of a board | It runs on for another two hundred metres at both ends, rises, and comes round until it closes the view |
+| Beaten castles in the snow stood on green cloth at the war table | Every realm's models have their own ground: turf, sand or a bedsheet |
 | Black squares in the sky near a sunbeam | The power of a negative number is undefined, and one such pixel is smeared into a square by the lens blur. Three shaders had it |
 | Statues that leaned on each other instead of falling | Slimmer, lighter and further apart (DESIGN.md §10) |
 | Sand looked like potatoes | One skin over the whole heap; only grains in the air are clods |
