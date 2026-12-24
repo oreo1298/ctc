@@ -89,6 +89,9 @@ path = [
 	"game/art/audio/voices/matilda_*",
 	"game/art/audio/voices/ermintrude_*",
 	"game/art/audio/voices/ottilie_*",
+	"game/art/audio/voices/sigrun_*",
+	"game/art/audio/voices/solveig_*",
+	"game/art/audio/voices/thyra_*",
 	"game/art/audio/voices/cordelia_*",
 	"game/art/audio/voices/beatrix_*",
 ]
@@ -99,6 +102,8 @@ SPDX-License-Identifier = "CC-BY-4.0"
 [[annotations]]
 path = [
 	"game/art/audio/voices/dinah_*",
+	"game/art/audio/voices/linnea_*",
+	"game/art/audio/voices/hedvig_*",
 	"game/art/audio/voices/priscilla_*",
 	"game/art/audio/voices/philippa_*",
 	"game/art/audio/voices/rosalind_*",
@@ -118,6 +123,8 @@ path = [
 	"game/art/audio/voices/hieronymus_*",
 	"game/art/audio/voices/crispin_*",
 	"game/art/audio/voices/casimir_*",
+	"game/art/audio/voices/ragnar_*",
+	"game/art/audio/voices/torsten_*",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Siegefall contributors", "2020 Google and contributors (UK and Ireland English Dialect speech data set)"]

@@ -6,6 +6,19 @@ extends RefCounted
 ## turn, a beam that tips, and masons who have not been told to stop. All of it
 ## is heard from what the stage shows, so slow motion and replays need nothing.
 
+const MOVERS: Array[String] = [
+	"cask_end",
+	"sails",
+	"scale_beam",
+	"sand",
+	"snow",
+	"snow_belly",
+	"snow_chest",
+	"snow_head",
+	"runners"
+]
+const SNOWBALLS: Array[String] = ["snow_belly", "snow_chest", "snow_head"]
+
 var _stage: Stage
 var _foley: Foley
 var _roll: AudioStreamPlayer
@@ -13,6 +26,15 @@ var _sails: AudioStreamPlayer
 var _sand: AudioStreamPlayer
 var _glare: AudioStreamPlayer
 var _gust: AudioStreamPlayer
+var _snow: AudioStreamPlayer
+var _sledge: AudioStreamPlayer
+var _snore: AudioStreamPlayer
+var _rush: float = 0.0
+var _run: float = 0.0
+var _hers: float = 0.0
+var _hers_all: float = 1.0
+var _hers_tooth: int = 0
+var _drip_wait: float = 0.0
 var _slide: float = 0.0
 var _was: Dictionary[int, Vector3] = {}
 var _speed: float = 0.0
@@ -38,6 +60,14 @@ func _init(stage: Stage, foley: Foley) -> void:
 		_sand = foley.bed("sand")
 	if parts.any(func(s: String) -> bool: return s.begins_with("mirror ")):
 		_glare = foley.bed("glare")
+	if parts.any(
+		func(s: String) -> bool: return s.begins_with("cornice ") or s.begins_with("snowball ")
+	):
+		_snow = foley.bed("avalanche")
+	if parts.any(func(s: String) -> bool: return s.begins_with("sledge ")):
+		_sledge = foley.bed("sledge")
+	if stage.castle.winter.has("bear"):
+		_snore = foley.bed("bear_snore")
 	if stage.castle.has_gusts():
 		_gust = foley.bed("gust")
 
@@ -46,15 +76,20 @@ func show_frame(real: float) -> void:
 	# Seconds on stage, which slow motion stretches.
 	var dt: float = real * clampf(Engine.time_scale, 0.05, 1.0)
 	if dt < 0.0005 or _stage.get_tree().paused:
-		for p: AudioStreamPlayer in [_roll, _sand, _glare, _gust]:
+		for p: AudioStreamPlayer in [_roll, _sand, _glare, _gust, _snow, _sledge, _snore]:
 			_ride(p, -80.0, real)
 		return
 	var rolling: float = 0.0
 	var turning: float = 0.0
 	var sliding: float = 0.0
+	var rushing: float = 0.0
+	var running: float = 0.0
+	var wet: Array[Vector3] = []
 	for id: int in _stage.things:
 		var v := _stage.things[id] as PartView
-		if v == null or not v.style in ["cask_end", "sails", "scale_beam", "sand"]:
+		if v != null and v.melting():
+			wet.append(v.position)
+		if v == null or not v.style in MOVERS:
 			continue
 		var now := Vector3(v.position.x, v.position.y, v.rotation.z)
 		var before: Vector3 = _was.get(id, now)
@@ -64,6 +99,13 @@ func show_frame(real: float) -> void:
 			turning = spin
 		elif v.style == "sand":
 			sliding += minf(Vector2(now.x - before.x, now.y - before.y).length() / dt, 6.0)
+		elif v.style == "snow":
+			rushing += minf(Vector2(now.x - before.x, now.y - before.y).length() / dt, 9.0)
+		elif v.style in SNOWBALLS:
+			var pace: float = Vector2(now.x - before.x, now.y - before.y).length() / dt
+			rushing += minf(pace, 14.0) * (4.0 if v.generation == 0 else 1.0)
+		elif v.style == "runners":
+			running += minf(Vector2(now.x - before.x, now.y - before.y).length() / dt, 14.0)
 		elif v.style == "cask_end" and v.generation == 0:
 			rolling += minf(Vector2(now.x - before.x, now.y - before.y).length() / dt, 14.0)
 		elif v.style == "scale_beam" and spin > 0.22 and _beam_wait <= 0.0:
@@ -79,7 +121,46 @@ func show_frame(real: float) -> void:
 	if _sails != null:
 		_sails.pitch_scale = clampf(0.55 + _turn * 0.6, 0.55, 1.6) * _foley.slur
 	_desert(dt, real, sliding)
+	_north(dt, real, rushing, running)
+	_drips(dt, wet)
 	_masons(dt)
+
+
+## Her windlass, from over there: it takes `seconds`, and she is not rushing.
+func wind_hers(seconds: float) -> void:
+	_hers = seconds
+	_hers_all = maxf(seconds, 0.1)
+	_hers_tooth = 0
+
+
+## Snow on its way down, a house on its way south, and the lodger.
+func _north(dt: float, real: float, rushing: float, running: float) -> void:
+	_rush = lerpf(_rush, rushing, 1.0 - exp(-dt * (8.0 if rushing > _rush else 2.5)))
+	_ride(_snow, clampf(linear_to_db(_rush / 60.0), -30.0, 5.0) if _rush > 1.5 else -80.0, real)
+	if _snow != null:
+		_snow.pitch_scale = clampf(1.15 - _rush * 0.0015, 0.8, 1.15) * _foley.slur
+	_run = lerpf(_run, running, 1.0 - exp(-dt * 8.0))
+	_ride(_sledge, clampf(linear_to_db(_run / 6.0), -30.0, 4.0) if _run > 0.4 else -80.0, real)
+	if _sledge != null:
+		_sledge.pitch_scale = clampf(0.75 + _run * 0.05, 0.75, 1.3) * _foley.slur
+	var napping: bool = _stage.bear != null and _stage.bear.state == &"asleep"
+	_ride(_snore, -4.0 if napping else -80.0, real)
+	if _hers > 0.0:
+		_hers -= dt
+		var tooth: int = int((1.0 - _hers / _hers_all) * 11.0)
+		if tooth != _hers_tooth:
+			_hers_tooth = tooth
+			var from: Vector2 = Units.vec2(_stage.castle.winter["reply"]["from"])
+			_foley.play("ratchet", Vector3(from.x, from.y, 0.0), -5.0, 0.72 + 0.02 * tooth)
+
+
+## Every wet block drips in its own time.
+func _drips(dt: float, wet: Array[Vector3]) -> void:
+	_drip_wait -= dt
+	if wet.is_empty() or _drip_wait > 0.0:
+		return
+	_drip_wait = _rng.randf_range(0.1, 0.5) / sqrt(float(wet.size()))
+	_foley.play("drip", wet[_rng.randi() % wet.size()], 4.0, _rng.randf_range(0.8, 1.3))
 
 
 ## Sand on the move, sunlight on the loose, and the wind when it is its turn.

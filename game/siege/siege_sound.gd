@@ -115,12 +115,12 @@ func winding(k: float) -> void:
 		foley.play("ratchet", _engine(), -9.0, 0.9 + k * 0.25)
 
 
-## Everything stops, because something is about to happen to somebody.
 ## Another shovelful.
 func dig() -> void:
 	foley.play("dig", _engine())
 
 
+## Everything stops, because something is about to happen to somebody.
 func breath() -> void:
 	_held = 1.0
 	foley.hush(-16.0)
@@ -228,7 +228,9 @@ func _on_shown(e: Dictionary) -> void:
 		&"gone":
 			_burning.erase(int(e["id"]))
 		&"frost":
-			foley.play("crockery", _thing(e), -6.0, 1.5)
+			foley.play("ice_small", _thing(e), -4.0, 1.2)
+		&"loose", &"adrift", &"hush", &"beast", &"winding", &"reply", &"thud":
+			_winter(e)
 		&"ouch":
 			var a: ActorView = _stage.actors.get(int(e["id"]))
 			if a != null:
@@ -242,6 +244,42 @@ func _on_shown(e: Dictionary) -> void:
 			_flying = false
 			if not _touched and not _over and not _replaying:
 				band.sting("miss", -2.0, 2.4)
+
+
+## Whatever the north has to say for itself.
+func _winter(e: Dictionary) -> void:
+	match e["k"]:
+		&"loose":
+			foley.play("ice_small", _at(e), -3.0, 1.3)
+		&"adrift":
+			foley.play("lake", _at(e), 0.0)
+			foley.play("splash_small", _at(e), -4.0, 0.8)
+		&"hush":
+			# It creaks before it goes, for those who are listening.
+			if float(e["n"]) >= 1.0:
+				foley.play("snow_crack", _at(e), 3.0)
+				_warm(1.0)
+			else:
+				foley.play("snow_hit", _at(e), lerpf(-14.0, -3.0, float(e["n"])), 0.7)
+		&"beast":
+			match e["s"]:
+				&"up":
+					foley.play("bear_roar", _at(e), 3.0)
+					_warm(0.8)
+				&"stirring":
+					foley.play("bear_grumble", _at(e), 1.0, 1.2)
+				_:
+					foley.play("bear_grumble", _at(e), -3.0)
+		&"winding":
+			_machines.wind_hers(float(e["t"]) / Units.TICKS_PER_SECOND)
+		&"reply":
+			foley.play("loose", _at(e), -2.0, 0.82)
+			foley.play("swing", _at(e), -5.0, 0.85)
+		&"thud":
+			foley.play("snow_large", _at(e), 2.0)
+			if bool(e["hit"]):
+				foley.play("body", _at(e), 0.0, 0.8)
+				foley.play("wood_large", _engine(), -8.0, 0.8)
 
 
 func _actor(e: Dictionary) -> void:
@@ -283,6 +321,11 @@ func _impact(e: Dictionary) -> void:
 	var k: float = clampf(float(e["v"]) / 20.0, 0.1, 1.3)
 	var g: float = lerpf(-14.0, 3.0, minf(k, 1.0))
 	match str(e["on"]):
+		"ground" when Data.look_id == "frost":
+			foley.play("snow_large", p, g + 1.0)
+			foley.play("stone_medium", p, g - 12.0, 0.7)
+			_land()
+			return
 		"ground":
 			foley.play("body", p, g, 0.7)
 			foley.play("stone_medium", p, g - 6.0, 0.75)
@@ -295,6 +338,10 @@ func _impact(e: Dictionary) -> void:
 			foley.play("wood_medium", p, g - 7.0)
 		"iron":
 			foley.play("metal_large", p, g)
+		"ice", "glacier":
+			foley.play("ice_large" if k > 0.4 else "ice_medium", p, g + 1.0)
+		"snow", "packed":
+			foley.play("snow_large" if k > 0.4 else "snow_hit", p, g + 2.0)
 		_:
 			foley.play("stone_large" if k > 0.4 else "stone_medium", p, g)
 	_warm(0.55 * k)
@@ -310,6 +357,9 @@ func _hit(e: Dictionary) -> void:
 	if tag == "bell":
 		foley.play("bell", p, clampf(g + 8.0, -14.0, 3.0))
 		return
+	if tag == "gong":
+		foley.play("gong", p, clampf(g + 10.0, -12.0, 4.0))
+		return
 	if tag == "organ" and g > -20.0:
 		foley.play("organ", p, clampf(g + 6.0, -12.0, 1.0))
 	var size: String = "small" if n < 500.0 else ("medium" if n < 3200.0 else "large")
@@ -322,6 +372,10 @@ func _hit(e: Dictionary) -> void:
 			foley.play("metal_large" if n > 1800.0 else "metal_small", p, g)
 		"glass", "clay":
 			foley.play("crockery", p, g - 4.0)
+		"ice", "glacier":
+			foley.play("ice_" + size, p, g)
+		"snow", "packed":
+			foley.play("snow_large" if size == "large" else "snow_hit", p, g - 3.0)
 		_:
 			foley.play("stone_" + size, p, g)
 
@@ -342,6 +396,12 @@ func _broken(e: Dictionary) -> void:
 			foley.play("metal_large", p, g)
 		"glass", "clay":
 			foley.play("crockery", p, g + 3.0)
+		"ice", "glacier":
+			foley.play("ice_break", p, g + 2.0)
+			if str(e["tag"]) == "lake":
+				foley.play("lake", p, g + 3.0)
+		"snow", "packed":
+			foley.play("snow_large", p, g)
 		_:
 			foley.play("stone_break", p, g)
 			_debris += area

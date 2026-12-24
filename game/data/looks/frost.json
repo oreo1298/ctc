@@ -51,5 +51,6 @@
 	"grime": 0.7,
 	"lamps": 2.4,
 	"weather": "snow",
+	"air": "snowfield",
 	"tree_share": 0.9
 }

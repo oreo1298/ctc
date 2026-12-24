@@ -373,8 +373,11 @@ Everything is sampled or recorded, rendered to files by Python scripts in
   held breath, *mayhem* while things fall, *parade* after a win. Six short
   stings answer a trick, a miss, a royal going out and so on. Saffron Reach
   (`score_saffron.py`) plays the same strut in D minor at 100 bpm, three and
-  three and two, with a psaltery, a tenor recorder and a drone.
-* **Foley** (`foley.py`, `game/sound/foley.gd`): about 155 effects, each
+  three and two, with a psaltery, a tenor recorder and a drone. Frostfang
+  (`score_frostfang.py`) walks it: E dorian, 84 bpm, three to the beat, with
+  bowed psaltery, frame drum, sleigh bells and wine glasses, and in the middle
+  it turns out to have been Grandmother's lullaby.
+* **Foley** (`foley.py`, `game/sound/foley.gd`): about 200 effects, each
   layered from real recordings: a crack, a body, a low thump and a tail of
   debris. They are panned and dulled by distance, and share an outdoor reverb.
 * **Voices** (`voices.py`): gibberish spoken by open speech models, one voice
