@@ -58,7 +58,7 @@ func setup(def: Dictionary, id: int, pos_px: Vector2, vel_px: Vector2) -> void:
 	max_contacts_reported = 4
 	can_sleep = false
 	collision_layer = Layer.SHOTS
-	collision_mask = Layer.WORLD | Layer.PARTS | Layer.ACTORS | Layer.LOOSE
+	collision_mask = Layer.WORLD | Layer.PARTS | Layer.ACTORS | Layer.LOOSE | Layer.ALOOF
 	physics_material_override = smooth_material(0.7, 0.12)
 	var density: float = float(def.get("density", 2400.0))
 	if shape == "chain":

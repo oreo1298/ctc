@@ -52,7 +52,7 @@ test-sim: import ## Simulation determinism (repeat runs, slow motion)
 
 .PHONY: test-unit
 test-unit: import ## GDScript unit tests (GUT, headless)
-	$(GODOT_SH) --headless --path $(GAME) -s addons/gut/gut_cmdln.gd \
+	$(GODOT_SH) --headless --fixed-fps 60 --path $(GAME) -s addons/gut/gut_cmdln.gd \
 		-gdir=res://tests/unit -ginclude_subdirs -gexit -glog=1
 
 .PHONY: test-scripts

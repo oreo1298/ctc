@@ -6,8 +6,8 @@ extends RefCounted
 ## actors and supplies. Pure data in metres, y up; no nodes.
 
 const FORMAT: int = 2
-const SHAPES: Array[String] = ["rect", "tri", "wedge", "circle", "poly"]
-const LINKS: Array[String] = ["hang", "rope", "hinge"]
+const SHAPES: Array[String] = ["rect", "tri", "wedge", "circle", "poly", "sails"]
+const LINKS: Array[String] = ["hang", "rope", "hinge", "axle"]
 
 var errors: PackedStringArray = PackedStringArray()
 var id: String = ""
@@ -32,6 +32,11 @@ var dressing: Array[Dictionary] = []
 ## ammo id -> count; -1 = as many as you like.
 var supply: Dictionary = {}
 var par: Dictionary = {"gold": 3, "silver": 5, "bronze": 8}
+## Extra rounds the solver spends on every contact: arches, balances and
+## tall thin walls want some.
+var firm: int = 0
+## Stones each mason lays between two shots.
+var masons_lay: int = 0
 ## Everything worth seeing: parts and actors.
 var bounds: Rect2 = Rect2()
 
@@ -64,6 +69,8 @@ static func parse(d: Dictionary) -> CastleData:
 	c.verdict = str(d.get("verdict", ""))
 	c.look = str(d.get("look", c.look))
 	c.wind = float(d.get("wind", 0.0))
+	c.firm = int(d.get("firm", 0))
+	c.masons_lay = int(d.get("masons_lay", 0))
 	c.trebuchet = Units.vec2(d.get("trebuchet"), Vector2.ZERO)
 	for s: Variant in _list(d.get("grievance")):
 		c.grievance.append(str(s))
@@ -129,6 +136,7 @@ func _add_part(raw: Dictionary, names: Dictionary) -> void:
 	var half: Vector2 = p["size"] * 0.5
 	if p["shape"] == "circle":
 		half = Vector2.ONE * float(raw.get("radius", 0.5))
+		p["size"] = half * 2.0
 	var r := Rect2((p["pos"] as Vector2) - half, half * 2.0)
 	bounds = r if parts.is_empty() else bounds.merge(r)
 	parts.append(p)

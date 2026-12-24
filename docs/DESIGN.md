@@ -161,19 +161,28 @@ sentence that no other castle could have**. No sentence, no castle.
 * Everything that matters is in view while aiming; `test_castle_in_view`
   checks each one.
 
-**Moving parts:** hinges, ropes and chains (cut, burnt or overloaded), falling
-gates, bells, chandeliers, hanging cages, water.
+**Moving parts:** hinges, ropes and chains (cut, burnt or overloaded), turning
+axles, balance beams, rolling casks, falling gates, bells, chandeliers,
+hanging cages, water.
 
 **Systems that combine:** fire climbs rope and thatch and leans with the wind.
 Water puts it out. Frozen things slip and shatter. Powder chains.
 
 ### 4.1 Greenmantle
 
-| Castle | Hook |
-|---|---|
-| **Greenmantle Keep** (boss) | *Cousin Wendel will not stay put: whenever a shot lands too close he bolts through a door and pops up in another room, so you have to run him out of rooms.* |
+In playing order. The realm teaches one idea per castle, and the last two use
+all of them.
 
-The other seven are *(planned)* and get their hooks before their walls.
+| | Castle | Hook | What it teaches |
+|---|---|---|---|
+| 1 | **The Toll Bridge** | *The whole house stands on one arch over the river, and an arch stands on its keystone.* | Look for what everything else rests on. |
+| 2 | **Tumbledown Tower** | *The tower has been falling over for thirty years; you only choose which of its props goes first, and so which way it falls.* | Where a thing falls matters as much as that it falls. |
+| 3 | **Short Weight Mill** | *The sails sweep across the front of the house, so when you shoot matters as much as where, and the loft is full of flour that only fire can wake.* | Timing. Fire pots. |
+| 4 | **Barnaby's Brewery** | *Every cask of the vintage waits at the top of the hill behind one small chock.* | Let the castle do the work. Iron. |
+| 5 | **The Weigh House** | *Two brothers live on the two pans of one pair of scales: whatever you knock off one of them brings the other one down.* | Balance, chains. |
+| 6 | **Castle Perpetual** | *It is still being built: after every shot the masons put stones back, until you do something about the masons.* | Finish what you start. Kegs. |
+| 7 | **The Wedding** (spectacle) | *Everybody you have beaten so far is in one tall church, to which you were not invited, and only the flying buttresses keep its roof from opening like a book.* | Everything at once. |
+| 8 | **Greenmantle Keep** (boss) | *Cousin Wendel will not stay put: whenever a shot lands too close he bolts through a door and pops up in another room, so you have to run him out of rooms.* | The exam. |
 
 ### 4.2 Greenmantle Keep
 

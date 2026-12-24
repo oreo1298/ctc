@@ -242,7 +242,8 @@ func go_out(by: StringName) -> void:
 		return
 	hp = 0.0
 	out_by = by
-	freed = is_friend and not by in ROUGH
+	# Only a goat in a cage is glad of a fall.
+	freed = is_friend and str(def.get("role", "")) == "cage" and not by in ROUGH
 	var v: Vector2 = linear_velocity / Units.PX_PER_M
 	var p: Vector2 = pos_m()
 	_set_state(State.OUT, {"by": by, "p": p, "v": Vector2(v.x, -v.y), "kind": kind, "freed": freed})

@@ -15,6 +15,7 @@ extends SubViewport
 ## a replay code would then end differently the second time.
 ##
 ## Timeline events ("k"):
+##   laid                                               masons at work
 ##   part, broken, gone, hit, worn, fuse, fire, frost   parts
 ##   link, cut, link_fire                               ropes and chains
 ##   cast, actor, ouch, stuck, cornered                 actors
@@ -39,6 +40,9 @@ const BLAST_REACH: float = 1.2
 ## that its neighbours lose, by what they are made of.
 const SHOCK: Dictionary = {"stone": 0.38, "wood": 0.18, "thatch": 0.2}
 const SHOCK_REACH_PX: float = 14.0
+## A mason needs this long for a stone, and the mortar never quite sets.
+const MASON_TICKS: int = 34
+const WET_MORTAR: float = 0.55
 const LAUNCH_SNAP: float = 1.0 / 1024.0
 
 var castle: CastleData
@@ -73,6 +77,10 @@ var _jobs: Array[Dictionary] = []
 var _in_water: Dictionary[int, bool] = {}
 var _first_parts: Array[int] = []
 var _rng := RandomNumberGenerator.new()
+## What the masons know by heart, bottom stone first: {spec, eid}.
+var _plan: Array[Dictionary] = []
+var _to_lay: int = 0
+var _lay_at: int = 0
 
 
 # ----------------------------------------------------------------- build ---
@@ -97,6 +105,8 @@ func build(data: CastleData) -> void:
 		_first_parts.append(part.eid)
 		if p.has("id"):
 			_names[str(p["id"])] = part.eid
+		if bool(p.get("mend", false)):
+			_plan.append({"spec": p, "eid": part.eid})
 	for a: Dictionary in data.actors:
 		var actor := SimActor.new()
 		actor.sim = self
@@ -135,6 +145,10 @@ func _enter(b: SimBody) -> void:
 	b.sim = self
 	bodies[b.eid] = b
 	add_child(b)
+	if castle.firm > 0:
+		RapierPhysicsServer2D.body_set_extra_param(
+			b.get_rid(), RapierPhysicsServer2D.BODY_PARAM_ADDITIONAL_SOLVER_ITERATIONS, castle.firm
+		)
 
 
 func _build_ground() -> void:
@@ -193,6 +207,7 @@ func _add_link(l: Dictionary) -> void:
 	k.type = str(l["type"])
 	k.chain = bool(l.get("chain", false))
 	k.toughness = float(l.get("tough", 3.0 if k.chain else 1.0))
+	k.spin = -float(l.get("spin", 0.0))
 	k.b = bodies.get(_names.get(str(l["b"]), -1))
 	var wa: Vector2 = Units.to_px(l["at_a"])
 	var wb: Vector2 = Units.to_px(l["at_b"])
@@ -391,6 +406,7 @@ func _physics_process(_delta: float) -> void:
 			b.tick_rules()
 	_settle_shocks()
 	_tick_links()
+	_tick_masons()
 	_tick_water()
 	_tick_debris()
 	_tick_flow()
@@ -439,6 +455,7 @@ func _tick_flow() -> void:
 ## The shot has had its say: whoever is left may move about.
 func _close_shot() -> void:
 	_shot_open = false
+	_call_masons()
 	_live = _live.filter(func(s: SimShot) -> bool: return not s.done)
 	emit(&"shot_over", {"n": shots_fired, "left": royals_left})
 	for a: SimActor in actors:
@@ -488,6 +505,8 @@ func _tick_links() -> void:
 	for k: SimLink in links:
 		if k.cut:
 			continue
+		if k.type == "axle":
+			k.turn()
 		if k.b.gone or (k.a != null and k.a.gone):
 			_cut(k, &"broke", k.anchor_a() if k.b.gone else k.anchor_b())
 			continue
@@ -520,6 +539,8 @@ func _tick_links() -> void:
 
 func _cut(k: SimLink, how: StringName, at_px: Vector2) -> void:
 	k.detach()
+	if k.b is SimPart:
+		(k.b as SimPart).let_loose = true
 	if not k.visible_line():
 		return
 	var at: Vector2 = Units.to_m(at_px)
@@ -641,6 +662,7 @@ func _piece_job(p: SimPart, cells: Array[PackedVector2Array], impact_local: Vect
 		"impact": p.to_global(impact_local),
 		"frozen": p.frozen,
 		"torn": str(p.mat.get("fracture", "")) == "tear",
+		"aloof": p.aloof,
 	}
 
 
@@ -655,10 +677,13 @@ func _spawn_pieces() -> void:
 
 func _spawn_piece(job: Dictionary, s: Dictionary) -> void:
 	var area: float = ShapeGeometry.area_m2(s)
+	if bool(job["aloof"]):
+		s["aloof"] = true
 	if area < SimPart.MIN_PIECE_M2 or (bodies.size() >= MAX_BODIES and not _make_room()):
 		return
 	var uv: Transform2D = (job["uv"] as Transform2D) * Transform2D(0.0, s["_c"])
 	var p: SimPart = _add_part(s, job["mat"], uv, int(job["gen"]), int(job["from"]))
+	p.let_loose = true
 	p.max_hp *= 0.7
 	p.hp = p.max_hp
 	var r: Vector2 = p.position - (job["at"] as Vector2)
@@ -673,6 +698,88 @@ func _spawn_piece(job: Dictionary, s: Dictionary) -> void:
 	p.pre_velocity = p.linear_velocity
 	if bool(job["frozen"]):
 		p.freeze_solid()
+
+
+# --------------------------------------------------------------- masons ---
+## Nothing here that `shape` would run into. Slightly forgiving.
+func is_clear(shape: Shape2D, at: Transform2D, mask: int) -> bool:
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = shape
+	q.collision_mask = mask
+	q.transform = at.scaled_local(Vector2(0.94, 0.94))
+	return world_2d.direct_space_state.intersect_shape(q, 1).is_empty()
+
+
+## Between two shots every mason still on their feet lays a few stones.
+func _call_masons() -> void:
+	_to_lay = 0
+	for a: SimActor in actors:
+		if a.kind == "mason" and a.state == SimActor.State.CALM and not a.frozen:
+			_to_lay += castle.masons_lay
+	_lay_at = tick + MASON_TICKS
+
+
+## One stone at a time, the lowest first, and only on something solid.
+## Nobody lays stones while others are being thrown.
+func _tick_masons() -> void:
+	if _to_lay <= 0 or won:
+		return
+	if _shot_open:
+		_to_lay = 0
+		return
+	if tick < _lay_at:
+		return
+	_lay_at = tick + MASON_TICKS
+	_to_lay -= 1
+	for s: Dictionary in _plan:
+		if not bodies.has(int(s["eid"])) and _may_lay(s["spec"]):
+			_lay(s)
+			return
+	_to_lay = 0
+
+
+func _may_lay(spec: Dictionary) -> bool:
+	var half: Vector2 = (spec["size"] as Vector2) * 0.5
+	var at: Vector2 = spec["pos"]
+	var foot := RectangleShape2D.new()
+	foot.size = Vector2(half.x * 0.5, 0.1) * Units.PX_PER_M
+	for side: float in [-0.7, 0.7]:
+		var below := Transform2D(0.0, Units.to_px(at + Vector2(half.x * side, -half.y - 0.06)))
+		if is_clear(foot, below, SimBody.Layer.WORLD | SimBody.Layer.PARTS):
+			return false
+	var shape: Shape2D = ShapeGeometry.collision_shape_for(spec)
+	var here := Transform2D(0.0, Units.to_px(at))
+	# Rubble goes back into the wall it came from.
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = shape
+	q.collision_mask = SimBody.Layer.PARTS
+	q.transform = here.scaled_local(Vector2(0.94, 0.94))
+	var ids: Array[int] = []
+	for hit: Dictionary in world_2d.direct_space_state.intersect_shape(q, 24):
+		var p := hit["collider"] as SimPart
+		if p == null or p.generation == 0:
+			return false
+		ids.append(p.eid)
+	if not is_clear(shape, here, SimBody.Layer.ACTORS | SimBody.Layer.SHOTS):
+		return false
+	ids.sort()
+	for id: int in ids:
+		remove_body(bodies[id], &"crumble")
+	return true
+
+
+func _lay(s: Dictionary) -> void:
+	var spec: Dictionary = (s["spec"] as Dictionary).duplicate()
+	# The mortar is still wet.
+	spec["hp"] = WET_MORTAR
+	var p: SimPart = _add_part(spec, Data.material(str(spec["material"])))
+	var was: int = _first_parts.find(int(s["eid"]))
+	if was >= 0:
+		_first_parts[was] = p.eid
+	s["eid"] = p.eid
+	if spec.has("id"):
+		_names[str(spec["id"])] = p.eid
+	emit(&"laid", {"id": p.eid, "p": p.pos_m()})
 
 
 func _make_room() -> bool:

@@ -60,20 +60,26 @@ func test_same_orders_same_ruins() -> void:
 	assert_gt(float(a[3]), 0.05, "three good shots leave a mark")
 
 
-func test_an_untouched_castle_stands() -> void:
-	var sim := Simulation.new()
-	add_child_autofree(sim)
-	sim.build(CastleData.load_file(KEEP))
+func test_every_castle_stands_until_somebody_shoots() -> void:
+	var sims: Array[Simulation] = []
+	for f: String in DirAccess.get_files_at("res://data/castles"):
+		var sim := Simulation.new()
+		add_child_autofree(sim)
+		sim.build(CastleData.load_file("res://data/castles/" + f))
+		sims.append(sim)
+	assert_gt(sims.size(), 3)
 	Engine.time_scale = 4.0
 	Engine.physics_ticks_per_second = 240
-	while sim.tick < 900:
+	while sims[0].tick < 900:
 		await get_tree().physics_frame
 	Engine.time_scale = 1.0
 	Engine.physics_ticks_per_second = 60
-	assert_eq(sim.timeline.count(&"broken"), 0)
-	assert_eq(sim.wrecked(), 0.0)
-	assert_eq(sim.royals_left, 3)
-	assert_false(sim.won)
+	for sim: Simulation in sims:
+		var id: String = sim.castle.id
+		assert_eq(sim.timeline.count(&"broken"), 0, id)
+		assert_eq(sim.wrecked(), 0.0, id)
+		assert_eq(sim.royals_left, sim.castle.royals(), id)
+		assert_false(sim.won, id)
 
 
 func test_replay_codes_reject_nonsense() -> void:

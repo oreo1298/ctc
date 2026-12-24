@@ -154,6 +154,35 @@
       },
       "burn_rate": 0.5
     },
+    "flour": {
+      "name": "Flour",
+      "density": 750,
+      "hp_per_m2": 60,
+      "impact_speed": 1.4,
+      "damage_scale": 1.2,
+      "friction": 0.85,
+      "bounce": 0.0,
+      "flammable": true,
+      "fracture": "tear",
+      "pattern": "cloth",
+      "colors": {
+        "base": "#cfc3a6",
+        "dark": "#8d8168",
+        "light": "#efe7d2"
+      },
+      "points": 60,
+      "sounds": {
+        "hit": "cloth_hit",
+        "break": "cloth_break"
+      },
+      "burn_rate": 0.2,
+      "explosive": {
+        "radius": 3.6,
+        "impulse": 4200,
+        "damage": 95,
+        "lit_only": true
+      }
+    },
     "powder": {
       "name": "Powder store",
       "density": 700,

@@ -39,6 +39,11 @@ var reach: float = 0.0
 ## Where it started (px), to tell what still stands.
 var home: Vector2 = Vector2.ZERO
 var calm_ticks: int = 0
+## In front of the castle rather than in it: only shots and the ground touch
+## it. Once nothing holds it any more it joins the others as soon as there is
+## room.
+var aloof: bool = false
+var let_loose: bool = false
 
 var _pending: float = 0.0
 var _pending_impulse: float = 0.0
@@ -68,20 +73,22 @@ func setup(p_spec: Dictionary, material_def: Dictionary, id: int, p_uv: Variant 
 	)
 	collision_layer = Layer.PARTS
 	collision_mask = Layer.WORLD | Layer.PARTS | Layer.ACTORS | Layer.SHOTS | Layer.LOOSE
-	if bool(spec.get("ghost", false)):
-		# In front of or behind the plane until something breaks it loose.
-		collision_layer = Layer.LOOSE
+	if bool(spec.get("aloof", false)):
+		aloof = true
+		collision_layer = Layer.ALOOF
 		collision_mask = Layer.WORLD | Layer.SHOTS
 	contact_monitor = true
 	max_contacts_reported = 6
 	can_sleep = true
 	linear_damp = float(spec.get("damp", 0.0))
+	angular_damp = float(spec.get("stiff", 0.0))
 	if bool(spec.get("static", false)):
 		freeze = true
 		freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
-	var cs := CollisionShape2D.new()
-	cs.shape = ShapeGeometry.collision_shape_for(spec)
-	add_child(cs)
+	for s: Shape2D in ShapeGeometry.collision_shapes_for(spec):
+		var cs := CollisionShape2D.new()
+		cs.shape = s
+		add_child(cs)
 	var poly: PackedVector2Array = ShapeGeometry.polygon_for(spec)
 	for q: Vector2 in poly:
 		reach = maxf(reach, q.length())
@@ -99,6 +106,11 @@ func blame() -> StringName:
 
 func is_explosive() -> bool:
 	return mat.get("explosive") is Dictionary
+
+
+## Flour minds nothing but a flame.
+func goes_off() -> bool:
+	return is_explosive() and (burning or not bool(mat["explosive"].get("lit_only", false)))
 
 
 func can_burn() -> bool:
@@ -126,7 +138,19 @@ func tick_rules() -> void:
 		_striker = null
 	if burning:
 		_burn()
+	if let_loose and aloof:
+		_join()
 	pre_velocity = linear_velocity
+
+
+func _join() -> void:
+	for c: Node in get_children():
+		var cs := c as CollisionShape2D
+		if cs != null and not sim.is_clear(cs.shape, transform, Layer.PARTS | Layer.ACTORS):
+			return
+	aloof = false
+	collision_layer = Layer.PARTS
+	collision_mask = Layer.WORLD | Layer.PARTS | Layer.ACTORS | Layer.SHOTS | Layer.LOOSE
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -179,7 +203,7 @@ func damage(amount: float, impulse_ns: float = 0.0, point: Vector2 = Vector2.INF
 func break_apart() -> void:
 	if gone:
 		return
-	if is_explosive():
+	if goes_off():
 		if fuse < 0:
 			fuse = CHAIN_FUSE
 			sim.emit(&"fuse", {"id": eid, "n": fuse})
@@ -188,6 +212,11 @@ func break_apart() -> void:
 	var cells: Array[PackedVector2Array] = []
 	if generation < MAX_GENERATION and not burning:
 		cells = _cells(style)
+	if bool(spec.get("brittle", false)):
+		# Goes to pieces too small to wedge themselves back in.
+		for i: int in cells.size():
+			var c: Vector2 = Fracture.centroid(cells[i])
+			cells[i] = Transform2D(0.0, Vector2(0.62, 0.62), 0.0, c * 0.38) * cells[i]
 	sim.part_broken(self, cells, _hit_local, style)
 
 
@@ -206,6 +235,8 @@ func _cells(style: String) -> Array[PackedVector2Array]:
 	var n: int = 4
 	var bias: float = 0.4
 	var aniso := Vector2.ONE
+	if str(spec.get("shape", "")) == "sails":
+		return _blades()
 	match style:
 		"splinter":
 			n = clampi(roundi(area_m2 * 6.0) + 3, 3, 8)
@@ -227,6 +258,27 @@ func _cells(style: String) -> Array[PackedVector2Array]:
 	return Fracture.voronoi_cells(
 		poly, Fracture.make_seeds(poly, n, impact, bias, size_px * 0.35, _rng), aniso
 	)
+
+
+## Sails come apart as four arms, each in two, and the cross in the middle.
+func _blades() -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	var t: float = float(spec.get("blade", 0.8)) * 0.5 * Units.PX_PER_M
+	var far: float = (spec["size"] as Vector2).x * 0.5 * Units.PX_PER_M
+	out.append(PackedVector2Array([Vector2(-t, -t), Vector2(t, -t), Vector2(t, t), Vector2(-t, t)]))
+	for i: int in 4:
+		var mid: float = lerpf(t, far, _rng.randf_range(0.35, 0.6))
+		for span: Vector2 in [Vector2(t, mid), Vector2(mid, far)]:
+			var arm := PackedVector2Array(
+				[
+					Vector2(span.x, -t),
+					Vector2(span.y, -t),
+					Vector2(span.y, t),
+					Vector2(span.x, t),
+				]
+			)
+			out.append(Transform2D(PI * 0.5 * i, Vector2.ZERO) * arm)
+	return out
 
 
 # --------------------------------------------------------- fire and frost ---

@@ -4,7 +4,7 @@ class_name SimBody
 extends RigidBody2D
 ## Anything with an id that moves in a Simulation. Draws nothing.
 
-enum Layer { WORLD = 1, PARTS = 2, ACTORS = 4, SHOTS = 8, LOOSE = 16 }
+enum Layer { WORLD = 1, PARTS = 2, ACTORS = 4, SHOTS = 8, LOOSE = 16, ALOOF = 32 }
 
 var eid: int = -1
 var sim: Simulation = null

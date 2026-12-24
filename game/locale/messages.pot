@@ -145,6 +145,18 @@ msgstr ""
 msgid "Ash Steps"
 msgstr ""
 
+#: data/castles/tumbledown-tower.json
+msgid "At night. In my nightshirt."
+msgstr ""
+
+#: data/castles/short-weight-mill.json
+msgid "Aunt Griselda"
+msgstr ""
+
+#: data/castles/short-weight-mill.json
+msgid "Aunt Griselda sells me flour by the pound."
+msgstr ""
+
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
 msgid "Automatic"
@@ -206,6 +218,7 @@ msgid "Beat it in Test to set its medals."
 msgstr ""
 
 #: data/castles/greenmantle-keep.json
+#: data/castles/tumbledown-tower.json
 #: data/lines.json
 msgid "Bernard"
 msgstr ""
@@ -253,6 +266,10 @@ msgstr ""
 
 #: data/ammo.json
 msgid "Boulder"
+msgstr ""
+
+#: data/castles/tumbledown-tower.json
+msgid "Bring down his tower. My goat is grazing there, so think first."
 msgstr ""
 
 #: data/levels/frostfang/frostfang-03.json
@@ -436,6 +453,22 @@ msgstr ""
 msgid "Countess Vey's castle uses every material. Every. Single. One."
 msgstr ""
 
+#: data/castles/toll-bridge.json
+msgid "Cousin Odo"
+msgstr ""
+
+#: data/castles/toll-bridge.json
+msgid "Cousin Odo charges a toll on this bridge."
+msgstr ""
+
+#: data/castles/toll-bridge.json
+msgid "Cousin Sybil"
+msgstr ""
+
+#: data/castles/tumbledown-tower.json
+msgid "Cousin Tobias"
+msgstr ""
+
 #: data/castles/greenmantle-keep.json
 #: data/lines.json
 msgid "Cousin Wendel"
@@ -445,8 +478,16 @@ msgstr ""
 msgid "Cousin Wendel is wearing my crown."
 msgstr ""
 
+#: data/castles/short-weight-mill.json
+msgid "Cousin Wilf"
+msgstr ""
+
 #: data/editor.json
 msgid "Cube"
+msgstr ""
+
+#: data/castles/tumbledown-tower.json
+msgid "Dame Agnes"
 msgstr ""
 
 #: data/levels/mirefen/mirefen-01.json
@@ -583,6 +624,10 @@ msgstr ""
 msgid "Floor! FLOOR!"
 msgstr ""
 
+#: data/materials.json
+msgid "Flour"
+msgstr ""
+
 #: data/levels/greenmantle/greenmantle-08.json
 msgid "Flying Colours"
 msgstr ""
@@ -679,6 +724,14 @@ msgstr ""
 msgid "Great-Aunt Hortensia"
 msgstr ""
 
+#: data/castles/tumbledown-tower.json
+msgid "Great-Uncle Edwin"
+msgstr ""
+
+#: data/castles/tumbledown-tower.json
+msgid "Great-Uncle Edwin looks at my castle through a tube."
+msgstr ""
+
 #: data/realms/greenmantle.json
 msgid "Greenmantle"
 msgstr ""
@@ -694,6 +747,10 @@ msgstr ""
 
 #: classic/editor/editor.gd
 msgid "Grievance"
+msgstr ""
+
+#: data/castles/short-weight-mill.json
+msgid "Grind her mill. Coarsely."
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -753,6 +810,10 @@ msgstr ""
 
 #: data/ammo.json
 msgid "Heavy and dense. Punches straight through wood."
+msgstr ""
+
+#: data/castles/short-weight-mill.json
+msgid "Her pounds are lighter than other people's."
 msgstr ""
 
 #: data/levels/mirefen/mirefen-07.json
@@ -820,6 +881,10 @@ msgstr ""
 msgid "I shall just lie here, then."
 msgstr ""
 
+#: data/castles/toll-bridge.json
+msgid "I shall not be using the bridge. Nobody shall."
+msgstr ""
+
 #: data/lines.json
 msgid "I want my mother!"
 msgstr ""
@@ -842,6 +907,18 @@ msgstr ""
 
 #: data/castles/greenmantle-keep.json
 msgid "In which Cousin Wendel refuses to stay put"
+msgstr ""
+
+#: data/castles/toll-bridge.json
+msgid "In which a king is asked for exact change"
+msgstr ""
+
+#: data/castles/short-weight-mill.json
+msgid "In which a loaf is examined closely"
+msgstr ""
+
+#: data/castles/tumbledown-tower.json
+msgid "In which gravity is owed thirty years"
 msgstr ""
 
 #: data/levels/frostfang/frostfang-07.json
@@ -882,6 +959,10 @@ msgstr ""
 
 #: siege/verdict.gd
 msgid "It was a long siege"
+msgstr ""
+
+#: data/castles/tumbledown-tower.json
+msgid "It would have fallen anyway. It just needed company."
 msgstr ""
 
 #: data/levels/frostfang/frostfang-02.json
@@ -1616,6 +1697,10 @@ msgstr ""
 msgid "Short"
 msgstr ""
 
+#: data/castles/short-weight-mill.json
+msgid "Short Weight Mill"
+msgstr ""
+
 #: classic/editor/editor.gd
 msgid "Shorter"
 msgstr ""
@@ -1643,6 +1728,7 @@ msgid "Silver ≤ %d"
 msgstr ""
 
 #: data/castles/greenmantle-keep.json
+#: data/castles/toll-bridge.json
 msgid "Sir Cuthbert"
 msgstr ""
 
@@ -1651,6 +1737,7 @@ msgid "Sir Dunstan"
 msgstr ""
 
 #: data/castles/greenmantle-keep.json
+#: data/castles/short-weight-mill.json
 msgid "Sir Osric"
 msgstr ""
 
@@ -1660,6 +1747,10 @@ msgstr ""
 
 #: data/levels/mirefen/mirefen-09.json
 msgid "Sir Squelch's fort is mostly mud. The good parts are stone. The best parts are gunpowder."
+msgstr ""
+
+#: data/castles/toll-bridge.json
+msgid "Sir Tancred"
 msgstr ""
 
 #: data/levels/greenmantle/greenmantle-10.json
@@ -2054,6 +2145,10 @@ msgstr ""
 msgid "The Thane of Lowmoor thatched his roof in gold straw. Show-off."
 msgstr ""
 
+#: data/castles/toll-bridge.json
+msgid "The Toll Bridge"
+msgstr ""
+
 #: data/levels/saffron/saffron-11.json
 msgid "The Twin Minarets of Zahir are so tall they shade my garden. At noon."
 msgstr ""
@@ -2098,6 +2193,10 @@ msgstr ""
 msgid "The crown was always too big for him."
 msgstr ""
 
+#: data/castles/short-weight-mill.json
+msgid "The flour has been redistributed. Mostly upwards."
+msgstr ""
+
 #: data/lines.json
 msgid "The goat is out! Everybody act natural."
 msgstr ""
@@ -2116,6 +2215,10 @@ msgstr ""
 
 #: core/replay_code.gd
 msgid "The replay code is incomplete or has a typo in it."
+msgstr ""
+
+#: data/castles/toll-bridge.json
+msgid "The river may now be crossed free of charge, by swimming."
 msgstr ""
 
 #: ui/pause_card.gd
@@ -2172,6 +2275,10 @@ msgstr ""
 msgid "Too many people: %d is the most."
 msgstr ""
 
+#: data/castles/tumbledown-tower.json
+msgid "Tumbledown Tower"
+msgstr ""
+
 #: classic/editor/editor.gd
 msgid "Turn left (Q)"
 msgstr ""
@@ -2206,6 +2313,14 @@ msgstr ""
 
 #: data/ammo.json
 msgid "Two iron balls on a chain, spinning. Tap to snap the chain and send them apart."
+msgstr ""
+
+#: data/castles/toll-bridge.json
+msgid "Two pennies. Three for kings."
+msgstr ""
+
+#: data/castles/short-weight-mill.json
+msgid "Uncle Hob"
 msgstr ""
 
 #: classic/editor/editor.gd

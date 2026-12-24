@@ -142,6 +142,7 @@ def main() -> None:
     p.add_argument("foley")
     p.add_argument("out")
     p.add_argument("--only", default="")
+    p.add_argument("--new", action="store_true", help="only lines that have no recording yet")
     p.add_argument("--print", action="store_true")
     a = p.parse_args()
     from piper import PiperVoice, SynthesisConfig
@@ -154,6 +155,8 @@ def main() -> None:
             continue
         for line in lines:
             name = f"{who}_{hashlib.md5(line.encode()).hexdigest()[:10]}.ogg"
+            if a.new and (Path(a.out) / name).exists():
+                continue
             if who == "goat":
                 x = bleat(Path(a.foley), line)
             else:

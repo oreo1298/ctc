@@ -7,6 +7,9 @@ extends RefCounted
 ## "hang"  the lower part swings about the upper anchor as if on a taut rope
 ## "rope"  the two anchors stay within a length of each other
 ## "hinge" the parts turn about a shared point; nothing to see or cut
+## "axle"  a hinge that turns by itself, `spin` radians a second
+##         (anticlockwise, like every angle in a castle file), for as long
+##         as what carries it stands
 ##
 ## Ropes are cut by anything that flies through them and burn; chains take
 ## more persuading and do not burn.
@@ -25,6 +28,7 @@ var length_px: float = 0.0
 var toughness: float = 1.0
 var burning: int = -1
 var cut: bool = false
+var spin: float = 0.0
 
 var _joint: RID
 var _anchor: StaticBody2D = null
@@ -39,7 +43,13 @@ func anchor_b() -> Vector2:
 
 
 func visible_line() -> bool:
-	return type != "hinge"
+	return type != "hinge" and type != "axle"
+
+
+## Wind in the sails: keeps an axle turning at its own pace.
+func turn() -> void:
+	b.sleeping = false
+	b.angular_velocity = move_toward(b.angular_velocity, spin, 0.03)
 
 
 func attach(sim: Node) -> void:
@@ -52,7 +62,7 @@ func attach(sim: Node) -> void:
 		sim.add_child(_anchor)
 		first = _anchor
 	_joint = PhysicsServer2D.joint_create()
-	PhysicsServer2D.joint_disable_collisions_between_bodies(_joint, type == "hinge")
+	PhysicsServer2D.joint_disable_collisions_between_bodies(_joint, not visible_line())
 	var pa: Vector2 = anchor_a()
 	if type == "rope":
 		RapierPhysicsServer2D.joint_make_rope(

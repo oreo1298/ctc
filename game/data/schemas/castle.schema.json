@@ -170,7 +170,8 @@
 							"iron",
 							"glass",
 							"cloth",
-							"powder"
+							"powder",
+							"flour"
 						]
 					},
 					"style": {
@@ -183,7 +184,8 @@
 							"tri",
 							"poly",
 							"arch",
-							"circle"
+							"circle",
+							"sails"
 						]
 					},
 					"pos": {
@@ -255,6 +257,32 @@
 						"type": "number",
 						"exclusiveMinimum": 0,
 						"description": "Mass as a multiple of the normal."
+					},
+					"radius": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"blade": {
+						"type": "number",
+						"exclusiveMinimum": 0,
+						"description": "Sails: width of a blade."
+					},
+					"aloof": {
+						"type": "boolean",
+						"description": "Hangs in front of the castle: touches only shots and the ground until it is let loose."
+					},
+					"mend": {
+						"type": "boolean",
+						"description": "Masons put it back."
+					},
+					"stiff": {
+						"type": "number",
+						"minimum": 0,
+						"description": "Resistance to turning."
+					},
+					"brittle": {
+						"type": "boolean",
+						"description": "Crumbles instead of cracking, so that nothing wedges."
 					}
 				},
 				"required": [
@@ -286,7 +314,8 @@
 						"enum": [
 							"rope",
 							"hinge",
-							"hang"
+							"hang",
+							"axle"
 						]
 					},
 					"a": {
@@ -321,6 +350,10 @@
 					},
 					"length": {
 						"type": "number"
+					},
+					"spin": {
+						"type": "number",
+						"description": "Axle: radians a second."
 					}
 				},
 				"required": [
@@ -344,7 +377,8 @@
 						"enum": [
 							"royal",
 							"knight",
-							"goat"
+							"goat",
+							"mason"
 						]
 					},
 					"id": {
@@ -363,7 +397,18 @@
 							"sleep",
 							"fish",
 							"guard",
-							"cage"
+							"cage",
+							"build",
+							"pray",
+							"read",
+							"brew",
+							"weigh",
+							"mill",
+							"collect",
+							"hold",
+							"stargaze",
+							"throne",
+							"graze"
 						]
 					},
 					"pos": {
@@ -490,6 +535,15 @@
 					},
 					"hearth": {
 						"type": "number"
+					},
+					"lean": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 3,
+						"maxItems": 3,
+						"description": "[x, y, degrees]: the room is tilted about this point, like the walls round it."
 					}
 				},
 				"required": [
@@ -501,6 +555,17 @@
 		},
 		"dressing": {
 			"type": "array"
+		},
+		"masons_lay": {
+			"type": "integer",
+			"minimum": 1,
+			"description": "Stones each mason puts back between two shots."
+		},
+		"firm": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 16,
+			"description": "Extra solver rounds for castles that balance on something."
 		}
 	},
 	"required": [

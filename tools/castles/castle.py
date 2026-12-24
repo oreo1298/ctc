@@ -6,6 +6,7 @@ A castle is a Python file that lays courses of stone, spans floors, hangs
 bells and seats royals, then writes game/data/castles/<id>.json. Metres, y up.
 """
 import json
+import math
 import random
 from pathlib import Path
 
@@ -14,6 +15,40 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def r(v):
     return round(float(v), 4)
+
+
+def outline(p):
+    """Corners of a part, or of the box round it, in castle metres."""
+    x, y = p["pos"]
+    a = math.radians(p.get("rot", 0))
+    w, h = p.get("size", (2 * p.get("radius", 0), 2 * p.get("radius", 0)))
+    kind = p.get("shape", "rect")
+    if kind == "poly":
+        q = p["points"]
+    elif kind == "tri":
+        q = [(0, h / 2), (w / 2, -h / 2), (-w / 2, -h / 2)]
+    elif kind == "circle":
+        q = [(p["radius"] * math.cos(t * math.pi / 8), p["radius"] * math.sin(t * math.pi / 8)) for t in range(16)]
+    else:
+        q = [(-w / 2, h / 2), (w / 2, h / 2), (w / 2, -h / 2), (-w / 2, -h / 2)]
+    return [(x + u * math.cos(a) - v * math.sin(a), y + u * math.sin(a) + v * math.cos(a)) for u, v in q]
+
+
+def overlap(p, q):
+    """How deep two convex outlines are in each other, 0 when they are not."""
+    deep = 9.0
+    for poly in (p, q):
+        for i, (x0, y0) in enumerate(poly):
+            x1, y1 = poly[(i + 1) % len(poly)]
+            n = math.hypot(x1 - x0, y1 - y0)
+            if n < 1e-6:
+                continue
+            nx, ny = (y1 - y0) / n, (x0 - x1) / n
+            a, b = [u * nx + v * ny for u, v in p], [u * nx + v * ny for u, v in q]
+            deep = min(deep, max(a) - min(b), max(b) - min(a))
+            if deep <= 0:
+                return 0.0
+    return deep
 
 
 class Castle:
@@ -68,6 +103,33 @@ class Castle:
         kw.setdefault("style", "spire")
         return self.on(x, y, w, h, mat, shape="tri", **kw)
 
+    def lean(self, since, pivot, deg):
+        """Tilt every part and room added after `since` = c.mark() about a point."""
+        a = math.radians(deg)
+        turn = lambda x, y: [r(pivot[0] + (x - pivot[0]) * math.cos(a) - (y - pivot[1]) * math.sin(a)),
+                             r(pivot[1] + (x - pivot[0]) * math.sin(a) + (y - pivot[1]) * math.cos(a))]
+        for p in self.d["parts"][since[0]:]:
+            p["pos"] = turn(*p["pos"])
+            p["rot"] = r(p.get("rot", 0) + deg)
+        for m in self.d["rooms"][since[1]:]:
+            m["lean"] = [pivot[0], pivot[1], deg]
+        return turn
+
+    def balance(self, since):
+        """(x, y, tonnes) of the centre of mass of the parts after `since`."""
+        mats = json.loads((ROOT / "game/data/materials.json").read_text())["materials"]
+        m = mx = my = 0.0
+        for p in self.d["parts"][since[0]:]:
+            q = outline(p)
+            area = abs(sum(q[i][0] * q[(i + 1) % len(q)][1] - q[(i + 1) % len(q)][0] * q[i][1] for i in range(len(q)))) / 2
+            w = area * mats[p["material"]]["density"] * p.get("heavy", 1)
+            cx, cy = sum(a for a, _ in q) / len(q), sum(b for _, b in q) / len(q)
+            m, mx, my = m + w, mx + w * cx, my + w * cy
+        return round(mx / m, 3), round(my / m, 3), round(m / 1000, 1)
+
+    def mark(self):
+        return len(self.d["parts"]), len(self.d["rooms"])
+
     # ------------------------------------------------------------ others ---
     def link(self, kind, b, at_a, at_b=None, a=None, **kw):
         k = {"type": kind, "b": b, "at_a": [r(v) for v in at_a]}
@@ -99,6 +161,26 @@ class Castle:
         m.update(kw)
         self.d["dressing"].append(m)
 
+    def check(self, slack=0.012):
+        """Things that start inside each other push each other over."""
+        solid = [(p, outline(p)) for p in self.d["parts"] if not p.get("aloof")]
+        joined = {frozenset((k.get("a"), k["b"])) for k in self.d["links"] if k["type"] == "hinge"}
+        for a in self.d["actors"]:
+            x, y = (a.get("hideouts") or [a])[0]["pos"]
+            solid.append(({"id": a["name"], "pos": [x, y]}, outline(
+                {"pos": [x, y + a.get("height", 1.6) / 2], "size": [a.get("width", 0.62), a.get("height", 1.6)]})))
+        bad = 0
+        for i, (p, pp) in enumerate(solid):
+            for q, qq in solid[:i]:
+                if frozenset((p.get("id"), q.get("id"))) in joined:
+                    continue
+                deep = overlap(pp, qq)
+                if deep > slack:
+                    bad += 1
+                    print(f"  overlap {deep:.3f} m: {q.get('id') or q.get('style')} {q['pos']} / "
+                          f"{p.get('id') or p.get('style')} {p['pos']}")
+        return bad
+
     def write(self):
         out = ROOT / "game/data/castles" / f"{self.id}.json"
         old = json.loads(out.read_text()) if out.exists() else {}
@@ -119,3 +201,4 @@ class Castle:
         dyn = [p for p in self.d["parts"] if not p.get("static")]
         print(f"{self.id}: {len(self.d['parts'])} parts ({len(dyn)} loose), "
               f"{len(self.d['links'])} links, {len(self.d['actors'])} actors")
+        self.check()

@@ -74,11 +74,19 @@ func _physics_process(_delta: float) -> void:
 
 
 func _print_aims() -> void:
-	for stones: int in range(1, 6):
-		for a: Dictionary in AimSolver.phases_through(
-			sim.model, sim.castle.trebuchet, sim.model.load_scale(stones), 0.0, aim
-		):
-			print("aim boulder:%d:%.4f  %.0f deg" % [stones, a["phase"], a["angle"]])
+	for ammo: String in sim.castle.supply:
+		var def: Dictionary = Data.ammo_def(ammo)
+		var line: String = ""
+		for stones: int in range(1, 6):
+			for a: Dictionary in AimSolver.phases_through(
+				sim.model,
+				sim.castle.trebuchet,
+				sim.model.load_scale(stones) * float(def.get("speed_scale", 1.0)),
+				SimShot.wind_accel_for(sim.castle.wind, def),
+				aim
+			):
+				line += " %s:%d:%.4f(%.0f)" % [ammo, stones, a["phase"], a["angle"]]
+		print("aim", line)
 
 
 func _finish() -> void:
@@ -100,23 +108,23 @@ func _finish() -> void:
 					)
 	print(
 		(
-			"[probe] ticks=%d bodies=%d broken=%d moved=%d worst=%.2f calm=%s royals=%d "
-			+ (
-				"wrecked=%.2f score=%d hash=%s ms/tick=%.2f"
-				% [
-					sim.tick,
-					sim.bodies.size(),
-					sim.timeline.count(&"broken"),
-					moved,
-					worst,
-					sim.calm(),
-					sim.royals_left,
-					sim.wrecked(),
-					sim.score.points,
-					sim.state_hash(),
-					float(Time.get_ticks_msec() - _t0) / sim.tick
-				]
+			(
+				"[probe] ticks=%d bodies=%d broken=%d moved=%d worst=%.2f calm=%s royals=%d "
+				+ "wrecked=%.2f score=%d hash=%s ms/tick=%.2f"
 			)
+			% [
+				sim.tick,
+				sim.bodies.size(),
+				sim.timeline.count(&"broken"),
+				moved,
+				worst,
+				sim.calm(),
+				sim.royals_left,
+				sim.wrecked(),
+				sim.score.points,
+				sim.state_hash(),
+				float(Time.get_ticks_msec() - _t0) / sim.tick
+			]
 		)
 	)
 	if not dump.is_empty():

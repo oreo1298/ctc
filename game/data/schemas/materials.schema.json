@@ -164,6 +164,10 @@
             "damage": {
               "type": "number",
               "minimum": 0
+            },
+            "lit_only": {
+              "type": "boolean",
+              "description": "Only goes off when burning."
             }
           }
         }

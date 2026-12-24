@@ -38,6 +38,15 @@ static func polygon_for(spec: Dictionary) -> PackedVector2Array:
 			for i: int in CIRCLE_SEGMENTS:
 				pts.append(Vector2.from_angle(TAU * i / CIRCLE_SEGMENTS) * r)
 			return pts
+		"sails":
+			# Two crossed blades: a windmill's sails, or anything like them.
+			var t: float = float(spec.get("blade", 0.8)) * 0.5 * Units.PX_PER_M
+			var pts := PackedVector2Array()
+			for i: int in 4:
+				var out := Vector2.UP.rotated(PI * 0.5 * i)
+				var side: Vector2 = out.rotated(PI * 0.5) * t
+				pts.append_array([out * hw - side, out * hw + side, out * t + side])
+			return pts
 		"poly":
 			var src: PackedVector2Array = spec.get("points", PackedVector2Array())
 			var pts := PackedVector2Array()
@@ -101,6 +110,20 @@ static func collision_shape_for(spec: Dictionary) -> Shape2D:
 	var poly := ConvexPolygonShape2D.new()
 	poly.points = polygon_for(spec)
 	return poly
+
+
+## Everything a spec is solid with. Only sails need more than one shape.
+static func collision_shapes_for(spec: Dictionary) -> Array[Shape2D]:
+	if str(spec.get("shape", "rect")) != "sails":
+		return [collision_shape_for(spec)]
+	var out: Array[Shape2D] = []
+	var long: float = (spec.get("size", Vector2.ONE) as Vector2).x
+	var blade: float = float(spec.get("blade", 0.8))
+	for s: Vector2 in [Vector2(long, blade), Vector2(blade, long)]:
+		var r := RectangleShape2D.new()
+		r.size = s * Units.PX_PER_M
+		out.append(r)
+	return out
 
 
 ## Default mapping from local px to pattern metres: y flipped, offset for
