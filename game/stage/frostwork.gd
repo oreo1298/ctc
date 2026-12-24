@@ -73,7 +73,8 @@ static func build(
 			_snow_roof(b, o)
 		"roof":
 			Works._roof(b, o, Vector2(-1.3, 1.3), false)
-			snowed_in(b, o, Vector2(-1.5, 1.5), 0.26)
+			if float(Data.look.get("snow", 0.0)) > 0.0:
+				snowed_in(b, o, Vector2(-1.5, 1.5), 0.26)
 		"cabinet":
 			_cabinet(b, s)
 		"dais":

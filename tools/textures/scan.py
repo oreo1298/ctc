@@ -38,6 +38,8 @@ SURFACES = {
     "dune": ("sand_03", 0),
     "silt": ("coast_sand_01", 0),
     "adobe": ("sandstone_cracks", 0),
+    "brick": ("medieval_red_brick", 0),
+    "fen": ("brown_mud_leaves_01", 0),
     # What the people wear.
     "linen": ("rough_linen", 0),
     "wool": ("caban", 0),
@@ -52,6 +54,7 @@ SKIES = {
     "tempest": ("kloppenheim_07_puresky", 0.55, 0.5, 1.5),
     "frost": ("mud_road_puresky", 0.45, 0.5, 2.2),
     "dust": ("kloofendal_misty_morning_puresky", 0.5, 0.5, 2.6),
+    "fog": ("kloppenheim_02_puresky", 0.2, 0.5, 1.7),
 }
 
 

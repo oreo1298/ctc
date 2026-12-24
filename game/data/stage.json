@@ -85,6 +85,30 @@
 			"scan": "snow",
 			"tint": "#ffffff"
 		},
+		"brick": {
+			"dark": "#4a2a20",
+			"base": "#8a5140",
+			"light": "#c08a70",
+			"scale": 0.5,
+			"rough": 0.9,
+			"relief": 1.6,
+			"wear": 0.05,
+			"scan": "brick",
+			"tint": "#ffffff"
+		},
+		"lamplight": {
+			"dark": "#d06a1c",
+			"base": "#ffb050",
+			"light": "#ffe0a0",
+			"scale": 0.5,
+			"rough": 0.5,
+			"relief": 0.0,
+			"wear": 0.0,
+			"weather": 0.0,
+			"emit": 3.2,
+			"flicker": 0.6,
+			"texture": "plaster"
+		},
 		"rubble": {
 			"dark": "#51483b",
 			"base": "#8f8068",

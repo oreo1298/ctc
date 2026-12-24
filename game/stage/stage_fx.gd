@@ -358,7 +358,7 @@ func flash(at: Vector3, color: Color, energy: float, reach: float) -> void:
 
 ## Where falling bits come to rest.
 func floor_at(x: float, z: float) -> float:
-	return Diorama.MEADOW_Y if z > Diorama.FACE else castle.ground_y(x)
+	return Diorama.field(castle) if z > Diorama.FACE else castle.ground_y(x)
 
 
 # ----------------------------------------------------------------- events ---

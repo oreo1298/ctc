@@ -73,6 +73,8 @@ var patches: Array[Patch] = []
 var doors: Dictionary[int, Node3D] = {}
 
 var tier: StageLight.Tier
+## Height of the field that people are thrown into.
+var field_y: float = Diorama.MEADOW
 
 var _castle: CastleData
 var _by_host: Dictionary[int, Array] = {}
@@ -91,12 +93,17 @@ var _ridden: Dictionary[int, Transform3D] = {}
 
 func setup(data: CastleData, parts: Dictionary[int, Node3D], on: StageLight.Tier) -> void:
 	_castle = data
+	field_y = Diorama.field(data)
 	tier = on
 	_rng.seed = hash(data.id + "rooms")
 	for r: Dictionary in data.rooms:
 		_room(r, parts)
 	for p: Patch in patches:
 		_by_host.get_or_add(p.host, []).append(p)
+
+
+func castle_id() -> String:
+	return _castle.id
 
 
 # ----------------------------------------------------------------- walls ---
@@ -529,6 +536,8 @@ func _fittings(
 		holes.append(hung)
 	if Data.look_id == "frost":
 		Lodge.furnish(self, r, box, look, holes, parts)
+	elif Data.look_id == "fog":
+		Parlour.furnish(self, r, box, look, holes, parts)
 	elif look in Decor.ROOMS:
 		Decor.furnish(self, r, box, look, holes, parts)
 	if look == "cottage" or look == "brewhouse":

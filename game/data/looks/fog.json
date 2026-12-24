@@ -4,7 +4,7 @@
 	"blurb": "A drowned moon, and lanterns on the water. Something out there is singing hymns.",
 	"light": {
 		"sun": "#a8bcd2",
-		"sun_energy": 2.1,
+		"sun_energy": 2.5,
 		"sun_height": 46,
 		"sun_side": -38,
 		"rim": "#8fb0b4",
@@ -16,34 +16,58 @@
 		"haze_energy": 0.9,
 		"haze_density": 0.96,
 		"dust_density": 0.006,
-		"exposure": 1.2,
+		"exposure": 1.3,
 		"contrast": 1.14,
 		"saturation": 0.9,
 		"sky_energy": 0.5,
-		"haze_begin": 30,
-		"haze_end": 120,
+		"haze_begin": 58,
+		"haze_end": 215,
 		"mist_height": 0.8,
-		"plate": "tempest",
-		"sky_tint": "#a6bcbc",
-		"mist": 0.12
+		"plate": "fog",
+		"sky_tint": "#9fb2b6",
+		"mist": 0.0,
+		"disc": [
+			9,
+			8.5,
+			1.5,
+			1.5
+		],
+		"marks": 0.5
 	},
 	"land": {
-		"grass_dark": "#2b261b",
-		"grass": "#554c36",
-		"grass_light": "#84764f"
+		"grass_dark": "#1d1f14",
+		"grass": "#474730",
+		"grass_light": "#7b7450",
+		"soil_tint": "#b9b3a4",
+		"water_deep": "#0b1213",
+		"water_light": "#3d4a48",
+		"leaf_dark": "#1c1f16",
+		"leaf": "#3f4230"
 	},
 	"surfaces": {
 		"stone": {
-			"tint": "#cdd0d4"
+			"tint": "#d2d0c6"
 		},
 		"wood": {
-			"tint": "#d6cfc6"
+			"tint": "#c4b9ac"
+		},
+		"oak": {
+			"tint": "#a3988c"
+		},
+		"slate": {
+			"tint": "#c97a58"
 		},
 		"thatch": {
-			"tint": "#e8e2d6"
+			"tint": "#a89a80"
 		},
 		"plaster": {
-			"tint": "#cdd0d4"
+			"tint": "#c8c2b2"
+		},
+		"brick": {
+			"tint": "#e6cfc2"
+		},
+		"bark": {
+			"tint": "#b4ada2"
 		}
 	},
 	"dust": 0.7,
@@ -52,5 +76,10 @@
 	"grime": 0.7,
 	"lamps": 3.0,
 	"weather": "",
-	"tree_share": 0.75
+	"tree_share": 0.55,
+	"terrain": "fen",
+	"ground": {
+		"turf": "fen"
+	},
+	"grass_share": 0.8
 }

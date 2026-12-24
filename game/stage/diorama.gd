@@ -11,7 +11,8 @@ extends Node3D
 const FACE: float = 1.75
 const PACED_FROM: float = -40.0
 const BACK: float = -150.0
-const MEADOW_Y: float = -4.6
+## Height of the field in front, unless the castle itself stands lower.
+const MEADOW: float = -4.6
 ## Outside these nobody aims, but the camera looks along the land behind every
 ## shot: the country goes on, and comes round towards the lens at both ends
 ## until it closes the view.
@@ -19,6 +20,7 @@ const EDGES := Vector2(-36.0, 92.0)
 const ENDS := Vector2(-280.0, 340.0)
 
 var castle: CastleData
+var meadow_y: float = MEADOW
 var tier: StageLight.Tier = StageLight.Tier.HIGH
 
 var _noise := FastNoiseLite.new()
@@ -28,11 +30,14 @@ var _look: Dictionary = {}
 var _paces: PackedFloat32Array = PackedFloat32Array()
 var _xs := PackedFloat32Array()
 var _sandy: bool = false
+## As flat as it can be got, and most of it under water.
+var _fen: bool = false
 
 
 func setup(data: CastleData, t: StageLight.Tier) -> void:
 	castle = data
 	tier = t
+	meadow_y = field(data)
 	_rng.seed = hash(data.id + "land")
 	_noise.seed = _rng.randi() % 100000
 	_noise.frequency = 0.021
@@ -41,6 +46,7 @@ func setup(data: CastleData, t: StageLight.Tier) -> void:
 	_fine.frequency = 0.16
 	_look = Data.stage["land"]
 	_sandy = str(Data.look.get("terrain", "")) == "dunes"
+	_fen = str(Data.look.get("terrain", "")) == "fen"
 	_make_columns()
 	_ground_sheet()
 	_cut_face()
@@ -48,6 +54,16 @@ func setup(data: CastleData, t: StageLight.Tier) -> void:
 	_water()
 	_scatter()
 	_buried()
+
+
+## How high the field in front of `c` lies: below anything somebody lives on.
+static func field(c: CastleData) -> float:
+	var y: float = MEADOW
+	for w: Dictionary in c.water:
+		# A lake with no water in it yet.
+		if float(w["y"]) - float(w["bottom"]) < 0.5 and str(w.get("kind", "water")) == "water":
+			y = minf(y, float(w["y"]) - 1.1)
+	return y
 
 
 # ----------------------------------------------------------------- shape ---
@@ -84,7 +100,7 @@ func _beyond(x: float) -> float:
 	if out <= 0.0:
 		return 0.0
 	var tall: float = 0.55 + _noise.get_noise_2d(x * 0.9, 40.0)
-	return smoothstep(0.0, 98.0, out) * tall * (5.0 if _sandy else 13.0)
+	return smoothstep(0.0, 98.0, out) * tall * (5.0 if _sandy else 2.0 if _fen else 13.0)
 
 
 ## How far towards us the ground reaches there.
@@ -104,6 +120,10 @@ func height(x: float, z: float) -> float:
 	y += _beyond(x) * (1.0 - far * 0.6)
 	if _sandy:
 		return y + far * _dunes(x, z) + _fine.get_noise_2d(x, z) * 0.12 * smoothstep(1.4, 4.0, -z)
+	if _fen:
+		return (
+			y + Fenland.lie(self, x, z) + _fine.get_noise_2d(x, z) * 0.1 * smoothstep(1.4, 4.0, -z)
+		)
 	var hills: float = (_noise.get_noise_2d(x * 1.1, z * 1.6) + 0.12) * 9.0
 	hills += (
 		smoothstep(38.0, 130.0, -z) * (9.0 + 13.0 * _noise.get_noise_2d(x * 0.5 + 300.0, z * 0.4))
@@ -127,6 +147,15 @@ func _dunes(x: float, z: float) -> float:
 		var tall: float = 0.55 + 0.9 * _noise.get_noise_2d(x * 0.4 + 90.0, z * 0.5)
 		y += up * maxf(tall, 0.1) * (2.6 if k == 0 else 8.5 * smoothstep(20.0, 90.0, -z))
 	return y - 0.5
+
+
+## Broad and small unevenness, −1 to 1, for whoever dresses this land.
+func rough(x: float, z: float) -> float:
+	return _noise.get_noise_2d(x, z)
+
+
+func fine(x: float, z: float) -> float:
+	return _fine.get_noise_2d(x, z)
 
 
 ## The same, but on the sheet as it is drawn: far away its rows are metres
@@ -275,7 +304,7 @@ func _cut_face() -> void:
 	for r: int in rows + 1:
 		for x: float in _xs:
 			var top: float = castle.ground_y(x) + _beyond(x)
-			var y: float = lerpf(top, MEADOW_Y - 0.6, r / float(rows))
+			var y: float = lerpf(top, meadow_y - 0.6, r / float(rows))
 			var out: float = (
 				FACE + 0.02 + (0.35 * r / rows) + _fine.get_noise_2d(x * 3.0, y * 3.0) * 0.12
 			)
@@ -318,7 +347,7 @@ func _meadow() -> void:
 		xs.append(xs[-1] + 7.0)
 	for z: float in zs:
 		for x: float in xs:
-			var y: float = MEADOW_Y + _fine.get_noise_2d(x * 0.6, z) * 0.5 - (z - 2.0) * 0.12
+			var y: float = meadow_y + _fine.get_noise_2d(x * 0.6, z) * 0.5 - (z - 2.0) * 0.12
 			st.set_color(Color(0.0, 0.0, 0.0, 1.0))
 			st.set_uv(Vector2(x, z))
 			st.add_vertex(Vector3(x, y, z))
@@ -378,6 +407,15 @@ func _ice_sheet(x0: float, x1: float) -> void:
 	add_child(mi)
 
 
+func water_material() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://stage/shaders/water.gdshader")
+	m.set_shader_parameter("rain", 1.0 if Data.look.get("weather", "") == "rain" else 0.0)
+	m.set_shader_parameter("deep", Units.color(_look["water_deep"]))
+	m.set_shader_parameter("shallow", Units.color(_look["water_light"]))
+	return m
+
+
 func _water() -> void:
 	for w: Dictionary in castle.water:
 		var x0: float = w["x0"]
@@ -398,13 +436,8 @@ func _water() -> void:
 				Vector3(x1 + 0.4 - o1, y, zs[k + 1]),
 				Vector3(x0 - 0.4 - o1, y, zs[k + 1])
 			)
-		var m := ShaderMaterial.new()
-		m.shader = preload("res://stage/shaders/water.gdshader")
-		m.set_shader_parameter("rain", 1.0 if Data.look.get("weather", "") == "rain" else 0.0)
-		m.set_shader_parameter("deep", Units.color(_look["water_deep"]))
-		m.set_shader_parameter("shallow", Units.color(_look["water_light"]))
 		var mi := MeshInstance3D.new()
-		mi.mesh = kit.commit(m)
+		mi.mesh = kit.commit(water_material())
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 		if _frozen():
@@ -454,7 +487,13 @@ func _scatter() -> void:
 	if _sandy:
 		_storm_wall()
 		Monuments.raise(self)
+	if _fen:
+		Fenland.raise(self)
 	Battlefield.dress(self)
+
+
+func scatter(mesh: Mesh, xforms: Array[Transform3D], tints: PackedColorArray) -> void:
+	_multi(mesh, xforms, tints, false)
 
 
 func _multi(mesh: Mesh, xforms: Array[Transform3D], tints: PackedColorArray, shadow: bool) -> void:
@@ -488,7 +527,7 @@ func _grass(n: int, xr: Vector2, zr: Vector2, size: float, low: float) -> void:
 		var z: float = lerpf(zr.y, zr.x, pow(_rng.randf(), 1.5 if low <= 0.0 else 0.55))
 		var y: float = 0.0
 		if low > 0.0:
-			y = MEADOW_Y + _fine.get_noise_2d(x * 0.6, z) * 0.5 - (z - 2.0) * 0.12
+			y = meadow_y + _fine.get_noise_2d(x * 0.6, z) * 0.5 - (z - 2.0) * 0.12
 		else:
 			if not _open_ground(x, z):
 				continue
@@ -550,7 +589,10 @@ func _trees() -> void:
 		var v: float = _rng.randf_range(0.82, 1.12)
 		cols[k].append(Color(v * _rng.randf_range(0.92, 1.2), v, v * 0.9, _rng.randf()))
 	for k: int in kinds:
-		_multi(Greenery.palm(k) if _sandy else Greenery.bare_tree(k), xf[k], cols[k], true)
+		var tree: Mesh = Greenery.palm(k) if _sandy else Greenery.bare_tree(k)
+		if _fen and k != 3:
+			tree = Fenland.pollard(k)
+		_multi(tree, xf[k], cols[k], true)
 
 
 ## What the relatives here call weather.
@@ -602,7 +644,7 @@ func _buried() -> void:
 		if castle.ground_y(x) < lid - 0.05 or _in_water(x, 0.6):
 			continue
 		var y: float = lid - _rng.randf_range(0.7, 4.3)
-		if y < MEADOW_Y + 0.2:
+		if y < meadow_y + 0.2:
 			continue
 		var r: float = _rng.randf_range(0.1, 0.34)
 		kit.tint = Color.WHITE * _rng.randf_range(0.75, 1.1)

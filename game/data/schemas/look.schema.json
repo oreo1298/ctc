@@ -46,6 +46,10 @@
 					"minLength": 1,
 					"description": "art/scans/sky_<plate>.webp"
 				},
+				"marks": {
+					"type": "number",
+					"description": "How plainly the seas show, if the disc is the moon"
+				},
 				"disc": {
 					"type": "array",
 					"description": "The sun behind dust: degrees right, degrees up, width, brightness",
@@ -213,9 +217,10 @@
 		"terrain": {
 			"enum": [
 				"hills",
-				"dunes"
+				"dunes",
+				"fen"
 			],
-			"description": "dunes also bring palms, tombs on the horizon and the storm wall"
+			"description": "dunes also bring palms, tombs on the horizon and the storm wall; a fen brings pools, reeds, pollard willows, mist and lanterns"
 		},
 		"ground": {
 			"type": "object",

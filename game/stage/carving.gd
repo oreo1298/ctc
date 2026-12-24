@@ -11,6 +11,7 @@ const BAIZE: Dictionary[String, Color] = {
 	"gloom": Color(0.5, 0.56, 0.32),
 	"dust": Color(0.95, 0.72, 0.42),
 	"frost": Color(1.15, 1.2, 1.28),
+	"fog": Color(0.3, 0.34, 0.27),
 }
 ## Board left over on either side of the castle, and below the ground.
 const SPARE: float = 1.6

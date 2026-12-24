@@ -8,7 +8,7 @@ extends RefCounted
 static var _cache: Dictionary = {}
 
 
-static func _material(two_tone: Color, base: Color, sway: float, fuzz: float) -> ShaderMaterial:
+static func material(two_tone: Color, base: Color, sway: float, fuzz: float) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/leaf.gdshader")
 	m.set_shader_parameter("shade", two_tone)
@@ -47,7 +47,7 @@ static func tuft(look: Dictionary) -> Mesh:
 				st.add_vertex(v)
 	var mesh: ArrayMesh = st.commit()
 	mesh.surface_set_material(
-		0, _material(Units.color(look["grass_dark"]), Units.color(look["grass_light"]), 0.05, 0.45)
+		0, material(Units.color(look["grass_dark"]), Units.color(look["grass_light"]), 0.05, 0.45)
 	)
 	_cache[key] = mesh
 	return mesh
@@ -110,7 +110,7 @@ static func palm(kind: int) -> Mesh:
 		_frond(st, rng, top - Vector3(0, 0.12, 0), a, -1.5, rng.randf_range(1.2, 1.7), 0.5, 1.0)
 	mesh = st.commit(mesh)
 	var land: Dictionary = Data.stage["land"]
-	var leaf: ShaderMaterial = _material(
+	var leaf: ShaderMaterial = material(
 		Units.color(land["leaf_dark"]), Units.color(land["leaf"]), 0.22, 0.35
 	)
 	leaf.set_shader_parameter("petal", Units.color(land["grass_light"]).darkened(0.35))

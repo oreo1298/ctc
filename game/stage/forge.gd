@@ -71,6 +71,8 @@ static func material(id: String) -> ShaderMaterial:
 static func surface_for(material_id: String, style: String) -> String:
 	if style == "rubble":
 		return "rubble"
+	if style in ["brick", "chimney"]:
+		return "brick"
 	if material_id == "stone":
 		return "stone"
 	if material_id == "powder":
@@ -107,6 +109,11 @@ static func part_mesh(
 			ice.rng.seed = hash(eid * 31 + 7)
 			Frostwork.build(ice, spec, material_id, _outline(spec), depth_of(spec))
 			return ice.commit()
+		if Fenwork.knows(style):
+			var fen := Bundle.new()
+			fen.rng.seed = hash(eid * 31 + 7)
+			Fenwork.build(fen, spec, _outline(spec), depth_of(spec))
+			return fen.commit()
 		if Props.knows(style):
 			return Props.build(style, spec, eid)
 		if _has_shape(style):
@@ -330,7 +337,13 @@ static func _piece(
 		var shape: PackedVector2Array = cell
 		if n > 1:
 			shape = _roughen(cell, rng, size * 0.12)
-		if mat == "stone" and k == n - 1 and whole.has("size") and str(whole["shape"]) == "rect":
+		if (
+			mat == "stone"
+			and k == n - 1
+			and whole.has("size")
+			and str(whole["shape"]) == "rect"
+			and not Fenwork.knows(style)
+		):
 			var to_whole: Transform2D = (spec["whole_uv"] as Transform2D).affine_inverse() * uv
 			_masonry_cut(kit, whole, int(spec["seed"]), shape, to_whole, a, b, rng)
 		else:

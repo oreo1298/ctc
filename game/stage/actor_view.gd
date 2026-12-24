@@ -147,6 +147,10 @@ var _goal_x: float = 0.0
 var _hurried: bool = false
 
 
+func _field_y() -> float:
+	return _backing.field_y if _backing != null else Diorama.MEADOW
+
+
 func setup(e: Dictionary, backing: Backing) -> void:
 	eid = int(e["id"])
 	kind = str(e["kind"])
@@ -366,7 +370,7 @@ func _go_out(e: Dictionary) -> void:
 	var by: StringName = e.get("by", &"")
 	var p: Vector2 = e.get("p", Vector2(position.x, position.y))
 	position = Vector3(p.x, p.y, position.z)
-	var ground: float = Diorama.MEADOW_Y - 0.1
+	var ground: float = _field_y() - 0.1
 	# Tossed clear of the ruins, over the edge and into the front meadow.
 	var up: float = clampf(5.6 + absf(v.y) * 0.2, 5.6, 9.0)
 	var fall: float = position.y - ground
@@ -403,9 +407,9 @@ func _fly(dt: float) -> void:
 	_vel.y -= 9.8 * dt
 	position += _vel * dt
 	rotation += _spin * dt
-	if position.y < Diorama.MEADOW_Y + 0.35 and _vel.y < 0.0:
+	if position.y < _field_y() + 0.35 and _vel.y < 0.0:
 		_landed = 0.0
-		position.y = Diorama.MEADOW_Y - 0.15
+		position.y = _field_y() - 0.15
 		rotation = Vector3.ZERO
 		if figure != null:
 			figure.position = Vector3.ZERO

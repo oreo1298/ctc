@@ -14,8 +14,15 @@ uniform float glow = 0.15;
 // The sun as a pale coin behind the dust: where it hangs (degrees to the
 // right, degrees up), how wide, how bright.
 uniform vec4 disc = vec4(0.0);
+// The moon has seas on it; the sun has not.
+uniform float marks = 0.0;
 // Set by Weather when lightning strikes.
 uniform float flash = 0.0;
+
+float blot(vec2 q, vec2 at, float r) {
+	vec2 d = q - at + 0.05 * vec2(sin(q.y * 17.0 + at.x * 9.0), sin(q.x * 19.0 + at.y * 7.0));
+	return smoothstep(r, r * 0.45, length(d)) * 0.8;
+}
 
 void sky() {
 	vec3 d = normalize(EYEDIR);
@@ -38,8 +45,19 @@ void sky() {
 	if (disc.w > 0.0) {
 		vec2 off = vec2(degrees(atan(d.x, -d.z)) - disc.x, el - disc.y);
 		float r = length(off);
-		c = mix(c, sun_glow * disc.w, smoothstep(disc.z, disc.z * 0.86, r) * 0.9);
-		c += sun_glow * disc.w * (0.22 * exp(-r * 0.75) + 0.1 * exp(-r * 0.2));
+		vec3 face = sun_glow * disc.w;
+		if (marks > 0.0) {
+			// Seas, and a face if one has been told to see one.
+			vec2 q = off / disc.z;
+			float sea = blot(q, vec2(-0.32, 0.34), 0.34) + blot(q, vec2(0.2, 0.42), 0.26) + blot(q, vec2(0.42, 0.05), 0.2)
+					+ blot(q, vec2(-0.5, -0.12), 0.36) + blot(q, vec2(-0.08, -0.42), 0.17) + blot(q, vec2(0.12, 0.08), 0.16);
+			face *= 1.0 - marks * clamp(sea, 0.0, 1.0);
+			face *= 0.82 + 0.18 * sqrt(max(0.0, 1.0 - dot(q, q)));
+		}
+		c = mix(c, face, smoothstep(disc.z, disc.z * 0.94, r));
+		c += sun_glow * disc.w * (0.22 * exp(-r * 0.75) + 0.1 * exp(-r * 0.2)) * (marks > 0.0 ? smoothstep(disc.z * 0.9, disc.z * 1.05, r) : 1.0);
+		// Damp air makes a moon out of the whole neighbourhood.
+		c += sun_glow * marks * 0.5 * exp(-max(r - disc.z, 0.0) * 0.34) * smoothstep(disc.z * 0.9, disc.z * 1.05, r);
 	}
 	COLOR = c;
 }

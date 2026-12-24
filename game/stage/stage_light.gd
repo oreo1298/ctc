@@ -66,6 +66,7 @@ func _sky(m: Dictionary) -> void:
 	if m.has("disc"):
 		var d: Array = m["disc"]
 		mat.set_shader_parameter("disc", Vector4(d[0], d[1], d[2], d[3]))
+		mat.set_shader_parameter("marks", float(m.get("marks", 0.0)))
 	sky.sky_material = mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_128
 	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
