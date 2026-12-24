@@ -47,11 +47,11 @@ editor: ## Open the Godot editor on the project
 test: import test-scripts test-unit test-sim smoke ## Run all tests
 
 .PHONY: test-sim
-test-sim: ## Simulation determinism (repeat runs, slow motion)
+test-sim: import ## Simulation determinism (repeat runs, slow motion)
 	tests/sim/test_slowmo_determinism.sh
 
 .PHONY: test-unit
-test-unit: ## GDScript unit tests (GUT, headless)
+test-unit: import ## GDScript unit tests (GUT, headless)
 	$(GODOT_SH) --headless --path $(GAME) -s addons/gut/gut_cmdln.gd \
 		-gdir=res://tests/unit -ginclude_subdirs -gexit -glog=1
 
@@ -61,7 +61,7 @@ test-scripts: ## Tests for the shell scripts
 	tests/scripts/test_bootstrap_dryrun.sh
 
 .PHONY: smoke
-smoke: ## Boot the game headlessly for a few frames
+smoke: import ## Boot the game headlessly for a few frames
 	$(GODOT_SH) --headless --path $(GAME) -- --smoke-test
 
 # ------------------------------------------------------------------ lint ---
@@ -140,7 +140,7 @@ uninstall: ## Remove what install added (ARGS=--purge also removes saves)
 	$(call dispatch,uninstall)
 
 .PHONY: perf
-perf: ## Physics/CPU cost of the heaviest scenes (ARGS="--write" updates docs/benchmarks/perf.md)
+perf: import ## Physics/CPU cost of the heaviest scenes (ARGS="--write" updates docs/benchmarks/perf.md)
 	scripts/perf.sh $(ARGS)
 
 .PHONY: test-install
@@ -152,31 +152,31 @@ test-containers: ## Install + smoke-test dist/ packages in distro containers (do
 	tests/packaging/containers.sh $(ARGS)
 
 .PHONY: screenshots
-screenshots: ## Render key scenes to PNG (Xvfb + llvmpipe + Compatibility)
+screenshots: import ## Render key scenes to PNG (Xvfb + llvmpipe + Compatibility)
 	$(call dispatch,screenshots)
 
 .PHONY: strip
-strip: ## Film strip of a siege: make strip CODE=SR1... [OUT=build/strip.png]
+strip: import ## Film strip of a siege: make strip CODE=SR1... [OUT=build/strip.png]
 	scripts/strip.sh "$(or $(OUT),build/strip.png)" "$(CODE)"
 
 .PHONY: human
-human: ## How a human-like player fares: make human [CASTLE=greenmantle-keep] [ARGS=--runs=32]
+human: import ## How a human-like player fares: make human [CASTLE=greenmantle-keep] [ARGS=--runs=32]
 	scripts/human.sh "$(or $(CASTLE),greenmantle-keep)" $(ARGS)
 
 .PHONY: benchmark
-benchmark: ## Frame times on this machine, full screen (ARGS=--size=3840x2160)
+benchmark: import ## Frame times on this machine, full screen (ARGS=--size=3840x2160)
 	scripts/benchmark.sh $(ARGS)
 
 .PHONY: icons
-icons: ## Photograph the game's models for the interface (game/art/icons)
+icons: import ## Photograph the game's models for the interface (game/art/icons)
 	scripts/icons.sh
 
 .PHONY: validate-levels
-validate-levels: ## Search solutions + par for every level and write them
+validate-levels: import ## Search solutions + par for every level and write them
 	scripts/validate-levels.sh --mode search --write $(ARGS)
 
 .PHONY: check-levels
-check-levels: ## Every castle is stable and every stored proof still wins
+check-levels: import ## Every castle is stable and every stored proof still wins
 	scripts/validate-levels.sh --mode stability
 	scripts/validate-levels.sh --mode replay
 
@@ -191,5 +191,5 @@ clean: ## Remove build outputs (keeps caches and saves)
 
 # ------------------------------------------------------------ 2.0 tools ---
 .PHONY: aim-table
-aim-table: ## Print the release window for every load and distance
+aim-table: import ## Print the release window for every load and distance
 	@$(GODOT_SH) --headless --path $(GAME) -s tools/aim_table.gd | tail -n +5

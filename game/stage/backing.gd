@@ -211,14 +211,13 @@ func _surround(h: Rect2, is_door: bool, parts: Dictionary[int, Node3D]) -> void:
 
 
 func _door(h: Rect2) -> void:
-	# Darkness beyond.
+	# A stair beyond.
 	var dark := MeshInstance3D.new()
 	var quad := QuadMesh.new()
 	quad.size = h.size + Vector2(0.3, 0.3)
 	dark.mesh = quad
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = Color(0.03, 0.022, 0.018)
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://stage/shaders/passage.gdshader")
 	dark.material_override = m
 	dark.position = Vector3(h.get_center().x, h.get_center().y, Z - THICK - 0.02)
 	add_child(dark)
