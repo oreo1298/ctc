@@ -219,7 +219,11 @@ func _meadow() -> void:
 	st.generate_tangents()
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	mi.material_override = _land_material()
+	var m: ShaderMaterial = _land_material()
+	# Darker than the lawn: a quiet frame for the interface to sit on.
+	for tone: String in ["grass_dark", "grass", "grass_light"]:
+		m.set_shader_parameter(tone, Units.color(_look[tone]).darkened(0.3))
+	mi.material_override = m
 	add_child(mi)
 
 
@@ -282,7 +286,7 @@ func _scatter() -> void:
 	var share: float = [0.35, 0.7, 1.0][tier]
 	_grass(int(9000 * share), Vector2(-14.0, 60.0), Vector2(-16.0, FACE - 0.05), 0.85, 0.0)
 	_grass(int(2600 * share), Vector2(-14.0, 60.0), Vector2(FACE - 0.22, FACE + 0.02), 1.0, 0.0)
-	_grass(int(4200 * share), Vector2(-20.0, 66.0), Vector2(2.4, 12.0), 1.7, 1.0)
+	_grass(int(6200 * share), Vector2(-24.0, 74.0), Vector2(2.4, 30.0), 1.7, 1.0)
 	_flowers(int(620 * share))
 	_trees()
 
@@ -315,7 +319,7 @@ func _grass(n: int, xr: Vector2, zr: Vector2, size: float, low: float) -> void:
 	for i: int in n:
 		var x: float = _rng.randf_range(xr.x, xr.y)
 		# Denser near the front.
-		var z: float = lerpf(zr.y, zr.x, pow(_rng.randf(), 1.5))
+		var z: float = lerpf(zr.y, zr.x, pow(_rng.randf(), 1.5 if low <= 0.0 else 0.55))
 		var y: float = 0.0
 		if low > 0.0:
 			y = MEADOW_Y + _fine.get_noise_2d(x * 0.6, z) * 0.5 - (z - 2.0) * 0.12
@@ -331,7 +335,7 @@ func _grass(n: int, xr: Vector2, zr: Vector2, size: float, low: float) -> void:
 		var s: float = size * _rng.randf_range(0.55, 1.2) * (0.7 + patch * 0.6)
 		var b := Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s, s * _rng.randf_range(0.8, 1.3), s))
 		xf.append(Transform3D(b, Vector3(x, y - 0.02, z)))
-		var v: float = _rng.randf_range(0.8, 1.15)
+		var v: float = _rng.randf_range(0.8, 1.15) * (0.7 if low > 0.0 else 1.0)
 		cols.append(Color(v * lerpf(0.92, 1.14, patch), v, v * 0.92, _rng.randf()))
 	_multi(mesh, xf, cols, false)
 
@@ -368,18 +372,21 @@ func _trees() -> void:
 	for k: int in kinds:
 		xf.append([] as Array[Transform3D])
 		cols.append(PackedColorArray())
-	var n: int = [150, 260, 380][tier]
+	var n: int = [130, 220, 320][tier]
 	var b: Rect2 = castle.bounds
-	for i: int in n * 3:
+	for i: int in n * 9:
 		if n <= 0:
 			break
 		var z: float = -lerpf(9.0, 125.0, pow(_rng.randf(), 1.25))
 		var spread: float = 34.0 + -z * 0.62
 		var x: float = 22.0 + _rng.randf_range(-spread, spread)
 		# Woods come in clumps, and never right behind the castle's outline.
-		var wood: float = _noise.get_noise_2d(x * 1.7 + 70.0, z * 2.2)
+		var wood: float = _noise.get_noise_2d(x * 1.25 + 70.0, z * 1.5)
 		var near: bool = z > -26.0
-		if wood < (0.16 if near else -0.02):
+		if wood < (0.2 if near else 0.13):
+			continue
+		# Open hillside behind the castle, so its outline reads.
+		if z > -78.0 and x > b.position.x - 6.0 and x < b.end.x + 9.0 and wood < 0.42:
 			continue
 		if near and x > b.position.x - 5.0 and x < b.end.x + 5.0:
 			continue

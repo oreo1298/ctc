@@ -11,6 +11,10 @@ enum Mode { HOME, LOOK, FREE, FOLLOW, WATCH, FACE }
 const LENS: float = 24.0
 const YAW: float = -7.0
 const PITCH: float = -5.5
+## Over the shoulder of a shot in flight.
+const CHASE_YAW: float = -62.0
+const CHASE_PITCH: float = -9.0
+const CHASE_LENS: float = 38.0
 ## Parts of the screen kept clear of the action for the interface
 ## (left, top, right, bottom).
 const MARGIN := Vector4(0.02, 0.085, 0.02, 0.165)
@@ -33,6 +37,8 @@ var _half: float = 0.3
 var _half_goal: float = 0.3
 var _trauma: float = 0.0
 var _time: float = 0.0
+var _shot_at: Vector3 = Vector3.INF
+var _shot_v: Vector3 = Vector3.ZERO
 var _punch: float = 0.0
 var _punch_v: float = 0.0
 var _free_at: Vector3 = Vector3.ZERO
@@ -203,6 +209,7 @@ func _keep_near() -> void:
 func follow() -> void:
 	mode = Mode.FOLLOW
 	hit_at = Vector3.INF
+	_shot_at = Vector3.INF
 	_half_goal = 0.13
 
 
@@ -256,7 +263,7 @@ func punch(amount: float) -> void:
 
 
 # ------------------------------------------------------------------ frame ---
-func _aim() -> void:
+func _aim(dt: float = 0.0) -> void:
 	match mode:
 		Mode.HOME:
 			_frame(home_points(stage.castle), YAW, PITCH)
@@ -266,7 +273,7 @@ func _aim() -> void:
 			_goal_at = _free_at
 			_goal = Vector4(_free_dist, YAW, PITCH, LENS)
 		Mode.FOLLOW:
-			_chase()
+			_chase(dt)
 		Mode.WATCH:
 			var f: Dictionary = _castle_view()
 			_goal_at = (f["at"] as Vector3).lerp(hit_at, 0.4)
@@ -279,26 +286,50 @@ func _castle_view() -> Dictionary:
 	)
 
 
-## Close behind the shot, opening up to the castle as it arrives.
-func _chase() -> void:
+## Behind the shot looking downrange, then round to the front as it arrives,
+## so the castle rushes up and the hit is seen side on. With a calm
+## camera stays square to the stage and only travels.
+func _chase(dt: float) -> void:
 	var p: Vector3 = stage.threat_point()
 	if p == Vector3.INF:
 		return
+	if _shot_at != Vector3.INF and dt > 0.0:
+		_shot_v = _shot_v.lerp((p - _shot_at) / dt, 1.0 - exp(-dt * 12.0))
+	else:
+		_shot_v = Vector3.ZERO
+	_shot_at = p
 	var from: float = stage.castle.trebuchet.x
 	var k: float = clampf((p.x - from) / (stage.castle.bounds.position.x + 3.0 - from), 0.0, 1.0)
-	var f: Dictionary = _castle_view()
-	var open: float = smoothstep(0.35, 1.0, k)
-	var near_at: Vector3 = p + Vector3(3.2, -1.4, 0.0)
-	_goal_at = near_at.lerp((f["at"] as Vector3).lerp(p, 0.25), open)
-	var near_dist: float = 15.0 * 0.5 / tan(deg_to_rad(LENS * 0.5))
+	var open: float = smoothstep(0.35, 0.92, k)
+	var pts: PackedVector3Array = castle_points(stage.castle)
+	pts.append(p + Vector3(0.0, 2.5, 0.0))
+	var f: Dictionary = fit(pts, YAW, PITCH, LENS, aspect(), Vector4(0.02, 0.05, 0.02, 0.04))
+	# Looking a little ahead makes up for the camera being pulled along.
+	var lead: Vector3 = _shot_v.limit_length(40.0) * _half * 1.45
+	if Settings.calm_camera:
+		var flat: float = 15.0 * 0.5 / tan(deg_to_rad(LENS * 0.5))
+		_goal_at = (p + lead + Vector3(2.4, -1.6, 0.0)).lerp(f["at"], open)
+		_goal = Vector4(lerpf(flat, float(f["dist"]), open), YAW, PITCH, LENS)
+		return
+	# From behind, the exact fit of the ball and the whole castle ahead of it.
+	var chase: PackedVector3Array = castle_points(stage.castle)
+	for r: Vector3 in [Vector3.UP, Vector3.DOWN, Vector3.LEFT, Vector3.BACK]:
+		chase.append(p + lead * 0.5 + r * 1.5)
+	var c: Dictionary = fit(
+		chase, CHASE_YAW, CHASE_PITCH, CHASE_LENS, aspect(), Vector4(0.04, 0.12, 0.05, 0.04)
+	)
+	_goal_at = (c["at"] as Vector3).lerp(f["at"], open)
 	_goal = Vector4(
-		lerpf(near_dist, float(f["dist"]) * 0.95, open), lerpf(YAW - 9.0, YAW, open), PITCH, LENS
+		lerpf(float(c["dist"]), float(f["dist"]), open),
+		lerpf(CHASE_YAW, YAW, open),
+		lerpf(CHASE_PITCH, PITCH, open),
+		lerpf(CHASE_LENS, LENS, open)
 	)
 
 
 ## `dt` is real time: slow motion slows the world, not the eye.
 func show_frame(dt: float) -> void:
-	_aim()
+	_aim(dt)
 	_time += dt
 	# The pace itself eases in, so nothing starts with a jerk.
 	_half = lerpf(_half, _half_goal, 1.0 - exp(-dt * 9.0))

@@ -161,6 +161,7 @@
   ],
   "realm": "greenmantle",
   "name": "Greenmantle Keep",
+  "subtitle": "In which Cousin Wendel refuses to stay put",
   "hook": "Cousin Wendel will not stay put: after every shot he bolts through a door and pops up in another room.",
   "grievance": ["Cousin Wendel is wearing my crown.", "He also has my goat.", "Flatten his keep. Mind the goat."],
   "verdict": "The crown was always too big for him.",

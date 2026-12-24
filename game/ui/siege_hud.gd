@@ -60,6 +60,9 @@ var _card: Control = null
 var _title: Control = null
 var _shown: float = 0.0
 var _shown_goal: float = 0.0
+## The rack ducks out of sight while a shot is in the air.
+var _rack: float = 0.0
+var _rack_goal: float = 0.0
 var _supply_sim: Simulation
 
 
@@ -182,7 +185,7 @@ func _build_bottom() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size.x = 14
 	_bottom.add_child(gap)
-	_hint = Paper.on_picture(Paper.label("", 25, Paper.CREAM, true), 10)
+	_hint = Paper.on_picture(Paper.label("", 28, Paper.CREAM, true), 11)
 	_hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_hint.offset_top = -166
@@ -218,6 +221,11 @@ func _count_shots() -> void:
 # ------------------------------------------------------------------- state ---
 func show_controls(on: bool) -> void:
 	_shown_goal = 1.0 if on else 0.0
+	_rack_goal = _shown_goal
+
+
+func show_rack(on: bool) -> void:
+	_rack_goal = 1.0 if on else 0.0
 
 
 func show_ammo(id: String) -> void:
@@ -351,8 +359,8 @@ func title_card(name_: String, hook: String) -> void:
 	_title.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_title.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_title.offset_left = 60
-	_title.offset_bottom = -42
-	_title.add_child(Paper.on_picture(Paper.label(tr(name_), 62, Paper.CREAM, true), 16))
+	_title.offset_bottom = -34
+	_title.add_child(Paper.on_picture(Paper.label(tr(name_), 58, Paper.CREAM, true), 16))
 	var h: Label = Paper.on_picture(Paper.label(tr(hook), 22, Paper.CREAM), 9)
 	h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	h.custom_minimum_size.x = 640
@@ -428,12 +436,14 @@ func show_frame(dt: float) -> void:
 		_drop_title()
 	_shown = move_toward(_shown, _shown_goal, dt * 3.2)
 	var k: float = _shown * _shown * (3.0 - 2.0 * _shown)
-	_bottom_box.offset_bottom = lerpf(150.0, 6.0, k)
+	_rack = move_toward(_rack, _rack_goal, dt * 3.6)
+	var q: float = _rack * _rack * (3.0 - 2.0 * _rack)
+	_bottom_box.offset_bottom = lerpf(150.0, 6.0, q)
 	_bottom_box.offset_top = _bottom_box.offset_bottom - _bottom_box.get_combined_minimum_size().y
 	_top.position.y = lerpf(-120.0, 0.0, k)
 	_hint.modulate.a = k * (0.78 + 0.22 * sin(Time.get_ticks_msec() * 0.005))
 	_dark = lerpf(_dark, _dark_goal, 1.0 - exp(-dt * 7.0))
-	(_vignette.material as ShaderMaterial).set_shader_parameter("dark", 0.3 + 0.5 * _dark)
+	(_vignette.material as ShaderMaterial).set_shader_parameter("dark", 0.2 + 0.5 * _dark)
 	_bar = move_toward(_bar, _bar_goal, dt * 3.0)
 	var area: Vector2 = _root.size
 	var h: float = area.y * 0.1 * _bar

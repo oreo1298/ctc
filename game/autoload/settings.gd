@@ -11,7 +11,9 @@ const KEYS: Array[String] = [
 	"screen_shake",
 	"slow_motion",
 	"reduce_flashing",
+	"calm_camera",
 	"material_glyphs",
+	"voice_volume",
 	"swing_speed",
 	"show_ghost_trail",
 	"show_swing_gauge",
@@ -30,6 +32,8 @@ const KEYS: Array[String] = [
 var screen_shake: bool = true
 var slow_motion: bool = true
 var reduce_flashing: bool = false
+## The camera travels but never turns or dives after a shot.
+var calm_camera: bool = false
 var material_glyphs: bool = false
 var swing_speed: float = 1.0
 var show_ghost_trail: bool = true
@@ -41,6 +45,7 @@ var text_scale: float = 1.0
 var master_volume: float = 0.8
 var sfx_volume: float = 1.0
 var music_volume: float = 0.6
+var voice_volume: float = 0.9
 var haptics: bool = true
 var quality: String = "auto"
 var locale: String = ""

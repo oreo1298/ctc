@@ -14,6 +14,8 @@ var id: String = ""
 var realm: String = ""
 var name: String = ""
 var hook: String = ""
+## One line under the name on the title card.
+var subtitle: String = ""
 var grievance: PackedStringArray = PackedStringArray()
 var verdict: String = ""
 var light: String = "golden"
@@ -57,6 +59,7 @@ static func parse(d: Dictionary) -> CastleData:
 	c.realm = str(d.get("realm", ""))
 	c.name = str(d.get("name", ""))
 	c.hook = str(d.get("hook", ""))
+	c.subtitle = str(d.get("subtitle", ""))
 	c.verdict = str(d.get("verdict", ""))
 	c.light = str(d.get("light", "golden"))
 	c.wind = float(d.get("wind", 0.0))

@@ -124,7 +124,7 @@ func _arrive() -> void:
 	Game.seen_intro = castle.id
 	_frame_king()
 	camera.cut()
-	hud.title_card(castle.name, castle.hook)
+	hud.title_card(castle.name, castle.subtitle)
 	await talk.grievance(castle.grievance)
 	if phase == Phase.ARRIVE:
 		_get_ready()
@@ -132,7 +132,7 @@ func _arrive() -> void:
 
 func _frame_king() -> void:
 	var k: Vector3 = stage.camp.king.global_position
-	camera.face(k + Vector3(1.0, 1.55, 0.0), 4.6, 14.0, -1.0, 0.5)
+	camera.face(k + Vector3(0.7, 1.05, 0.0), 5.3, 14.0, -1.0, 0.5)
 
 
 func _get_ready() -> void:
@@ -438,6 +438,7 @@ func _let_go(p: float) -> void:
 	wound = 0.0
 	stage.engine.strain = 0.0
 	hud.hint("")
+	hud.show_rack(false)
 	hud.aiming(false)
 	guide.begin_track()
 	sound.release()
@@ -486,6 +487,7 @@ func _come_home() -> void:
 	if phase != Phase.FLIGHT:
 		return
 	phase = Phase.READY
+	hud.show_rack(true)
 	camera.go_home(0.17)
 	hud.hint("swing" if sim.shots_fired < 2 else "")
 

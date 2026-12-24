@@ -14,6 +14,7 @@ c = Castle("greenmantle-keep", seed=12)
 d = c.d
 d["realm"] = "greenmantle"
 d["name"] = "Greenmantle Keep"
+d["subtitle"] = "In which Cousin Wendel refuses to stay put"
 d["hook"] = ("Cousin Wendel will not stay put: after every shot he bolts through a "
              "door and pops up in another room.")
 d["grievance"] = [

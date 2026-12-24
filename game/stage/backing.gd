@@ -316,7 +316,7 @@ func _hearth(x: float, box: Rect2, parts: Dictionary[int, Node3D], tier: StageLi
 		)
 	b.move(Transform3D.IDENTITY)
 	for k: int in 5:
-		Props.flame(b, Vector3(-0.24 + k * 0.12, 0.17, 0.17 + 0.03 * (k % 2)), [2.4, 3.8, 4.8, 3.4, 2.6][k])
+		Props.flame(b, Vector3(-0.24 + k * 0.12, 0.17, 0.17 + 0.03 * (k % 2)), [4.2, 6.4, 8.0, 5.8, 4.4][k])
 	# The shield over the fire.
 	b.on("linen", Props.CRIMSON).slab(
 		PackedVector2Array([Vector2(-0.3, 2.35), Vector2(-0.28, 1.95), Vector2(0.0, 1.66), Vector2(0.28, 1.95), Vector2(0.3, 2.35)]), 0.3, 0.38, 0.05
@@ -325,7 +325,7 @@ func _hearth(x: float, box: Rect2, parts: Dictionary[int, Node3D], tier: StageLi
 		PackedVector2Array([Vector2(-0.15, 2.0), Vector2(0.15, 2.0), Vector2(0.19, 2.22), Vector2(0.08, 2.12), Vector2(0.0, 2.27), Vector2(-0.08, 2.12), Vector2(-0.19, 2.22)]), 0.38, 0.41, 0.012
 	)
 	var p: Patch = _patch(b, Vector3(x, box.position.y + 0.1, Z), parts)
-	_glow(p.node, Vector3(0, 0.55, 0.75), 2.6, 5.0, tier)
+	_glow(p.node, Vector3(0, 0.6, 0.8), 4.2, 6.0, tier)
 
 
 func _banner(at: Vector3, h: float, parts: Dictionary[int, Node3D]) -> void:

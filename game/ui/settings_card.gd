@@ -140,6 +140,7 @@ func _access(v: VBoxContainer) -> void:
 	_toggle(v, tr("Screen shake"), "screen_shake")
 	_toggle(v, tr("Slow motion on big hits"), "slow_motion")
 	_toggle(v, tr("Reduce flashing"), "reduce_flashing")
+	_toggle(v, tr("Calm camera"), "calm_camera")
 	var s: HSlider = _slider(v, tr("Text size"), "text_scale", 0.8, 1.6, 0.1)
 	s.drag_ended.connect(func(_c: bool) -> void: _rebuild.call_deferred())
 
