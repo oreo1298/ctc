@@ -642,6 +642,8 @@ func _end_replay() -> void:
 	hud.show_result(castle, _result)
 	if Game.cli.has("verbose"):
 		print("[siege] %.2f result" % Game.dev_time())
+	if Game.cli.get("quit-on", "") == "result":
+		get_tree().quit()
 
 
 ## The King, his crown, and what is left of the place behind him.

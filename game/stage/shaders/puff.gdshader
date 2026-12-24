@@ -71,8 +71,8 @@ void fragment() {
 	if (tint.a > 1.0) {
 		float heat = 1.0 - smoothstep(0.05, 0.62, age + (0.5 - n) * 0.35 + r * 0.16);
 		vec3 fire = mix(vec3(0.75, 0.07, 0.01), vec3(1.0, 0.33, 0.03), smoothstep(0.1, 0.55, heat));
-		fire = mix(fire, vec3(1.0, 0.68, 0.18), smoothstep(0.6, 1.0, heat));
-		col = mix(col, fire * (1.1 + heat * 1.5), smoothstep(0.0, 0.25, heat));
+		fire = mix(fire, vec3(1.0, 0.5, 0.06), smoothstep(0.6, 1.0, heat));
+		col = mix(col, fire * (0.95 + heat * 0.75), smoothstep(0.0, 0.25, heat));
 		strength = tint.a - 1.0;
 	}
 	ALBEDO = col;

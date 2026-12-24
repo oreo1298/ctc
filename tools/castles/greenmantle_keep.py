@@ -115,7 +115,11 @@ c.wall(36.62, 6.68, 0.42, 2.9, 0.97, style="pillar")
 c.on(34.42, TERRACE, 0.6, 1.0, style="merlon")
 c.on(38.82, TERRACE, 0.6, 1.0, style="merlon")
 # Bed, wardrobe, armour.
-c.on(36.1, 3.34, 1.9, 0.62, "wood", style="bed", tag="bed")
+# A four-poster: whatever comes through the ceiling, the canopy catches it.
+c.on(36.11, 3.34, 1.62, 0.62, "wood", style="bed", tag="bed")
+for x in (35.215, 37.005):
+    c.on(x, 3.34, 0.15, 1.86, "wood", style="post", tag="canopy", tough=4, heavy=1.5)
+c.part(36.11, 3.34 + 1.86 + 0.09, 1.95, 0.18, "wood", style="tester", id="canopy", tag="canopy", tough=6, heavy=0.2)
 c.on(37.72, 3.34, 0.62, 1.7, "wood", style="wardrobe")
 c.on(35.6, 0, 0.8, 0.8, "wood", style="crate")
 c.on(35.55, 0.8, 0.6, 0.6, "wood", style="crate")
@@ -135,25 +139,25 @@ for i, h in enumerate([2.8, 2.6, 2.6]):
     c.wall(BL, y, 0.7, h, 0.93, **STONE)
     c.wall(BR, y, 0.7, h, 0.93, **STONE)
     y += h
-    c.part(41.6, y + 0.09, 3.2, 0.18, "wood", style="planks", id=f"bell_floor_{i + 1}", tough=0.55)
+    c.part(41.6, y + 0.09, 3.2, 0.18, "wood", style="planks", id=f"bell_floor_{i + 1}", tough=0.28)
     y += 0.18
 c.wall(BL, y, 0.55, 2.3, 1.15, style="pillar")
 c.wall(BR, y, 0.55, 2.3, 1.15, style="pillar")
-c.part(41.6, y + 2.5, 3.5, 0.4, "wood", style="beam", id="yoke", tough=1.3)
-c.part(41.6, y + 1.25, 1.35, 1.3, "iron", style="bell", id="bell", tag="bell", heavy=0.42)
+c.part(41.6, y + 2.5, 3.5, 0.4, "wood", style="beam", id="yoke", tough=0.6)
+c.part(41.6, y + 1.25, 1.35, 1.3, "iron", style="bell", id="bell", tag="bell", heavy=0.6)
 c.link("hang", "bell", [41.6, y + 2.3], [41.6, y + 1.9], a="yoke")
 c.roof(41.6, y + 2.7, 3.7, 3.4, "slate")
 
 # ------------------------------------------------------------ the household ---
 c.actor("Cousin Wendel", "royal", look="wendel", role="feast", height=1.6, hideouts=[
     {"pos": [28.4, 0.0], "floor": "hall_floor_l", "room": "the hall"},
+    {"pos": [41.6, 0.0], "room": "the bell tower"},
     {"pos": [24.0, 3.16], "floor": "loft_floor", "room": "the gatehouse"},
     {"pos": [29.95, -3.2], "room": "the cellar"},
-    {"pos": [41.6, 0.0], "room": "the bell tower"},
 ])
 c.actor("Great-Aunt Hortensia", "royal", 36.5, TERRACE + 0.72, look="hortensia", role="bathe",
         height=0.85, width=0.6)
-c.actor("Lord Pumble", "royal", 36.0, 3.97, look="pumble", role="sleep", height=0.62, width=1.35)
+c.actor("Lord Pumble", "royal", 36.06, 3.97, look="pumble", role="sleep", height=0.62, width=1.35)
 c.actor("Sir Cuthbert", "knight", 16.2, 0.0, look="knight", role="fish", height=1.6)
 c.actor("Sir Dunstan", "knight", 24.0, 6.42, look="knight", role="guard", height=1.6, flip=True)
 c.actor("Sir Osric", "knight", 37.55, 6.68, look="knight", role="guard", height=1.6, flip=True)

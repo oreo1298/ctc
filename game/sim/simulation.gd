@@ -709,7 +709,7 @@ func actor_out(a: SimActor, by: StringName) -> void:
 		for f: SimActor in actors:
 			if f.is_friend:
 				friends = true
-				ok = ok and not f.is_out()
+				ok = ok and (f.freed or not f.is_out())
 		emit(&"won", {"shots": shots_fired, "id": a.eid, "p": a.pos_m()})
 		score.finish(shots_fired, ok, friends, wrecked())
 

@@ -39,13 +39,15 @@ static func encode(castle_id: String, journal: Array[Dictionary]) -> String:
 ## {"castle", "journal", "error"}; error is "" when all is well.
 static func decode(code: String) -> Dictionary:
 	var bad: Dictionary = {
-		"castle": "", "journal": [] as Array[Dictionary], "error": "This is not a replay code."
+		"castle": "",
+		"journal": [] as Array[Dictionary],
+		"error": I18n.tr_noop("This is not a replay code."),
 	}
 	var f: PackedStringArray = code.strip_edges().split(".")
 	if f.size() != 4 or f[0] != TAG or code.length() > 8000:
 		return bad
 	if _check("%s.%s.%s" % [f[0], f[1], f[2]]) != f[3]:
-		bad["error"] = "The replay code is incomplete or has a typo in it."
+		bad["error"] = I18n.tr_noop("The replay code is incomplete or has a typo in it.")
 		return bad
 	if not f[1].is_valid_filename() or f[1].contains("/"):
 		return bad

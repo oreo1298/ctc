@@ -18,6 +18,22 @@ const HIDDEN_TICKS: int = 36
 const DOOR_REACH_PX: float = 130.0
 ## How near is too near, across and up (metres).
 const NERVES_M := Vector2(3.1, 6.5)
+## What a goat minds. Anything else only opens the cage.
+const ROUGH: Array[StringName] = [
+	&"boulder",
+	&"iron",
+	&"scatter",
+	&"chain",
+	&"keg",
+	&"powder",
+	&"firepot",
+	&"frost",
+	&"void",
+	&"fire",
+]
+## Nobody is besieged for ever: from this shot on, a royal who is badly
+## rattled gives up.
+const PATIENCE_SHOTS: int = 10
 const STATE_NAMES: Array[StringName] = [
 	&"calm", &"fall", &"down", &"shout", &"dash", &"hidden", &"out"
 ]
@@ -33,6 +49,10 @@ var state: State = State.CALM
 var frozen: bool = false
 var hideouts: Array[Dictionary] = []
 var hideout: int = -1
+## What put them out, once something has.
+var out_by: StringName = &""
+## Out, but none the worse for it: a goat whose cage came open.
+var freed: bool = false
 
 var _pending: float = 0.0
 var _worst: float = 0.0
@@ -221,9 +241,11 @@ func go_out(by: StringName) -> void:
 	if state == State.OUT:
 		return
 	hp = 0.0
+	out_by = by
+	freed = is_friend and not by in ROUGH
 	var v: Vector2 = linear_velocity / Units.PX_PER_M
 	var p: Vector2 = pos_m()
-	_set_state(State.OUT, {"by": by, "p": p, "v": Vector2(v.x, -v.y)})
+	_set_state(State.OUT, {"by": by, "p": p, "v": Vector2(v.x, -v.y), "kind": kind, "freed": freed})
 	sim.actor_out(self, by)
 
 
@@ -237,6 +259,10 @@ func freeze_solid() -> void:
 # ----------------------------------------------------------------- doors ---
 ## A shot has just ended. Anyone who prefers somewhere else goes there.
 func consider_leaving(scares: PackedVector2Array) -> void:
+	if is_target and sim.shots_fired >= PATIENCE_SHOTS and _rattled(scares):
+		if state != State.OUT and state != State.HIDDEN:
+			go_out(&"surrender")
+		return
 	if hideouts.size() < 2 or state != State.CALM or frozen or not _rattled(scares):
 		return
 	var here: Vector2 = Units.to_px(hideouts[hideout]["pos"])

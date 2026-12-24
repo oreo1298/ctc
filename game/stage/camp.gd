@@ -97,7 +97,11 @@ func on_event(e: Dictionary) -> void:
 			_busy = 60.0
 			says.emit(&"king", &"won")
 		&"actor":
-			if e["s"] == &"out":
+			if e["s"] == &"out" and e.get("kind", "") == "goat":
+				var well: bool = bool(e.get("freed", false))
+				_do_king("Cheer" if well else "Hit_A", &"joy" if well else &"alert", 2.0)
+				says.emit(&"king", &"goat_free" if well else &"goat_hit")
+			elif e["s"] == &"out":
 				_do_king("Cheer", &"joy", 2.4)
 				says.emit(&"king", &"got_one")
 

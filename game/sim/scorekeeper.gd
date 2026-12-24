@@ -19,9 +19,12 @@ const STYLES: Dictionary[StringName, int] = {
 	&"clean_cut": 500,
 	&"open_plan": 700,
 	&"goat_unharmed": 1000,
+	&"free_range": 600,
 	&"rubble": 1500,
 	&"one_shot": 2500,
 }
+## Pieces of castle a single shot has to bring down to be worth a ribbon.
+const OPEN_PLAN: int = 24
 const DROPPABLE: Array[StringName] = [
 	&"bell", &"chandelier", &"cage", &"portcullis", &"drawbridge", &"bathtub", &"bed"
 ]
@@ -60,7 +63,7 @@ func part_broken(part: SimPart) -> void:
 	if part.generation > 0:
 		return
 	_broken += 1
-	if _broken >= 14 and not _open_plan:
+	if _broken >= OPEN_PLAN and not _open_plan:
 		_open_plan = true
 		award(&"open_plan", part.pos_m())
 
@@ -79,13 +82,16 @@ func link_cut(how: StringName, at: Vector2) -> void:
 func actor_out(actor: SimActor, by: StringName) -> void:
 	var at: Vector2 = actor.pos_m()
 	if actor.is_friend:
-		points -= 1500
+		if actor.freed:
+			award(&"free_range", at)
+		else:
+			points -= 1500
 		return
 	points += 1000 if actor.is_target else 250
 	if not actor.is_target:
 		return
 	_royals += 1
-	match by:
+	match _culprit(actor, by):
 		&"bell":
 			award(&"saved_by_the_bell", at)
 		&"chandelier":
@@ -103,6 +109,21 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 		award(&"two_birds", at)
 	elif _royals == 3:
 		award(&"full_house", at)
+
+
+## The bell pushes a floor in front of it, and the floor does the hitting. The
+## bell still gets the credit: that is what everybody saw.
+func _culprit(actor: SimActor, by: StringName) -> StringName:
+	if by not in [&"wood", &"stone", &"fall", &"iron", &"masonry"]:
+		return by
+	for id: int in _sim.bodies:
+		var p := _sim.bodies[id] as SimPart
+		if p == null or p.tag not in DROPPABLE:
+			continue
+		var fell: float = p.position.y - p.home.y
+		if fell > 180.0 and p.position.distance_to(actor.position) < 260.0:
+			return p.tag
+	return by
 
 
 func finish(shots: int, friends_ok: bool, had_friends: bool, wrecked: float) -> void:

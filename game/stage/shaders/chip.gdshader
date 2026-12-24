@@ -24,7 +24,8 @@ mat3 spin(vec3 axis, float a) {
 void vertex() {
 	vec3 turn = MODEL_MATRIX[2].xyz;
 	Flight f = fly(MODEL_MATRIX, INSTANCE_CUSTOM);
-	tint = COLOR;
+	// Written as paint (sRGB), used as light.
+	tint = vec4(pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2)), COLOR.a);
 	age = clamp(f.age, 0.0, 1.0);
 	vec3 axis = normalize(vec3(fract(f.seed * 7.3) - 0.5, fract(f.seed * 13.7) - 0.5, fract(f.seed * 29.1) - 0.5) + 0.001);
 	mat3 r = spin(axis, turn.x * f.secs + f.seed * 40.0);
@@ -44,27 +45,26 @@ void vertex() {
 		gone = 1.0 - age;
 	} else {
 		v = r * v;
-		NORMAL = normalize((VIEW_MATRIX * vec4(r * NORMAL, 0.0)).xyz);
+		NORMAL = r * NORMAL;
 	}
+	// The instance's own matrix holds flight data, not a transform: keep it
+	// away from the vertex and from the normal, or the light is nonsense.
 	MODELVIEW_MATRIX = VIEW_MATRIX;
+	MODELVIEW_NORMAL_MATRIX = mat3(VIEW_MATRIX);
 	VERTEX = f.pos + v * f.size * gone;
-	if (tint.a <= 1.0) {
-		// NORMAL is already in view space; undo what the renderer will do.
-		NORMAL = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
-	}
 }
 
 void fragment() {
 	ALBEDO = tint.rgb;
 	ROUGHNESS = 1.0;
+	// A little of its own colour in the shade, so rubble stays the colour of
+	// the wall it came from instead of taking the sky's.
+	EMISSION = tint.rgb * 0.1;
 	if (tint.a > 1.0) {
 		ALBEDO = vec3(0.0);
 		EMISSION = mix(vec3(1.0, 0.75, 0.35), vec3(1.0, 0.25, 0.04), age) * 7.0;
 	}
 	if (tint.a < 0.0) {
 		BACKLIGHT = tint.rgb * 0.5;
-	}
-	if (!FRONT_FACING) {
-		NORMAL = -NORMAL;
 	}
 }

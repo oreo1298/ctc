@@ -21,6 +21,7 @@ const KNOWN: Array[String] = [
 	"bell",
 	"chandelier",
 	"awning",
+	"tester",
 ]
 
 
@@ -55,6 +56,8 @@ static func build(style: String, spec: Dictionary, eid: int) -> ArrayMesh:
 			_chandelier(b, s)
 		"awning":
 			_awning(b, s)
+		"tester":
+			_tester(b, s)
 	return b.commit()
 
 
@@ -296,6 +299,39 @@ static func _bed(b: Bundle, s: Vector2) -> void:
 	b.on("linen", CREAM).lump(
 		Vector3(-hw + 0.28, top + 0.03, 0.05), Vector3(0.2, 0.09, 0.38), 12, 0.6
 	)
+
+
+## The roof of a four-poster, with its curtains tied back.
+static func _tester(b: Bundle, s: Vector2) -> void:
+	var hw: float = s.x * 0.5
+	var hh: float = s.y * 0.5
+	b.on("wood").box(Vector3(-hw, -hh, -0.62), Vector3(hw, hh, 0.62), 0.03, true)
+	b.on("oak").box(
+		Vector3(-hw - 0.03, hh - 0.05, -0.66), Vector3(hw + 0.03, hh + 0.02, 0.66), 0.015, true
+	)
+	var n: int = 7
+	for k: int in n:
+		var x0: float = lerpf(-hw, hw, k / float(n))
+		var x1: float = lerpf(-hw, hw, (k + 1) / float(n))
+		var scallop := PackedVector2Array([Vector2(x0, -hh + 0.02)])
+		for i: int in 7:
+			var t: float = i / 6.0
+			scallop.append(Vector2(lerpf(x0, x1, t), -hh - 0.09 - 0.08 * sin(t * PI)))
+		scallop.append(Vector2(x1, -hh + 0.02))
+		b.on("linen", CRIMSON, 0.02).slab(scallop, 0.63, 0.655, 0.004, true)
+		b.on("gold").lump(Vector3((x0 + x1) * 0.5, -hh - 0.19, 0.645), Vector3.ONE * 0.022, 7)
+	for side: float in [-1.0, 1.0]:
+		# Gathered at the waist by a gold cord.
+		var fall := PackedVector2Array()
+		for i: int in 9:
+			var t: float = i / 8.0
+			var waist: float = 1.0 - 0.62 * exp(-pow((t - 0.62) / 0.16, 2.0))
+			fall.append(Vector2(0.15 * waist * (1.0 + 0.25 * t), -hh - 0.02 - t * 1.32))
+		fall.reverse()
+		for z: float in [0.58, -0.5]:
+			var x: float = side * (hw - 0.17)
+			b.on("linen", CRIMSON, 0.03).lathe(fall, Vector3(x, 0.0, z), 11, 0.55)
+			b.on("gold").lathe(ring(0.066, -hh - 0.88, 0.05), Vector3(x, 0.0, z), 9, 0.7)
 
 
 static func _wardrobe(b: Bundle, s: Vector2) -> void:

@@ -13,6 +13,7 @@ signal restart_pressed
 signal leave_pressed
 signal replay_pressed
 
+# translated
 const STYLE_NAMES: Dictionary = {
 	&"special_delivery": "Special delivery",
 	&"dropped_on": "Heads up!",
@@ -26,6 +27,7 @@ const STYLE_NAMES: Dictionary = {
 	&"clean_cut": "Clean cut",
 	&"open_plan": "Open-plan living",
 	&"goat_unharmed": "Goat unharmed",
+	&"free_range": "Free-range goat",
 	&"rubble": "Nothing but rubble",
 	&"one_shot": "One and done",
 }
@@ -298,7 +300,10 @@ func on_event(e: Dictionary, replay: bool) -> void:
 				show_ammo(str(e["ammo"]))
 		&"actor":
 			if e["s"] == &"out" and not replay:
-				_strike(int(e["id"]))
+				if bool(e.get("freed", false)):
+					_faces[int(e["id"])].get_meta(&"frame").set_free()
+				else:
+					_strike(int(e["id"]))
 		&"style":
 			if not replay and STYLE_NAMES.has(e["what"]):
 				_calls.append({"text": tr(str(STYLE_NAMES[e["what"]])), "points": int(e["points"])})
@@ -454,7 +459,7 @@ func show_frame(dt: float) -> void:
 	_bottom_box.offset_bottom = lerpf(150.0, 6.0, q)
 	_bottom_box.offset_top = _bottom_box.offset_bottom - _bottom_box.get_combined_minimum_size().y
 	_top.position.y = lerpf(-120.0, 0.0, k)
-	_hint.modulate.a = k * (0.78 + 0.22 * sin(Time.get_ticks_msec() * 0.005))
+	_hint.modulate.a = k * (0.9 + 0.1 * sin(Time.get_ticks_msec() * 0.005))
 	_dark = lerpf(_dark, _dark_goal, 1.0 - exp(-dt * 7.0))
 	(_vignette.material as ShaderMaterial).set_shader_parameter("dark", 0.2 + 0.5 * _dark)
 	_bar = move_toward(_bar, _bar_goal, dt * 3.0)

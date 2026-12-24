@@ -97,6 +97,7 @@ static func depth_of(whole: Dictionary) -> Vector2:
 				"bell": 1.2,
 				"chandelier": 1.2,
 				"awning": 2.0,
+				"tester": 1.24,
 				"thatch": 2.9,
 				"drawbridge": 1.9,
 				"bracket": 1.9,

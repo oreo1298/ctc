@@ -93,3 +93,47 @@ func test_wendel_only_runs_from_near_misses() -> void:
 	a.position = Units.to_px(Vector2(28.4, 0.8))
 	assert_false(a._rattled(PackedVector2Array([Vector2(12.0, 0.0), Vector2(36.0, 9.0)])))
 	assert_true(a._rattled(PackedVector2Array([Vector2(12.0, 0.0), Vector2(27.0, 5.0)])))
+
+
+func _named(sim: Simulation, who: String) -> SimActor:
+	for a: SimActor in sim.actors:
+		if a.actor_name == who:
+			return a
+	return null
+
+
+func _quiet_siege() -> Simulation:
+	var sim := Simulation.new()
+	add_child_autofree(sim)
+	sim.build(CastleData.load_file(KEEP))
+	while sim.warming_up():
+		await get_tree().physics_frame
+	return sim
+
+
+func test_a_dropped_goat_is_a_free_goat() -> void:
+	var sim: Simulation = await _quiet_siege()
+	var before: int = sim.score.points
+	_named(sim, "Bernard").go_out(&"thatch")
+	assert_true(_named(sim, "Bernard").freed)
+	assert_has(sim.score.styles, &"free_range")
+	assert_gt(sim.score.points, before)
+	var other: Simulation = await _quiet_siege()
+	before = other.score.points
+	_named(other, "Bernard").go_out(&"iron")
+	assert_false(_named(other, "Bernard").freed, "a cannonball is another matter")
+	assert_lt(other.score.points, before)
+
+
+func test_a_rattled_royal_gives_up_in_the_end() -> void:
+	var sim: Simulation = await _quiet_siege()
+	var pumble: SimActor = _named(sim, "Lord Pumble")
+	var close: PackedVector2Array = [pumble.pos_m() + Vector2(1.0, 1.0)]
+	pumble.consider_leaving(close)
+	assert_false(pumble.is_out(), "not yet")
+	sim.shots_fired = SimActor.PATIENCE_SHOTS
+	pumble.consider_leaving([Vector2(5.0, 0.0)] as PackedVector2Array)
+	assert_false(pumble.is_out(), "a wild miss frightens nobody")
+	pumble.consider_leaving(close)
+	assert_eq(pumble.out_by, &"surrender")
+	assert_eq(sim.royals_left, 2)

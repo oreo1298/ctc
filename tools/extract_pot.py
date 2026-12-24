@@ -7,8 +7,9 @@ game/locale/en.po complete (English msgids, identity translations).
 Sources:
   * tr("...") and tr_n("...", "...") literals in game/**/*.gd, and
     I18n.tr_noop("...") for messages built in static code
+  * every string value in a constant marked with a "# translated" comment
   * translatable fields of game/data/**/*.json (names, descriptions,
-    grievances, taglines)
+    grievances, subtitles, verdicts, taglines) and all dialogue
 
 Usage: extract_pot.py GAME_DIR [--check]
   --check   exit 1 if messages.pot or en.po would change (for CI)
@@ -22,7 +23,9 @@ from pathlib import Path
 
 TR_RE = re.compile(r'\b(?:tr|tr_noop)\(\s*"((?:[^"\\]|\\.)*)"\s*[),]')
 TRN_RE = re.compile(r'\btr_n\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"')
-DATA_KEYS = {"name", "short_name", "description", "grievance", "tagline"}
+TR_BLOCK_RE = re.compile(r'^# translated\nconst .*?^\}', re.M | re.S)
+VALUE_RE = re.compile(r':\s*"((?:[^"\\]|\\.)*)"')
+DATA_KEYS = {"name", "short_name", "description", "grievance", "tagline", "subtitle", "verdict", "lines"}
 HEADER = '''# SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: CC-BY-SA-4.0
 #
@@ -63,22 +66,26 @@ def collect(game: Path) -> tuple[dict[str, set[str]], dict[str, tuple[str, set[s
             plurals.setdefault(one, (many, set()))[1].add(ref)
         for m in TR_RE.finditer(text):
             singles.setdefault(unesc(m.group(1)), set()).add(ref)
+        for block in TR_BLOCK_RE.findall(text):
+            for m in VALUE_RE.finditer(block):
+                singles.setdefault(unesc(m.group(1)), set()).add(ref)
     for js in sorted((game / "data").rglob("*.json")):
         rel = js.relative_to(game)
         # Schemas and developer test levels are not player-facing text.
         if "schemas" in rel.parts or "dev" in rel.parts:
             continue
-        def walk(node: object, path: str) -> None:
+
+        def walk(node: object, wanted: bool) -> None:
             if isinstance(node, dict):
                 for k, v in node.items():
-                    if k in DATA_KEYS and isinstance(v, str) and v.strip():
-                        singles.setdefault(v, set()).add(str(rel))
-                    else:
-                        walk(v, f"{path}/{k}")
+                    walk(v, k in DATA_KEYS or (wanted and not isinstance(v, str)))
             elif isinstance(node, list):
-                for i, v in enumerate(node):
-                    walk(v, f"{path}/{i}")
-        walk(json.loads(js.read_text(encoding="utf-8")), "")
+                for v in node:
+                    walk(v, wanted)
+            elif wanted and isinstance(node, str) and node.strip():
+                singles.setdefault(node, set()).add(str(rel))
+
+        walk(json.loads(js.read_text(encoding="utf-8")), False)
     for k in plurals:
         singles.pop(k, None)
     return singles, plurals

@@ -126,6 +126,7 @@ func _play(data: CastleData, seed_value: int) -> Dictionary:
 		"code": ReplayCode.encode(data.id, sim.journal),
 		"ammo": used,
 		"score": sim.score.points,
+		"styles": sim.score.styles.map(func(s: StringName) -> String: return str(s)),
 	}
 	remove_child(sim)
 	sim.queue_free()

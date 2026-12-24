@@ -12,10 +12,11 @@
 	"chance": {
 		"loose": 0.3, "missed": 0.75, "got_one": 1.0, "won": 1.0, "whiff": 1.0,
 		"taunt": 0.7, "shaken": 0.6, "ouch": 0.35, "fall": 0.6, "boo": 1.0, "leave": 1.0,
-		"beaten": 1.0, "splash": 1.0, "landed": 0.8, "baa": 1.0
+		"beaten": 1.0, "splash": 1.0, "landed": 0.8, "baa": 1.0,
+		"goat_free": 1.0, "goat_hit": 1.0, "yield": 1.0
 	},
 	"rank": {
-		"won": 9, "got_one": 6, "beaten": 7, "splash": 7, "whiff": 5, "leave": 5, "boo": 5, "baa": 4,
+		"won": 9, "goat_hit": 8, "yield": 8, "goat_free": 7, "got_one": 6, "beaten": 7, "splash": 7, "whiff": 5, "leave": 5, "boo": 5, "baa": 4,
 		"taunt": 3, "missed": 3, "landed": 4, "shaken": 2, "fall": 2, "ouch": 2, "loose": 1
 	},
 	"lines": {
@@ -30,6 +31,8 @@
 				"Nobody saw that. Nobody SAW that."
 			],
 			"got_one": ["Got one!", "Off my cushions!", "That is what you get!", "And stay out of it!", "Write that down, Pip!"],
+			"goat_free": ["Run, Bernard! Run like the wind!", "The goat is out! Everybody act natural.", "He will want feeding, of course."],
+			"goat_hit": ["I said MIND the goat!", "Not Bernard! He was an only kid!", "Nobody tell the goat's mother."],
 			"won": ["MY CROWN!", "Mine! Mine again!", "Victory! Where is the goat?"],
 			"whiff": ["You have to let GO of it.", "And… nothing. Lovely.", "The release, usually, is the good part."]
 		},
@@ -40,6 +43,7 @@
 			"fall": ["Floor! FLOOR!", "Whose idea were stairs?"],
 			"leave": ["Not in here, thank you!", "Other room! Other room!", "I have left something in the oven!"],
 			"boo": ["Ha! Over here!", "Guess who!", "Much nicer in here."],
+			"yield": ["All right! ALL RIGHT! Take it!", "I give up! It is draughty in here now!"],
 			"beaten": ["Fine! It ITCHES anyway!", "I want my mother!"],
 			"splash": ["It is FREEZING in here!"],
 			"landed": ["I yield, I yield.", "May I keep the cloak?"]
@@ -49,6 +53,7 @@
 			"shaken": ["You have cracked my tiles!", "I shall be writing to your mother."],
 			"ouch": ["How DARE you!", "My good soap!"],
 			"fall": ["Avert your eyes!"],
+			"yield": ["Enough! The water has gone cold."],
 			"beaten": ["Not without my TOWEL!", "Well, I never!"],
 			"splash": ["Now THAT is a bath."],
 			"landed": ["Somebody fetch a towel."]
@@ -58,6 +63,7 @@
 			"shaken": ["Come in, it is open.", "Tell them I am asleep."],
 			"ouch": ["Is it morning?", "Who moved the bed?"],
 			"fall": ["A very odd dream."],
+			"yield": ["One cannot sleep in this. I surrender."],
 			"beaten": ["I was having a lovely nap!", "Mind the pillow!"],
 			"splash": ["Has the bath run over?"],
 			"landed": ["Quite comfortable, actually."]

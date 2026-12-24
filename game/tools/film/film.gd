@@ -84,4 +84,46 @@ func _run() -> void:
 		var path: String = out_dir.path_join("%05d.png" % t)
 		img.save_png(path)
 		print("[film] %s (%d ms)" % [path, Time.get_ticks_msec() - t0])
+		_count()
 	get_tree().quit()
+
+
+## What is on screen, and what it costs in triangles.
+func _count() -> void:
+	print(
+		(
+			"[film] %d draw calls, %.2f M triangles, %d objects"
+			% [
+				Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+				Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1.0e6,
+				Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)
+			]
+		)
+	)
+	var most: Array[Dictionary] = []
+	for n: Node in get_tree().root.find_children("*", "GeometryInstance3D", true, false):
+		var m: Mesh = null
+		var times: int = 1
+		if n is MultiMeshInstance3D:
+			var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
+			m = mm.mesh
+			times = (
+				mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count
+			)
+		elif n is MeshInstance3D:
+			m = (n as MeshInstance3D).mesh
+		if m == null or not (n as Node3D).is_visible_in_tree():
+			continue
+		var tris: int = 0
+		for i: int in m.get_surface_count():
+			var a: Array = m.surface_get_arrays(i)
+			var idx: Variant = a[Mesh.ARRAY_INDEX]
+			tris += (
+				(idx as PackedInt32Array).size() / 3
+				if idx != null and not (idx as PackedInt32Array).is_empty()
+				else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3
+			)
+		most.append({"n": "%s/%s" % [n.get_parent().name, n.name], "t": tris * times, "k": times})
+	most.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["t"] > b["t"])
+	for i: int in mini(12, most.size()):
+		print("[film]   %8d  ×%d  %s" % [most[i]["t"], most[i]["k"], most[i]["n"]])

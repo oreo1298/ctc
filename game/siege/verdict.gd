@@ -41,20 +41,20 @@ static func sum_up(castle: CastleData, sim: Simulation) -> Dictionary:
 static func _headline(sim: Simulation, medal: Scoring.Medal) -> String:
 	var st: Array[StringName] = sim.score.styles
 	if &"one_shot" in st:
-		return "One stone. One. Tell everybody."
+		return I18n.tr_noop("One stone. One. Tell everybody.")
 	if &"full_house" in st:
-		return "All of them at once!"
+		return I18n.tr_noop("All of them at once!")
 	if &"saved_by_the_bell" in st:
-		return "Rung out of his own tower"
+		return I18n.tr_noop("Rung out of his own tower")
 	if &"let_there_be_light" in st:
-		return "Lights out at dinner"
+		return I18n.tr_noop("Lights out at dinner")
 	if sim.wrecked() > 0.75:
-		return "There used to be a castle here"
+		return I18n.tr_noop("There used to be a castle here")
 	match medal:
 		Scoring.Medal.GOLD:
-			return "A crown, neatly recovered"
+			return I18n.tr_noop("A crown, neatly recovered")
 		Scoring.Medal.SILVER:
-			return "The crown is home"
+			return I18n.tr_noop("The crown is home")
 		Scoring.Medal.BRONZE:
-			return "We got there"
-	return "It was a long siege"
+			return I18n.tr_noop("We got there")
+	return I18n.tr_noop("It was a long siege")

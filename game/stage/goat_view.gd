@@ -39,12 +39,7 @@ func setup(cage_size: Vector2) -> void:
 			6,
 			0.2
 		)
-	b.on("linen", Color(0.37, 0.15, 0.36), 0.0).box(
-		Vector3(-0.12, 0.44, -0.19), Vector3(0.16, 0.745, 0.19), 0.05, true
-	)
-	b.on("gold", Color.WHITE, 0.0).box(
-		Vector3(-0.13, 0.43, -0.195), Vector3(0.17, 0.465, 0.195), 0.01, true
-	)
+	_blanket(b)
 	_body.add_child(b.instance())
 	for k: int in 4:
 		var l := Node3D.new()
@@ -190,6 +185,36 @@ static func _build_cage(s: Vector2) -> MeshInstance3D:
 		)
 	b.on("iron").lump(Vector3(0, h, 0), Vector3.ONE * 0.06, 9)
 	return b.instance()
+
+
+## The royal goat's caparison: cloth that lies over the back and hangs in
+## soft folds, with a gold hem.
+func _blanket(b: Bundle) -> void:
+	var rings: Array[PackedVector3Array] = []
+	for i: int in 11:
+		var x: float = lerpf(-0.13, 0.18, i / 10.0)
+		var girth: float = sqrt(1.0 - pow(x / 0.36, 2.0))
+		var ring := PackedVector3Array()
+		for k: int in 19:
+			var a: float = lerpf(-2.05, 2.05, k / 18.0)
+			var hang: float = smoothstep(1.1, 2.05, absf(a))
+			var fold: float = 0.018 * hang * sin(i * 2.1 + signf(a))
+			ring.append(
+				Vector3(
+					x,
+					0.52 + cos(minf(absf(a), 1.75)) * (0.2 * girth + 0.02) - hang * 0.075,
+					signf(a) * (sin(minf(absf(a), PI * 0.5)) * (0.18 * girth + 0.022) + fold)
+				)
+			)
+		rings.append(ring)
+	b.on("linen", Color(0.37, 0.15, 0.36), 0.0).skin(rings, false)
+	for end: int in [0, 18]:
+		var hem := PackedVector3Array()
+		for ring: PackedVector3Array in rings:
+			hem.append(ring[end])
+		b.on("gold", Color.WHITE, 0.0).tube(hem, 0.013, 6)
+	for ring: PackedVector3Array in [rings[0], rings[10]]:
+		b.on("gold", Color.WHITE, 0.0).tube(ring, 0.009, 5)
 
 
 func free_from_cage() -> void:

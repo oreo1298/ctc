@@ -278,7 +278,13 @@ func _go_out(e: Dictionary) -> void:
 	if goat != null:
 		goat.free_from_cage()
 		goat.mood = &"panic"
-	says.emit(self, &"beaten" if by != &"water" else &"splash")
+	match by:
+		&"water":
+			says.emit(self, &"splash")
+		&"surrender":
+			says.emit(self, &"yield")
+		_:
+			says.emit(self, &"beaten")
 
 
 func _fly(dt: float) -> void:

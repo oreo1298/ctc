@@ -155,6 +155,22 @@ test-containers: ## Install + smoke-test dist/ packages in distro containers (do
 screenshots: ## Render key scenes to PNG (Xvfb + llvmpipe + Compatibility)
 	$(call dispatch,screenshots)
 
+.PHONY: strip
+strip: ## Film strip of a siege: make strip CODE=SR1... [OUT=build/strip.png]
+	scripts/strip.sh "$(or $(OUT),build/strip.png)" "$(CODE)"
+
+.PHONY: human
+human: ## How a human-like player fares: make human [CASTLE=greenmantle-keep] [ARGS=--runs=32]
+	scripts/human.sh "$(or $(CASTLE),greenmantle-keep)" $(ARGS)
+
+.PHONY: benchmark
+benchmark: ## Frame times on this machine, full screen (ARGS=--size=3840x2160)
+	scripts/benchmark.sh $(ARGS)
+
+.PHONY: icons
+icons: ## Photograph the game's models for the interface (game/art/icons)
+	scripts/icons.sh
+
 .PHONY: validate-levels
 validate-levels: ## Search solutions + par for every level and write them
 	scripts/validate-levels.sh --mode search --write $(ARGS)

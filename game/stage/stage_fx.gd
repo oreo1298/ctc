@@ -389,15 +389,17 @@ func _broken(e: Dictionary) -> void:
 			feathers(p + Vector3(0, 0.4, 0), 90, Color(1.0, 0.99, 0.96))
 		"bathtub":
 			water(p, 90, 6.5, Color(0.8, 0.94, 0.98))
-			for i: int in 26:
-				_chips.add(
-					p + _spread(0.4),
-					_spread(1.6) + Vector3(0, 4.0, 1.0),
-					3.5,
-					Vector2(0.12, 0.05),
-					Color(1, 1, 1, 1),
-					Vector3(1.2, 6.0, castle.ground_y(p.x)),
-					Vector3(1, _rng.randf(), 1)
+			# The suds: soft, slow and in no hurry to come down.
+			for i: int in int(34 * amount):
+				var suds: float = _rng.randf_range(0.14, 0.34)
+				_puffs.add(
+					p + _spread(0.35),
+					_spread(1.3) + Vector3(0, 2.6, 0.8),
+					_rng.randf_range(1.8, 3.6),
+					Vector2(suds, suds * 0.7),
+					Color(1.0, 1.02, 1.05, 0.95),
+					Vector3(1.9, 1.6, -99.0),
+					Vector3(_rng.randf_range(-0.5, 0.5), _rng.randf(), 1.0)
 				)
 
 
