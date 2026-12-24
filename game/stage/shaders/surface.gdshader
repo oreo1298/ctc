@@ -18,6 +18,7 @@ uniform float relief_depth = 1.0;
 uniform float wear = 0.35;
 uniform float translucent = 0.0;
 uniform float emit = 0.0;
+uniform float weather = 1.0;
 
 // 0 = fresh, 1 = about to go.
 instance uniform float damage = 0.0;
@@ -74,7 +75,7 @@ void fragment() {
 	float edge = COLOR.a * (0.55 + 0.6 * p.a);
 	c = mix(c, light * COLOR.rgb * 1.05, clamp(edge * wear, 0.0, 1.0));
 	// Moss and damp near the ground and on ledges.
-	float damp = clamp(UV2.x + smoothstep(1.1, -0.6, height) * 0.5, 0.0, 1.0);
+	float damp = clamp(UV2.x + smoothstep(1.1, -0.6, height) * 0.5, 0.0, 1.0) * weather;
 	float moss = damp * smoothstep(0.35, 0.75, p.a + up * 0.35 - 0.1) * (1.0 - metal);
 	c = mix(c, c * vec3(0.62, 0.72, 0.42), moss * 0.8);
 	c *= mix(1.0, 0.8, damp * 0.6);

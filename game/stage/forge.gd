@@ -38,6 +38,7 @@ static func material(id: String) -> ShaderMaterial:
 	m.set_shader_parameter("relief_depth", float(look.get("relief", 1.0)))
 	m.set_shader_parameter("wear", float(look.get("wear", 0.35)))
 	m.set_shader_parameter("translucent", float(look.get("translucent", 0.0)))
+	m.set_shader_parameter("weather", float(look.get("weather", 1.0)))
 	m.set_shader_parameter("emit", float(look.get("emit", 0.0)))
 	_materials[id] = m
 	return m

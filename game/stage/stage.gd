@@ -16,6 +16,8 @@ var light: StageLight
 var land: Diorama
 var backing: Backing
 var engine: EngineView
+var camp: Camp
+var actors: Dictionary[int, ActorView] = {}
 
 ## Where the show is, in ticks (fractions between two ticks).
 var cursor: float = 0.0
@@ -28,6 +30,9 @@ var _pos: Dictionary[int, Vector3] = {}
 var _to: Dictionary[int, Vector3] = {}
 var _holding: Dictionary[int, int] = {}
 var _castle_root: Node3D
+var _cast: Dictionary[int, Dictionary] = {}
+var _lead: int = -1
+var _hits: int = 0
 
 
 func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
@@ -52,6 +57,10 @@ func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
 	engine.position = Vector3(data.trebuchet.x, data.trebuchet.y, 0.0)
 	add_child(engine)
 	engine.setup(TrebuchetModel.from_dict(Data.engine))
+	camp = Camp.new()
+	camp.position = engine.position
+	add_child(camp)
+	camp.setup()
 
 
 ## Move the show to `to_cursor` (never backwards; see `restart`). `dt` is the
@@ -68,6 +77,8 @@ func advance(to_cursor: float, dt: float) -> void:
 			backing = Backing.new()
 			_castle_root.add_child(backing)
 			backing.setup(castle, things, tier)
+			for id: int in actors:
+				actors[id].setup(_cast[id], backing)
 	_to.clear()
 	if whole + 1 <= timeline.tick:
 		_read_frame(whole + 1, _to)
@@ -82,6 +93,12 @@ func advance(to_cursor: float, dt: float) -> void:
 				backing.let_go(id, (v.position - v.home) * 3.0)
 	for id: int in ropes:
 		ropes[id].show_frame(dt)
+	var threat: Vector3 = threat_point()
+	for id: int in actors:
+		actors[id].threat = threat
+		actors[id].show_frame(dt)
+	camp.threat = threat
+	camp.show_frame(dt)
 	backing.show_frame(dt)
 	engine.show_frame(dt, true)
 
@@ -120,11 +137,55 @@ func _place(blend: float) -> void:
 		n.rotation.z = p.z
 
 
+## Where the lead shot is while it is a danger to anybody.
+func threat_point() -> Vector3:
+	var n: Node3D = things.get(_lead)
+	return n.position if n != null else Vector3.INF
+
+
 func _apply(e: Dictionary) -> void:
+	if camp != null:
+		camp.on_event(e)
 	match e["k"]:
+		&"cast":
+			var a := ActorView.new()
+			_castle_root.add_child(a)
+			actors[int(e["id"])] = a
+			things[int(e["id"])] = a
+			_cast[int(e["id"])] = e
+			a.seat = actors.size()
+		&"actor":
+			actors[int(e["id"])].on_state(e)
+			if e["s"] == &"out":
+				things.erase(int(e["id"]))
+				_pos.erase(int(e["id"]))
+		&"ouch":
+			actors[int(e["id"])].on_hurt()
+		&"fired":
+			_hits = 0
+			engine.take_payload()
+			for id: int in actors:
+				actors[id].on_fired()
+		&"shot":
+			var v := ShotView.new()
+			_castle_root.add_child(v)
+			v.setup(e)
+			things[int(e["id"])] = v
+			_pos[int(e["id"])] = Vector3(v.position.x, v.position.y, 0.0)
+			if bool(e["lead"]):
+				_lead = int(e["id"])
+		&"shot_done":
+			if int(e["id"]) == _lead:
+				_lead = -1
+		&"shot_over":
+			_lead = -1
+			for id: int in actors:
+				actors[id].on_shot_over(_hits > 0)
+			camp.on_result(_hits > 0)
 		&"part":
 			_add_part(e)
 		&"broken":
+			_hits += 1
 			# Stay until the pieces take over.
 			_holding[int(e["id"])] = int(e["t"]) + 14
 		&"gone":

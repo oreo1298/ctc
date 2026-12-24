@@ -24,8 +24,8 @@ func setup(mood: String, tier: Tier) -> void:
 	sun.light_angular_distance = 0.9 if tier == Tier.HIGH else 0.0
 	sun.shadow_enabled = true
 	sun.shadow_blur = 1.3
-	sun.shadow_bias = 0.03
-	sun.shadow_normal_bias = 1.2
+	sun.shadow_bias = 0.05
+	sun.shadow_normal_bias = 1.6
 	sun.directional_shadow_mode = (
 		DirectionalLight3D.SHADOW_ORTHOGONAL
 		if tier == Tier.LOW
@@ -72,6 +72,7 @@ func _sky(m: Dictionary) -> void:
 	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
+	env.background_energy_multiplier = float(m.get("sky_energy", 1.3))
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Units.color(m["ambient"])
 	env.ambient_light_energy = float(m["ambient_energy"])

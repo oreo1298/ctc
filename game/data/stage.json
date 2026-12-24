@@ -72,7 +72,8 @@
       "rough": 0.36,
       "metal": 0.85,
       "relief": 0.5,
-      "wear": 0.5
+      "wear": 0.5,
+      "weather": 0.0
     },
     "gold": {
       "texture": "iron",
@@ -83,7 +84,8 @@
       "rough": 0.28,
       "metal": 0.9,
       "relief": 0.3,
-      "wear": 0.5
+      "wear": 0.5,
+      "weather": 0.0
     },
     "slate": {
       "texture": "stone",
@@ -164,7 +166,8 @@
       "scale": 2.0,
       "rough": 1.0,
       "relief": 0.8,
-      "wear": 0.2
+      "wear": 0.2,
+      "weather": 0.0
     },
     "bone": {
       "texture": "plaster",
@@ -185,7 +188,8 @@
       "rough": 0.95,
       "relief": 0.5,
       "wear": 0.12,
-      "translucent": 0.3
+      "translucent": 0.3,
+      "weather": 0.0
     },
     "glaze": {
       "texture": "plaster",
@@ -195,7 +199,8 @@
       "scale": 1.2,
       "rough": 0.42,
       "relief": 0.5,
-      "wear": 0.1
+      "wear": 0.1,
+      "weather": 0.0
     },
     "foam": {
       "texture": "plaster",
@@ -206,7 +211,8 @@
       "rough": 0.35,
       "relief": 0.3,
       "wear": 0.0,
-      "translucent": 0.4
+      "translucent": 0.4,
+      "weather": 0.0
     },
     "wax": {
       "texture": "plaster",
@@ -217,7 +223,8 @@
       "rough": 0.6,
       "relief": 0.3,
       "wear": 0.0,
-      "translucent": 0.6
+      "translucent": 0.6,
+      "weather": 0.0
     },
     "steel": {
       "texture": "iron",
@@ -228,7 +235,8 @@
       "rough": 0.33,
       "metal": 0.85,
       "relief": 0.4,
-      "wear": 0.5
+      "wear": 0.5,
+      "weather": 0.0
     },
     "flame": {
       "texture": "plaster",
@@ -239,7 +247,8 @@
       "rough": 1.0,
       "relief": 0.0,
       "wear": 0.0,
-      "emit": 7.0
+      "emit": 7.0,
+      "weather": 0.0
     },
     "leather": {
       "texture": "plaster",
@@ -249,7 +258,8 @@
       "scale": 0.9,
       "rough": 0.7,
       "relief": 0.8,
-      "wear": 0.4
+      "wear": 0.4,
+      "weather": 0.0
     },
     "cinder": {
       "texture": "rubble",
@@ -260,12 +270,46 @@
       "rough": 1.0,
       "relief": 0.8,
       "wear": 0.0
+    },
+    "skin": {
+      "texture": "plaster",
+      "dark": "#b89a90",
+      "base": "#e8dcd6",
+      "light": "#ffffff",
+      "scale": 0.9,
+      "rough": 0.55,
+      "relief": 0.25,
+      "wear": 0.05,
+      "translucent": 0.15,
+      "weather": 0.0
+    },
+    "hair": {
+      "texture": "thatch",
+      "dark": "#8a8078",
+      "base": "#d0c8c0",
+      "light": "#ffffff",
+      "scale": 0.8,
+      "rough": 0.75,
+      "relief": 0.7,
+      "wear": 0.1,
+      "weather": 0.0
+    },
+    "gem": {
+      "texture": "plaster",
+      "dark": "#c0c0c0",
+      "base": "#e8e8e8",
+      "light": "#ffffff",
+      "scale": 1,
+      "rough": 0.08,
+      "relief": 0.0,
+      "wear": 0.0,
+      "weather": 0.0
     }
   },
   "lights": {
     "golden": {
       "sun": "#ffd9a6",
-      "sun_energy": 3.1,
+      "sun_energy": 2.75,
       "sun_height": 27,
       "sun_side": -38,
       "rim": "#9fc0ff",
@@ -274,17 +318,18 @@
       "ambient_energy": 0.7,
       "sky_top": "#4f8fc0",
       "sky_mid": "#a5d0dc",
-      "horizon": "#fdeccb",
-      "cloud": "#fff4dc",
-      "cloud_shade": "#c9b8b4",
+      "horizon": "#ffeecb",
+      "cloud": "#fffaf0",
+      "cloud_shade": "#d3c6cc",
       "cover": 0.55,
-      "haze": "#dfe0c6",
+      "haze": "#dbe4d8",
       "haze_energy": 0.8,
-      "haze_density": 0.72,
-      "dust_density": 0.0035,
-      "exposure": 1.05,
+      "haze_density": 0.62,
+      "dust_density": 0.0012,
+      "exposure": 1.0,
       "contrast": 1.1,
-      "saturation": 1.12
+      "saturation": 1.12,
+      "sky_energy": 1.45
     }
   },
   "lands": {
