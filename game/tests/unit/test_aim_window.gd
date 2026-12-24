@@ -7,7 +7,7 @@ const PROMISE_S: float = 0.050
 
 
 func test_thirty_metres_has_a_human_window() -> void:
-	var m := TrebuchetModel.from_dict(Data.trebuchet)
+	var m := TrebuchetModel.from_dict(Data.engine)
 	var lobs: int = 0
 	var flats: int = 0
 	for stones: int in range(1, m.load_scales.size() + 1):
@@ -26,7 +26,7 @@ func test_thirty_metres_has_a_human_window() -> void:
 
 
 func test_every_reachable_distance_has_a_good_load() -> void:
-	var m := TrebuchetModel.from_dict(Data.trebuchet)
+	var m := TrebuchetModel.from_dict(Data.engine)
 	for x: int in range(18, 68, 4):
 		var best: float = 0.0
 		for stones: int in range(1, m.load_scales.size() + 1):
@@ -36,7 +36,7 @@ func test_every_reachable_distance_has_a_good_load() -> void:
 
 
 func test_the_curve_is_continuous_and_reversible() -> void:
-	var m := TrebuchetModel.from_dict(Data.trebuchet)
+	var m := TrebuchetModel.from_dict(Data.engine)
 	var c := SwingCurve.make(m, m.load_scale(3))
 	var last: float = -1.0
 	for i: int in 200:

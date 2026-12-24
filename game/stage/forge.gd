@@ -38,6 +38,7 @@ static func material(id: String) -> ShaderMaterial:
 	m.set_shader_parameter("relief_depth", float(look.get("relief", 1.0)))
 	m.set_shader_parameter("wear", float(look.get("wear", 0.35)))
 	m.set_shader_parameter("translucent", float(look.get("translucent", 0.0)))
+	m.set_shader_parameter("emit", float(look.get("emit", 0.0)))
 	_materials[id] = m
 	return m
 
@@ -65,6 +66,8 @@ static func part_mesh(spec: Dictionary, material_id: String, uv: Transform2D, ei
 	if spec.has("whole"):
 		_piece(kit, spec, whole, style, material_id, uv, rng)
 	else:
+		if Props.knows(style):
+			return Props.build(style, spec, eid)
 		_whole(kit, spec, style, material_id, eid, rng)
 	return kit.commit(material(surface_for(material_id, style)))
 

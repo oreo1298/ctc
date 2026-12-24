@@ -63,7 +63,7 @@ var _rng := RandomNumberGenerator.new()
 func build(data: CastleData) -> void:
 	castle = data
 	supply = data.supply.duplicate()
-	model = TrebuchetModel.from_dict(Data.trebuchet)
+	model = TrebuchetModel.from_dict(Data.engine)
 	score = Scorekeeper.new(self)
 	_rng.seed = hash(data.id)
 	_build_ground()

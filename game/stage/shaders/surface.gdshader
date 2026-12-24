@@ -17,6 +17,7 @@ uniform float metal = 0.0;
 uniform float relief_depth = 1.0;
 uniform float wear = 0.35;
 uniform float translucent = 0.0;
+uniform float emit = 0.0;
 
 // 0 = fresh, 1 = about to go.
 instance uniform float damage = 0.0;
@@ -102,6 +103,9 @@ void fragment() {
 		float k = frost * smoothstep(0.15, 0.7, p.a * 0.5 + up * 0.35 + 0.35);
 		c = mix(c, vec3(0.78, 0.9, 0.98), k);
 		r = mix(r, 0.22, k);
+	}
+	if (emit > 0.0) {
+		EMISSION += c * emit * (0.85 + 0.15 * sin(TIME * 13.0 + UV2.y * 40.0));
 	}
 	ALBEDO = c;
 	ROUGHNESS = clamp(r, 0.08, 1.0);

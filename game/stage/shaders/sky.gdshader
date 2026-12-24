@@ -40,17 +40,35 @@ float fbm(vec2 p) {
 	return s;
 }
 
-// Heaped clouds: a row of lumps standing on a flat base at height `base`.
+// Heaped clouds: overlapping round puffs on a flat base at height `base`.
 float bank(vec2 uv, float base, float size, float s, out float shade) {
-	vec2 q = vec2(uv.x / size + s * 13.7, (uv.y - base) / size);
-	float big = fbm(vec2(q.x * 0.55, s * 3.1));
-	float top_h = smoothstep(1.0 - cover, 1.15 - cover * 0.4, big) * 1.5;
-	float puff = fbm(q * 2.6 + s) * 0.75 + fbm(q * 6.5 - s) * 0.28;
-	float d = top_h * (0.45 + puff) - q.y;
-	float low = smoothstep(-0.05, 0.1 + 0.1 * puff, q.y);
-	float body = smoothstep(0.0, 0.07, d) * low;
-	shade = clamp(q.y / max(top_h, 0.05) * 0.9 + (puff - 0.5) * 0.9, 0.0, 1.0);
-	return body;
+	vec2 q = vec2(uv.x / size, (uv.y - base) / size);
+	q += (vec2(fbm(q * 2.3 + s), fbm(q * 2.3 - s)) - 0.5) * 0.34;
+	float d = -9.0;
+	shade = 0.0;
+	float cell = floor(q.x);
+	for (int i = -2; i <= 2; i++) {
+		float c = cell + float(i);
+		// Which heap this puff belongs to, and how big that heap is.
+		float heap = noise(vec2(c * 0.23 + s * 5.0, s));
+		float big = smoothstep(1.0 - cover, 1.25 - cover, heap);
+		if (big <= 0.0) {
+			continue;
+		}
+		for (int k = 0; k < 2; k++) {
+			float h1 = hash(vec2(c, s + float(k) * 3.0));
+			float h2 = hash(vec2(c + 0.5, s + float(k) * 7.0));
+			float r = (0.45 + 0.55 * h1) * big * (k == 0 ? 1.0 : 0.72);
+			vec2 at = vec2(c + 0.5 + (h2 - 0.5) * 0.9, r * 0.55 + float(k) * big * 0.62 * h2);
+			float e = r - length(q - at);
+			if (e > d) {
+				d = e;
+			}
+			shade = max(shade, smoothstep(-0.2, 0.9, (q.y - at.y) / max(r, 0.05) + 0.25) * smoothstep(-0.05, 0.1, e));
+		}
+	}
+	float low = smoothstep(-0.02, 0.09, q.y);
+	return smoothstep(0.0, 0.09, d) * low;
 }
 
 void sky() {
@@ -65,8 +83,8 @@ void sky() {
 		float sh;
 		for (int i = 0; i < 3; i++) {
 			float s = seed + float(i) * 7.31;
-			float base = 0.015 + 0.055 * float(i) + 0.02 * hash(vec2(s, 2.0));
-			float size = 0.05 + 0.035 * float(i);
+			float base = 0.02 + 0.06 * float(i) + 0.02 * hash(vec2(s, 2.0));
+			float size = 0.03 + 0.022 * float(i);
 			float a = bank(uv, base, size, s, sh);
 			vec3 lit = mix(cloud_shade, cloud, smoothstep(0.15, 0.75, sh));
 			lit = mix(lit, horizon, 0.45 - 0.16 * float(i));

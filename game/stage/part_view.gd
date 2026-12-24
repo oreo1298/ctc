@@ -15,7 +15,8 @@ var spec: Dictionary = {}
 ## Where it stood when the siege began.
 var home: Vector3 = Vector3.ZERO
 var burning: bool = false
-var broken_at: int = -1
+## The room wall behind it has been told that it is gone.
+var let_go: bool = false
 
 var _worn: float = 0.0
 var _char: float = 0.0

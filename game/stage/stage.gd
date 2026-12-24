@@ -14,6 +14,8 @@ var timeline: Timeline
 var tier: StageLight.Tier = StageLight.Tier.HIGH
 var light: StageLight
 var land: Diorama
+var backing: Backing
+var engine: EngineView
 
 ## Where the show is, in ticks (fractions between two ticks).
 var cursor: float = 0.0
@@ -46,6 +48,10 @@ func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
 	_castle_root = Node3D.new()
 	_castle_root.name = "Castle"
 	add_child(_castle_root)
+	engine = EngineView.new()
+	engine.position = Vector3(data.trebuchet.x, data.trebuchet.y, 0.0)
+	add_child(engine)
+	engine.setup(TrebuchetModel.from_dict(Data.engine))
 
 
 ## Move the show to `to_cursor` (never backwards; see `restart`). `dt` is the
@@ -58,16 +64,26 @@ func advance(to_cursor: float, dt: float) -> void:
 		_frame += 1
 		_play_events(_frame)
 		_read_frame(_frame, _pos)
+		if _frame == 0:
+			backing = Backing.new()
+			_castle_root.add_child(backing)
+			backing.setup(castle, things, tier)
 	_to.clear()
 	if whole + 1 <= timeline.tick:
 		_read_frame(whole + 1, _to)
 	_place(cursor - whole)
 	for id: int in things:
 		var v: PartView = things[id] as PartView
-		if v != null and v.burning:
-			v.age(dt)
+		if v != null:
+			if v.burning:
+				v.age(dt)
+			if v.generation == 0 and not v.let_go and v.position.distance_squared_to(v.home) > 0.2:
+				v.let_go = true
+				backing.let_go(id, (v.position - v.home) * 3.0)
 	for id: int in ropes:
 		ropes[id].show_frame(dt)
+	backing.show_frame(dt)
+	engine.show_frame(dt, true)
 
 
 func _play_events(t: int) -> void:
@@ -155,4 +171,6 @@ func _drop(id: int) -> void:
 		return
 	things.erase(id)
 	_pos.erase(id)
+	if backing != null:
+		backing.let_go(id)
 	n.queue_free()

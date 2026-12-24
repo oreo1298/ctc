@@ -30,8 +30,13 @@ var xf: Transform3D = Transform3D.IDENTITY
 
 func commit(material: Material) -> ArrayMesh:
 	var m := ArrayMesh.new()
+	commit_to(m, material)
+	return m
+
+
+func commit_to(m: ArrayMesh, material: Material) -> void:
 	if verts.is_empty():
-		return m
+		return
 	var a: Array = []
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX] = verts
@@ -42,8 +47,7 @@ func commit(material: Material) -> ArrayMesh:
 	a[Mesh.ARRAY_TEX_UV2] = uv2s
 	a[Mesh.ARRAY_INDEX] = idx
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-	m.surface_set_material(0, material)
-	return m
+	m.surface_set_material(m.get_surface_count() - 1, material)
 
 
 func _v(p: Vector3, n: Vector3, t: Vector3, uv: Vector2, edge: float) -> void:
@@ -133,7 +137,7 @@ func skin(rings: Array[PackedVector3Array], closed: bool = true, edges: bool = f
 
 
 ## A turned shape: `profile` is (radius, height) from bottom to top.
-func lathe(profile: PackedVector2Array, at: Vector3, sides: int = 14, smooth: bool = true) -> void:
+func lathe(profile: PackedVector2Array, at: Vector3, sides: int = 14, squash: float = 1.0) -> void:
 	var i0: int = verts.size()
 	var m: int = profile.size()
 	for r: int in m:
@@ -142,7 +146,7 @@ func lathe(profile: PackedVector2Array, at: Vector3, sides: int = 14, smooth: bo
 		var d: Vector2 = (next - prev).normalized()
 		for k: int in sides + 1:
 			var a: float = TAU * k / sides
-			var dir := Vector3(sin(a), 0.0, cos(a))
+			var dir := Vector3(sin(a), 0.0, cos(a) * squash)
 			var nrm: Vector3 = (dir * d.y - Vector3(0, d.x, 0)).normalized()
 			_v(
 				at + dir * profile[r].x + Vector3(0, profile[r].y, 0),
@@ -156,8 +160,51 @@ func lathe(profile: PackedVector2Array, at: Vector3, sides: int = 14, smooth: bo
 			var a0: int = i0 + r * (sides + 1) + k
 			var b0: int = a0 + sides + 1
 			idx.append_array([a0, b0, a0 + 1, a0 + 1, b0, b0 + 1])
-	if not smooth:
-		pass
+
+
+## A round bar along a path of points.
+func tube(path: PackedVector3Array, radius: float, sides: int = 6, taper: float = 1.0) -> void:
+	var i0: int = verts.size()
+	var n: int = path.size()
+	var along: float = 0.0
+	for i: int in n:
+		var d: Vector3 = (path[mini(i + 1, n - 1)] - path[maxi(i - 1, 0)]).normalized()
+		var side: Vector3 = d.cross(Vector3(0.13, 0.31, 0.94)).normalized()
+		var up: Vector3 = side.cross(d)
+		if i > 0:
+			along += path[i].distance_to(path[i - 1])
+		var r: float = radius * lerpf(1.0, taper, i / float(n - 1))
+		for k: int in sides + 1:
+			var a: float = TAU * k / sides
+			var o: Vector3 = side * cos(a) + up * sin(a)
+			_v(path[i] + o * r, o, d, Vector2(along, a * radius), 0.1)
+	for i: int in n - 1:
+		for k: int in sides:
+			var a0: int = i0 + i * (sides + 1) + k
+			var b0: int = a0 + sides + 1
+			idx.append_array([a0, a0 + 1, b0, a0 + 1, b0 + 1, b0])
+
+
+## A soft lump (pillow, loaf, pumpkin): an ellipsoid.
+func lump(at: Vector3, size: Vector3, sides: int = 10, square: float = 1.0) -> void:
+	var i0: int = verts.size()
+	var rows: int = maxi(4, sides / 2 + 1)
+	for r: int in rows + 1:
+		var a: float = PI * r / rows
+		for k: int in sides + 1:
+			var b: float = TAU * k / sides
+			var n := Vector3(sin(a) * sin(b), -cos(a), sin(a) * cos(b))
+			var p := Vector3(
+				signf(n.x) * pow(absf(n.x), square), signf(n.y) * pow(absf(n.y), square),
+				signf(n.z) * pow(absf(n.z), square)
+			)
+			_v(at + p * size, (n / size).normalized(), Vector3(cos(b), 0, -sin(b)),
+				Vector2(b * size.x, a * size.y), 0.0)
+	for r: int in rows:
+		for k: int in sides:
+			var a0: int = i0 + r * (sides + 1) + k
+			var b0: int = a0 + sides + 1
+			idx.append_array([a0, b0, a0 + 1, a0 + 1, b0, b0 + 1])
 
 
 static func rect(x0: float, y0: float, x1: float, y1: float) -> PackedVector2Array:
