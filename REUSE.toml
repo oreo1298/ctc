@@ -96,6 +96,9 @@ path = [
 	"game/art/audio/voices/beatrix_*",
 	"game/art/audio/voices/griet_*",
 	"game/art/audio/voices/wilhelmina_*",
+	"game/art/audio/voices/blodwen_*",
+	"game/art/audio/voices/myfanwy_*",
+	"game/art/audio/voices/bronwen_*",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Siegefall contributors", "2021 Cori Samuel, LibriVox and NVIDIA (Hi-Fi Multi-Speaker English TTS Dataset)"]
@@ -114,6 +117,8 @@ path = [
 	"game/art/audio/voices/fenna_*",
 	"game/art/audio/voices/lotte_*",
 	"game/art/audio/voices/saskia_*",
+	"game/art/audio/voices/dilys_*",
+	"game/art/audio/voices/angharad_*",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Siegefall contributors", "2019 University of Edinburgh (Alba speech corpus: Cassia Valentini-Botinhao, Junichi Yamagishi)", "2021 Cori Samuel, LibriVox and NVIDIA (Hi-Fi Multi-Speaker English TTS Dataset)"]
@@ -132,6 +137,8 @@ path = [
 	"game/art/audio/voices/torsten_*",
 	"game/art/audio/voices/maarten_*",
 	"game/art/audio/voices/pieter_*",
+	"game/art/audio/voices/emlyn_*",
+	"game/art/audio/voices/emrys_*",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Siegefall contributors", "2020 Google and contributors (UK and Ireland English Dialect speech data set)"]

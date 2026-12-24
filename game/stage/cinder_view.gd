@@ -178,6 +178,29 @@ func show_frame(dt: float, things: Dictionary[int, Node3D]) -> void:
 	_glow(dt, n, things)
 
 
+## What is running just now, and where, for whoever does the noise.
+func state(things: Dictionary[int, Node3D]) -> Dictionary:
+	var out: Dictionary = {
+		"pulling": _pulling and (_spoiled.is_empty() or cursor >= float(_spoiled["until"])),
+		"pumping": _pumping and cursor < _dries_at - 150.0,
+		"breathing": _breathing,
+	}
+	var rules: Dictionary = castle.cinder
+	if rules.has("pump"):
+		out["pump_at"] = _place(str(rules["pump"]["parts"][0]), things)
+	if rules.has("dragon"):
+		out["bellows_at"] = _place(str(rules["dragon"]["bellows"]), things)
+	if rules.has("hammer"):
+		out["hammer_at"] = _place(str(rules["hammer"]["part"]), things)
+		out["hammer_y"] = (out["hammer_at"] as Vector3).y
+	return out
+
+
+func _place(id: String, things: Dictionary[int, Node3D]) -> Vector3:
+	var v: PartView = _named(id, things)
+	return v.position if v != null else Vector3.ZERO
+
+
 func _named(id: String, things: Dictionary[int, Node3D]) -> PartView:
 	for t: Node3D in things.values():
 		var v := t as PartView

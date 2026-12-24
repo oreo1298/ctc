@@ -22,7 +22,7 @@ from dsp import SR, band, cut, fade, mix, noise, secs, soft, speed, sub
 
 RAW = Path()
 AIR = ROOM = CAVE = None
-FOLDERS = {"bfh1_": "x/bfh", "keys_": "x/mw", "wood_": "x/mw", "metal_": "x/mw", "misc_": "x/mw", "chain_": "x/rpg", "stones_": "x/rpg",
+FOLDERS = {"bfh1_": "x/bfh", "keys_": "x/mw", "hammer_": "x/mw", "wood_": "x/mw", "metal_": "x/mw", "misc_": "x/mw", "chain_": "x/rpg", "stones_": "x/rpg",
            "item_": "x/rpg", "spell_": "x/rpg", "book_": "x/rpg", "creature_": "x/rpg", "bang_": "x/bang", "cannon_": "x/bang",
            "fw_": "x/bang", "shot_": "x/bang", "crack": "x/wood/wood_impact", "impactwood": "x/wood/wood_impact",
            "impactcrunch": "x/crunch/impcrunch", "splash_": "x/splash", "slime_": "x/splash", "bubble_": "x/splash",
@@ -1061,6 +1061,258 @@ def fen(_k: int) -> np.ndarray:
         far[secs(t0):secs(t0) + len(b)] += b[: n - secs(t0)] * 0.35
     far = far * 0.5 + dsp.reverb(far, dsp.room(2.6, 0.05, 2400.0, 13), -1)[:n]
     x += band(far, 70, 4200) * 1.5
+    return dsp.loop(dsp.loud(dsp.limit(x * 0.05, -9.0), -30), length, cross)
+
+
+# --------------------------------------------------------------- the works
+def tin(length: float, seed: int, low: float = 90.0, count: int = 26) -> np.ndarray:
+    """A great deal of sheet metal, being made to join in."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(secs(length)) / SR
+    out = np.zeros((len(t), 2))
+    for _ in range(count):
+        f = low * float(rng.uniform(1.0, 26.0)) ** 0.9
+        a = float(rng.uniform(0.3, 1.0)) / (1.0 + f / 900.0)
+        d = float(rng.uniform(2.0, 9.0)) * (1.0 + f / 2500.0)
+        for c in range(2):
+            out[:, c] += a * np.sin(2 * np.pi * f * (1 + rng.uniform(-0.002, 0.002)) * t + rng.uniform(0, 6)) * np.exp(-t * d)
+    return out / np.abs(out).max()
+
+
+@recipe("drop_hammer", 3, 0.45)
+def drop_hammer(k: int) -> np.ndarray:
+    """A hammer the size of a cow. After it, everything else in the building."""
+    face = hit(["hammer_01", "hammer_03", "tools_05"][k], [0.42, 0.45, 0.4][k])
+    slab = hit(["metal_slam_01", "bfh1_metal_hit_05", "bfh1_metal_hit_02"][k], 0.38)
+    ring = band(tin(1.6, 800 + k, 150.0, 18), 180, 3600)
+    x = mix((0, 1, face), (0, 0, soft(slab, 1.8)), (0, 2, sub(78, 26, 0.75, 5.0)), (0.0, -11, ring), (0.0, -4, hit("cannon_04", 0.5)),
+            (0.09, -13, scatter(["dishes_02", "dishes_03", "keys_03", "metal_falling_01"], 22, 0.9, 804 + k, 0.8, 1.4, 1.2)), (0.05, -12, scatter(STONES, 16, 1.1, 808 + k, 0.6, 1.1)))
+    return done(dsp.reverb(soft(x / np.abs(x).max() * 1.3, 1.3), CAVE, -14), -13, 0.8)
+
+
+@recipe("catch", 2)
+def catch(k: int) -> np.ndarray:
+    """Somebody has let go of the hammer."""
+    x = mix((0, 0, hit("winch - Marker #5", 0.55, length=0.3)), (0.02, -4, hit(["chain_01", "chain_03"][k], 0.45)), (0.06, -9, hit("swish-7", 0.35)))
+    return done(air(x, -16), -22, 0.2)
+
+
+@recipe("pour", 2, 0.45)
+def pour(k: int) -> np.ndarray:
+    """Half a ton of bronze goes to look at the floor below."""
+    length = 3.6
+    n = secs(length)
+    t = np.arange(n) / SR
+    env = np.minimum(t / 0.25, 1) * np.where(t < 1.7, 1.0, np.exp(-(t - 1.7) * 1.7))
+    slow = np.abs(band(noise(length + 0.1, 820 + k)[:n], None, 7.0))
+    roar = band(noise(length + 0.1, 822 + k)[:n], 45, 520) * (0.5 + slow / slow.max())
+    fry = band(noise(length + 0.1, 824 + k)[:n], 2600, 9500) * np.clip((t - 0.5) / 0.6, 0, 1)[:, None]
+    x = mix((0, 0, roar / np.abs(roar).max() * env[:, None]), (0, -13, fry / np.abs(fry).max() * env[:, None]), (0, -4, hit("chain_02", 0.4)),
+            (0.15, -3, speed(cut(src("hinge"), 0.4, 1.0, 0.3), 0.28)), (0.35, -5, blub(2.2, 26, 826 + k, 45, 150, 2.2)), (0.5, -2, sub(66, 28, 1.6)),
+            (0.5, -8, scatter(["spell_fire_03", "spell_fire_05"], 6, 1.8, 828 + k, 0.5, 0.8, 1.0)))
+    return done(dsp.reverb(x, CAVE, -14), -15, 1.0)
+
+
+@recipe("sizzle", 4)
+def sizzle(k: int) -> np.ndarray:
+    """Something hot has met something that was not."""
+    n = secs(0.9)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(830 + k)
+    pops = (rng.random((n, 1)) < 0.0016).astype(float) * rng.uniform(0.4, 1.0, (n, 1))
+    fat = band(noise(0.91, 834 + k)[:n], 2400, 10000) * 0.5 + band(np.repeat(pops, 2, axis=1), 1500, 8000) * 5.0
+    return done(air(mix((0, 0, fat * (np.exp(-t * 4.0) * np.minimum(t / 0.01, 1))[:, None]), (0, -12, sub(150, 70, 0.12))), -18), -26, 0.2)
+
+
+@recipe("dough", 3)
+def dough(k: int) -> np.ndarray:
+    """It is coming up. The floor above is the first to hear."""
+    n = secs(1.9)
+    t = np.arange(n) / SR
+    stretch = speed(cut(src("hinge"), [0.2, 1.6, 3.0][k], 1.2, 0.3), [0.34, 0.3, 0.38][k])
+    hum = band(noise(1.91, 840 + k)[:n], 60, 240) * (np.sin(np.pi * t / 1.9) ** 0.8)[:, None]
+    x = mix((0, 0, hum / np.abs(hum).max()), (0.05, -5, band(stretch, 60, 1500)), (0.15, -4, blub(1.4, 9, 843 + k, 70, 170, 2.6)), (0.3, -7, hit(["slime_06", "slime_10", "slime_13"][k], 0.4)))
+    return done(air(x, -16), -21, 0.5)
+
+
+@recipe("loaf", 1, 0.45)
+def loaf(_k: int) -> np.ndarray:
+    """A crust, eleven feet across, making up its mind."""
+    rng = np.random.default_rng(850)
+    n = secs(2.8)
+    out = np.zeros((n + secs(0.5), 2))
+    for _ in range(150):
+        i = secs(float(rng.random()) ** 1.5 * 2.6)
+        m = secs(float(rng.uniform(0.004, 0.022)))
+        c = band(noise(m / SR + 0.01, int(rng.integers(1 << 20)))[:m], float(rng.uniform(500, 1800)), 9000) * np.exp(-np.arange(m) / m * 5)[:, None]
+        out[i:i + m] += dsp.pan(c, float(rng.uniform(-0.7, 0.7))) * float(rng.uniform(0.2, 1.0))
+    t = np.arange(n) / SR
+    steam = band(noise(2.81, 851)[:n], 900, 6500) * (np.minimum(t / 0.05, 1) * np.exp(-t * 1.8))[:, None]
+    x = mix((0, 0, out / np.abs(out).max()), (0, -7, steam / np.abs(steam).max()), (0, -2, sub(90, 45, 0.6)), (0.02, -6, hit("bfh1_wood_breaking_01", 0.5)))
+    return done(air(x, -15), -18, 0.7)
+
+
+@recipe("pump", 4)
+def pump(k: int) -> np.ndarray:
+    """Down on this side, up on that one, and nobody say anything."""
+    squeak = speed(src(["wood_squeak_01", "wood_squeak_02"][k % 2]), [0.5, 0.55, 0.45, 0.6][k])[: secs(0.5)]
+    n = secs(0.62)
+    t = np.arange(n) / SR
+    gush = band(noise(0.63, 860 + k)[:n], 350, 3800) * (np.sin(np.pi * t / 0.62) ** 1.4)[:, None]
+    x = mix((0, -9, fade(squeak / np.abs(squeak).max(), 0.02, 0.15)), (0.08, -5, gush / np.abs(gush).max()), (0.0, -3, hit(["wooden_02", "wood_hit_08", "wood_slam_02", "wooden_03"][k], 0.45)), (0.1, -10, blub(0.4, 4, 864 + k, 120, 400, 1.0)))
+    return done(air(x, -17), -25, 0.15)
+
+
+@recipe("pump_dry", 1)
+def pump_dry(_k: int) -> np.ndarray:
+    """It draws, and draws, and there is nobody there."""
+    x = np.zeros((secs(3.0), 2))
+    for i, at in enumerate((0.0, 0.75, 1.65)):
+        n = secs(0.55)
+        t = np.arange(n) / SR
+        flap = 0.4 + 0.6 * np.clip(np.sin(2 * np.pi * (34 - 9 * i) * t * (1 - 0.35 * t)), 0, 1)
+        suck = band(noise(0.56, 870 + i)[:n], 260, 2100) * (np.sin(np.pi * t / 0.55) ** 0.8 * flap)[:, None]
+        x[secs(at):secs(at) + n] += suck / np.abs(suck).max() * (1 - 0.25 * i)
+    x = mix((0, 0, x), (0, -7, speed(cut(src("hinge"), 0.2, 1.4, 0.3), 0.5)), (0.2, -8, blub(1.9, 10, 874, 90, 300, 1.4)), (2.4, -9, hit("bubble_02", 0.7)))
+    return done(air(x, -16), -21, 0.4)
+
+
+@recipe("bent", 3)
+def bent(k: int) -> np.ndarray:
+    """A cast-iron ball has been called away in the middle of something."""
+    n = secs(0.9)
+    t = np.arange(n) / SR
+    f = np.array([190, 240, 160][k]) * (1 + 1.4 * np.minimum(t / 0.5, 1) ** 2) + 9 * np.sin(2 * np.pi * 11 * t)
+    whine = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(4.02 * np.pi * np.cumsum(f) / SR)) * np.sin(np.pi * t / 0.9) ** 1.3
+    x = mix((0, -3, np.repeat(whine[:, None], 2, axis=1)), (0.0, -8, band(tin(0.9, 880 + k, 130.0, 16), 200, 5000)), (0.02, -5, hit(["metal_spring_01", "metal_spring_02", "metal_sheet_02"][k], 0.6)))
+    return done(air(x, -14), -20, 0.3)
+
+
+@recipe("unmagnet", 1, 0.45)
+def unmagnet(_k: int) -> np.ndarray:
+    """It loses interest, all at once, in everything it was holding."""
+    n = secs(1.8)
+    t = np.arange(n) / SR
+    f = 24 + 86 * np.exp(-t * 2.2)
+    hum = sum(np.sin(2 * np.pi * np.cumsum(f * r) / SR) * a for r, a in ((1, 1.0), (2.01, 0.6), (3.0, 0.3), (5.02, 0.15))) * np.exp(-t * 1.7)
+    x = mix((0, 0, np.repeat(hum[:, None], 2, axis=1) * 0.5), (0.03, -4, scatter(["metal_falling_01", "keys_03", "chain_01", "bfh1_metal_falling_02"], 26, 1.2, 884, 0.6, 1.1, 1.3)), (0, -4, hit("metal_slam_01", 0.5)))
+    return done(air(x, -14), -17, 0.6)
+
+
+@recipe("lodestone", 1, 0.4)
+def lodestone(_k: int) -> np.ndarray:
+    """Loop: a stone, wanting things."""
+    length, cross = 10.0, 2.0
+    t = np.arange(secs(length + cross)) / SR
+    out = np.zeros((len(t), 2))
+    for c in range(2):
+        for f, a, w in ((49.0, 1.0, 0.31), (49.7, 0.9, 0.17), (98.4, 0.5, 0.41), (147.5, 0.28, 0.23), (246.0, 0.10, 0.53), (393.0, 0.05, 0.37)):
+            out[:, c] += a * np.sin(2 * np.pi * f * t + c * 0.7) * (0.75 + 0.25 * np.sin(2 * np.pi * w * t + f))
+    ticks = scatter(["keys_03", "metal_hit_03", "item_coins_02"], 34, 11.0, 888, 1.5, 2.6, 1.0)[: len(t)]
+    out[: len(ticks)] += band(ticks, 2000, 9000) * 0.35
+    return dsp.limit(dsp.loud(dsp.loop(out, length, cross), -25), -3)
+
+
+@recipe("bellows", 4)
+def bellows(k: int) -> np.ndarray:
+    """In. Out. She is a big girl."""
+    n = secs(1.05)
+    t = np.arange(n) / SR
+    u = t / 1.05
+    wind_in = band(noise(1.06, 890 + k)[:n], 220, 1500) * (np.sin(np.pi * np.clip(u / 0.55, 0, 1)) ** 1.5)[:, None]
+    out = band(noise(1.06, 894 + k)[:n], 90, 700) * (np.sin(np.pi * np.clip((u - 0.45) / 0.55, 0, 1)) ** 1.2)[:, None]
+    hide = speed(cut(src("hinge"), 0.3 + 0.9 * k, 0.6, 0.2), 0.45)
+    x = mix((0, -4, wind_in / np.abs(wind_in).max()), (0, 0, out / np.abs(out).max()), (0.05, -11, band(hide, 100, 1800)), (0.5, -10, band(hit("wood_slam_02", 0.4), None, 500)))
+    return done(air(x, -15), -26, 0.25)
+
+
+@recipe("dragon_breath", 2, 0.45)
+def dragon_breath(k: int) -> np.ndarray:
+    """Tin, bellows and lamp oil. From in front one would not think to ask."""
+    n = secs(2.4)
+    t = np.arange(n) / SR
+    env = np.minimum(t / 0.06, 1) * np.where(t < 1.1, 1.0, np.exp(-(t - 1.1) * 3.0))
+    flutter = 1 + 0.45 * np.sin(2 * np.pi * (23 - 5 * t) * t) * np.abs(np.sin(2 * np.pi * 3.1 * t))
+    fire = band(noise(2.41, 900 + k)[:n], 55, 1500) * (env * flutter)[:, None]
+    throat = np.zeros((n, 2))
+    for f, q in ((118, 14), (236, 10), (410, 12), (760, 9)):
+        throat += band(noise(2.41, 902 + k + f)[:n], f * (1 - 1 / q), f * (1 + 1 / q), 3) * env[:, None] * 3.0
+    roar = speed(src(["creature_roar_01", "creature_roar_03"][k]), [0.42, 0.45][k])[: secs(2.0)]
+    x = mix((0, 0, soft(fire / np.abs(fire).max(), 1.8)), (0, -5, throat / np.abs(throat).max()), (0, -4, fade(roar / np.abs(roar).max(), 0.03, 0.6)), (0, 0, sub(88, 30, 0.9)),
+            (0.0, -14, tin(1.8, 906 + k, 70.0)), (0.05, -8, fade(speed(src("fire")[secs(1):secs(4)], 0.8), 0.1, 1.2)))
+    return done(dsp.reverb(soft(x, 1.3), CAVE, -14), -12.5, 0.8)
+
+
+@recipe("dragon_sneeze", 1, 0.45)
+def dragon_sneeze(_k: int) -> np.ndarray:
+    """She was left out in the cold. Everything not riveted comes along."""
+    n = secs(0.5)
+    t = np.arange(n) / SR
+    ah = band(noise(0.51, 910)[:n], 300, 1900) * (t / 0.5)[:, None] ** 2
+    m = secs(1.1)
+    v = np.arange(m) / SR
+    choo = band(noise(1.11, 911)[:m], 500, 7500) * (np.minimum(v / 0.006, 1) * np.exp(-v * 6.5))[:, None]
+    nose = band(noise(1.11, 912)[:m], 150, 600) * (np.minimum(v / 0.01, 1) * np.exp(-v * 5.0))[:, None]
+    x = mix((0, -9, ah / np.abs(ah).max()), (0.5, 0, choo / np.abs(choo).max()), (0.5, 0, nose / np.abs(nose).max()), (0.5, -2, sub(130, 48, 0.4)), (0.5, -7, tin(1.8, 913, 110.0)),
+            (0.62, -8, scatter(["metal_falling_01", "keys_03", "dishes_03", "bfh1_metal_falling_02"], 20, 1.3, 914, 0.7, 1.2, 1.3)))
+    return done(air(x, -14), -15, 0.6)
+
+
+@recipe("dragon_puff", 1, 0.45)
+def dragon_puff(_k: int) -> np.ndarray:
+    """All of the frightening goes out of her at once. It takes a while."""
+    n = secs(3.4)
+    t = np.arange(n) / SR
+    rate = 46 * np.exp(-t * 0.75) + 5
+    flap = np.clip(np.sin(2 * np.pi * np.cumsum(rate) / SR), 0, 1) ** 1.6
+    wheeze = band(noise(3.41, 920)[:n], 170, 1300) * ((0.25 + flap) * np.exp(-t * 0.75))[:, None]
+    f = 300 * np.exp(-t * 0.55) + 6 * np.sin(2 * np.pi * 5 * t)
+    whistle = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 0.9) * (0.4 + 0.6 * flap)
+    x = mix((0, 0, wheeze / np.abs(wheeze).max()), (0, -13, np.repeat(whistle[:, None], 2, axis=1)), (0.1, -8, speed(cut(src("hinge"), 0.5, 1.6, 0.4), 0.33)), (2.7, -6, hit("metal_sheet_05", 0.5)), (2.75, -7, hit("wood_slam_02", 0.4)))
+    return done(air(x, -14), -18, 0.6)
+
+
+@recipe("pebble", 3)
+def pebble(k: int) -> np.ndarray:
+    """Tonk."""
+    x = mix((0, 0, hit(["wooden_01", "wooden_03", "wood_hit_02"][k], [1.25, 1.1, 1.35][k])), (0.0, -6, hit("item_stone_03", 1.1)), (0.21, -12, hit("item_stone_01", 1.3)), (0.33, -18, hit("item_stone_01", 1.45)))
+    return done(air(x, -17), -20, 0.1)
+
+
+@recipe("forges", 1, 0.35)
+def forges(_k: int) -> np.ndarray:
+    """After dark in the slag country. Nobody has gone home: four smithies, none of them in time."""
+    length, cross = 32.0, 3.0
+    n = secs(length + cross)
+    t = np.arange(n) / SR
+    slow = np.abs(band(noise(length + cross, 931)[:n], None, 0.3))
+    slow = slow / slow.max()
+    # Every furnace in the valley, breathing at its own pace.
+    low = band(noise(length + cross, 932)[:n], 38, 150) * (0.55 + 0.45 * np.sin(2 * np.pi * 9 / length * t))[:, None]
+    mid = band(noise(length + cross, 933)[:n], 160, 520) * (0.30 + 0.70 * slow)
+    x = low / low.std() * 0.55 + mid / mid.std() * 0.33 + band(noise(length + cross, 934)[:n], 2500, 8000) * 0.02 * (0.4 + slow)
+    c = np.resize(band(src("fire"), 900, 7000), (n, 2))
+    x += c / c.std() * 0.05
+    far = np.zeros((n + secs(4.0), 2))
+    rng = np.random.default_rng(935)
+    for who, (beat, first, rest, ratio, side, g) in enumerate(((0.62, 1.0, 9, 1.0, -0.7, 0.8), (0.47, 8.5, 6, 1.32, 0.6, 0.55), (0.90, 14.0, 7, 0.72, 0.2, 0.9), (0.55, 22.0, 8, 1.12, -0.3, 0.5))):
+        for turn in range(3):
+            at = first + turn * 11.3
+            for j in range(rest):
+                if at + 0.6 > length:
+                    break
+                q = hit(["hammer_02", "hammer_04", "metal_hit_03", "hammer_01"][who], ratio * float(rng.uniform(0.97, 1.03)), length=0.8)
+                q = dsp.pan(q, side) * g * float(rng.uniform(0.6, 1.0)) * (0.45 if j % 2 else 1.0)
+                i = secs(at)
+                far[i:i + len(q)] += q
+                at += beat * float(rng.uniform(0.96, 1.05)) * (0.6 if j % 2 else 1.0)
+    # And the big one, over the hill, which you feel first.
+    for at in (5.0, 10.0, 15.0, 20.0, 25.0, 30.0):
+        q = mix((0, 0, sub(62, 27, 0.8)), (0, -8, band(hit("metal_slam_01", 0.4), None, 900)))
+        i = secs(at)
+        far[i:i + len(q)] += dsp.pan(q, 0.4) * 1.1
+    far = far * 0.16 + dsp.reverb(far, dsp.room(3.0, 0.07, 1700.0, 14), -3)[: len(far)]
+    x += band(far, 34, 2400)[:n] * 0.8
     return dsp.loop(dsp.loud(dsp.limit(x * 0.05, -9.0), -30), length, cross)
 
 

@@ -285,6 +285,12 @@ func _gust(t: float) -> float:
 	return 0.12 + 0.1 * sin(t * 0.011) + 0.06 * sin(t * 0.029)
 
 
+## What the works are doing just now (see CinderView.state).
+func works_state() -> Dictionary:
+	_open_works()
+	return _works.state(things)
+
+
 ## Whether any mirror is throwing the sun about.
 func shining() -> bool:
 	for id: int in _beams:

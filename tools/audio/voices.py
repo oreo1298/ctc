@@ -97,6 +97,16 @@ ONSETS = {
     "saskia": "s sk z w b dr".split(),
     "huib": "h b w y sn t p".split(),
     "wilhelmina": "v l m n h s w".split(),
+    "dilys": "d l gl s n p w".split(),
+    "emlyn": "l m n gr t d y".split(),
+    "blodwen": "bl d w m p l b".split(),
+    "idris": "d dr g r h b th".split(),
+    "gethin": "g th n m w l h".split(),
+    "angharad": "h g r d w y k".split(),
+    "emrys": "m r l v s f d".split(),
+    "myfanwy": "m f n w v sh l".split(),
+    "ifor": "f v y r sp t w".split(),
+    "bronwen": "br n w r gr d l".split(),
 }
 VOWELS = {
     "king": "o u a oo or um ar".split(),
@@ -168,6 +178,16 @@ VOWELS = {
     "saskia": "a ah ee oo er".split(),
     "huib": "ow i u ee ay".split(),
     "wilhelmina": "i ay ee ah oo".split(),
+    "dilys": "i ee a er ay".split(),
+    "emlyn": "e i u ow oy".split(),
+    "blodwen": "o e oh ow er".split(),
+    "idris": "i o ow ar u".split(),
+    "gethin": "e er i or oh".split(),
+    "angharad": "a ar ah oy ow".split(),
+    "emrys": "ah oh ee e oo".split(),
+    "myfanwy": "u a oo i ew".split(),
+    "ifor": "ee or i u ay".split(),
+    "bronwen": "o e ow or ee".split(),
 }
 # Nonsense must stay nonsense.
 RUDE = re.compile(r"f[uo]+c?k|sh[iey]+t|[ck]u+n+t|d[iy]+c?k|c[oa]+c?k|k[oa]+c?k|t[iy]+tt?s?$|n[iey]+g|f[ae]+g|p[uo]+ss|b[iey]+t?ch|[ck]u+m|w[ae]n?k|"
@@ -244,6 +264,16 @@ CAST = {
     "saskia": ("en_GB-alba-medium", None, 0.94, 0.96, 0.9),
     "huib": ("en_US-bryce-medium", None, 1.30, 0.84, 1.0),
     "wilhelmina": ("en_GB-cori-medium", None, 0.98, 1.20, 0.7),
+    "dilys": ("en_GB-alba-medium", None, 1.02, 0.96, 0.9),
+    "emlyn": ("en_GB-northern_english_male-medium", None, 1.00, 0.92, 1.0),
+    "blodwen": ("en_GB-cori-medium", None, 0.92, 1.06, 0.9),
+    "idris": ("en_US-john-medium", None, 0.74, 1.06, 0.9),
+    "gethin": ("en_US-norman-medium", None, 0.92, 1.36, 0.3),
+    "angharad": ("en_GB-alba-medium", None, 0.90, 1.02, 1.0),
+    "emrys": ("en_GB-northern_english_male-medium", None, 1.08, 1.24, 1.0),
+    "myfanwy": ("en_GB-cori-medium", None, 1.14, 1.12, 0.6),
+    "ifor": ("en_US-bryce-medium", None, 1.36, 0.82, 1.0),
+    "bronwen": ("en_GB-cori-medium", None, 0.86, 1.10, 1.0),
 }
 
 
@@ -285,7 +315,8 @@ KIN = {"barnaby": "king", "mason_a": "king", "osbert": "wendel", "osgar": "wende
        "zenobia": "zenobia", "crispin": "sybil", "leopold": "sybil", "aurelio": "wendel", "priscilla": "tobias",
        "frode": "king", "sigrun": "prudence", "arvid": "wendel", "ragnar": "tobias", "hedvig": "griselda",
        "torsten": "king", "joost": "king", "griet": "prudence", "pieter": "tobias", "cornelis": "theobald",
-       "saskia": "griselda", "wilhelmina": "hortensia"}
+       "saskia": "griselda", "wilhelmina": "hortensia",
+       "emlyn": "tobias", "idris": "king", "gethin": "theobald"}
 
 
 def whisper(x: np.ndarray) -> np.ndarray:
@@ -320,6 +351,20 @@ def dress(who: str, x: np.ndarray, aloud: bool = True) -> np.ndarray:
     if who == "huib":
         # There is a clothes peg on it.
         return ring(band(x, 300, 3400), [(980, 5.0, 1.1), (2300, 6.0, 0.4)])
+    if who == "angharad":
+        # Over four tons of hammer, whether or not it is running.
+        y = band(dsp.soft(x * 5.0, 1.6), 260, 4600)
+        return ring(0.5 * x + 0.5 * y, [(1400, 2.0, 0.7), (2600, 3.0, 0.5)])
+    if who == "emrys":
+        # He does not so much speak as ring, in A.
+        return ring(band(x, 130), [(220 * r, 40.0, g) for r, g in ((1, 1.6), (2, 1.3), (2.5, 0.9), (3, 0.9), (4, 0.6))])
+    if who == "bronwen":
+        # From the inside of a dragon, through its nose.
+        y = ring(band(dsp.soft(x * 3.0, 1.4), 180, 3400), [(310, 6.0, 0.9), (740, 7.0, 0.8), (1480, 6.0, 0.6)])
+        for ms, g in ((7.3, 0.5), (11.9, 0.42), (17.1, 0.3), (29.0, 0.2)):
+            n = int(ms * SR / 1000)
+            y[n:] += y[:-n] * g
+        return 0.35 * x + 0.65 * y
     who = KIN.get(who, who)
     if who == "king":
         # A big chest, and gravel when he gets going.

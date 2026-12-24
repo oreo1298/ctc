@@ -237,6 +237,12 @@ func _on_shown(e: Dictionary) -> void:
 			_winter(e)
 		&"gas", &"whoomp", &"flood", &"vent", &"duck", &"step", &"foundered":
 			_fen(e)
+		&"magnet", &"spoiled", &"bent", &"stroke", &"hoist", &"pour", &"cooled", &"hot":
+			_forge(e)
+		&"dough", &"baking", &"baked":
+			_bake(e)
+		&"pump", &"ablaze", &"breath", &"sneeze", &"out_of_puff":
+			_puff(e)
 		&"ouch":
 			var a: ActorView = _stage.actors.get(int(e["id"]))
 			if a != null:
@@ -278,6 +284,13 @@ func _winter(e: Dictionary) -> void:
 					foley.play("bear_grumble", _at(e), -3.0)
 		&"winding":
 			_machines.wind_hers(float(e["ticks"]) / Units.TICKS_PER_SECOND)
+		&"reply" when str(e.get("what", "")) == "pebble":
+			foley.play("swing", _at(e), -9.0, 1.7)
+			_warm(0.2)
+		&"thud" when not _stage.castle.cinder.is_empty():
+			foley.play("pebble", _at(e), 4.0)
+			if bool(e["hit"]):
+				foley.play("armour", _at(e), -9.0, 1.4)
 		&"reply":
 			foley.play("loose", _at(e), -2.0, 0.82)
 			foley.play("swing", _at(e), -5.0, 0.85)
@@ -286,6 +299,68 @@ func _winter(e: Dictionary) -> void:
 			if bool(e["hit"]):
 				foley.play("body", _at(e), 0.0, 0.8)
 				foley.play("wood_large", _engine(), -8.0, 0.8)
+
+
+## The heavy end of the business.
+func _forge(e: Dictionary) -> void:
+	match e["k"]:
+		&"magnet":
+			if bool(e["on"]):
+				foley.play("metal_small", _thing(e), -2.0, 0.7)
+			else:
+				foley.play("unmagnet", _thing(e), 2.0)
+				_warm(0.6)
+		&"spoiled":
+			foley.play("hiss", _thing(e), 1.0, 0.8)
+		&"bent":
+			foley.play("bent", _at(e), 1.0, _rng.randf_range(0.92, 1.1))
+			_warm(0.3)
+		&"stroke":
+			# On its own anvil it is only Tuesday. On anything else it is news.
+			var home: bool = e["on"] == &"anvil"
+			foley.play("drop_hammer", _at(e), -3.0 if home else 3.0, 1.0 if home else 0.86)
+			if not home:
+				_warm(0.7)
+		&"hoist":
+			foley.play("catch", _thing(e), -5.0)
+		&"pour":
+			foley.play("pour", _thing(e), 3.0)
+			_warm(1.0)
+		&"cooled":
+			foley.play("sizzle", _thing(e), -6.0, _rng.randf_range(0.8, 1.15))
+		&"hot":
+			foley.play("sizzle", _at(e), 0.0, 0.8)
+
+
+func _bake(e: Dictionary) -> void:
+	match e["k"]:
+		&"dough":
+			var up: bool = float(e["by"]) > 0.0
+			foley.play("dough", _thing(e), 2.0 if up else -2.0, 1.0 if up else 0.72)
+		&"baking":
+			foley.play("whoomp", _thing(e), -3.0, 1.1)
+			_warm(0.5)
+		&"baked":
+			foley.play("loaf", _thing(e), 4.0)
+
+
+## Two things that go up and down, and what happens when they do not.
+func _puff(e: Dictionary) -> void:
+	match e["k"]:
+		&"pump":
+			foley.play("pump_dry", _at(e), 2.0)
+		&"ablaze":
+			foley.play("whoomp", _middle(), 4.0, 0.9)
+			foley.play("flames", _middle(), 1.0, 0.8)
+			_warm(1.0)
+		&"breath":
+			foley.play("dragon_breath", _at(e), 4.0, _rng.randf_range(0.94, 1.05))
+			_warm(1.0)
+		&"sneeze":
+			foley.play("dragon_sneeze", _at(e), 3.0)
+			_warm(0.4)
+		&"out_of_puff":
+			foley.play("dragon_puff", _at(e), 3.0)
 
 
 ## What the fen thinks of it.
@@ -372,6 +447,12 @@ func _impact(e: Dictionary) -> void:
 			foley.play("stone_medium", p, g - 12.0, 0.7)
 			_land()
 			return
+		"ground" when Data.look_id == "embers":
+			# It is all cinders, and rings a little.
+			foley.play("body", p, g - 2.0, 0.7)
+			foley.play("rubble" if k > 0.5 else "stone_small", p, g - 7.0, 1.25)
+			_land()
+			return
 		"ground" when Data.look_id == "fog":
 			foley.play("body", p, g, 0.6)
 			foley.play("bog", p, g - 5.0, 1.15)
@@ -393,6 +474,11 @@ func _impact(e: Dictionary) -> void:
 			foley.play("ice_large" if k > 0.4 else "ice_medium", p, g + 1.0)
 		"snow", "packed":
 			foley.play("snow_large" if k > 0.4 else "snow_hit", p, g + 2.0)
+		"dough":
+			foley.play("body", p, g, 0.55)
+			foley.play("bog", p, g - 3.0, 0.8)
+		"molten":
+			foley.play("sizzle", p, g + 4.0, 0.8)
 		_:
 			foley.play("stone_large" if k > 0.4 else "stone_medium", p, g)
 	_warm(0.55 * k)
@@ -427,6 +513,10 @@ func _hit(e: Dictionary) -> void:
 			foley.play("ice_" + size, p, g)
 		"snow", "packed":
 			foley.play("snow_large" if size == "large" else "snow_hit", p, g - 3.0)
+		"dough":
+			foley.play("body", p, g - 2.0, 0.6)
+		"molten":
+			foley.play("sizzle", p, g - 2.0, _rng.randf_range(0.8, 1.2))
 		_:
 			foley.play("stone_" + size, p, g)
 
@@ -453,6 +543,10 @@ func _broken(e: Dictionary) -> void:
 				foley.play("lake", p, g + 3.0)
 		"snow", "packed":
 			foley.play("snow_large", p, g)
+		"dough":
+			foley.play("bog", p, g, 0.7)
+		"molten":
+			foley.play("sizzle", p, g)
 		_:
 			foley.play("stone_break", p, g)
 			_debris += area

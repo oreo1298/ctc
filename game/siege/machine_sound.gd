@@ -29,6 +29,7 @@ var _gust: AudioStreamPlayer
 var _snow: AudioStreamPlayer
 var _sledge: AudioStreamPlayer
 var _snore: AudioStreamPlayer
+var _hum: AudioStreamPlayer
 var _rush: float = 0.0
 var _run: float = 0.0
 var _hers: float = 0.0
@@ -44,6 +45,11 @@ var _speed: float = 0.0
 var _turn: float = 0.0
 var _beam_wait: float = 0.0
 var _tap_wait: float = 1.0
+## Seconds until the pump, the bellows and the hammer's winch next say so.
+var _pump_wait: float = 0.3
+var _heave: float = 0.5
+var _cog: float = 0.0
+var _hammer_y: float = INF
 var _rng := RandomNumberGenerator.new()
 
 
@@ -71,6 +77,8 @@ func _init(stage: Stage, foley: Foley) -> void:
 		_sledge = foley.bed("sledge")
 	if stage.castle.winter.has("bear"):
 		_snore = foley.bed("bear_snore")
+	if stage.castle.cinder.has("magnet"):
+		_hum = foley.bed("lodestone")
 	if stage.castle.has_gusts():
 		_gust = foley.bed("gust")
 
@@ -79,7 +87,7 @@ func show_frame(real: float) -> void:
 	# Seconds on stage, which slow motion stretches.
 	var dt: float = real * clampf(Engine.time_scale, 0.05, 1.0)
 	if dt < 0.0005 or _stage.get_tree().paused:
-		for p: AudioStreamPlayer in [_roll, _sand, _glare, _gust, _snow, _sledge, _snore]:
+		for p: AudioStreamPlayer in [_roll, _sand, _glare, _gust, _snow, _sledge, _snore, _hum]:
 			_ride(p, -80.0, real)
 		return
 	var rolling: float = 0.0
@@ -127,6 +135,7 @@ func show_frame(real: float) -> void:
 	_north(dt, real, rushing, running)
 	_drips(dt, wet)
 	_feet(dt)
+	_works(dt, real)
 	_masons(dt)
 
 
@@ -151,6 +160,32 @@ func _feet(dt: float) -> void:
 	if _foot <= 0.0:
 		_foot = 0.62
 		_foley.play("paddle", _stage.turtle.global_position, 1.0, _rng.randf_range(0.9, 1.05))
+
+
+## Whatever is running in the slag country, which is all of it, all night.
+func _works(dt: float, real: float) -> void:
+	var rules: Dictionary = _stage.castle.cinder
+	if rules.is_empty():
+		return
+	var state: Dictionary = _stage.works_state()
+	_ride(_hum, -5.0 if bool(state["pulling"]) else -80.0, real)
+	if bool(state["pumping"]):
+		_pump_wait -= dt
+		if _pump_wait <= 0.0:
+			_pump_wait = 0.72
+			_foley.play("pump", state["pump_at"], -4.0, _rng.randf_range(0.95, 1.05))
+	if bool(state["breathing"]):
+		_heave -= dt
+		if _heave <= 0.0:
+			_heave = 1.85
+			_foley.play("bellows", state["bellows_at"], -1.0, _rng.randf_range(0.94, 1.04))
+	if rules.has("hammer"):
+		var y: float = float(state["hammer_y"])
+		_cog -= dt
+		if y > _hammer_y + 0.0005 and _cog <= 0.0:
+			_cog = 0.21
+			_foley.play("ratchet", state["hammer_at"], -9.0, 0.62)
+		_hammer_y = y
 
 
 ## Snow on its way down, a house on its way south, and the lodger.

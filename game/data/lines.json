@@ -490,6 +490,76 @@
 			"pitch": 60,
 			"rate": 0.8,
 			"timbre": "dame"
+		},
+		"dilys": {
+			"name": "Aunt Dilys",
+			"portrait": "dilys",
+			"pitch": 66,
+			"rate": 1.0,
+			"timbre": "dame"
+		},
+		"emlyn": {
+			"name": "Uncle Emlyn",
+			"portrait": "emlyn",
+			"pitch": 52,
+			"rate": 1.05,
+			"timbre": "reed"
+		},
+		"blodwen": {
+			"name": "Aunt Blodwen",
+			"portrait": "blodwen",
+			"pitch": 68,
+			"rate": 0.9,
+			"timbre": "dame"
+		},
+		"idris": {
+			"name": "Uncle Idris",
+			"portrait": "idris",
+			"pitch": 36,
+			"rate": 0.9,
+			"timbre": "bear"
+		},
+		"gethin": {
+			"name": "Uncle Gethin",
+			"portrait": "gethin",
+			"pitch": 44,
+			"rate": 0.75,
+			"timbre": "walrus"
+		},
+		"angharad": {
+			"name": "Aunt Angharad",
+			"portrait": "angharad",
+			"pitch": 58,
+			"rate": 1.0,
+			"timbre": "dame"
+		},
+		"emrys": {
+			"name": "Uncle Emrys",
+			"portrait": "emrys",
+			"pitch": 56,
+			"rate": 0.95,
+			"timbre": "reed"
+		},
+		"myfanwy": {
+			"name": "Cousin Myfanwy",
+			"portrait": "myfanwy",
+			"pitch": 74,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"ifor": {
+			"name": "Cousin Ifor",
+			"portrait": "ifor",
+			"pitch": 72,
+			"rate": 1.2,
+			"timbre": "boy"
+		},
+		"bronwen": {
+			"name": "Great-Aunt Bronwen",
+			"portrait": "bronwen",
+			"pitch": 50,
+			"rate": 0.85,
+			"timbre": "dame"
 		}
 	},
 	"chance": {
@@ -519,7 +589,16 @@
 		"moving": 0.6,
 		"flooded": 1.0,
 		"unplugged": 0.7,
-		"painted": 1.0
+		"painted": 1.0,
+		"let_go": 0.9,
+		"banging": 0.5,
+		"poured": 1.0,
+		"baked": 1.0,
+		"dry": 1.0,
+		"roaring": 0.6,
+		"sneezed": 1.0,
+		"puffed": 1.0,
+		"beaned": 1.0
 	},
 	"rank": {
 		"won": 9,
@@ -548,7 +627,16 @@
 		"moving": 4,
 		"flooded": 7,
 		"unplugged": 6,
-		"painted": 6
+		"painted": 6,
+		"let_go": 6,
+		"banging": 4,
+		"poured": 7,
+		"baked": 6,
+		"dry": 7,
+		"roaring": 5,
+		"sneezed": 7,
+		"puffed": 7,
+		"beaned": 8
 	},
 	"lines": {
 		"king": {
@@ -690,6 +778,25 @@
 				"Leave it. It will be gone by Tuesday on its own.",
 				"Send flowers. Not from me, I am dead.",
 				"Mark it wet."
+			],
+			"beaned": [
+				"OW! Who throws a PEBBLE?",
+				"That came out of a GREENHOUSE!",
+				"I am the KING! You throw things at the MACHINE!"
+			],
+			"map_cinderreach": [
+				"The side of the family that WORKS, Pip. We do not talk about them.",
+				"They made this crown. It is a perfectly good crown. I have been meaning to write."
+			],
+			"map_idle_cinderreach": [
+				"That is not the sunset. That is the bakery.",
+				"It says here there is a dragon. It says here there is ALSO a bill.",
+				"They all have jobs, Pip. Every one of them. It is not natural."
+			],
+			"map_won_cinderreach": [
+				"That is one less invoice.",
+				"Leave a note. Say we called.",
+				"Mark it as settled."
 			]
 		},
 		"wendel": {
@@ -2480,6 +2587,380 @@
 			],
 			"splash": [
 				"This is SILK."
+			]
+		},
+		"dilys": {
+			"taunt": [
+				"I can see you, you know. That is the whole point of it.",
+				"I washed all of this on Monday. Every side of it.",
+				"You were a very smeary child."
+			],
+			"shaken": [
+				"That was a WINDOW. They are all windows.",
+				"Nobody move. Nobody has shoes on."
+			],
+			"ouch": [
+				"Oh, that has left a mark. On the pane, I mean."
+			],
+			"fall": [
+				"Mind the glaaass!"
+			],
+			"beaten": [
+				"I shall have to sweep up. I shall have to sweep up a HOUSE.",
+				"Well, you can see straight through it now."
+			],
+			"landed": [
+				"Fingerprints!"
+			],
+			"let_go": [
+				"Has anybody seen my hammer? It was in the air a moment ago."
+			],
+			"banging": [
+				"That is four hundred goblets. That is three hundred and ninety-nine."
+			],
+			"dry": [
+				"You told me it was only a LITTLE fire."
+			],
+			"poured": [
+				"That will never come out of the floor. There is no floor."
+			]
+		},
+		"emlyn": {
+			"taunt": [
+				"I know the saying. I have never cared for it.",
+				"This one is granite. I have been saving it.",
+				"You throw like your father. He also hit the shed."
+			],
+			"shaken": [
+				"Not the front! I throw from the front!",
+				"Who started this? I mean, before me?"
+			],
+			"ouch": [
+				"Oof. Good stone, that."
+			],
+			"fall": [
+				"I regret nothiiing!"
+			],
+			"beaten": [
+				"I withdraw the stones.",
+				"They did say. They all said."
+			],
+			"landed": [
+				"Now THAT is how you do it. Was that granite?"
+			],
+			"wind_up": [
+				"Mind the pane, Dilys.",
+				"Watch this. Watch his hat."
+			],
+			"replied": [
+				"Straight through our own window! Did you see?",
+				"And there is plenty more where that came from. It came from the wall."
+			],
+			"shied": [
+				"It slipped. My hands are cold. It is glass in here."
+			],
+			"let_go": [
+				"I had a cart parked up there."
+			],
+			"dry": [
+				"I could throw water. I have never tried water."
+			]
+		},
+		"blodwen": {
+			"taunt": [
+				"Not now, dear, I have something in.",
+				"You still owe me for the christening cake.",
+				"I have been up since two. What have you been up to?"
+			],
+			"shaken": [
+				"Do not SLAM. It will sink.",
+				"If that has gone flat I shall know who to thank."
+			],
+			"ouch": [
+				"Not the clean apron!"
+			],
+			"fall": [
+				"Turn the ovens dooown!"
+			],
+			"beaten": [
+				"Well, that is the bread ruined. And the house.",
+				"I suppose nobody wants a bun."
+			],
+			"landed": [
+				"Hands! Have you washed your HANDS?"
+			],
+			"baked": [
+				"Ooh, that smells done.",
+				"It is supposed to do that. It is not supposed to do that THERE."
+			],
+			"roaring": [
+				"Stand clear! I have a tray in there!"
+			],
+			"dry": [
+				"Leave it a minute. I can use that."
+			],
+			"poured": [
+				"I only turned my back for a moment."
+			]
+		},
+		"idris": {
+			"taunt": [
+				"I told you it was too big. You said you would grow.",
+				"That is my crown you have on. I have a receipt. You do not.",
+				"Four fittings. FOUR."
+			],
+			"shaken": [
+				"I built that. Hit it again, it will hold.",
+				"That is not iron, that noise. That is money."
+			],
+			"ouch": [
+				"I have had worse off a horse."
+			],
+			"fall": [
+				"Mind your toooes!"
+			],
+			"beaten": [
+				"It still slips, then. The crown. Good.",
+				"I shall add it to the bill."
+			],
+			"landed": [
+				"Who made this? It is shocking work."
+			],
+			"let_go": [
+				"Stand back! She has let go!",
+				"All right, all right. Everybody pick up your own spoons."
+			],
+			"banging": [
+				"That is not how you hit it. THAT is how you hit it."
+			],
+			"puffed": [
+				"We are pumping! It is not US!"
+			],
+			"roaring": [
+				"Heave, Gethin! He is wearing it! I can see it on him!"
+			],
+			"sneezed": [
+				"Bless her."
+			]
+		},
+		"gethin": {
+			"taunt": [
+				"No need for alarm. There is every need, but it does not help.",
+				"Do carry on. We are quite used to it.",
+				"It has only been on fire since April."
+			],
+			"shaken": [
+				"Steady. That was only a wall.",
+				"Walk, please. Nobody is to run."
+			],
+			"ouch": [
+				"Noted."
+			],
+			"fall": [
+				"This way to the exiiit."
+			],
+			"beaten": [
+				"I should like it written down that nobody ran.",
+				"Ah. That will be everything, then."
+			],
+			"landed": [
+				"You are standing in the assembly point."
+			],
+			"dry": [
+				"We appear to be out of water. I shall say that again more slowly.",
+				"There is now a fire. Before this, there was a situation."
+			],
+			"roaring": [
+				"This goes against everything I stand for."
+			],
+			"puffed": [
+				"That is her out, then. Shall I put it in the book?"
+			],
+			"sneezed": [
+				"Out. And I never touched it."
+			],
+			"poured": [
+				"That is not one you put water on."
+			]
+		},
+		"angharad": {
+			"taunt": [
+				"WHAT?",
+				"WHAT DOES HE WANT?",
+				"NO, THANK YOU, WE HAVE ONE!"
+			],
+			"shaken": [
+				"COME IN!",
+				"WHO IS KNOCKING?"
+			],
+			"ouch": [
+				"I FELT that. I did not HEAR it."
+			],
+			"fall": [
+				"WHAAAT?"
+			],
+			"beaten": [
+				"HAS IT STOPPED? WHY HAS IT STOPPED?",
+				"OH. Oh, it is quite nice, is it not. The quiet."
+			],
+			"landed": [
+				"SHUT THE DOOR AFTER YOU!"
+			],
+			"banging": [
+				"IT DOES NOT NORMALLY DO THAT!",
+				"THAT WAS THE GOOD ANVIL!"
+			],
+			"dry": [
+				"GETHIN SAYS IT IS FINE! HE SAYS IT IS ALL... Oh."
+			],
+			"let_go": [
+				"DID SOMETHING FALL?"
+			],
+			"roaring": [
+				"LOUDER! HE CANNOT HEAR IT!"
+			],
+			"baked": [
+				"I CAN SMELL TOAST!"
+			]
+		},
+		"emrys": {
+			"taunt": [
+				"You were the one at the back who only moved his mouth.",
+				"From the top, please. No, not the top of my HOUSE.",
+				"I would know that voice anywhere. Flat."
+			],
+			"shaken": [
+				"That was an E. It has never been an E before.",
+				"Tenors! Was that you?"
+			],
+			"ouch": [
+				"Ah! C sharp."
+			],
+			"fall": [
+				"La la la laaa..."
+			],
+			"beaten": [
+				"And... rest.",
+				"I have heard worse. I have heard you sing."
+			],
+			"landed": [
+				"You are early. You come in at bar nine."
+			],
+			"poured": [
+				"That was going to be a bell! That was going to be a TENOR!",
+				"The big one! He has cast the FLOOR!"
+			],
+			"banging": [
+				"You see? It has no sense of tempo."
+			],
+			"dry": [
+				"Could the fire come in a little softer?"
+			],
+			"roaring": [
+				"From the diaphragm!"
+			],
+			"sneezed": [
+				"A minor. Two of them."
+			],
+			"baked": [
+				"It has risen a whole tone."
+			]
+		},
+		"myfanwy": {
+			"taunt": [
+				"Would you mind not doing that quite so near the shed?",
+				"I had eyebrows. They were a great deal of trouble.",
+				"Are those hobnails? On THAT foot?"
+			],
+			"shaken": [
+				"Nobody clap.",
+				"Shh. Shhh. It was only a wall. It can hear you."
+			],
+			"ouch": [
+				"Oh, that is hardly anything. That is a Wednesday."
+			],
+			"fall": [
+				"Slippers ooon!"
+			],
+			"beaten": [
+				"And I had got it so TIDY.",
+				"Is it over? I am not being brave. I cannot hear."
+			],
+			"landed": [
+				"Take off your boots. Slowly."
+			],
+			"dry": [
+				"I am quite all right with it. It is the quiet ones that worry me."
+			],
+			"poured": [
+				"Pretty. I would not stand there."
+			]
+		},
+		"ifor": {
+			"taunt": [
+				"I am not really with them! I am on trial!",
+				"This is my fifth trade. I liked the third.",
+				"Do you want an apprentice? Do you want one TODAY?"
+			],
+			"shaken": [
+				"That was not me! That one was NOT me!",
+				"Is it meant to do that? Nobody ever says."
+			],
+			"ouch": [
+				"Not the other eyebrow!"
+			],
+			"fall": [
+				"I quiiit!"
+			],
+			"beaten": [
+				"So that is a no to the reference.",
+				"It was like that when I got here."
+			],
+			"landed": [
+				"Hello! Are you the new one?"
+			],
+			"let_go": [
+				"I only touched the lever. There was a sign. I read it after."
+			],
+			"banging": [
+				"Who had the anvil? I had the anvil. Sorry."
+			],
+			"poured": [
+				"Was that the one I was watching?"
+			]
+		},
+		"bronwen": {
+			"taunt": [
+				"Eleven pounds, four shillings and sixpence. And the tin.",
+				"I sent it at Michaelmas. I sent it again at Easter. Now I have sent for a dragon.",
+				"It says here ONE CROWN. It says here TO BE PAID ON DELIVERY."
+			],
+			"shaken": [
+				"That is on the bill.",
+				"Hold her steady. I have not finished being frightening."
+			],
+			"ouch": [
+				"I shall put that under breakages."
+			],
+			"fall": [
+				"With INTEREEEST!"
+			],
+			"beaten": [
+				"You could have paid. It would have been a good deal cheaper.",
+				"Keep it, then. It never fitted you."
+			],
+			"landed": [
+				"Get out of my dragon."
+			],
+			"roaring": [
+				"PAY! THE! LADY!",
+				"Breathe OUT, Gethin!"
+			],
+			"sneezed": [
+				"Oh, for heaven's sake. Who left her out in the cold?"
+			],
+			"puffed": [
+				"Pump, you two! I am a TERROR! I am supposed to be a TERROR!"
 			]
 		}
 	}
