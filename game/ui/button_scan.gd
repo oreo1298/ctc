@@ -12,9 +12,13 @@ var _t: float = 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_first.call_deferred()
+
+
+func _first() -> void:
 	var all: Array[BaseButton] = _buttons()
-	if not all.is_empty():
-		all[0].grab_focus.call_deferred()
+	if is_inside_tree() and not all.is_empty():
+		all[0].grab_focus()
 
 
 func _buttons() -> Array[BaseButton]:

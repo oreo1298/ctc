@@ -7,6 +7,7 @@ extends PanelContainer
 
 signal besiege
 signal leave
+signal yard
 signal turned(by: int)
 
 var _v: VBoxContainer
@@ -55,6 +56,7 @@ func show_castle(c: CastleData, number: int, open: bool, had: Dictionary) -> voi
 	_go = _button(tr("Besiege it again") if not had.is_empty() else tr("Besiege"), "RedButton")
 	_go.disabled = not open
 	_go.pressed.connect(func() -> void: besiege.emit())
+	_button(tr("To the yard"), "").pressed.connect(func() -> void: yard.emit())
 	_button(tr("Leave the tent"), "").pressed.connect(func() -> void: leave.emit())
 	if open:
 		_aim.call_deferred()

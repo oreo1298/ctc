@@ -25,7 +25,7 @@ TR_RE = re.compile(r'\b(?:tr|tr_noop)\(\s*"((?:[^"\\]|\\.)*)"\s*[),]')
 TRN_RE = re.compile(r'\btr_n\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"')
 TR_BLOCK_RE = re.compile(r'^# translated\nconst .*?^\}', re.M | re.S)
 VALUE_RE = re.compile(r':\s*"((?:[^"\\]|\\.)*)"')
-DATA_KEYS = {"name", "short_name", "description", "grievance", "tagline", "subtitle", "verdict", "lines"}
+DATA_KEYS = {"name", "short_name", "description", "grievance", "tagline", "subtitle", "verdict", "lines", "blurb"}
 HEADER = '''# SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: CC-BY-SA-4.0
 #

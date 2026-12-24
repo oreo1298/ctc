@@ -23,6 +23,10 @@ All notable changes are documented here. The format follows
   and a wedding held up by its own buttresses. Twenty new relatives.
 - **A war table** instead of a level list: the King's map, with every castle as
   a carved model that ends up lying exactly as you left it.
+- **A yard** where the trebuchet is dressed up. Every castle gives up a trophy
+  to nail onto it, and groats from your best results buy paint, a portrait of
+  the King, a faster windlass and longer chalk. Nothing changes how it throws,
+  and playing a castle again for money never pays.
 - **Aiming is a skill.** The whole castle is in view. Choose the counterweight,
   tap to swing, and a short chalk arc shows where a release now would land.
   At least 50 ms to hit within a metre at 30 m, checked by a test.

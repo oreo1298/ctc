@@ -111,6 +111,19 @@ func on_result(good: bool) -> void:
 		says.emit(&"king", &"missed")
 
 
+## Somewhere else than beside the stones, both of them looking at `what`.
+func gather(king_at: Vector3, squire_at: Vector3, what: Vector3) -> void:
+	king.position = king_at
+	squire.position = squire_at
+	for p: Person in [king, squire]:
+		p.rotation.y = atan2(what.x - p.position.x, what.z - p.position.z) * 0.72
+	threat = what
+
+
+func admire(pleased: bool) -> void:
+	_do_king("yes" if pleased else "reject", &"smug" if pleased else &"angry", 2.0)
+
+
 ## Pointing at things and shouting, for the opening speech.
 func rant() -> void:
 	_do_king(["angry", "insult", "idle-talking", "reject"][randi() % 4], &"angry", 1.8)

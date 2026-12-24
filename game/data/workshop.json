@@ -1,0 +1,30 @@
+{
+	"$schema": "schemas/workshop.schema.json",
+	"pay": {"win": 100, "bronze": 40, "silver": 90, "gold": 150, "style": 10, "styles_most": 10},
+	"slots": [
+		{"id": "top", "name": "On top"},
+		{"id": "banner", "name": "The colours"},
+		{"id": "arm", "name": "The arm"},
+		{"id": "weight", "name": "The counterweight"},
+		{"id": "timber", "name": "The timbers"},
+		{"id": "crew", "name": "The crew"}
+	],
+	"items": [
+		{"id": "toll-board", "slot": "banner", "name": "The toll board", "blurb": "Two pennies to be fired at. Children half price.", "from": "toll-bridge"},
+		{"id": "weathercock", "slot": "top", "name": "The weathercock", "blurb": "It still points the way the tower went.", "from": "tumbledown-tower"},
+		{"id": "mill-canvas", "slot": "arm", "name": "The mill's canvas", "blurb": "Full weight, for once.", "from": "short-weight-mill"},
+		{"id": "beer-tub", "slot": "weight", "name": "Half a cask of the '12", "blurb": "The crew have asked to be moved closer to it.", "from": "barnabys-brewery"},
+		{"id": "brass-pans", "slot": "arm", "name": "The brass scales", "blurb": "They have never agreed on anything.", "from": "weigh-house"},
+		{"id": "foundation-stone", "slot": "weight", "name": "The foundation stone", "blurb": "Laid eleven times.", "from": "castle-perpetual"},
+		{"id": "tin-pots", "slot": "arm", "name": "Pots on a string", "blurb": "Traditional. Nobody remembers why.", "from": "the-wedding"},
+		{"id": "golden-goat", "slot": "top", "name": "The golden goat", "blurb": "Bernard sat for it. Briefly.", "from": "greenmantle-keep"},
+		{"id": "tarred", "slot": "timber", "name": "Pine tar", "blurb": "Keeps out the rain and most visitors.", "price": 120, "paint": {"wood": "#4b443e", "oak": "#4a423b"}},
+		{"id": "limewash", "slot": "timber", "name": "Limewash", "blurb": "For the engine that has nothing to hide.", "price": 140, "paint": {"wood": "#ffffff", "oak": "#ffffff"}, "swap": {"wood": "plaster", "oak": "plaster"}},
+		{"id": "royal-purple", "slot": "timber", "name": "Royal purple", "blurb": "A thousand snails gave everything.", "price": 260, "paint": {"wood": "#b070c8", "oak": "#a062bc"}},
+		{"id": "gilded", "slot": "timber", "name": "Gilded fittings", "blurb": "Real gold. Pip has counted the nails.", "price": 700, "paint": {"wood": "#8a6c52", "oak": "#7a5c44"}, "swap": {"iron": "gold", "bronze": "gold"}},
+		{"id": "portrait", "slot": "banner", "name": "Portrait of the King", "blurb": "So they know who it was.", "price": 300},
+		{"id": "big-crown", "slot": "top", "name": "A spare crown", "blurb": "Larger than the real one. Do not mention it.", "price": 360},
+		{"id": "goose-grease", "slot": "crew", "name": "Goose grease", "blurb": "The windlass winds down in half the time.", "price": 240, "does": {"rewind": 0.5}},
+		{"id": "better-chalk", "slot": "crew", "name": "Better chalk", "blurb": "The chalk arc reaches a little further.", "price": 420, "does": {"chalk": 0.12}}
+	]
+}

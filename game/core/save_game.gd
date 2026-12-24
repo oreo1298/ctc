@@ -16,6 +16,10 @@ var levels: Dictionary = {}
 ## Ammo ids the player has unlocked (also derivable from levels; cached).
 var unlocked_ammo: PackedStringArray = PackedStringArray(["boulder"])
 var last_level: String = ""
+## What was paid for in the workshop, and what the trebuchet wears: slot -> id
+## (Workshop knows what they are).
+var bought: Array[String] = []
+var fitted: Dictionary = {}
 
 
 static func format_name() -> String:
@@ -33,6 +37,8 @@ func to_dict() -> Dictionary:
 		"levels": levels,
 		"unlocked_ammo": Array(unlocked_ammo),
 		"last_level": last_level,
+		"bought": bought,
+		"fitted": fitted,
 	}
 
 
@@ -73,6 +79,16 @@ static func from_dict(d: Dictionary, errs: PackedStringArray) -> SaveGame:
 	if not s.unlocked_ammo.has("boulder"):
 		s.unlocked_ammo.append("boulder")
 	s.last_level = str(migrated.get("last_level", ""))
+	var bt: Variant = migrated.get("bought", [])
+	if bt is Array:
+		for b: Variant in bt:
+			if b is String and not b in s.bought:
+				s.bought.append(b)
+	var ft: Variant = migrated.get("fitted", {})
+	if ft is Dictionary:
+		for k: Variant in ft:
+			if (ft as Dictionary)[k] is String:
+				s.fitted[str(k)] = (ft as Dictionary)[k]
 	return s
 
 

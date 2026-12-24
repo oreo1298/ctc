@@ -240,6 +240,25 @@ holds the lantern. Every castle is a carved model on a board.
   instructions; `tools/ui/map.py` inks the map from it, so the road on the
   vellum always passes the castles.
 
+### 5.2 The yard
+
+The trebuchet is the player's character, so it is what changes over the
+campaign. Between sieges it stands in the yard, reached from the war table.
+Everything it can wear is listed in `game/data/workshop.json`.
+
+- **Trophies.** Every castle gives up one thing, the first time it falls: a
+  toll board, a weathercock that still leans, half a beer cask for a
+  counterweight. It goes straight onto the engine if that place is free. By the
+  end of the war the engine is a rolling collection of other people's property.
+- **Groats** pay for paint, a portrait of the King and two improvements for the
+  crew. They are counted from the best result in each castle and never added
+  up: a better medal pays the difference, the same result again pays nothing.
+  There is nothing to grind, and nothing costs real money.
+- **Nothing changes the throw.** The crew's improvements make the windlass
+  faster and the chalk arc a little longer. The simulation does not know the
+  yard exists, so replay codes work whatever the engine is wearing.
+- Anything can be tried on before it is paid for.
+
 ## 6. How it is built
 
 ### 6.1 Two halves that do not mix
@@ -405,3 +424,5 @@ that no single one wins too easily.
 | 2026-12-24 | Unit tests run at a fixed 60 steps a second, so a busy machine cannot change what a test sees. |
 | 2026-12-24 | **The war table shows the player's own wreckage** (§5.1), not a stock ruin per castle. The simulation already knows where every stone came to rest; keeping that costs about 12 kB a castle. |
 | 2026-12-24 | "Onwards" and "Back to the map" lead to the war table, and the title's red button does too. The main menu stays one tap away in the pause menu. |
+| 2026-12-24 | **Money is worked out from the save, not stored** (§5.2). The purse is what the best results are worth minus what was bought. A stored balance invites replaying an easy castle for cash; a derived one cannot be farmed, and a damaged save cannot lose it. |
+| 2026-12-24 | **Improvements never touch the throw** (§5.2). A stronger engine would make the medals of the first castles meaningless and break shared replays. |

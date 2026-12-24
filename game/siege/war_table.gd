@@ -63,7 +63,7 @@ func _ready() -> void:
 		_put(id, Game.save.castles.has(id) and id != fresh)
 	_lay_threads(fresh)
 	_engine = EngineView.new()
-	_engine.setup(TrebuchetModel.from_dict(Data.engine))
+	_engine.setup(TrebuchetModel.from_dict(Data.engine), Workshop.fitted(Game.save))
 	_engine.set_payload(ShotView.model("boulder", 0.42))
 	_engine.scale = Vector3.ONE * SMALL * 1.5
 	add_child(_engine)
@@ -102,7 +102,8 @@ func _interface() -> void:
 	_card.visible = false
 	_ui.add_child(_card)
 	_card.besiege.connect(besiege)
-	_card.leave.connect(leave)
+	_card.leave.connect(leave.bind(Game.goto_menu))
+	_card.yard.connect(leave.bind(Game.goto_yard))
 	_card.turned.connect(step)
 	_card.add_child(ButtonScan.new())
 	_curtain = Curtain.new()
@@ -316,12 +317,50 @@ func _fall(id: String) -> void:
 	create_tween().tween_property(seal, "position:y", 0.35, 0.12).set_ease(Tween.EASE_IN)
 	await _wait(0.12)
 	_foley._tap("stamp", 0.0)
-	await _wait(1.5)
+	await _wait(1.6)
+	if is_inside_tree() and not Workshop.trophy_of(id).is_empty():
+		await _spoils(Workshop.trophy_of(id))
 	var next: String = Campaign.after(id)
 	if next == "" or not _castles.has(next) or not is_inside_tree():
 		return
 	await _march(id, next)
 	selected = next
+
+
+## What the loser hands over, on a slip of paper.
+func _spoils(t: Dictionary) -> void:
+	var slip := PanelContainer.new()
+	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slip.add_theme_stylebox_override("panel", Paper.sheet(Vector2(34, 20)))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	slip.add_child(v)
+	v.add_child(Paper.label(tr("Spoils of war"), 18, Paper.CRIMSON, true))
+	v.add_child(Paper.label(tr(str(t["name"])), 34, Paper.INK, true))
+	v.add_child(Paper.label(tr(str(t["blurb"])), 19, Paper.INK_SOFT))
+	var on: bool = str(Workshop.fitted(Game.save).get(str(t["slot"]), "")) == str(t["id"])
+	var where: String = (
+		tr("Pip has already nailed it on.") if on else tr("It is waiting in the yard.")
+	)
+	v.add_child(Paper.label(where, 17, Paper.INK_SOFT))
+	_ui.add_child(slip)
+	slip.reset_size()
+	var at := Vector2((_ui.size.x - slip.size.x) * 0.5, _ui.size.y - slip.size.y - 44.0)
+	slip.position = at + Vector2(0, 260)
+	var tw: Tween = create_tween()
+	tw.tween_property(slip, "position", at, 0.45).set_trans(Tween.TRANS_BACK).set_ease(
+		Tween.EASE_OUT
+	)
+	_foley._tap("ui_open", 0.0)
+	await _wait(0.5)
+	_say(&"king", &"spoils")
+	_tent.act("sitting-talking", &"smug", 2.0)
+	await _wait(3.4)
+	if not is_inside_tree():
+		return
+	tw = create_tween()
+	tw.tween_property(slip, "position", at + Vector2(0, 300), 0.3).set_ease(Tween.EASE_IN)
+	tw.tween_callback(slip.queue_free)
 
 
 ## The thread runs out along the road and the engine hops after it.
@@ -433,7 +472,7 @@ func besiege() -> void:
 	Game.besiege(selected)
 
 
-func leave() -> void:
+func leave(where: Callable = Game.goto_menu) -> void:
 	if _busy:
 		_hurry = true
 		return
@@ -441,7 +480,7 @@ func leave() -> void:
 	_foley._tap("curtain", 0.0)
 	_curtain.set_shut(true)
 	await _curtain.closed
-	Game.goto_menu()
+	where.call()
 
 
 func _say(who: StringName, line: StringName) -> void:

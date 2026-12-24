@@ -295,6 +295,17 @@
 			],
 			"map_done": [
 				"That is the lot of them. It is very quiet, isn't it."
+			],
+			"yard": [
+				"It needs more of ME on it.",
+				"Paint it. Then paint it again.",
+				"Does it have to look so much like a trebuchet?",
+				"Splendid. Now make it bigger."
+			],
+			"spoils": [
+				"And I will have that, thank you.",
+				"Put it on the wagon. No, with the good chairs.",
+				"That was always mine."
 			]
 		},
 		"wendel": {

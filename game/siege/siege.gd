@@ -32,6 +32,7 @@ var ammo: String = "boulder"
 var stones: int = 3
 ## 0-1 while the engine is being wound down; 1 = ready.
 var wound: float = 1.0
+var _rewind: float = REWIND
 
 var _curves: Array[SwingCurve] = []
 var _swing_t: float = 0.0
@@ -76,6 +77,8 @@ func _ready() -> void:
 	stage = Stage.new()
 	add_child(stage)
 	stage.setup(castle, sim.timeline, _tier)
+	stage.engine.dress(Workshop.fitted(Game.save))
+	_rewind = REWIND * Workshop.effect(Game.save, "rewind", 1.0)
 	stage.effects.gentle = Settings.reduce_flashing
 	stage.shown.connect(_on_shown)
 	camera = StageCamera.new()
@@ -86,6 +89,8 @@ func _ready() -> void:
 	guide = AimGuide.new()
 	add_child(guide)
 	guide.reach = {"short": 0.6, "long": 1.0, "off": 0.0}.get(Settings.aim_guide, 0.6)
+	if guide.reach > 0.0:
+		guide.reach = minf(1.0, guide.reach + Workshop.effect(Game.save, "chalk", 0.0))
 	sound = SiegeSound.new()
 	add_child(sound)
 	sound.setup(stage, camera)
@@ -497,7 +502,7 @@ func _wind_down(dt: float) -> void:
 		var c: SwingCurve = _curves[stones - 1]
 		e.pose(maxf(e.phase, c.phase_at(c.time_at(_release_phase) + _since_release * 1.35)))
 		return
-	var k: float = clampf((_since_release - FOLLOW_THROUGH) / REWIND, 0.0, 1.0)
+	var k: float = clampf((_since_release - FOLLOW_THROUGH) / _rewind, 0.0, 1.0)
 	e.pose(lerpf(1.0, 0.0, k * k * (3.0 - 2.0 * k)))
 	sound.winding(k)
 	if k >= 1.0:

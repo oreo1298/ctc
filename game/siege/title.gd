@@ -35,6 +35,7 @@ func _ready() -> void:
 	_stage = Stage.new()
 	add_child(_stage)
 	_stage.setup(data, _sim.timeline, Quality.tier())
+	_stage.engine.dress(Workshop.fitted(Game.save))
 	_stage.engine.set_payload(ShotView.model("boulder", 0.42))
 	_camera = StageCamera.new()
 	add_child(_camera)

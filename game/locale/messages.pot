@@ -17,6 +17,11 @@ msgstr ""
 msgid "%d characters"
 msgstr ""
 
+#: ui/yard_card.gd
+#, c-format
+msgid "%d gr."
+msgstr ""
+
 #: classic/editor/editor.gd
 #, c-format
 msgid "%d m"
@@ -55,6 +60,10 @@ msgstr ""
 
 #: classic/editor/editor.gd
 msgid "A code or file for friends"
+msgstr ""
+
+#: data/looks/gloom.json
+msgid "A cold, wet morning after three weeks of siege."
 msgstr ""
 
 #: siege/verdict.gd
@@ -107,6 +116,14 @@ msgstr ""
 
 #: data/ammo.json
 msgid "A sack of five stones. Tap in flight to fan them out; they burst on impact anyway."
+msgstr ""
+
+#: data/workshop.json
+msgid "A spare crown"
+msgstr ""
+
+#: data/workshop.json
+msgid "A thousand snails gave everything."
 msgstr ""
 
 #: data/ammo.json
@@ -167,6 +184,10 @@ msgid "Anchor: never moves or breaks (A)"
 msgstr ""
 
 #: data/lines.json
+msgid "And I will have that, thank you."
+msgstr ""
+
+#: data/lines.json
 msgid "And stay out of it!"
 msgstr ""
 
@@ -180,6 +201,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Armour! Heavy! Glub!"
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "As it came"
 msgstr ""
 
 #: data/levels/cinderreach/cinderreach-02.json
@@ -237,6 +262,10 @@ msgstr ""
 msgid "Back to the new game"
 msgstr ""
 
+#: ui/yard_card.gd
+msgid "Back to the tent"
+msgstr ""
+
 #: data/editor.json
 msgid "Ball"
 msgstr ""
@@ -279,6 +308,10 @@ msgstr ""
 msgid "Bernard"
 msgstr ""
 
+#: data/workshop.json
+msgid "Bernard sat for it. Briefly."
+msgstr ""
+
 #: ui/orders_card.gd
 msgid "Besiege"
 msgstr ""
@@ -294,6 +327,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Best of three!"
+msgstr ""
+
+#: data/workshop.json
+msgid "Better chalk"
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -389,6 +426,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Can a man not have ONE quiet morning?"
+msgstr ""
+
+#: data/looks/tent.json
+msgid "Candles, canvas and other people's castles, small."
 msgstr ""
 
 #: ui/pause_card.gd
@@ -683,6 +724,10 @@ msgid "Do try the left a bit!"
 msgstr ""
 
 #: data/lines.json
+msgid "Does it have to look so much like a trebuchet?"
+msgstr ""
+
+#: data/lines.json
 msgid "Does this count as something blue?"
 msgstr ""
 
@@ -803,6 +848,14 @@ msgstr ""
 msgid "Firepot"
 msgstr ""
 
+#: ui/yard_card.gd
+msgid "Fit it"
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "Fitted"
+msgstr ""
+
 #: data/lines.json
 msgid "Five more minutes."
 msgstr ""
@@ -821,6 +874,10 @@ msgstr ""
 
 #: data/levels/greenmantle/greenmantle-08.json
 msgid "Flying Colours"
+msgstr ""
+
+#: data/workshop.json
+msgid "For the engine that has nothing to hide."
 msgstr ""
 
 #: data/lines.json
@@ -867,6 +924,10 @@ msgstr ""
 msgid "Full house"
 msgstr ""
 
+#: data/workshop.json
+msgid "Full weight, for once."
+msgstr ""
+
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
 msgid "Fullscreen"
@@ -878,6 +939,10 @@ msgstr ""
 
 #: classic/menu/settings_menu.gd
 msgid "Ghost of last shot"
+msgstr ""
+
+#: data/workshop.json
+msgid "Gilded fittings"
 msgstr ""
 
 #: data/lines.json
@@ -925,6 +990,10 @@ msgstr ""
 
 #: classic/editor/editor.gd
 msgid "Golden hour"
+msgstr ""
+
+#: data/workshop.json
+msgid "Goose grease"
 msgstr ""
 
 #: data/lines.json
@@ -1000,6 +1069,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Ha! Over here!"
+msgstr ""
+
+#: data/workshop.json
+msgid "Half a cask of the '12"
 msgstr ""
 
 #: data/levels/frostfang/frostfang-06.json
@@ -1489,8 +1562,20 @@ msgstr ""
 msgid "It is flat. It says so on the label."
 msgstr ""
 
+#: siege/war_table.gd
+msgid "It is waiting in the yard."
+msgstr ""
+
 #: data/lines.json
 msgid "It looked bigger on the old map. I drew the old map."
+msgstr ""
+
+#: data/lines.json
+msgid "It needs more of ME on it."
+msgstr ""
+
+#: data/workshop.json
+msgid "It still points the way the tower went."
 msgstr ""
 
 #: data/lines.json
@@ -1541,6 +1626,10 @@ msgstr ""
 msgid "Keeps on pillars above the clouds, where the wind never stops and the drop never ends."
 msgstr ""
 
+#: data/workshop.json
+msgid "Keeps out the rain and most visitors."
+msgstr ""
+
 #: data/lines.json
 msgid "Kindly do not encourage them."
 msgstr ""
@@ -1573,6 +1662,10 @@ msgstr ""
 msgid "Lady Vane's banners are brighter than mine. Make them flutter. Downwards."
 msgstr ""
 
+#: data/workshop.json
+msgid "Laid eleven times."
+msgstr ""
+
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
 msgid "Language"
@@ -1580,6 +1673,10 @@ msgstr ""
 
 #: data/levels/saffron/saffron-08.json
 msgid "Lantern Row"
+msgstr ""
+
+#: data/workshop.json
+msgid "Larger than the real one. Do not mention it."
 msgstr ""
 
 #: data/lines.json
@@ -1612,6 +1709,10 @@ msgstr ""
 
 #: siege/verdict.gd
 msgid "Lights out at dinner"
+msgstr ""
+
+#: data/workshop.json
+msgid "Limewash"
 msgstr ""
 
 #: ui/settings_card.gd
@@ -1802,6 +1903,10 @@ msgstr ""
 msgid "Mm? Is it breakfast?"
 msgstr ""
 
+#: data/looks/tempest.json
+msgid "Moon, rain and lightning. The rooms are the only warm thing for miles."
+msgstr ""
+
 #: classic/editor/editor.gd
 msgid "Morning"
 msgstr ""
@@ -1962,6 +2067,10 @@ msgstr ""
 msgid "Nothing but rubble"
 msgstr ""
 
+#: ui/yard_card.gd
+msgid "Nothing left to pay for"
+msgstr ""
+
 #: data/lines.json
 msgid "Now I shall need TWO new hips!"
 msgstr ""
@@ -1996,6 +2105,10 @@ msgstr ""
 
 #: data/levels/mirefen/mirefen-02.json
 msgid "On Stilts"
+msgstr ""
+
+#: data/workshop.json
+msgid "On top"
 msgstr ""
 
 #: ui/siege_hud.gd
@@ -2102,6 +2215,10 @@ msgstr ""
 msgid "Ow! Surcharge!"
 msgstr ""
 
+#: data/lines.json
+msgid "Paint it. Then paint it again."
+msgstr ""
+
 #: classic/editor/editor.gd
 msgid "Paste"
 msgstr ""
@@ -2125,6 +2242,11 @@ msgstr ""
 msgid "Paused"
 msgstr ""
 
+#: ui/yard_card.gd
+#, c-format
+msgid "Pay %d groats"
+msgstr ""
+
 #: data/levels/frostfang/frostfang-11.json
 msgid "Peak Watch"
 msgstr ""
@@ -2139,6 +2261,10 @@ msgstr ""
 
 #: classic/editor/editor.gd
 msgid "Pick a block on the left, then click to place it."
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "Pick something"
 msgstr ""
 
 #: classic/editor/editor_palette.gd
@@ -2157,8 +2283,16 @@ msgstr ""
 msgid "Pillar of Fire"
 msgstr ""
 
+#: data/workshop.json
+msgid "Pine tar"
+msgstr ""
+
 #: data/lines.json
 msgid "Pip"
+msgstr ""
+
+#: siege/war_table.gd
+msgid "Pip has already nailed it on."
 msgstr ""
 
 #: data/lines.json
@@ -2168,6 +2302,10 @@ msgstr ""
 #: core/editor_model.gd
 #: tests/unit/test_editor_model.gd
 msgid "Place a king, queen or knight to defeat."
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "Plain, and none the worse for it."
 msgstr ""
 
 #: data/editor.json
@@ -2187,6 +2325,14 @@ msgstr ""
 
 #: classic/editor/editor.gd
 msgid "Play your castle (F5)"
+msgstr ""
+
+#: data/workshop.json
+msgid "Portrait of the King"
+msgstr ""
+
+#: data/workshop.json
+msgid "Pots on a string"
 msgstr ""
 
 #: data/levels/saffron/saffron-01.json
@@ -2239,6 +2385,10 @@ msgstr ""
 msgid "Put it on the map as a hill."
 msgstr ""
 
+#: data/lines.json
+msgid "Put it on the wagon. No, with the good chairs."
+msgstr ""
+
 #: classic/editor/editor_palette.gd
 msgid "Q/E: turn. Del: delete. Ctrl+Z: undo."
 msgstr ""
@@ -2268,6 +2418,10 @@ msgstr ""
 #: classic/editor/editor.gd
 #, c-format
 msgid "Ready to test. Blocks: %d · People: %d"
+msgstr ""
+
+#: data/workshop.json
+msgid "Real gold. Pip has counted the nails."
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -2350,6 +2504,10 @@ msgstr ""
 
 #: data/levels/skyreach/skyreach-06.json
 msgid "Rope Bridge"
+msgstr ""
+
+#: data/workshop.json
+msgid "Royal purple"
 msgstr ""
 
 #: data/lines.json
@@ -2559,6 +2717,14 @@ msgstr ""
 msgid "Snow"
 msgstr ""
 
+#: data/looks/frost.json
+msgid "Snow, crows and no food. Somebody has to surrender first."
+msgstr ""
+
+#: data/workshop.json
+msgid "So they know who it was."
+msgstr ""
+
 #: core/editor_model.gd
 msgid "Some blocks overlap (red). They will jump apart when play starts."
 msgstr ""
@@ -2592,6 +2758,14 @@ msgstr ""
 msgid "Special delivery!"
 msgstr ""
 
+#: data/lines.json
+msgid "Splendid. Now make it bigger."
+msgstr ""
+
+#: siege/war_table.gd
+msgid "Spoils of war"
+msgstr ""
+
 #: classic/menu/settings_menu.gd
 msgid "Stamps a pattern on each material so they can be told apart without colour."
 msgstr ""
@@ -2603,6 +2777,11 @@ msgstr ""
 
 #: data/lines.json
 msgid "Steady! It wants to rest!"
+msgstr ""
+
+#: ui/yard_card.gd
+#, c-format
+msgid "Still at %s"
 msgstr ""
 
 #: ui/orders_card.gd
@@ -2627,6 +2806,10 @@ msgstr ""
 
 #: data/levels/mirefen/mirefen-08.json
 msgid "Sunken Chapel"
+msgstr ""
+
+#: data/looks/embers.json
+msgid "Sunset behind the keep, the fields already burning."
 msgstr ""
 
 #: ui/siege_hud.gd
@@ -2654,6 +2837,10 @@ msgstr ""
 #: ui/hud.gd
 #, c-format
 msgid "Tailwind %d m/s"
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "Take it off"
 msgstr ""
 
 #: data/lines.json
@@ -2788,6 +2975,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "That was a load-bearing wall!"
+msgstr ""
+
+#: data/lines.json
+msgid "That was always mine."
 msgstr ""
 
 #: ui/siege_hud.gd
@@ -3050,12 +3241,24 @@ msgstr ""
 msgid "The Wind King built a wall to keep out the weather. And me. Mostly me."
 msgstr ""
 
+#: data/workshop.json
+msgid "The arm"
+msgstr ""
+
+#: data/workshop.json
+msgid "The brass scales"
+msgstr ""
+
 #: data/lines.json
 msgid "The bridge is closed!"
 msgstr ""
 
 #: data/lines.json
 msgid "The ceremony is, on balance, adjourned."
+msgstr ""
+
+#: data/workshop.json
+msgid "The chalk arc reaches a little further."
 msgstr ""
 
 #: siege/title.gd
@@ -3078,6 +3281,22 @@ msgstr ""
 msgid "The code uses a newer format than this version of the game."
 msgstr ""
 
+#: data/workshop.json
+msgid "The colours"
+msgstr ""
+
+#: data/workshop.json
+msgid "The counterweight"
+msgstr ""
+
+#: data/workshop.json
+msgid "The crew"
+msgstr ""
+
+#: data/workshop.json
+msgid "The crew have asked to be moved closer to it."
+msgstr ""
+
 #: siege/verdict.gd
 msgid "The crown is home"
 msgstr ""
@@ -3090,8 +3309,16 @@ msgstr ""
 msgid "The flour has been redistributed. Mostly upwards."
 msgstr ""
 
+#: data/workshop.json
+msgid "The foundation stone"
+msgstr ""
+
 #: data/lines.json
 msgid "The goat is out! Everybody act natural."
+msgstr ""
+
+#: data/workshop.json
+msgid "The golden goat"
 msgstr ""
 
 #: ui/settings_card.gd
@@ -3104,6 +3331,10 @@ msgstr ""
 
 #: data/levels/frostfang/frostfang-12.json
 msgid "The last of my rivals sits in the coldest castle of all. Warm him up. Then down."
+msgstr ""
+
+#: data/workshop.json
+msgid "The mill's canvas"
 msgstr ""
 
 #: data/lines.json
@@ -3134,12 +3365,32 @@ msgstr ""
 msgid "The timber baron of Saffron sells wood to my enemies. Light up his life."
 msgstr ""
 
+#: data/workshop.json
+msgid "The timbers"
+msgstr ""
+
+#: data/workshop.json
+msgid "The toll board"
+msgstr ""
+
 #: data/castles/weigh-house.json
 msgid "The twins inherited everything equally."
 msgstr ""
 
+#: data/workshop.json
+msgid "The weathercock"
+msgstr ""
+
 #: data/lines.json
 msgid "The wind did that."
+msgstr ""
+
+#: data/workshop.json
+msgid "The windlass winds down in half the time."
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "The yard"
 msgstr ""
 
 #: data/castles/the-wedding.json
@@ -3160,6 +3411,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "They have my cushions, Pip. They have my cushions in EIGHT places."
+msgstr ""
+
+#: data/workshop.json
+msgid "They have never agreed on anything."
 msgstr ""
 
 #: data/lines.json
@@ -3222,6 +3477,10 @@ msgstr ""
 msgid "To the wagon! Not with the good chairs."
 msgstr ""
 
+#: ui/orders_card.gd
+msgid "To the yard"
+msgstr ""
+
 #: core/editor_model.gd
 #, c-format
 msgid "Too many blocks: %d is the most a castle can have."
@@ -3242,6 +3501,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Total: one bookkeeper."
+msgstr ""
+
+#: data/workshop.json
+msgid "Traditional. Nobody remembers why."
 msgstr ""
 
 #: data/castles/tumbledown-tower.json
@@ -3282,6 +3545,10 @@ msgstr ""
 
 #: data/ammo.json
 msgid "Two iron balls on a chain, spinning. Tap to snap the chain and send them apart."
+msgstr ""
+
+#: data/workshop.json
+msgid "Two pennies to be fired at. Children half price."
 msgstr ""
 
 #: data/castles/toll-bridge.json
@@ -3544,8 +3811,28 @@ msgstr ""
 msgid "Your castles, and opening shared ones"
 msgstr ""
 
+#: data/campaign.json
+msgid "Your mother's side. They have mud, and opinions."
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "a trophy"
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "done"
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "fitted"
+msgstr ""
+
 #: classic/editor/editor.gd
 msgid "open now"
+msgstr ""
+
+#: ui/yard_card.gd
+msgid "yours"
 msgstr ""
 
 #: ui/hud.gd
@@ -3568,6 +3855,13 @@ msgstr ""
 #, c-format
 msgid "%d shot"
 msgid_plural "%d shots"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/yard_card.gd
+#, c-format
+msgid "%s groat"
+msgid_plural "%s groats"
 msgstr[0] ""
 msgstr[1] ""
 

@@ -8,6 +8,7 @@ signal save_changed
 const SAVE_PATH: String = "user://save.json"
 const TITLE_SCENE: String = "res://siege/title.tscn"
 const TABLE_SCENE: String = "res://siege/war_table.tscn"
+const YARD_SCENE: String = "res://siege/yard.tscn"
 const SIEGE_SCENE: String = "res://siege/siege.tscn"
 const CLASSIC_MENU_SCENE: String = "res://classic/menu/main_menu.tscn"
 const LEVEL_SCENE: String = "res://classic/level/level.tscn"
@@ -81,6 +82,7 @@ func _setup_dev_options() -> void:
 			var medal: String = ["gold", "silver", "bronze", "none"][save.castles.size() % 4]
 			save.record_castle(id, {"medal": medal, "shots": 3, "score": 9400})
 			first_win = id if cli.has("fresh") else ""
+			_hang_trophy(id)
 	if cli.has("sound-only"):
 		get_viewport().disable_3d = true
 	if cli.has("quit-after"):
@@ -148,6 +150,17 @@ func goto_table() -> void:
 	_change_scene(TABLE_SCENE)
 
 
+## A trophy goes straight on if there is room for it.
+func _hang_trophy(castle: String) -> void:
+	var t: Dictionary = Workshop.trophy_of(castle)
+	if not t.is_empty() and not Workshop.fitted(save).has(str(t["slot"])):
+		Workshop.fit(save, str(t["id"]))
+
+
+func goto_yard() -> void:
+	_change_scene(YARD_SCENE)
+
+
 func goto_classic() -> void:
 	_change_scene(CLASSIC_MENU_SCENE)
 
@@ -175,6 +188,8 @@ func record_castle(id: String, result: Dictionary) -> void:
 	if not save.castles.has(id):
 		first_win = id
 	result["best"] = save.record_castle(id, result)
+	if first_win == id:
+		_hang_trophy(id)
 	last_level_won = true
 	write_save()
 	save_changed.emit()

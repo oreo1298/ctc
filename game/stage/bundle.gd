@@ -6,9 +6,15 @@ extends RefCounted
 
 var kits: Dictionary[String, MeshKit] = {}
 var rng := RandomNumberGenerator.new()
+## A coat of paint: tints per surface, and surfaces that become another one.
+var paint: Dictionary = {}
+var swap: Dictionary = {}
 
 
 func on(surface: String, tint: Color = Color.WHITE, vary: float = 0.06) -> MeshKit:
+	if paint.has(surface):
+		tint *= Color(str(paint[surface]))
+	surface = str(swap.get(surface, surface))
 	if not kits.has(surface):
 		kits[surface] = MeshKit.new()
 	var k: MeshKit = kits[surface]

@@ -15,6 +15,9 @@ var beside: bool = false
 ## Nothing above this line: something louder is being said there.
 var ceiling: float = 74.0
 
+## Kept free on the right, for a sheet that lies there.
+var margin: float = 26.0
+
 var _box: PanelContainer
 var _name: Label
 var _text: Label
@@ -102,7 +105,7 @@ func step(dt: float) -> void:
 	var at: Vector2 = target + Vector2(-s.x * 0.32, -s.y - 34.0)
 	if beside:
 		at = target + Vector2(-s.x - area.y * 0.13, -s.y * 0.5)
-	at.x = clampf(at.x, 26.0, area.x - s.x - 26.0)
+	at.x = clampf(at.x, 26.0, area.x - s.x - margin)
 	_ceiling = move_toward(_ceiling, ceiling, dt * 420.0)
 	at.y = clampf(at.y, 30.0 if beside else _ceiling, area.y - s.y - 170.0)
 	var k: float = 1.0 - pow(1.0 - _pop, 3.0)
