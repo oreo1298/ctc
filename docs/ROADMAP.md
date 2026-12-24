@@ -15,7 +15,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | 4a | The rest of Greenmantle; war table, trophies and the yard | **done** |
 | 4b | Saffron Reach (castles 9 to 16) | **done** |
 | 4c | Frostfang (castles 17 to 24) | **done** |
-| 4d | Mirefen, Cinderreach, Skyreach (castles 25 to 48), one realm at a time | next |
+| 4d | Mirefen (castles 25 to 32) | **done** |
+| 4e | Cinderreach (castles 33 to 40) | next |
+| 4f | Skyreach (castles 41 to 48) | |
 | 5 | Castle editor on the new look and parts; performance tiers; packages; iOS | |
 
 ## 1.0 (classic)

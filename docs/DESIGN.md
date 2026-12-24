@@ -69,7 +69,7 @@ the campaign gets darker as it goes:
 | Greenmantle | **Mud and Mist** | a cold, wet morning after three weeks of siege |
 | Saffron Reach | **The Yellow Wind** | three days of sand in everything, the sun somewhere behind it |
 | Frostfang | **Black Winter** | snow, crows and no food |
-| Mirefen | *(planned)* fog after dark, lanterns on the water | |
+| Mirefen | **Fog After Dark** | a moon, standing water, and lanterns where nobody lives |
 | Cinderreach | **The Last Light** | sunset, the fields already burning |
 | Skyreach | **Storm Night** | moon, rain and lightning |
 
@@ -258,6 +258,37 @@ player cannot see is a rule that cheats.
 In her own keep there is one of the King, small, by the bed. Nobody mentions
 it.
 
+### 4.5 Mirefen
+
+The King's wife's side of the family. He has never married. They are quite
+sure he did, they are quite sure he is dead, and they are wearing black. Fog
+After Dark, and a realm in which *the ground* cannot be trusted: it floats,
+sinks, fills up, boils over, sails past and, in the end, walks away.
+
+| | Castle | Hook | What it teaches |
+|---|---|---|---|
+| 1 | **The Houseboat** | *The house is a raft, and it is only level as long as everything on it stays where it is.* | Balance. What you take away counts. |
+| 2 | **The Painted House** | *Half the family at the windows are painted boards, and only the real ones flinch.* | Make a noise, then look. |
+| 3 | **The Low House** | *The house lies lower than the lake beside it, and one wooden gate is all that keeps the two apart.* | The surroundings are ammunition. |
+| 4 | **Bad Air** | *The bog breathes into the cellars, a little more after every shot, and is waiting for somebody to bring a light.* | Patience, then a firepot. |
+| 5 | **Going Down** | *The house goes down a step after every shot, and the family moves up a floor.* | Aim where they will be. |
+| 6 | **The Baths** | *Hot springs go off under the house like a clock, and one iron weight on a chain keeps the lid on each of them.* | Timing. Chains. |
+| 7 | **The Funeral** (spectacle) | *They are burying the King, in a procession of boats that goes up and down the lake and does not stop for him.* | Leading a target. |
+| 8 | **The Island** (boss) | *The island is a very old turtle, and after every shot it takes a few steps towards the cook's cabbages.* | Aiming afresh every time. |
+
+**Whatever moves, moves by plan.** Rafts, boats, the sinking house and the
+turtle are carried along a path worked out from the shots so far and the
+weight on board. Nobody is ever thrown off by an accident of the solver.
+
+**The rules are on show.** The gas can be seen thickening, each spring has a
+dial, the turtle looks round before it sets off, and a painted aunt is a flat
+one. Moonlight does not give the boards away, but a near miss does: wood never
+ducks.
+
+**The widow, Wilhelmina,** has the title, the portrait and the grief, and no
+answer to the question of when the wedding was. She has never seen him before
+either. The King takes the wreath from his own funeral home with him.
+
 ## 5. After the shot
 
 * The camera always comes home, and a tap brings it home at once.
@@ -407,7 +438,10 @@ Everything is sampled or recorded, rendered to files by Python scripts in
   three and two, with a psaltery, a tenor recorder and a drone. Frostfang
   (`score_frostfang.py`) walks it: E dorian, 84 bpm, three to the beat, with
   bowed psaltery, frame drum, sleigh bells and wine glasses, and in the middle
-  it turns out to have been Grandmother's lullaby.
+  it turns out to have been Grandmother's lullaby. Mirefen
+  (`score_mirefen.py`) buries it: a slow funeral waltz for a small organ,
+  mouth organ and low bells, and the only people dancing are the ones who
+  think he is dead.
 * **Foley** (`foley.py`, `game/sound/foley.gd`): about 200 effects, each
   layered from real recordings: a crack, a body, a low thump and a tail of
   debris. They are panned and dulled by distance, and share an outdoor reverb.
@@ -499,3 +533,7 @@ that no single one wins too easily.
 | 2026-12-24 | **The realm whispers.** Aunt Solveig's lines are recorded in a whisper until she has a reason to shout. The Quiet House's rule is then heard before it is read. |
 | 2026-12-24 | **The tune was hers all along.** Frostfang's music walks the King's strut in three, and in the held breath it turns out to be the lullaby Grandmother sang him. No line says so. |
 | 2026-12-24 | **Nobody should be five shots away.** In the first version of Grandmother's Keep the last aunt sat behind everything on the first floor, and a quarter of the games ended with five misses in a row at her. She moved upstairs and two walls got thinner: the median fell from 6.5 shots to 5.5 and the worst from 11 to 9. |
+| 2026-12-24 | **The ground moves by plan, not by physics** (§4.5). A raft simulated as a raft drifts, wobbles and ends up somewhere else on every machine. Rafts, boats, the sinking house and the turtle follow a path computed from the shots and the load, and the solver only sees a floor that moves. The fen's rules are one block (`marsh`) in a castle's file, like the cold. |
+| 2026-12-24 | **Water rises, it does not flow.** When the gate of the Low House goes, the pool fills to a level over eleven seconds. Simulated water would cost more than the rest of the castle together and could not be aimed at any better. |
+| 2026-12-24 | **Painted relatives are honest.** The first boards could be told apart by how the moon shone on them, which made the hook a matter of screen brightness. Now they are lit like people, and the one sure way to tell is the one in the hook: a near miss makes the real ones duck. |
+| 2026-12-24 | **The King has a widow he never met.** The realm needed a reason to be petty about, and a funeral with the deceased in attendance was the best on offer. It stays dry: nobody is really dead, least of all him. |

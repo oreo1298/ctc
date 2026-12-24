@@ -12,8 +12,37 @@ described by `game/data/schemas/castle.schema.json`, which `make lint-data`
 checks. They share the units and axes in §1. What castles add: named parts
 with a drawing style and a strength relative to their size, links (ropes,
 chains, hinges), rooms with doors and furniture, actors with roles and
-refuges, water, a supply per ammo, and the light of the day. The editor moves
+refuges, water, a supply per ammo, and the weather. The editor moves
 to this format in step 5 of the [roadmap](ROADMAP.md).
+
+Most castles need nothing beyond that. A realm's own rules are optional
+blocks, and a castle without the block never runs their code:
+
+| Entry | What it does | Code |
+|---|---|---|
+| `gusts` | wind that comes and goes | `game/sim/simulation.gd` |
+| `winter` | the cold: ice that melts, icicles, thin ice, `quiet` (how much noise the slope puts up with), `snow` (where rolling things grow), `slick` ground, the `bear`, and `reply` (an engine that throws back) | `game/sim/winter.gd` |
+| `marsh` | the fen, see below | `game/sim/marsh.gd`, `carrier.gd` |
+| `tells` | which parts, links and ammo the hook is about; the bot that measures par tries these every other shot | `game/tools/bot/` |
+
+`water` is a list of `{x: [left, right], y, bottom, kind}`. `kind` is `water`
+(the default) or `bog`, which holds nothing up and lets nothing go. A part with
+`comes_off` is knocked off whatever holds it instead of to pieces. A painted
+relative is a part tagged `decoy`, and `of` says whose likeness it is.
+
+`marsh` can hold:
+
+* `decks`: parts that carry a house. `raft` leans with its load, `ark` floats
+  once the water is deep enough, `sail` goes up and down between `from` and
+  `to`, `sink` goes down `by` metres after every shot, `walk` goes `by` metres
+  sideways after every shot. All of them follow a plan, never the solver.
+* `flood`: the `gate` parts, the `pool` (index into `water`) that fills to the
+  level `to` in `time` seconds when one of them goes.
+* `gas`: where it gathers (`at`), how big it is at `first`, how much it `grow`s
+  after every shot and the `most` it can be, in metres.
+* `vents`: hot springs that blow `high` metres `every` so many seconds. `plug`
+  names the part that holds the lid down.
+* `decoys`: true when some of the family are such boards.
 
 # Levels (v1)
 
