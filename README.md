@@ -10,7 +10,16 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 > **This is the 2.0 rebuild (branch `siegefall-2.0`).** One castle is ready:
 > *Greenmantle Keep*, drawn in 3D, with a real cast, a band and replays. The
 > title screen starts it, and the classic game (below) is still in the menu.
-> Run it with `make dev && make run`. See
+> It is not on the repository's default branch yet, so name the branch when
+> you clone:
+>
+> ```bash
+> git clone -b siegefall-2.0 https://github.com/oreo1298/ctc.git siegefall-2.0
+> cd siegefall-2.0
+> make dev && make run
+> ```
+>
+> There are no packages of 2.0 yet. See
 > [docs/DESIGN.md](docs/DESIGN.md) and [docs/ART_REVIEW.md](docs/ART_REVIEW.md).
 
 ![Siegefall 2.0: the title screen, with Greenmantle Keep](docs/screenshots/2.0/title.webp)
@@ -63,8 +72,11 @@ tap again to let go. The moment of release is your aim.
 
 ## Install
 
-No release has been published yet. `make build && make package` produces
-every package below in `dist/`; CI builds them on each push as well.
+**Nothing has been released yet, so there is nothing to download. The AUR
+packages don't exist yet either, and the Nix command points at the classic
+branch.** For now, [build from source](#build-from-source). The table shows what `make build &&
+make package` is set up to produce in `dist/`. The packages have been tested
+with the classic game, not with 2.0.
 
 | System | Package | Install |
 |---|---|---|
@@ -78,13 +90,11 @@ every package below in `dist/`; CI builds them on each push as well.
 | Windows 10/11 | `siegefall-<ver>-windows-x86_64-setup.exe` or `.zip` | run the installer (no admin rights), or unzip and play |
 | iPhone, iPad | Xcode project / unsigned `.ipa` | build and sign it yourself: [docs/IOS.md](docs/IOS.md) |
 
-From a clone, `make install` installs your own build into `~/.local` (or
+From a clone, `make build && make install` installs your own build into `~/.local` (or
 `make install ARGS=--system` for `/usr/local`). Remove it with
 `make uninstall`, or `~/.local/lib/siegefall/uninstall.sh`. Saves are kept
 unless you add `--purge`. Packaging details are in
 [docs/PACKAGING.md](docs/PACKAGING.md).
-
-To build from source:
 
 ## Build from source
 
@@ -92,13 +102,17 @@ You need `git`, `bash` and `make`. Everything else is installed by the
 bootstrap script, which detects your distro:
 
 ```bash
-git clone https://github.com/oreo1298/ctc.git siegefall
-cd siegefall
+git clone -b siegefall-2.0 https://github.com/oreo1298/ctc.git siegefall-2.0
+cd siegefall-2.0
 make dev      # = scripts/bootstrap.sh: packages (sudo), pinned Godot (no root)
 make run      # play
 make test     # unit tests + smoke test
 make lint     # shellcheck, gdlint/gdformat, data schemas, REUSE
 ```
+
+Without `-b siegefall-2.0` you get the classic game, whose `make dev` stops
+with "godot-rapier zip does not match the pinned SHA-256". The fix is only on
+this branch.
 
 `scripts/bootstrap.sh --help` lists every option. Useful ones are
 `--dry-run`, `--skip-packages` (no sudo at all) and `--editor-only` (skips
