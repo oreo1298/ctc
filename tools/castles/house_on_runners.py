@@ -27,7 +27,7 @@ d["wind"] = 0
 d["firm"] = 4
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "chain": 1, "firepot": 1}
-d["par"] = {"gold": 2, "silver": 4, "bronze": 7}
+d["par"] = {"gold": 3, "silver": 5, "bronze": 8}
 # The hill comes straight down to the back wall of the lodge.
 X0, Y0, X1, Y1 = 26.05, 0.8, 45.4, 5.7
 ICE1 = 42.6

@@ -151,6 +151,10 @@ msgstr ""
 msgid "A spare crown"
 msgstr ""
 
+#: data/workshop.json
+msgid "A tea cosy"
+msgstr ""
+
 #: siege/verdict.gd
 msgid "A thaw, against all expectations"
 msgstr ""
@@ -413,6 +417,10 @@ msgstr ""
 msgid "Ball"
 msgstr ""
 
+#: data/workshop.json
+msgid "Barn red"
+msgstr ""
+
 #: data/castles/barnabys-brewery.json
 msgid "Barnaby's Brewery"
 msgstr ""
@@ -605,6 +613,10 @@ msgstr ""
 
 #: siege/title.gd
 msgid "Carry on with the war"
+msgstr ""
+
+#: data/workshop.json
+msgid "Carved from life. Quickly."
 msgstr ""
 
 #: data/lines.json
@@ -1127,6 +1139,10 @@ msgstr ""
 msgid "Drag the ground's points; click the ground to add one (G)"
 msgstr ""
 
+#: data/workshop.json
+msgid "Driftwood grey"
+msgstr ""
+
 #: siege/verdict.gd
 msgid "Drinks are on the house. So is the cellar"
 msgstr ""
@@ -1201,6 +1217,10 @@ msgstr ""
 
 #: ui/hud.gd
 msgid "Esc or Start resumes"
+msgstr ""
+
+#: data/workshop.json
+msgid "Every house up there is this colour. It was a very large barn."
 msgstr ""
 
 #: data/levels/saffron/saffron-03.json
@@ -1307,6 +1327,10 @@ msgstr ""
 msgid "For the engine. The crew may stand near it."
 msgstr ""
 
+#: data/workshop.json
+msgid "For the post. Grandmother has seen it standing out in all weathers."
+msgstr ""
+
 #: data/lines.json
 msgid "For you, dear, twice the price!"
 msgstr ""
@@ -1363,6 +1387,7 @@ msgstr ""
 msgid "Frost flask"
 msgstr ""
 
+#: data/campaign.json
 #: data/realms/frostfang.json
 msgid "Frostfang"
 msgstr ""
@@ -1510,6 +1535,10 @@ msgstr ""
 
 #: data/castles/grandmothers-keep.json
 msgid "Grandmother's Keep"
+msgstr ""
+
+#: data/workshop.json
+msgid "Grandmother's scarf"
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -2402,6 +2431,10 @@ msgstr ""
 msgid "In front of the children!"
 msgstr ""
 
+#: data/workshop.json
+msgid "In key until April."
+msgstr ""
+
 #: data/lines.json
 msgid "In my defence, the rock has not moved."
 msgstr ""
@@ -2614,6 +2647,10 @@ msgstr ""
 msgid "It has gone very close, suddenly."
 msgstr ""
 
+#: data/workshop.json
+msgid "It has his nose. It is a carrot."
+msgstr ""
+
 #: data/castles/castle-perpetual.json
 msgid "It has spoiled my view in eleven different ways."
 msgstr ""
@@ -2720,6 +2757,10 @@ msgstr ""
 
 #: data/castles/the-wedding.json
 msgid "It was a lovely service. Short."
+msgstr ""
+
+#: data/workshop.json
+msgid "It was facing the lake."
 msgstr ""
 
 #: data/workshop.json
@@ -2869,6 +2910,10 @@ msgstr ""
 
 #: ui/orders_card.gd
 msgid "Leave the tent"
+msgstr ""
+
+#: data/workshop.json
+msgid "Left out for one winter. They are longer there."
 msgstr ""
 
 #: ui/siege_hud.gd
@@ -4329,6 +4374,10 @@ msgstr ""
 msgid "Slate"
 msgstr ""
 
+#: data/workshop.json
+msgid "Slightly smaller every siege. Do not tell the engine."
+msgstr ""
+
 #: data/levels/frostfang/frostfang-02.json
 msgid "Slippery Slope"
 msgstr ""
@@ -4476,6 +4525,10 @@ msgstr ""
 #: ui/yard_card.gd
 #, c-format
 msgid "Still at %s"
+msgstr ""
+
+#: data/workshop.json
+msgid "Still lit. The crew have moved their beds."
 msgstr ""
 
 #: data/lines.json
@@ -5176,8 +5229,16 @@ msgstr ""
 msgid "The arm"
 msgstr ""
 
+#: data/workshop.json
+msgid "The bear in the attic"
+msgstr ""
+
 #: data/lines.json
 msgid "The beard! Mind the beard, it is on a string!"
+msgstr ""
+
+#: data/workshop.json
+msgid "The better likeness"
 msgstr ""
 
 #: data/workshop.json
@@ -5252,6 +5313,10 @@ msgstr ""
 msgid "The crown was always too big for him."
 msgstr ""
 
+#: data/workshop.json
+msgid "The danger sign"
+msgstr ""
+
 #: siege/verdict.gd
 msgid "The display was much admired from a distance"
 msgstr ""
@@ -5272,12 +5337,20 @@ msgstr ""
 msgid "The foundation stone"
 msgstr ""
 
+#: data/workshop.json
+msgid "The front-room stove"
+msgstr ""
+
 #: data/lines.json
 msgid "The goat is out! Everybody act natural."
 msgstr ""
 
 #: data/workshop.json
 msgid "The golden goat"
+msgstr ""
+
+#: data/workshop.json
+msgid "The gong"
 msgstr ""
 
 #: ui/settings_card.gd
@@ -5306,6 +5379,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "The ink! It runs!"
+msgstr ""
+
+#: data/workshop.json
+msgid "The last of last winter"
 msgstr ""
 
 #: data/levels/frostfang/frostfang-12.json
@@ -5404,6 +5481,10 @@ msgstr ""
 msgid "The toll board"
 msgstr ""
 
+#: data/workshop.json
+msgid "The tuned icicles"
+msgstr ""
+
 #: data/castles/weigh-house.json
 msgid "The twins inherited everything equally."
 msgstr ""
@@ -5452,6 +5533,10 @@ msgstr ""
 msgid "There is a wedding today. Everybody was invited."
 msgstr ""
 
+#: data/workshop.json
+msgid "There is always more of it."
+msgstr ""
+
 #: data/lines.json
 msgid "There is sand on this map, Pip. Is it ours or theirs?"
 msgstr ""
@@ -5482,6 +5567,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "They get it from their father."
+msgstr ""
+
+#: data/workshop.json
+msgid "They had only the one, and nobody was allowed to touch it."
 msgstr ""
 
 #: data/castles/weigh-house.json
@@ -6176,6 +6265,10 @@ msgstr ""
 
 #: data/campaign.json
 msgid "Your father's side. They moved here for the climate, and have been right about it ever since."
+msgstr ""
+
+#: data/campaign.json
+msgid "Your grandmother's side. They do not care for company. They have been expecting you."
 msgstr ""
 
 #: data/campaign.json

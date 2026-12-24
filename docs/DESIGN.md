@@ -227,6 +227,37 @@ rests on for a moment catches fire, whoever owns it. Pointed at the camp it
 dazzles the crew, so winding takes longer: being hit costs time, never the
 game. Every blow turns it a little.
 
+### 4.4 Frostfang
+
+The King's grandmother's side. They live as far from the rest of the family as
+the map allows. Black Winter, and a realm in which the *cold* is the building
+material: it holds things up, it lets go of them, and it listens.
+
+| | Castle | Hook | What it teaches |
+|---|---|---|---|
+| 1 | **The Icehouse** | *It is built of ice from the floor to the flagpole: a stone hardly scratches it, and anything warm goes straight through.* | Heat. Firepots. |
+| 2 | **The Icicle Gallery** | *Icicles as long as lances hang over every room, and every knock shakes a few of them loose.* | You need not hit a thing to bring it down. |
+| 3 | **Thin Ice** | *The whole house stands on a frozen lake, and the ice is a hand thick.* | Aim at what they are standing on. |
+| 4 | **The House on Runners** | *The house is a sledge at the top of a hill, and one rope is all that keeps it there.* | One cut, and patience. |
+| 5 | **The Quiet House** | *Everybody whispers, because the snow on the slope above is waiting for one loud noise.* | Loudness is a weapon. Powder. |
+| 6 | **The Lodger** | *A bear is asleep in the cellar, and the third knock will wake it.* | Counting. Letting somebody else do it. |
+| 7 | **The Likeness** (spectacle) | *A forty-foot snowman of the King stands on top of a hill, and whatever rolls down that hill grows.* | A small push, a long way up. |
+| 8 | **Grandmother's Keep** (boss) | *Grandmother has a trebuchet too, and after every shot of yours she takes hers.* | Silence her first, or be quicker than she is. |
+
+**Grandmother ranges in** like anybody else: long, short, a little long, then
+on the engine. A hit buries the crew in snow and digging them out takes time,
+never a turn or a medal. Break her engine, its counterweight's one chain, or
+Grandmother herself, and it stops.
+
+**Noise is counted, not guessed.** In the Quiet House every shot adds to what
+the slope will put up with, and a shelf of snow on the HUD cracks and thins as
+it runs out. The lodger has a row of Zs that goes out one by one. A rule the
+player cannot see is a rule that cheats.
+
+**Her picture hangs in every house**, looking at whoever is sitting under it.
+In her own keep there is one of the King, small, by the bed. Nobody mentions
+it.
+
 ## 5. After the shot
 
 * The camera always comes home, and a tap brings it home at once.
@@ -463,3 +494,8 @@ that no single one wins too easily.
 | 2026-12-24 | **Two more voices, chosen by licence.** Alba (CC BY 4.0) and a northern English voice (CC BY-SA 4.0) can be shipped freely and credited. Two others sounded as good and were turned down, because the recordings behind them do not allow it. |
 | 2026-12-24 | **Dominoes need room.** The Avenue of Ancestors was built with its statues shoulder to shoulder, and a hit left three of them leaning on the fourth. Slimmer, lighter and half their height apart, one shot takes the row down. Found because nobody ever earned the ribbon for it. |
 | 2026-12-24 | **A hook must be seen to work.** Each Saffron castle has a ribbon for its own idea, and the bot counts how often they come up. A ribbon that never appears means the idea does not work, however good the sentence is. |
+| 2026-12-24 | **Cold is data too.** Ice that melts, icicles, a lake that breaks, growing snowballs, an avalanche, a bear and an engine that answers are one block (`winter`) in a castle's file and one script beside the simulation, so castles without the block never touch it. The bot played the first sixteen castles again afterwards, 24 games each, and won them all. |
+| 2026-12-24 | **Ten relatives, not twenty-four.** Frostfang keeps to the budget: ten new faces, and two who have already lost elsewhere and came north to be left alone. The money went into fur, knitting and braids, which is what the cold is about. |
+| 2026-12-24 | **The realm whispers.** Aunt Solveig's lines are recorded in a whisper until she has a reason to shout. The Quiet House's rule is then heard before it is read. |
+| 2026-12-24 | **The tune was hers all along.** Frostfang's music walks the King's strut in three, and in the held breath it turns out to be the lullaby Grandmother sang him. No line says so. |
+| 2026-12-24 | **Nobody should be five shots away.** In the first version of Grandmother's Keep the last aunt sat behind everything on the first floor, and a quarter of the games ended with five misses in a row at her. She moved upstairs and two walls got thinner: the median fell from 6.5 shots to 5.5 and the worst from 11 to 9. |

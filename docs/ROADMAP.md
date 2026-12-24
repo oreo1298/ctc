@@ -14,7 +14,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | 3 | Stop and show it; a darker, more realistic direction chosen | **done** |
 | 4a | The rest of Greenmantle; war table, trophies and the yard | **done** |
 | 4b | Saffron Reach (castles 9 to 16) | **done** |
-| 4c | Frostfang, Mirefen, Cinderreach, Skyreach (castles 17 to 48), one realm at a time | next |
+| 4c | Frostfang (castles 17 to 24) | **done** |
+| 4d | Mirefen, Cinderreach, Skyreach (castles 25 to 48), one realm at a time | next |
 | 5 | Castle editor on the new look and parts; performance tiers; packages; iOS | |
 
 ## 1.0 (classic)

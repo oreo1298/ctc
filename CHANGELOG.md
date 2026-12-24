@@ -11,7 +11,7 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-### 2.0, the rebuild (branch `siegefall-2.0`, two realms so far)
+### 2.0, the rebuild (branch `siegefall-2.0`, three realms so far)
 - **A new look.** The physics stays flat, the picture is real 3D: a grim,
   muddy little war with real-looking people, stone-by-stone masonry, firelight
   and four kinds of weather, over reasons that stay as petty as ever.
@@ -27,6 +27,11 @@ All notable changes are documented here. The format follows
   in, a festival's worth of rockets and a mirror that sets things alight,
   including your patience. Twenty-four more relatives, and the King's tune in
   the minor.
+- **Frostfang**, eight castles in the snow: a house of ice that only heat can
+  hurt, icicles waiting for a knock, a hall on a frozen lake, a house on a
+  sledge, a slope that is listening, a bear in the cellar, a snowman of the
+  King forty feet tall, and Grandmother, who has kept a trebuchet of her own
+  and answers every shot. Ten more relatives.
 - **A war table** instead of a level list: the King's map, with every castle as
   a carved model that ends up lying exactly as you left it. Each realm has its
   own map, unrolled when the one before is finished.

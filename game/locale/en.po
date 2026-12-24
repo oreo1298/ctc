@@ -152,6 +152,10 @@ msgstr "A sack of five stones. Tap in flight to fan them out; they burst on impa
 msgid "A spare crown"
 msgstr "A spare crown"
 
+#: data/workshop.json
+msgid "A tea cosy"
+msgstr "A tea cosy"
+
 #: siege/verdict.gd
 msgid "A thaw, against all expectations"
 msgstr "A thaw, against all expectations"
@@ -414,6 +418,10 @@ msgstr "Back to the tent"
 msgid "Ball"
 msgstr "Ball"
 
+#: data/workshop.json
+msgid "Barn red"
+msgstr "Barn red"
+
 #: data/castles/barnabys-brewery.json
 msgid "Barnaby's Brewery"
 msgstr "Barnaby's Brewery"
@@ -607,6 +615,10 @@ msgstr "Carry on"
 #: siege/title.gd
 msgid "Carry on with the war"
 msgstr "Carry on with the war"
+
+#: data/workshop.json
+msgid "Carved from life. Quickly."
+msgstr "Carved from life. Quickly."
 
 #: data/lines.json
 msgid "Casimir! A little to the left! He is getting AWAY!"
@@ -1128,6 +1140,10 @@ msgstr "Drag empty space to move around; pinch to zoom."
 msgid "Drag the ground's points; click the ground to add one (G)"
 msgstr "Drag the ground's points; click the ground to add one (G)"
 
+#: data/workshop.json
+msgid "Driftwood grey"
+msgstr "Driftwood grey"
+
 #: siege/verdict.gd
 msgid "Drinks are on the house. So is the cellar"
 msgstr "Drinks are on the house. So is the cellar"
@@ -1203,6 +1219,10 @@ msgstr "Enough! The water has gone cold."
 #: ui/hud.gd
 msgid "Esc or Start resumes"
 msgstr "Esc or Start resumes"
+
+#: data/workshop.json
+msgid "Every house up there is this colour. It was a very large barn."
+msgstr "Every house up there is this colour. It was a very large barn."
 
 #: data/levels/saffron/saffron-03.json
 msgid "Every stall at the Saffron market sells my portrait. Upside down."
@@ -1308,6 +1328,10 @@ msgstr "For the engine that has nothing to hide."
 msgid "For the engine. The crew may stand near it."
 msgstr "For the engine. The crew may stand near it."
 
+#: data/workshop.json
+msgid "For the post. Grandmother has seen it standing out in all weathers."
+msgstr "For the post. Grandmother has seen it standing out in all weathers."
+
 #: data/lines.json
 msgid "For you, dear, twice the price!"
 msgstr "For you, dear, twice the price!"
@@ -1364,6 +1388,7 @@ msgstr "From here you look like something I dropped!"
 msgid "Frost flask"
 msgstr "Frost flask"
 
+#: data/campaign.json
 #: data/realms/frostfang.json
 msgid "Frostfang"
 msgstr "Frostfang"
@@ -1512,6 +1537,10 @@ msgstr "Grandmother taught me everything I know about siege engines."
 #: data/castles/grandmothers-keep.json
 msgid "Grandmother's Keep"
 msgstr "Grandmother's Keep"
+
+#: data/workshop.json
+msgid "Grandmother's scarf"
+msgstr "Grandmother's scarf"
 
 #: classic/editor/editor.gd
 msgid "Grass"
@@ -2403,6 +2432,10 @@ msgstr "In Aunt Solveig's house nobody has spoken up since 1187."
 msgid "In front of the children!"
 msgstr "In front of the children!"
 
+#: data/workshop.json
+msgid "In key until April."
+msgstr "In key until April."
+
 #: data/lines.json
 msgid "In my defence, the rock has not moved."
 msgstr "In my defence, the rock has not moved."
@@ -2615,6 +2648,10 @@ msgstr "It gets a lot of sun, suddenly."
 msgid "It has gone very close, suddenly."
 msgstr "It has gone very close, suddenly."
 
+#: data/workshop.json
+msgid "It has his nose. It is a carrot."
+msgstr "It has his nose. It is a carrot."
+
 #: data/castles/castle-perpetual.json
 msgid "It has spoiled my view in eleven different ways."
 msgstr "It has spoiled my view in eleven different ways."
@@ -2722,6 +2759,10 @@ msgstr "It was a long siege"
 #: data/castles/the-wedding.json
 msgid "It was a lovely service. Short."
 msgstr "It was a lovely service. Short."
+
+#: data/workshop.json
+msgid "It was facing the lake."
+msgstr "It was facing the lake."
 
 #: data/workshop.json
 msgid "It was holding up the kitchen."
@@ -2871,6 +2912,10 @@ msgstr "Leave it. It was sand before I came and it is sand now."
 #: ui/orders_card.gd
 msgid "Leave the tent"
 msgstr "Leave the tent"
+
+#: data/workshop.json
+msgid "Left out for one winter. They are longer there."
+msgstr "Left out for one winter. They are longer there."
 
 #: ui/siege_hud.gd
 msgid "Let go before the arm comes over"
@@ -4330,6 +4375,10 @@ msgstr "Slag Heap"
 msgid "Slate"
 msgstr "Slate"
 
+#: data/workshop.json
+msgid "Slightly smaller every siege. Do not tell the engine."
+msgstr "Slightly smaller every siege. Do not tell the engine."
+
 #: data/levels/frostfang/frostfang-02.json
 msgid "Slippery Slope"
 msgstr "Slippery Slope"
@@ -4478,6 +4527,10 @@ msgstr "Steady! It wants to rest!"
 #, c-format
 msgid "Still at %s"
 msgstr "Still at %s"
+
+#: data/workshop.json
+msgid "Still lit. The crew have moved their beds."
+msgstr "Still lit. The crew have moved their beds."
 
 #: data/lines.json
 msgid "Still no sun. Four hundred steps, and NO SUN."
@@ -5177,9 +5230,17 @@ msgstr "The Yellow Wind"
 msgid "The arm"
 msgstr "The arm"
 
+#: data/workshop.json
+msgid "The bear in the attic"
+msgstr "The bear in the attic"
+
 #: data/lines.json
 msgid "The beard! Mind the beard, it is on a string!"
 msgstr "The beard! Mind the beard, it is on a string!"
+
+#: data/workshop.json
+msgid "The better likeness"
+msgstr "The better likeness"
 
 #: data/workshop.json
 msgid "The bird was only asked for its opinion."
@@ -5253,6 +5314,10 @@ msgstr "The crown is home"
 msgid "The crown was always too big for him."
 msgstr "The crown was always too big for him."
 
+#: data/workshop.json
+msgid "The danger sign"
+msgstr "The danger sign"
+
 #: siege/verdict.gd
 msgid "The display was much admired from a distance"
 msgstr "The display was much admired from a distance"
@@ -5273,6 +5338,10 @@ msgstr "The flour has been redistributed. Mostly upwards."
 msgid "The foundation stone"
 msgstr "The foundation stone"
 
+#: data/workshop.json
+msgid "The front-room stove"
+msgstr "The front-room stove"
+
 #: data/lines.json
 msgid "The goat is out! Everybody act natural."
 msgstr "The goat is out! Everybody act natural."
@@ -5280,6 +5349,10 @@ msgstr "The goat is out! Everybody act natural."
 #: data/workshop.json
 msgid "The golden goat"
 msgstr "The golden goat"
+
+#: data/workshop.json
+msgid "The gong"
+msgstr "The gong"
 
 #: ui/settings_card.gd
 msgid "The highlight moves by itself; the fire button presses it."
@@ -5308,6 +5381,10 @@ msgstr "The ice has been broken. Conversation has not improved"
 #: data/lines.json
 msgid "The ink! It runs!"
 msgstr "The ink! It runs!"
+
+#: data/workshop.json
+msgid "The last of last winter"
+msgstr "The last of last winter"
 
 #: data/levels/frostfang/frostfang-12.json
 msgid "The last of my rivals sits in the coldest castle of all. Warm him up. Then down."
@@ -5405,6 +5482,10 @@ msgstr "The timbers"
 msgid "The toll board"
 msgstr "The toll board"
 
+#: data/workshop.json
+msgid "The tuned icicles"
+msgstr "The tuned icicles"
+
 #: data/castles/weigh-house.json
 msgid "The twins inherited everything equally."
 msgstr "The twins inherited everything equally."
@@ -5453,6 +5534,10 @@ msgstr "There is a gap where I should be."
 msgid "There is a wedding today. Everybody was invited."
 msgstr "There is a wedding today. Everybody was invited."
 
+#: data/workshop.json
+msgid "There is always more of it."
+msgstr "There is always more of it."
+
 #: data/lines.json
 msgid "There is sand on this map, Pip. Is it ours or theirs?"
 msgstr "There is sand on this map, Pip. Is it ours or theirs?"
@@ -5484,6 +5569,10 @@ msgstr "They are quite right."
 #: data/lines.json
 msgid "They get it from their father."
 msgstr "They get it from their father."
+
+#: data/workshop.json
+msgid "They had only the one, and nobody was allowed to touch it."
+msgstr "They had only the one, and nobody was allowed to touch it."
 
 #: data/castles/weigh-house.json
 msgid "They have been checking it ever since."
@@ -6178,6 +6267,10 @@ msgstr "Your castles, and opening shared ones"
 #: data/campaign.json
 msgid "Your father's side. They moved here for the climate, and have been right about it ever since."
 msgstr "Your father's side. They moved here for the climate, and have been right about it ever since."
+
+#: data/campaign.json
+msgid "Your grandmother's side. They do not care for company. They have been expecting you."
+msgstr "Your grandmother's side. They do not care for company. They have been expecting you."
 
 #: data/campaign.json
 msgid "Your mother's side. They have mud, and opinions."

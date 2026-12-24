@@ -177,7 +177,8 @@
 							"land": {
 								"type": "string",
 								"enum": [
-									"desert"
+									"desert",
+									"snow"
 								],
 								"description": "What the hills, trees and houses are drawn as; green country if left out"
 							},
@@ -197,9 +198,21 @@
 									"maxItems": 3
 								}
 							},
+							"bears": {
+								"type": "array",
+								"description": "Across, down, and how big. Usually one is enough",
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 3,
+									"maxItems": 3
+								}
+							},
 							"caravans": {
 								"type": "array",
-								"description": "Across, down, and how many camels",
+								"description": "Across, down, and how many camels, or reindeer",
 								"items": {
 									"type": "array",
 									"items": {

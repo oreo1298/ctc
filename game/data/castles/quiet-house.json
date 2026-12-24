@@ -132,7 +132,7 @@
   "wind": 0,
   "trebuchet": [0, 0],
   "supply": {"boulder": -1, "firepot": 1, "keg": 1},
-  "par": {"gold": 3, "silver": 5, "bronze": 8},
+  "par": {"gold": 3, "silver": 4, "bronze": 6},
   "ground": [
     [-60, 0],
     [37.9, 0],

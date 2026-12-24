@@ -667,8 +667,8 @@ static func _stove(b: Bundle, s: Vector2) -> void:
 
 
 ## Hammered bronze as wide as a table, hung on two ropes.
-static func _gong(b: Bundle, r: float) -> void:
-	var front := Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3.ZERO)
+static func _gong(b: Bundle, r: float, at := Transform3D.IDENTITY) -> void:
+	var front: Transform3D = at * Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3.ZERO)
 	b.place("bronze", front, Color(1.1, 0.92, 0.7)).lathe(
 		PackedVector2Array(
 			[
@@ -689,7 +689,8 @@ static func _gong(b: Bundle, r: float) -> void:
 	b.place("bronze", front, Color(0.7, 0.6, 0.48)).lathe(
 		PackedVector2Array([Vector2(0.0, -0.09), Vector2(r * 0.96, -0.1)]), Vector3.ZERO, 32
 	)
-	b.move(Transform3D.IDENTITY)
+	b.on("rope")
+	b.move(at)
 	for k: int in 16:
 		var a: float = TAU * k / 16.0
 		b.on("bronze", Color(1.2, 1.0, 0.74)).lump(
@@ -703,6 +704,7 @@ static func _gong(b: Bundle, r: float) -> void:
 			0.024,
 			6
 		)
+	b.move(Transform3D.IDENTITY)
 
 
 # ------------------------------------------------------------ the likeness ---

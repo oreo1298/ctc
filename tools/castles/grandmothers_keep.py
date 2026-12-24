@@ -35,10 +35,10 @@ STONE = {"style": "ashlar"}
 # ------------------------------------------------------------ the gatehouse ---
 A0, A1 = 22.4, 26.6
 for x in (A0, A1):
-    c.wall(x, 0, 0.9, 3.0, 1.0, tough=1.8, heavy=1.2, **STONE)
+    c.wall(x, 0, 0.9, 3.0, 1.0, tough=1.6, heavy=1.2, **STONE)
 c.on((A0 + A1) / 2, 3.0, A1 - A0 + 1.1, 0.34, "stone", style="cornice", id="gate_1", tough=2.2)
 for x in (A0, A1):
-    c.wall(x, 3.34, 0.8, 2.8, 0.93, tough=1.6, heavy=1.2, **STONE)
+    c.wall(x, 3.34, 0.8, 2.8, 0.93, tough=1.15, heavy=1.2, **STONE)
 c.on((A0 + A1) / 2, 6.14, A1 - A0 + 1.3, 0.34, "stone", style="cornice", id="gate_2", tough=2)
 c.merlons(A0 - 0.55, A1 + 0.55, 6.48, w=0.55, h=0.75, gap=0.5)
 c.on(25.4, 0, 1.0, 1.0, "wood", style="barrel")
@@ -64,7 +64,7 @@ c.on(33.8, 0, 2.6, 0.8, "wood", style="table", id="table", tough=1.4)
 # ------------------------------------------------------------ the great tower ---
 C0, C1 = 39.0, 43.6
 y = 0.0
-for i, (h, tough) in enumerate(((3.1, 2.0), (2.9, 1.7), (2.9, 1.5))):
+for i, (h, tough) in enumerate(((3.1, 1.9), (2.9, 1.5), (2.9, 1.2))):
     for x in (C0, C1):
         c.wall(x, y, 0.95 - 0.08 * i, h, h / 3, tough=tough, heavy=1.25, **STONE)
     c.on((C0 + C1) / 2, y + h, C1 - C0 + 1.2, 0.34, "stone", style="cornice", id=f"keep_{i}", tough=2.4)
@@ -81,7 +81,7 @@ c.on(42.2, K2, 1.6, 0.75, "wood", style="bed")
 c.actor("Grandmother Thyra", "royal", 41.0, K3, look="thyra", role="stand", height=1.6)
 c.actor("Uncle Frode", "royal", 35.6, 0, look="frode", role="stand", height=1.65)
 c.actor("Aunt Sigrun", "royal", 32.0, 0, look="sigrun", role="stand", height=1.6)
-c.actor("Aunt Solveig", "royal", 42.3, K1, look="solveig", role="stand", height=1.6)
+c.actor("Aunt Solveig", "royal", 40.6, K2, look="solveig", role="stand", height=1.6)
 c.actor("Cousin Linnea", "royal", 24.0, 3.34, look="linnea", role="stand", height=1.6)
 c.actor("Sir Halvard", "knight", 20.9, 0, look="knight", role="guard", height=1.6)
 d["tells"] = [{"part": "frame"}, {"part": "beam"}, {"link": 0, "ammo": ["chain", "iron"]}]

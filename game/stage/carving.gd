@@ -7,6 +7,11 @@ extends RefCounted
 ## size; the table shrinks them.
 
 const HALF_DEPTH: float = 1.9
+const BAIZE: Dictionary[String, Color] = {
+	"gloom": Color(0.5, 0.56, 0.32),
+	"dust": Color(0.95, 0.72, 0.42),
+	"frost": Color(1.15, 1.2, 1.28),
+}
 ## Board left over on either side of the castle, and below the ground.
 const SPARE: float = 1.6
 const THICK: float = 1.1
@@ -66,7 +71,7 @@ static func board(c: CastleData, painted: bool) -> MeshInstance3D:
 		var block := PackedVector2Array([Vector2(p.x, 0), Vector2(q.x, 0), q, p])
 		b.on("oak", Color(0.95, 0.86, 0.72), 0.0).slab(block, -z, z, 0.09, true)
 		if painted:
-			# Green baize, or what passes for grass on a budget.
+			# Green baize, sacking or a bedsheet, depending on the country.
 			var top := PackedVector2Array(
 				[
 					p + Vector2(0, -0.02),
@@ -75,7 +80,9 @@ static func board(c: CastleData, painted: bool) -> MeshInstance3D:
 					p + Vector2(0, 0.1)
 				]
 			)
-			b.on("linen", Color(0.5, 0.56, 0.32), 0.0).slab(top, -z + 0.12, z - 0.12, 0.04, true)
+			b.on("linen", BAIZE.get(c.look, BAIZE["gloom"]), 0.0).slab(
+				top, -z + 0.12, z - 0.12, 0.04, true
+			)
 	for w: Dictionary in c.water:
 		var y: float = float(w["y"]) - from.y
 		b.on("glaze", Color(0.3, 0.42, 0.46), 0.0).box(
