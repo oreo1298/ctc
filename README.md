@@ -13,6 +13,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 > Run it with `make dev && make run`. See
 > [docs/DESIGN.md](docs/DESIGN.md) and [docs/ART_REVIEW.md](docs/ART_REVIEW.md).
 
+![Siegefall 2.0: the title screen, with Greenmantle Keep](docs/screenshots/2.0/title.webp)
+
 A free and open-source 2D physics game. A petty king wants his rivals'
 castles flattened, and you have a trebuchet. Tap once to start the swing and
 tap again to let go. The moment of release is your aim.
