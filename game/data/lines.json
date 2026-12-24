@@ -182,6 +182,174 @@
 			"pitch": 48,
 			"rate": 0.85,
 			"timbre": "walrus"
+		},
+		"dinah": {
+			"name": "Cousin Dinah",
+			"portrait": "dinah",
+			"pitch": 66,
+			"rate": 1.05,
+			"timbre": "dame"
+		},
+		"priscilla": {
+			"name": "Aunt Priscilla",
+			"portrait": "priscilla",
+			"pitch": 60,
+			"rate": 0.9,
+			"timbre": "dame"
+		},
+		"leopold": {
+			"name": "Cousin Leopold",
+			"portrait": "leopold",
+			"pitch": 56,
+			"rate": 1.1,
+			"timbre": "reed"
+		},
+		"cosmo": {
+			"name": "Uncle Cosmo",
+			"portrait": "cosmo",
+			"pitch": 44,
+			"rate": 0.85,
+			"timbre": "walrus"
+		},
+		"philippa": {
+			"name": "Dame Philippa",
+			"portrait": "philippa",
+			"pitch": 62,
+			"rate": 1.05,
+			"timbre": "dame"
+		},
+		"aurelio": {
+			"name": "Cousin Aurelio",
+			"portrait": "aurelio",
+			"pitch": 64,
+			"rate": 1.05,
+			"timbre": "reed"
+		},
+		"balthazar": {
+			"name": "Great-Uncle Balthazar",
+			"portrait": "balthazar",
+			"pitch": 38,
+			"rate": 0.8,
+			"timbre": "bear"
+		},
+		"valentine": {
+			"name": "Cousin Valentine",
+			"portrait": "valentine",
+			"pitch": 62,
+			"rate": 1.1,
+			"timbre": "reed"
+		},
+		"ottilie": {
+			"name": "Cousin Ottilie",
+			"portrait": "ottilie",
+			"pitch": 68,
+			"rate": 0.85,
+			"timbre": "dame"
+		},
+		"thaddeus": {
+			"name": "Cousin Thaddeus",
+			"portrait": "thaddeus",
+			"pitch": 52,
+			"rate": 1.0,
+			"timbre": "reed"
+		},
+		"rufus": {
+			"name": "Uncle Rufus",
+			"portrait": "rufus",
+			"pitch": 46,
+			"rate": 1.0,
+			"timbre": "bear"
+		},
+		"rosalind": {
+			"name": "Aunt Rosalind",
+			"portrait": "rosalind",
+			"pitch": 64,
+			"rate": 1.1,
+			"timbre": "dame"
+		},
+		"cordelia": {
+			"name": "Aunt Cordelia",
+			"portrait": "cordelia",
+			"pitch": 66,
+			"rate": 0.9,
+			"timbre": "dame"
+		},
+		"isidore": {
+			"name": "Cousin Isidore",
+			"portrait": "isidore",
+			"pitch": 66,
+			"rate": 1.0,
+			"timbre": "boy"
+		},
+		"hieronymus": {
+			"name": "Dr Hieronymus",
+			"portrait": "hieronymus",
+			"pitch": 54,
+			"rate": 0.9,
+			"timbre": "walrus"
+		},
+		"ignatius": {
+			"name": "Great-Uncle Ignatius",
+			"portrait": "ignatius",
+			"pitch": 50,
+			"rate": 0.72,
+			"timbre": "walrus"
+		},
+		"delphine": {
+			"name": "Cousin Delphine",
+			"portrait": "delphine",
+			"pitch": 70,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"florian": {
+			"name": "Cousin Florian",
+			"portrait": "florian",
+			"pitch": 60,
+			"rate": 1.25,
+			"timbre": "reed"
+		},
+		"beatrix": {
+			"name": "Cousin Beatrix",
+			"portrait": "beatrix",
+			"pitch": 68,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"crispin": {
+			"name": "Lord Crispin",
+			"portrait": "crispin",
+			"pitch": 60,
+			"rate": 1.05,
+			"timbre": "reed"
+		},
+		"linus": {
+			"name": "The Master of Ceremonies",
+			"portrait": "linus",
+			"pitch": 44,
+			"rate": 1.0,
+			"timbre": "bear"
+		},
+		"basil": {
+			"name": "Lord Basil",
+			"portrait": "basil",
+			"pitch": 48,
+			"rate": 0.85,
+			"timbre": "walrus"
+		},
+		"zenobia": {
+			"name": "Aunt Zenobia",
+			"portrait": "zenobia",
+			"pitch": 58,
+			"rate": 0.9,
+			"timbre": "dame"
+		},
+		"casimir": {
+			"name": "Cousin Casimir",
+			"portrait": "casimir",
+			"pitch": 66,
+			"rate": 1.1,
+			"timbre": "boy"
 		}
 	},
 	"chance": {
@@ -276,7 +444,8 @@
 				"I always said that place wanted airing.",
 				"Put it on the map as a hill.",
 				"That is the trouble with family. They will build.",
-				"Lovely. You can see the river now."
+				"Lovely. You can see the river now.",
+				"Sweep it back under the desert."
 			],
 			"map_go": [
 				"To the wagon! Not with the good chairs.",
@@ -287,7 +456,8 @@
 				"Who put a cup on Greenmantle?",
 				"Is that a hill, or is it gravy?",
 				"It looked bigger on the old map. I drew the old map.",
-				"Hold the lantern still, Pip. I am planning."
+				"Hold the lantern still, Pip. I am planning.",
+				"The yellow part is my father's side. They went for the climate. They got it."
 			],
 			"map_shut": [
 				"Not yet. One relative at a time.",
@@ -918,6 +1088,582 @@
 			],
 			"landed": [
 				"Amen."
+			]
+		},
+		"dinah": {
+			"taunt": [
+				"Two for one! Today only! Mostly today!",
+				"Thump it! Hear that? That is quality!",
+				"You break it, you have bought it!"
+			],
+			"shaken": [
+				"Not the ripe ones!",
+				"Mind the display!"
+			],
+			"ouch": [
+				"That is coming off your change!"
+			],
+			"fall": [
+				"Everything must GO!"
+			],
+			"beaten": [
+				"They are not bruised. They are sweet on one side.",
+				"Closing down sale."
+			],
+			"landed": [
+				"I am sitting on the stock."
+			]
+		},
+		"priscilla": {
+			"taunt": [
+				"That one is not for sale. That one is, but not to you.",
+				"For you, dear, twice the price!",
+				"Feel that. Go on. That is a thousand knots of NO."
+			],
+			"shaken": [
+				"Not on the good one! Take your boulder off first!",
+				"Eighty years old, that! It was only finished on Monday!"
+			],
+			"ouch": [
+				"Right in the fringe!"
+			],
+			"fall": [
+				"I would like to see this one fly!"
+			],
+			"beaten": [
+				"No refunds.",
+				"I will throw in the small one. At you."
+			],
+			"landed": [
+				"Lucky I was dressed in stock."
+			]
+		},
+		"leopold": {
+			"taunt": [
+				"You are standing in my shade!",
+				"That boulder has been here four minutes. That is a full hour!",
+				"I shall want that in advance!"
+			],
+			"shaken": [
+				"That was a load-bearing awning!",
+				"Somebody will be billed for this wobble!"
+			],
+			"ouch": [
+				"That is damage to the landlord!"
+			],
+			"fall": [
+				"There is a charge for doing thiiis!"
+			],
+			"beaten": [
+				"It gets a lot of sun, suddenly.",
+				"I will accept instalments."
+			],
+			"landed": [
+				"Ground rent. How apt."
+			]
+		},
+		"cosmo": {
+			"taunt": [
+				"Do not make me laugh, I am being carved!",
+				"This is my third day of not scratching!",
+				"Get my good side! They are both my good side!"
+			],
+			"shaken": [
+				"Did I move? I did not move.",
+				"The beard! Mind the beard, it is on a string!"
+			],
+			"ouch": [
+				"That will have to be sanded!"
+			],
+			"fall": [
+				"This is not the pose!"
+			],
+			"beaten": [
+				"Put me down lying. It saves on stone.",
+				"Has anybody seen my dignity? It was fourteen feet high."
+			],
+			"landed": [
+				"Leave it. It looks natural."
+			]
+		},
+		"philippa": {
+			"taunt": [
+				"Bigger, he says. Always BIGGER!",
+				"I can do a boulder. Anybody can do a boulder.",
+				"You have a heavy hand! So do I!"
+			],
+			"shaken": [
+				"That was the nose! That was the ONLY nose!",
+				"I have to order those from the mountain!"
+			],
+			"ouch": [
+				"You have chipped the artist!"
+			],
+			"fall": [
+				"Mind my wrists!"
+			],
+			"beaten": [
+				"I prefer it without the head.",
+				"I will call it a ruin and charge double."
+			],
+			"landed": [
+				"I meant to put a crack there."
+			]
+		},
+		"aurelio": {
+			"taunt": [
+				"Look upon me! From slightly further left!",
+				"They are doing my chin on Thursday!",
+				"You are only jealous of the plinth!"
+			],
+			"shaken": [
+				"Not the hair! Not in THIS wind!",
+				"Is that a scratch? Is it a FLATTERING scratch?"
+			],
+			"ouch": [
+				"My profile!"
+			],
+			"fall": [
+				"Somebody draw thiiis!"
+			],
+			"beaten": [
+				"Remember me as I was. A minute ago.",
+				"I was going to be thirty feet tall."
+			],
+			"landed": [
+				"Nobody look. All right, look."
+			]
+		},
+		"balthazar": {
+			"taunt": [
+				"I am holding this family up, and I will thank you to notice!",
+				"Come up and say that! You cannot! There are no stairs!",
+				"From here you look like something I dropped!"
+			],
+			"shaken": [
+				"Who is swinging? Somebody down there is swinging!",
+				"That is MY rope! They are all my rope!"
+			],
+			"ouch": [
+				"I felt that in my foundations!"
+			],
+			"fall": [
+				"Look out beneeeath!"
+			],
+			"beaten": [
+				"I have been let down.",
+				"So this is the ground. I do not think much of it."
+			],
+			"landed": [
+				"Was anybody under me? Speak up."
+			]
+		},
+		"valentine": {
+			"taunt": [
+				"Technically, you ought to have hit me!",
+				"I have read about this! It comes down in the next chapter!",
+				"Foundations are for people without vision!"
+			],
+			"shaken": [
+				"It is meant to sway. It says so here. In pencil.",
+				"I can explain this!"
+			],
+			"ouch": [
+				"Ah! The practical part!"
+			],
+			"fall": [
+				"Oh! It is a CONSTANT!"
+			],
+			"beaten": [
+				"The theory was sound.",
+				"I would like to correct one or two things in the drawing."
+			],
+			"landed": [
+				"Ten yards a second, each second. I counted."
+			]
+		},
+		"ottilie": {
+			"taunt": [
+				"I have three floors of cousins over my head. Do your worst.",
+				"I asked for the top. I was told it was much the same.",
+				"Oh, a rock. Lovely. Put it with the rest."
+			],
+			"shaken": [
+				"That creak is new.",
+				"Is everybody up there sitting DOWN?"
+			],
+			"ouch": [
+				"Of course. Of course it was me."
+			],
+			"fall": [
+				"That will be Balthazar."
+			],
+			"beaten": [
+				"I said. I said it at Easter, and I said it at the picnic.",
+				"At least it is over with."
+			],
+			"landed": [
+				"I had further to fall, once. In society."
+			]
+		},
+		"thaddeus": {
+			"taunt": [
+				"Solid rock! I would only mention it!",
+				"I sleep beautifully, thank you for asking!",
+				"I did send him the leaflet!"
+			],
+			"shaken": [
+				"That was him. That was not me. I am on ROCK.",
+				"It held! You all saw that it held!"
+			],
+			"ouch": [
+				"That was the house! The rock is FINE!"
+			],
+			"fall": [
+				"The rock is still theeere!"
+			],
+			"beaten": [
+				"In my defence, the rock has not moved.",
+				"Do not tell Rufus. Whatever you do, do not tell Rufus."
+			],
+			"landed": [
+				"Good firm landing. You know why?"
+			]
+		},
+		"rufus": {
+			"taunt": [
+				"You would not BELIEVE what I paid for it!",
+				"It moves with the seasons! And the weeks!",
+				"Sea view! Not yet, but wait!"
+			],
+			"shaken": [
+				"That is only settling!",
+				"Has the garden always been up there?"
+			],
+			"ouch": [
+				"Right on the sunburn!"
+			],
+			"fall": [
+				"We are going to have a sea vieeew!"
+			],
+			"beaten": [
+				"It was very cheap.",
+				"He was right. If anybody asks, I never said so."
+			],
+			"landed": [
+				"Soft landing! That is the sand! That is a FEATURE!"
+			]
+		},
+		"rosalind": {
+			"taunt": [
+				"I have only just DONE this floor!",
+				"Wipe that boulder!",
+				"You can come in when you have shaken yourself out!"
+			],
+			"shaken": [
+				"Who is going to sweep that? I will tell you who!",
+				"It is in the BEDS, now!"
+			],
+			"ouch": [
+				"Not with the wet broom!"
+			],
+			"fall": [
+				"Mind the clean biiit!"
+			],
+			"beaten": [
+				"Leave it. It was sand before I came and it is sand now.",
+				"I have nearly finished."
+			],
+			"landed": [
+				"I have found another bit."
+			]
+		},
+		"cordelia": {
+			"taunt": [
+				"Can you feel that? No? Quite. It is MINE.",
+				"I find it bracing!",
+				"Oh, throw it higher, dear! It will come back to you!"
+			],
+			"shaken": [
+				"Who opened something?",
+				"That is NOT a draught I ordered!"
+			],
+			"ouch": [
+				"My hair took an hour of wind!"
+			],
+			"fall": [
+				"Oh, that IS freeesh!"
+			],
+			"beaten": [
+				"It has gone very close, suddenly.",
+				"Somebody fan me."
+			],
+			"landed": [
+				"Quite out of breath. All of it."
+			]
+		},
+		"isidore": {
+			"taunt": [
+				"I came down here for some QUIET!",
+				"It is the only room where a letter stays put!",
+				"Dear Mother. There is somebody outside."
+			],
+			"shaken": [
+				"Dear Mother. The ceiling.",
+				"Where did page four go?"
+			],
+			"ouch": [
+				"Right in the correspondence!"
+			],
+			"fall": [
+				"Yours in haaaste!"
+			],
+			"beaten": [
+				"P.S. Ow.",
+				"I shall write to somebody about this. If I can find the paper."
+			],
+			"landed": [
+				"Four pages, all in order. Remarkable."
+			]
+		},
+		"hieronymus": {
+			"taunt": [
+				"I predicted a calm evening! It is calm! In the MIDDLE!",
+				"The stars are perfectly clear, if you take away the sand!",
+				"It will drift left! It always drifts left!"
+			],
+			"shaken": [
+				"A tremor! I said so! I will have said so!",
+				"That was not on the chart!"
+			],
+			"ouch": [
+				"Unforeseen!"
+			],
+			"fall": [
+				"Dry, with a sudden dooownwards!"
+			],
+			"beaten": [
+				"I did say changeable.",
+				"I shall adjust the almanac."
+			],
+			"landed": [
+				"Overcast. Chiefly by the roof."
+			]
+		},
+		"ignatius": {
+			"taunt": [
+				"I am not dead! I am EARLY!",
+				"Go away! I am resting in advance!",
+				"This is a private eternity!"
+			],
+			"shaken": [
+				"That was the ceiling! I chose that ceiling!",
+				"Is it time? Is that somebody coming to weigh my heart?"
+			],
+			"ouch": [
+				"Mind the wrappings! They go on in ORDER!"
+			],
+			"fall": [
+				"Not DOWN! It was meant to be UP!"
+			],
+			"beaten": [
+				"Do not get up. I was not going to.",
+				"Well. I am dressed for it."
+			],
+			"landed": [
+				"Much further, and I should have had to start again."
+			]
+		},
+		"delphine": {
+			"taunt": [
+				"You are in my light! There was not any, but you are IN it!",
+				"I have come up for the sun, and I shall HAVE the sun!",
+				"It is due out any minute!"
+			],
+			"shaken": [
+				"Was that thunder? It had better not be thunder.",
+				"I had only just got comfortable on the point!"
+			],
+			"ouch": [
+				"That will leave a white patch!"
+			],
+			"fall": [
+				"I am going to peeeel!"
+			],
+			"beaten": [
+				"I think I have caught something.",
+				"Do my shoulders look red?"
+			],
+			"landed": [
+				"Still no sun. Four hundred steps, and NO SUN."
+			]
+		},
+		"florian": {
+			"taunt": [
+				"Stand well back! That is what I should have said the first time!",
+				"This one is called the Weeping Willow! I do not know what it does!",
+				"No naked flames! Except those!"
+			],
+			"shaken": [
+				"Is anything lit? Somebody LOOK if anything is lit!",
+				"That fizz is normal! That fizz is NOT normal!"
+			],
+			"ouch": [
+				"Oh good, I still have elbows!"
+			],
+			"fall": [
+				"Oooooh!"
+			],
+			"beaten": [
+				"Aaaaah.",
+				"I had eyebrows in the spring."
+			],
+			"landed": [
+				"Was it pretty? I had my eyes shut."
+			]
+		},
+		"beatrix": {
+			"taunt": [
+				"Is this the overture?",
+				"I was told the front row was perfectly safe! By Florian!",
+				"We applaud at the END, dear!"
+			],
+			"shaken": [
+				"Is it supposed to come THIS way?",
+				"I had a better view than I wanted, just now!"
+			],
+			"ouch": [
+				"Audience! I am AUDIENCE!"
+			],
+			"fall": [
+				"Encoooore!"
+			],
+			"beaten": [
+				"It lost its way in the middle.",
+				"The second half was rather close."
+			],
+			"landed": [
+				"I shall need another programme. Mine is on fire."
+			]
+		},
+		"crispin": {
+			"taunt": [
+				"Has it begun? I have had my fingers in my ears since Tuesday!",
+				"That was MOST unscheduled!",
+				"I shall not be sitting here next year!"
+			],
+			"shaken": [
+				"What? WHAT?",
+				"Is it over? Tell me when it is over!"
+			],
+			"ouch": [
+				"I heard THAT one!"
+			],
+			"fall": [
+				"This is not my seeeat!"
+			],
+			"beaten": [
+				"Pardon?",
+				"I was enjoying the interval."
+			],
+			"landed": [
+				"Everybody is whispering. Why is everybody whispering?"
+			]
+		},
+		"linus": {
+			"taunt": [
+				"And NOW! By popular demand! He has MISSED!",
+				"Ladies and gentlemen, please ignore the gentleman with the trebuchet!",
+				"Item four! A silence! Which he has RUINED!"
+			],
+			"shaken": [
+				"That was item NINE!",
+				"Do not panic! Panic is after the interval!"
+			],
+			"ouch": [
+				"That was not in the PROGRAMME!"
+			],
+			"fall": [
+				"And for my final aaaact!"
+			],
+			"beaten": [
+				"Thank you. You have been. That is all. You have been.",
+				"We finish, as ever, on fire."
+			],
+			"landed": [
+				"Hold for applause."
+			]
+		},
+		"basil": {
+			"taunt": [
+				"Turn me over at half past!",
+				"Lovely heat off this thing! Lovely!",
+				"A little to the left, Zenobia! I am only pink!"
+			],
+			"shaken": [
+				"Has somebody moved the sun?",
+				"I had nearly gone golden!"
+			],
+			"ouch": [
+				"Not on the shoulders! NOT on the shoulders!"
+			],
+			"fall": [
+				"I am doooone!"
+			],
+			"beaten": [
+				"Medium, I should say. Possibly well.",
+				"Is there any butter?"
+			],
+			"landed": [
+				"Oh, that is nice and cool. What is it? Is it the ground?"
+			]
+		},
+		"zenobia": {
+			"taunt": [
+				"Look at me when I am BURNING you!",
+				"I was told I light up a room! Which room would you like?",
+				"Casimir! A little to the left! He is getting AWAY!"
+			],
+			"shaken": [
+				"Mind the MIRROR! It is seven years' bad luck, and I shall see that you get them!",
+				"You have put a crack in the SUNRISE!"
+			],
+			"ouch": [
+				"You will be nothing but a shine on the grass!"
+			],
+			"fall": [
+				"Dusk! It is DUSK!"
+			],
+			"beaten": [
+				"Very well. Good night.",
+				"I was only reflecting."
+			],
+			"landed": [
+				"Do not look at me. No. Do. Everybody does."
+			]
+		},
+		"casimir": {
+			"taunt": [
+				"I only do the back! It is cooler round the back!",
+				"Four hours a side, it takes! Do NOT get dust on it!",
+				"She says left! I say left of WHAT!"
+			],
+			"shaken": [
+				"That was a smear! You have put a SMEAR on it!",
+				"I can see spots! I have always seen spots!"
+			],
+			"ouch": [
+				"Not the polishing arm!"
+			],
+			"fall": [
+				"At last, some shaaade!"
+			],
+			"beaten": [
+				"Does this mean I have the evening off?",
+				"I can see nothing at all. It is wonderful."
+			],
+			"landed": [
+				"I shall just lie here and buff."
 			]
 		}
 	}

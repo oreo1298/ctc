@@ -32,6 +32,30 @@ const STATURE: Dictionary = {
 	"matilda": 1.66,
 	"ermintrude": 1.64,
 	"theobald": 1.62,
+	"dinah": 1.64,
+	"priscilla": 1.62,
+	"leopold": 1.76,
+	"cosmo": 1.74,
+	"philippa": 1.66,
+	"aurelio": 1.78,
+	"balthazar": 1.76,
+	"valentine": 1.72,
+	"ottilie": 1.64,
+	"thaddeus": 1.74,
+	"rufus": 1.72,
+	"rosalind": 1.62,
+	"cordelia": 1.7,
+	"isidore": 1.7,
+	"hieronymus": 1.72,
+	"ignatius": 1.7,
+	"delphine": 1.68,
+	"florian": 1.7,
+	"beatrix": 1.7,
+	"crispin": 1.72,
+	"linus": 1.78,
+	"basil": 1.7,
+	"zenobia": 1.76,
+	"casimir": 1.72,
 }
 ## role: [clip, speed, mood, which way they face if not at us].
 const ROLES: Dictionary = {
@@ -52,6 +76,13 @@ const ROLES: Dictionary = {
 	"wed": ["idle-subtle", 0.9, "joy"],
 	"attend": ["idle-listening", 0.8, "smug"],
 	"play": ["drumming", 0.7, "joy", -1.75],
+	"sell": ["idle-talking", 1.1, "joy"],
+	# In profile, as on the best walls, and trying not to breathe.
+	"pose": ["idle-foldarms", 0.12, "smug", -1.35],
+	"carve": ["hammering", 0.7, "calm", -1.2],
+	"sweep": ["shovel-dig", 0.8, "angry", -0.9],
+	"sunbathe": ["sit-ground-idle", 0.4, "joy", -0.5],
+	"polish": ["hammering", 0.45, "calm", -1.2],
 }
 ## What is in which hand (see Handful).
 const HANDS: Dictionary = {
@@ -65,6 +96,11 @@ const HANDS: Dictionary = {
 	"preach": {"l": "psalter"},
 	"build": {"r": "mallet"},
 	"wait": {"l": "hourglass"},
+	"sell": {"l": "purse"},
+	"pose": {"l": "sceptre"},
+	"carve": {"r": "mallet", "l": "chisel"},
+	"sweep": {"r": "broom"},
+	"polish": {"r": "rag"},
 }
 
 var eid: int = -1
@@ -170,7 +206,13 @@ func _props() -> void:
 		elif look == "knight" and role == "wed":
 			what = ""
 		if what != "":
-			_extra.append(figure.hold(side, Handful.of(what), what not in ["polearm", "mallet"]))
+			_extra.append(
+				figure.hold(
+					side,
+					Handful.of(what),
+					what not in ["polearm", "mallet", "broom", "rag", "chisel"]
+				)
+			)
 
 
 ## It belongs to the bed's owner, not the bed.

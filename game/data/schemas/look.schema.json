@@ -245,6 +245,11 @@
 			},
 			"minItems": 2,
 			"maxItems": 2
+		},
+		"air": {
+			"type": "string",
+			"minLength": 1,
+			"description": "What can be heard when nothing is happening: art/audio/foley/<air>.ogg"
 		}
 	},
 	"required": [

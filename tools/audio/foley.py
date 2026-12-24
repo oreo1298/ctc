@@ -540,6 +540,111 @@ def scales(k: int) -> np.ndarray:
     return done(air(mix((0, 0, band(a, 120, 5200)), (0.08, -9, links)), -15), -24, 0.4)
 
 
+# ----------------------------------------------------- the yellow wind
+@recipe("awning", 3)
+def awning(k: int) -> np.ndarray:
+    """Canvas takes a boulder, thinks about it, and gives it back."""
+    n = secs(0.7)
+    t = np.arange(n) / SR
+    slap = band(noise(0.7, 300 + k)[:n], 140, 2600) * (np.exp(-t * 26) * np.clip(t / 0.004, 0, 1))[:, None]
+    f = [92.0, 78.0, 106.0][k]
+    ph = 2 * np.pi * np.cumsum(f * (1 + 0.5 * np.exp(-t * 14))) / SR
+    skin = np.sin(ph + 0.7 * np.sin(ph * 2)) * np.exp(-t * 7.5) * np.clip(t / 0.006, 0, 1)
+    ropes = speed(hit(["chain_01", "wood_cracking_01", "chain_02"][k], 0.7, length=0.5), 0.8)
+    snap = band(noise(0.4, 310 + k), 900, 6000)
+    ts = np.arange(len(snap)) / SR
+    snap = snap * (np.exp(-ts * 40) * np.clip(ts / 0.002, 0, 1))[:, None]
+    x = mix((0, 0, slap * 1.6), (0, 0, np.repeat(skin[:, None], 2, axis=1)), (0.03, -16, ropes), (0.17, -9, snap))
+    return done(air(x, -16), -18, 0.2)
+
+
+@recipe("rocket", 3, 0.45)
+def rocket(k: int) -> np.ndarray:
+    """A firework that has just been told which way is up. It was not listening."""
+    d = [1.5, 1.8, 1.3][k]
+    n = secs(d)
+    t = np.arange(n) / SR
+    u = t / d
+    jet = band(noise(d, 320 + k)[:n], 320, 7500) * (np.clip(t / 0.03, 0, 1) * (1 - u) ** 0.8)[:, None]
+    f = np.interp(u, [0, 0.12, 0.7, 1], [[700, 1500, 2300, 1900], [600, 1250, 2050, 1400], [820, 1800, 2700, 2500]][k])
+    ph = 2 * np.pi * np.cumsum(f * (1 + 0.02 * np.sin(2 * np.pi * 23 * t))) / SR
+    whistle = np.sin(ph + 0.6 * np.sin(2 * ph)) * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.7
+    cough = hit(["fw_05", "spell_fire_03", "fw_02"][k], 0.8, length=0.9)
+    x = mix((0, 0, jet * 0.9), (0, -15, np.repeat(whistle[:, None], 2, axis=1)), (0, -3, cough), (0, -8, sub(120, 45, 0.3)))
+    return done(air(x, -13), -18, 0.3)
+
+
+@recipe("glare", 1, 0.4)
+def glare(_k: int) -> np.ndarray:
+    """Loop: sunlight, in quantity. A thin glassy ring and something frying."""
+    length, cross = 7.0, 1.0
+    n = secs(length + cross)
+    t = np.arange(n) / SR
+    ring = np.zeros((n, 2))
+    for j, f in enumerate((1318.5, 1975.5, 2637.0, 3951.1)):
+        for c in range(2):
+            ring[:, c] += np.sin(2 * np.pi * (f + c * 0.7) * t + j) * (0.6 + 0.4 * np.sin(2 * np.pi * (0.13 + 0.07 * j) * t + c)) / (j + 1.5)
+    fry = band(noise(length + cross, 330), 2600, 9000)
+    pops = np.clip(np.abs(band(noise(length + cross, 331), None, 45)), 0, None)
+    fry = fry * (0.25 + 1.4 * (pops / pops.max()) ** 2)
+    return dsp.loud(dsp.loop(dsp.reverb(ring * 0.05, ROOM, -10)[:n] + fry * 0.5, length, cross), -28)
+
+
+@recipe("sand", 1, 0.4)
+def sand(_k: int) -> np.ndarray:
+    """Loop: a great deal of sand going somewhere."""
+    length, cross = 6.0, 1.0
+    n = secs(length + cross)
+    hiss_ = band(noise(length + cross, 340)[:n], 1400, 7800)
+    weight = band(noise(length + cross, 341)[:n], 90, 420)
+    slow = np.abs(band(noise(length + cross, 342)[:n], None, 2.2))
+    slow = 0.55 + 0.6 * slow / slow.max()
+    return dsp.loud(dsp.loop((hiss_ * 0.7 + weight * 0.8) * slow, length, cross), -24)
+
+
+@recipe("gust", 1, 0.4)
+def gust(_k: int) -> np.ndarray:
+    """Loop: the yellow wind with its shoulder to the canvas. Sand in it, too."""
+    length, cross = 9.0, 1.5
+    n = secs(length + cross)
+    t = np.arange(n) / SR
+    low = band(noise(length + cross, 350)[:n], 90, 520)
+    grit = band(noise(length + cross, 351)[:n], 2600, 8500)
+    howl = np.zeros((n, 2))
+    for j, f in enumerate((310.0, 467.0)):
+        sway = np.sin(2 * np.pi * (2 + j) / length * t + j)
+        howl += band(noise(length + cross, 352 + j)[:n], f * 0.94, f * 1.06, 3) * (0.55 + 0.45 * sway)[:, None]
+    flap = np.clip(np.sin(2 * np.pi * 6.0 * t + 2.2 * np.sin(2 * np.pi * 0.9 * t)), 0, 1) ** 5
+    cloth = band(noise(length + cross, 356)[:n], 220, 1500) * flap[:, None]
+    x = low * 0.8 + howl * 2.2 + grit * 0.12 + cloth * 0.35
+    return dsp.loud(dsp.loop(x, length, cross), -24)
+
+
+@recipe("desert", 1, 0.35)
+def desert(_k: int) -> np.ndarray:
+    """Nothing for miles, and all of it is moving. Insects; one distant goat bell."""
+    length, cross = 26.0, 3.0
+    n = secs(length + cross)
+    t = np.arange(n) / SR
+    w = band(noise(length + cross, 360)[:n], 110, 640)
+    slow = np.abs(band(noise(length + cross, 361)[:n], None, 0.3))
+    w = w * (0.35 + 0.9 * slow / slow.max())
+    grit = band(noise(length + cross, 362)[:n], 3000, 8000) * (0.2 + slow / slow.max())
+    # Cicadas: a dry rattle that swells, stops, and is answered from the other side.
+    bugs = np.zeros((n, 2))
+    for j, (f, side, rate) in enumerate(((4300, -0.6, 3), (5100, 0.7, 2), (3700, 0.2, 5))):
+        x = band(noise(length + cross, 363 + j)[:n], f * 0.93, f * 1.07, 3)
+        x *= (np.clip(np.sin(2 * np.pi * (27 + 6 * j) * t), 0, 1) * np.clip(np.sin(2 * np.pi * rate / length * t + 1.9 * j), 0, 1) ** 0.6)[:, None]
+        bugs += dsp.pan(x, side)
+    x = w * 0.9 + grit * 0.1 + bugs * 0.55
+    rng = np.random.default_rng(366)
+    tin = band(hit("bfh1_metal_hit_04", 1.5, length=0.6), 900, 6000)
+    for at in (4.1, 4.9, 5.4, 15.2, 16.3, 17.0, 17.4):
+        i = secs(at + rng.uniform(-0.1, 0.1))
+        x[i:i + len(tin)] += dsp.pan(tin, -0.45) * 0.02 * rng.uniform(0.6, 1.0)
+    return dsp.loop(dsp.loud(dsp.limit(x, -6.0), -31), length, cross)
+
+
 # --------------------------------------------------------------- open loops
 @recipe("meadow", 1, 0.35)
 def meadow(_k: int) -> np.ndarray:

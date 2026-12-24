@@ -88,7 +88,37 @@ path = [
 	"game/art/audio/voices/constance_*",
 	"game/art/audio/voices/matilda_*",
 	"game/art/audio/voices/ermintrude_*",
+	"game/art/audio/voices/ottilie_*",
+	"game/art/audio/voices/cordelia_*",
+	"game/art/audio/voices/beatrix_*",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Siegefall contributors", "2021 Cori Samuel, LibriVox and NVIDIA (Hi-Fi Multi-Speaker English TTS Dataset)"]
 SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = [
+	"game/art/audio/voices/dinah_*",
+	"game/art/audio/voices/priscilla_*",
+	"game/art/audio/voices/philippa_*",
+	"game/art/audio/voices/rosalind_*",
+	"game/art/audio/voices/delphine_*",
+	"game/art/audio/voices/zenobia_*",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Siegefall contributors", "2019 University of Edinburgh (Alba speech corpus: Cassia Valentini-Botinhao, Junichi Yamagishi)", "2021 Cori Samuel, LibriVox and NVIDIA (Hi-Fi Multi-Speaker English TTS Dataset)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = [
+	"game/art/audio/voices/leopold_*",
+	"game/art/audio/voices/valentine_*",
+	"game/art/audio/voices/thaddeus_*",
+	"game/art/audio/voices/rufus_*",
+	"game/art/audio/voices/hieronymus_*",
+	"game/art/audio/voices/crispin_*",
+	"game/art/audio/voices/casimir_*",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Siegefall contributors", "2020 Google and contributors (UK and Ireland English Dialect speech data set)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"

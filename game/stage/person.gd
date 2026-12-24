@@ -32,6 +32,9 @@ const STUFF: Dictionary = {
 	"steel": ["res://art/scans/iron", 3.0, 0.38, 0.95, 0.5, 0.0, 0.35],
 	"bronze": ["res://art/scans/iron", 3.0, 0.4, 0.95, 0.5, 0.0, 0.35, Color(0.62, 0.45, 0.28)],
 	"gold": ["res://art/scans/iron", 3.0, 0.3, 1.0, 0.4, 0.0, 0.2, Color(1.0, 0.76, 0.36)],
+	"iron": ["res://art/scans/iron", 3.0, 0.5, 0.9, 0.5, 0.0, 0.5],
+	"wood": ["res://art/scans/wood", 3.0, 0.7, 0.0, 0.6, 0.0, 0.8],
+	"straw": ["res://art/scans/thatch", 2.2, 0.9, 0.0, 1.4, 0.0, 0.9],
 }
 
 static var _materials: Dictionary = {}

@@ -259,6 +259,8 @@ CAST = {"grumbold": grumbold, "wendel": wendel, "hortensia": hortensia, "pumble"
 if __name__ == "__main__":
     import relatives  # noqa: E402
     CAST |= relatives.CAST
+    import saffron  # noqa: E402
+    CAST |= saffron.CAST
     src, skel, out, *names = sys.argv[sys.argv.index("--") + 1:]
     base = dict(np.load(src)); rest = json.load(open(skel))
     for name in names or CAST:

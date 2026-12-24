@@ -36,7 +36,7 @@ var _creak_wait: float = 6.0
 var _rng := RandomNumberGenerator.new()
 
 
-func setup(stage: Stage, camera: StageCamera, tune_book: String = "greenmantle") -> void:
+func setup(stage: Stage, camera: StageCamera, tune_book: String = "") -> void:
 	_stage = stage
 	_camera = camera
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -45,8 +45,9 @@ func setup(stage: Stage, camera: StageCamera, tune_book: String = "greenmantle")
 	stage.add_child(foley)
 	band = Band.new()
 	add_child(band)
-	band.setup(tune_book)
-	_air = foley.bed("meadow", &"Air")
+	var realm: Dictionary = Campaign.realm_of(stage.castle.id)
+	band.setup(tune_book if tune_book != "" else str(realm.get("tunes", "greenmantle")))
+	_air = foley.bed(str(Data.look.get("air", "meadow")), &"Air")
 	_strain = foley.bed("strain")
 	_wind = foley.bed("wind")
 	_blaze = foley.bed("blaze")
@@ -196,6 +197,18 @@ func _on_shown(e: Dictionary) -> void:
 				_land()
 		&"trick":
 			foley.play("boing", _at(e), -4.0, 1.2)
+		&"boing":
+			var bounce: float = clampf(linear_to_db(float(e["n"])) * 0.5, -12.0, 3.0)
+			foley.play("awning", _at(e), bounce, _rng.randf_range(0.9, 1.1))
+			_touched = true
+			_warm(0.25)
+			_land()
+		&"rocket":
+			foley.play("rocket", _at(e), 1.0, _rng.randf_range(0.88, 1.15))
+			_warm(0.5)
+		&"beam":
+			if not bool(e["on"]):
+				foley.play("crockery", _thing(e), -4.0, 0.7)
 		&"cut", &"link_hit":
 			foley.play(
 				"chain" if _rng.randf() < 0.6 else "wood_break",

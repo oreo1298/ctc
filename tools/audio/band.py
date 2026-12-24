@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """The King's band: plays the score on sampled instruments, stem by stem.
 
-    python3 tools/audio/band.py --vsco DIR --vcsl DIR [--only STEM] OUT
+    python3 tools/audio/band.py --vsco DIR --vcsl DIR [--only STEM] [--book REALM] OUT
 
 The samples are the CC0 libraries VSCO 2 Community Edition and VCSL by Versilian
 Studios. The score below is original to Siegefall. All stems share one tempo and
@@ -12,7 +12,9 @@ one length, so the game can fade between them at any moment.
 from __future__ import annotations
 
 import argparse
+import importlib
 import re
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -28,6 +30,12 @@ LENGTH = BARS * 4 * BEAT
 NAMES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 ROOTS = {"vsco": Path(), "vcsl": Path()}
 HALL = None
+
+
+def set_tempo(bpm: float) -> None:
+    global BPM, BEAT, LENGTH
+    BPM, BEAT = bpm, 60.0 / bpm
+    LENGTH = BARS * 4 * BEAT
 
 
 def midi(name: str, middle: int = 4) -> int:
@@ -125,10 +133,10 @@ class Kit(Instrument):
 class Track:
     """Notes for one instrument, drawn onto a loop that wraps round."""
 
-    def __init__(self, inst: Instrument, seed: int, human: float = 0.009, length: float = LENGTH) -> None:
+    def __init__(self, inst: Instrument, seed: int, human: float = 0.009, length: float | None = None) -> None:
         self.inst, self.rng, self.human = inst, np.random.default_rng(seed), human
-        self.length = length
-        self.dry = np.zeros((secs(length), 2))
+        self.length = length or LENGTH
+        self.dry = np.zeros((secs(self.length), 2))
 
     def note(self, beat: float, pitch: int, vel: float, beats: float) -> None:
         t = beat * BEAT + self.rng.normal(0, self.human) - self.inst.late
@@ -480,13 +488,18 @@ STINGERS = {"win": (stinger_win, -13.0), "got": (stinger_got, -15.0), "trick": (
             "miss": (stinger_miss, -19.0), "whiff": (stinger_whiff, -18.0), "open": (stinger_open, -16.0)}
 
 
-def work(job: tuple[str, str, str, str]) -> str:
+def work(job: tuple[str, str, str, str, str]) -> str:
     global HALL
-    name, vsco, vcsl, out = job
+    name, vsco, vcsl, out, book = job
+    stems = STEMS
+    if book:
+        score = importlib.import_module(f"score_{book}")
+        set_tempo(score.BPM)
+        stems = score.stems(sys.modules[__name__])
     ROOTS["vsco"], ROOTS["vcsl"] = Path(vsco), Path(vcsl)
     HALL = dsp.room(1.7, 0.022, 5200.0, 7) * db(-2.0)
-    if name in STEMS:
-        make, level = STEMS[name]
+    if name in stems:
+        make, level = stems[name]
         x = sum(t.render() for t in make())
     else:
         make, level = STINGERS[name]
@@ -503,10 +516,11 @@ def main() -> None:
     p.add_argument("--vsco", required=True)
     p.add_argument("--vcsl", required=True)
     p.add_argument("--only", default="")
+    p.add_argument("--book", default="", help="another realm's score: saffron")
     a = p.parse_args()
-    names = [n for n in [*STEMS, *STINGERS] if not a.only or n in a.only.split(",")]
+    names = [n for n in ([*STEMS] if a.book else [*STEMS, *STINGERS]) if not a.only or n in a.only.split(",")]
     with ProcessPoolExecutor(4) as pool:
-        for line in pool.map(work, [(n, a.vsco, a.vcsl, a.out) for n in names]):
+        for line in pool.map(work, [(n, a.vsco, a.vcsl, a.out, a.book) for n in names]):
             print(line)
 
 

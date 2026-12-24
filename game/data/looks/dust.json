@@ -82,6 +82,7 @@
 	"grime": 0.8,
 	"lamps": 1.6,
 	"weather": "sand",
+	"air": "desert",
 	"tree_share": 0.16,
 	"grass_share": 0.07
 }

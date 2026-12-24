@@ -32,7 +32,56 @@ static func of(what: String) -> Bundle:
 			_hourglass(b)
 		"bouquet":
 			_bouquet(b)
+		"broom":
+			_broom(b)
+		"sceptre":
+			_sceptre(b)
+		"chisel":
+			b.on("steel").tube(
+				PackedVector3Array([Vector3(0, -0.04, 0), Vector3(0, -0.2, 0)]), 0.013, 6
+			)
+			b.on("wood").tube(
+				PackedVector3Array([Vector3(0, -0.04, 0), Vector3(0, 0.07, 0)]), 0.017, 7
+			)
+		"rag":
+			b.on("linen", Bazaar.MADDER).lump(
+				Vector3(0, -0.03, 0.05), Vector3(0.07, 0.05, 0.1), 9, 0.6
+			)
+			b.on("linen", Bazaar.MADDER * 0.85).lump(
+				Vector3(0.02, -0.12, 0.05), Vector3(0.045, 0.1, 0.03), 8, 0.6
+			)
 	return b
+
+
+static func _broom(b: Bundle) -> void:
+	b.on("wood").tube(PackedVector3Array([Vector3(0, -0.55, 0), Vector3(0, 0.72, 0)]), 0.014, 7)
+	for i: int in 34:
+		var a: float = b.rng.randf() * TAU
+		var r: float = b.rng.randf_range(0.03, 0.1)
+		b.on("thatch", Color(0.95, 0.85, 0.6), 0.2).tube(
+			PackedVector3Array(
+				[
+					Vector3(cos(a) * 0.016, 0.62, sin(a) * 0.016),
+					Vector3(cos(a) * r, 1.0 + b.rng.randf() * 0.08, sin(a) * r)
+				]
+			),
+			0.007,
+			4
+		)
+	b.on("rope").lathe(Props.ring(0.026, 0.68, 0.06, 0.006), Vector3.ZERO, 10)
+
+
+## A crook, for a man with nothing to herd.
+static func _sceptre(b: Bundle) -> void:
+	var p := PackedVector3Array([Vector3(0, -0.34, 0), Vector3(0, 0.42, 0)])
+	for i: int in 9:
+		var a: float = PI - PI * 1.25 * i / 8.0
+		p.append(Vector3(0, 0.44 + sin(a) * 0.09, 0.09 + cos(a) * 0.09))
+	b.on("gold").tube(p, 0.017, 8)
+	for i: int in 6:
+		b.on("glaze", Bazaar.COBALT).lathe(
+			Props.ring(0.019, -0.26 + i * 0.12, 0.05, 0.004), Vector3.ZERO, 9
+		)
 
 
 static func _polearm(b: Bundle) -> void:

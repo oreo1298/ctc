@@ -10,6 +10,10 @@ var _stage: Stage
 var _foley: Foley
 var _roll: AudioStreamPlayer
 var _sails: AudioStreamPlayer
+var _sand: AudioStreamPlayer
+var _glare: AudioStreamPlayer
+var _gust: AudioStreamPlayer
+var _slide: float = 0.0
 var _was: Dictionary[int, Vector3] = {}
 var _speed: float = 0.0
 var _turn: float = 0.0
@@ -30,19 +34,27 @@ func _init(stage: Stage, foley: Foley) -> void:
 		_roll = foley.bed("rolling")
 	if parts.any(func(s: String) -> bool: return s.ends_with(" sails")):
 		_sails = foley.bed("sails")
+	if parts.any(func(s: String) -> bool: return s.ends_with(" sand")):
+		_sand = foley.bed("sand")
+	if parts.any(func(s: String) -> bool: return s.begins_with("mirror ")):
+		_glare = foley.bed("glare")
+	if stage.castle.has_gusts():
+		_gust = foley.bed("gust")
 
 
 func show_frame(real: float) -> void:
 	# Seconds on stage, which slow motion stretches.
 	var dt: float = real * clampf(Engine.time_scale, 0.05, 1.0)
 	if dt < 0.0005 or _stage.get_tree().paused:
-		_ride(_roll, -80.0, real)
+		for p: AudioStreamPlayer in [_roll, _sand, _glare, _gust]:
+			_ride(p, -80.0, real)
 		return
 	var rolling: float = 0.0
 	var turning: float = 0.0
+	var sliding: float = 0.0
 	for id: int in _stage.things:
 		var v := _stage.things[id] as PartView
-		if v == null or not v.style in ["cask_end", "sails", "scale_beam"]:
+		if v == null or not v.style in ["cask_end", "sails", "scale_beam", "sand"]:
 			continue
 		var now := Vector3(v.position.x, v.position.y, v.rotation.z)
 		var before: Vector3 = _was.get(id, now)
@@ -50,6 +62,8 @@ func show_frame(real: float) -> void:
 		var spin: float = absf(angle_difference(before.z, now.z)) / dt
 		if v.style == "sails" and v.generation == 0:
 			turning = spin
+		elif v.style == "sand":
+			sliding += minf(Vector2(now.x - before.x, now.y - before.y).length() / dt, 6.0)
 		elif v.style == "cask_end" and v.generation == 0:
 			rolling += minf(Vector2(now.x - before.x, now.y - before.y).length() / dt, 14.0)
 		elif v.style == "scale_beam" and spin > 0.22 and _beam_wait <= 0.0:
@@ -64,7 +78,21 @@ func show_frame(real: float) -> void:
 	_ride(_sails, lerpf(-34.0, -9.0, clampf(_turn, 0.0, 1.0)) if _turn > 0.05 else -80.0, real)
 	if _sails != null:
 		_sails.pitch_scale = clampf(0.55 + _turn * 0.6, 0.55, 1.6) * _foley.slur
+	_desert(dt, real, sliding)
 	_masons(dt)
+
+
+## Sand on the move, sunlight on the loose, and the wind when it is its turn.
+func _desert(dt: float, real: float, sliding: float) -> void:
+	_slide = lerpf(_slide, sliding, 1.0 - exp(-dt * 7.0))
+	_ride(_sand, clampf(linear_to_db(_slide / 40.0), -30.0, 3.0) if _slide > 1.2 else -80.0, real)
+	if _sand != null:
+		_sand.pitch_scale = clampf(0.8 + _slide * 0.004, 0.8, 1.2) * _foley.slur
+	_ride(_glare, -9.0 if _stage.shining() else -80.0, real)
+	if _gust != null:
+		var k: float = _stage.castle.gust_at(_stage.cursor)
+		_ride(_gust, lerpf(-34.0, -4.0, sqrt(k)) if k > 0.01 else -80.0, real)
+		_gust.pitch_scale = lerpf(0.8, 1.1, k) * _foley.slur
 
 
 func _masons(dt: float) -> void:

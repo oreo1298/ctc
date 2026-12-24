@@ -324,13 +324,17 @@ static func _plinth(b: Bundle, s: Vector2) -> void:
 	b.on("bronze", Bazaar.BRASS).box(
 		Vector3(-hw * 0.5, -0.09, d - 0.05), Vector3(hw * 0.5, 0.09, d - 0.03), 0.008
 	)
-	for i: int in 3:
-		var w: float = hw * [0.36, 0.42, 0.24][i]
-		b.on("cinder").box(
-			Vector3(-w, 0.045 - i * 0.045, d - 0.03),
-			Vector3(w, 0.055 - i * 0.045, d - 0.027),
-			0.001
-		)
+	# A name, and under it what he was famous for. Long, and all of it worn.
+	for i: int in 2:
+		var x: float = -hw * 0.4
+		while x < hw * 0.4:
+			var w: float = b.rng.randf_range(0.03, 0.075)
+			b.on("cinder").box(
+				Vector3(x, 0.022 - i * 0.058, d - 0.03),
+				Vector3(minf(x + w, hw * 0.42), 0.046 - i * 0.05, d - 0.027),
+				0.001
+			)
+			x += w + 0.02
 
 
 ## A ram, lying down, in the way: guardian of the road for two thousand years

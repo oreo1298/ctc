@@ -246,6 +246,14 @@ func _gust(t: float) -> float:
 	return 0.12 + 0.1 * sin(t * 0.011) + 0.06 * sin(t * 0.029)
 
 
+## Whether any mirror is throwing the sun about.
+func shining() -> bool:
+	for id: int in _beams:
+		if _beams[id].shining():
+			return true
+	return false
+
+
 ## Where the lead shot is while it is a danger to anybody.
 func threat_point() -> Vector3:
 	var n: Node3D = things.get(_lead)
@@ -317,6 +325,7 @@ func _apply(e: Dictionary) -> void:
 		&"beam":
 			if not _beams.has(int(e["id"])):
 				var bv := BeamView.new()
+				bv.engine_x = castle.trebuchet.x
 				_castle_root.add_child(bv)
 				_beams[int(e["id"])] = bv
 			_beams[int(e["id"])].on_event(e)

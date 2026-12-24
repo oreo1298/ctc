@@ -53,6 +53,30 @@ ONSETS = {
     "mason_b": "j w y d l r".split(),
     "ermintrude": "v l n p f w tr".split(),
     "theobald": "v m l d gl s th".split(),
+    "dinah": "d m l b t w n".split(),
+    "priscilla": "p pr kr m r t f".split(),
+    "leopold": "l p k r t sh n".split(),
+    "cosmo": "m k h w gl b z".split(),
+    "philippa": "f l b k t dr g".split(),
+    "aurelio": "l r v sh n f y".split(),
+    "balthazar": "b z th d g m bl".split(),
+    "valentine": "v l t n f kw".split(),
+    "ottilie": "t l w m n h".split(),
+    "thaddeus": "th d s t r l n".split(),
+    "rufus": "r f b h w y gr".split(),
+    "rosalind": "r z l n t s w".split(),
+    "cordelia": "d l h w v f sh".split(),
+    "isidore": "z d s l n p m".split(),
+    "hieronymus": "h r n m w str l".split(),
+    "ignatius": "g n sh m h w th".split(),
+    "delphine": "d f l p s y n".split(),
+    "florian": "f fl r z w b p".split(),
+    "beatrix": "b t r kr p tw s".split(),
+    "crispin": "kr sp p t s n v".split(),
+    "linus": "l b dr v gr tr m".split(),
+    "basil": "b z l w m".split(),
+    "zenobia": "z n v s bl d str".split(),
+    "casimir": "k z m s r b t".split(),
 }
 VOWELS = {
     "king": "o u a oo or um ar".split(),
@@ -80,6 +104,30 @@ VOWELS = {
     "mason_b": "oy u er i ow".split(),
     "ermintrude": "ee oo i ay ah".split(),
     "theobald": "oh or ah er oo".split(),
+    "dinah": "a i oo ay u".split(),
+    "priscilla": "i ee ar or ay".split(),
+    "leopold": "oh ee ay a i".split(),
+    "cosmo": "oh o er or ah".split(),
+    "philippa": "i u a oh ar".split(),
+    "aurelio": "oh ay ee ah oo".split(),
+    "balthazar": "ar u oh or a".split(),
+    "valentine": "a ay i ew e".split(),
+    "ottilie": "o i er ay oh".split(),
+    "thaddeus": "a ee u i ay".split(),
+    "rufus": "oo u ow er a".split(),
+    "rosalind": "o ay i ee a".split(),
+    "cordelia": "or ee ah oo ay".split(),
+    "isidore": "i oh e ay oo".split(),
+    "hieronymus": "ay oh er i u".split(),
+    "ignatius": "ay u oh er or".split(),
+    "delphine": "ee e oo ay i".split(),
+    "florian": "o i a ow ee".split(),
+    "beatrix": "ee i a ay e".split(),
+    "crispin": "i e ee a oy".split(),
+    "linus": "ah oh ee ar oo".split(),
+    "basil": "a oo u ah er".split(),
+    "zenobia": "oh ee ah ay or".split(),
+    "casimir": "a i ee ow u".split(),
 }
 # Nonsense must stay nonsense.
 RUDE = re.compile(r"f[uo]+c?k|sh[iey]+t|[ck]u+n+t|d[iy]+c?k|c[oa]+c?k|k[oa]+c?k|t[iy]+tt?s?$|n[iey]+g|f[ae]+g|p[uo]+ss|b[iey]+t?ch|[ck]u+m|w[ae]n?k|"
@@ -112,6 +160,30 @@ CAST = {
     "mason_b": ("en_US-norman-medium", None, 1.12, 0.90, 0.9),
     "ermintrude": ("en_GB-cori-medium", None, 1.16, 0.88, 1.0),
     "theobald": ("en_US-norman-medium", None, 0.86, 1.10, 0.8),
+    "dinah": ("en_GB-alba-medium", None, 1.04, 0.9, 0.9),
+    "priscilla": ("en_GB-alba-medium", None, 0.88, 1.04, 0.9),
+    "leopold": ("en_GB-northern_english_male-medium", None, 1.16, 0.9, 0.8),
+    "cosmo": ("en_US-norman-medium", None, 0.9, 1.06, 0.9),
+    "philippa": ("en_GB-alba-medium", None, 0.92, 0.9, 0.8),
+    "aurelio": ("en_US-bryce-medium", None, 1.12, 0.98, 1.0),
+    "balthazar": ("en_US-john-medium", None, 0.76, 1.16, 1.0),
+    "valentine": ("en_GB-northern_english_male-medium", None, 1.24, 0.92, 1.0),
+    "ottilie": ("en_GB-cori-medium", None, 1.0, 1.2, 0.5),
+    "thaddeus": ("en_GB-northern_english_male-medium", None, 0.98, 1.0, 0.7),
+    "rufus": ("en_GB-northern_english_male-medium", None, 0.84, 0.98, 1.0),
+    "rosalind": ("en_GB-alba-medium", None, 1.14, 0.86, 0.9),
+    "cordelia": ("en_GB-cori-medium", None, 0.96, 1.12, 1.0),
+    "isidore": ("en_US-bryce-medium", None, 1.32, 1.0, 0.8),
+    "hieronymus": ("en_GB-northern_english_male-medium", None, 1.06, 1.18, 1.0),
+    "ignatius": ("en_US-norman-medium", None, 1.04, 1.44, 0.8),
+    "delphine": ("en_GB-alba-medium", None, 1.2, 1.06, 0.8),
+    "florian": ("en_US-bryce-medium", None, 1.24, 0.8, 1.0),
+    "beatrix": ("en_GB-cori-medium", None, 1.06, 1.02, 0.9),
+    "crispin": ("en_GB-northern_english_male-medium", None, 1.32, 0.96, 0.9),
+    "linus": ("en_US-john-medium", None, 0.86, 0.98, 1.0),
+    "basil": ("en_US-norman-medium", None, 0.84, 1.16, 0.8),
+    "zenobia": ("en_GB-alba-medium", None, 0.82, 1.1, 1.0),
+    "casimir": ("en_GB-northern_english_male-medium", None, 1.4, 0.88, 0.9),
 }
 
 
@@ -148,7 +220,9 @@ def ring(x: np.ndarray, peaks: list[tuple[float, float, float]]) -> np.ndarray:
 
 # Whose voice is built the same way, near enough.
 KIN = {"barnaby": "king", "mason_a": "king", "osbert": "wendel", "osgar": "wendel", "odo": "wendel",
-       "constance": "hortensia", "edwin": "hortensia", "hob": "pumble"}
+       "constance": "hortensia", "edwin": "hortensia", "hob": "pumble", "balthazar": "king", "linus": "king",
+       "rufus": "tobias", "basil": "pumble", "cosmo": "theobald", "ignatius": "tomb", "cordelia": "hortensia",
+       "zenobia": "zenobia", "crispin": "sybil", "leopold": "sybil", "aurelio": "wendel", "priscilla": "tobias"}
 
 
 def dress(who: str, x: np.ndarray) -> np.ndarray:
@@ -186,6 +260,13 @@ def dress(who: str, x: np.ndarray) -> np.ndarray:
     elif who == "theobald":
         # There is a church in it wherever he goes.
         x = dsp.reverb(x + 0.4 * band(x, None, 300), dsp.room(1.8, 0.03, 3000.0, 4), -11)
+    elif who == "tomb":
+        # From quite a long way in.
+        x = dsp.reverb(band(x, 90, 3400), dsp.room(1.1, 0.018, 2200.0, 6), -9)
+    elif who == "zenobia":
+        # Every word lands like a gong in the next room.
+        x = x + 0.4 * band(x, None, 300)
+        x = dsp.reverb(x, dsp.room(0.9, 0.02, 5200.0, 12), -15)
     elif who in ("tobias", "griselda"):
         x = x + 0.35 * band(x, None, 320)
     return x
