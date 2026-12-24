@@ -37,8 +37,9 @@ func setup(data: CastleData, light: StageLight, tier: StageLight.Tier) -> void:
 	add_child(_puffs)
 	_puffs.setup(quad, preload("res://stage/shaders/puff.gdshader"), int(1400 * amount))
 	_puffs.sorting_offset = 20.0
-	_puffs.set_param(&"sun_color", light.sun.light_color * 1.05)
-	_puffs.set_param(&"shade_color", light.env.ambient_light_color * 0.62)
+	var bright: float = float(Data.look.get("dust", 1.0))
+	_puffs.set_param(&"sun_color", light.sun.light_color * 1.05 * bright)
+	_puffs.set_param(&"shade_color", light.env.ambient_light_color * 0.62 * bright)
 	var kit := MeshKit.new()
 	kit.slab(
 		PackedVector2Array(

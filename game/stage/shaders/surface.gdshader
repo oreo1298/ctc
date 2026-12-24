@@ -144,8 +144,11 @@ void fragment() {
 	if (charred > 0.0) {
 		float k = smoothstep(0.0, 0.75, charred + (p.a - 0.5) * 0.4);
 		c = mix(c, vec3(0.028, 0.024, 0.022) + v * 0.04, k);
-		float ember = smoothstep(0.62, 0.9, p.a) * charred * (1.0 - charred) * 4.0;
-		EMISSION = vec3(1.0, 0.25, 0.04) * ember * glow * 2.5;
+		// Red in the cracks of the char, here and there, breathing.
+		float near = cracks(UV * 3.2 * mix(vec2(1.0), grain, 0.6) + p.rg * 0.2);
+		float hot = smoothstep(0.42, 0.7, noise(local.xy * 2.3 + local.z * 1.7 + TIME * 0.12));
+		float ember = (1.0 - smoothstep(0.015, 0.13, near)) * hot * smoothstep(0.0, 0.25, charred);
+		EMISSION = vec3(1.0, 0.2, 0.025) * ember * glow * (2.2 + 0.8 * sin(TIME * 3.1 + UV2.y * 40.0));
 	}
 	if (frost > 0.0) {
 		float k = frost * smoothstep(0.15, 0.7, p.a * 0.5 + up * 0.35 + 0.35);

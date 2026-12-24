@@ -469,6 +469,77 @@ def quill(_k: int) -> np.ndarray:
     return done(x, -34, 0.1)
 
 
+# ------------------------------------------------ mills, masons and churches
+@recipe("mason", 4)
+def mason(k: int) -> np.ndarray:
+    """Two or three taps of a mallet on a chisel. Nobody is in a hurry."""
+    tink = hit(["bfh1_metal_hit_04", "metal_hit_03", "bfh1_metal_hit_04", "metal_hit_03"][k], [1.25, 1.1, 1.35, 1.2][k], length=0.22)
+    knock = hit(["wood_hit_08", "bfh1_wood_hit_03", "wooden_02", "wood_hit_08"][k], 1.05, length=0.2)
+    grit = band(hit("stones_04", 1.2, length=0.3), 900, 9000)
+    tap = mix((0, -8, band(tink, 900, 9000)), (0, 0, band(knock, 160, 4000)), (0.01, -10, grit))
+    beats = [(0.0, 0.0), (0.27, -2.0), (0.55, -1.0)][: 2 + k % 2]
+    return done(air(mix(*[(t + 0.02 * k, g, speed(tap, 1.0 + 0.03 * i)) for i, (t, g) in enumerate(beats)]), -15), -25, 0.2)
+
+
+@recipe("rolling", 1, 0.4)
+def rolling(_k: int) -> np.ndarray:
+    """Loop: a full cask on its way downhill. The game sets speed and size."""
+    low = band(noise(9.0, 41), 45, 240) * (0.55 + 0.45 * np.sin(2 * np.pi * 2.3 * np.arange(secs(9.0)) / SR))[:, None]
+    slosh = band(noise(9.0, 42), 300, 900) * (0.4 + 0.6 * np.sin(2 * np.pi * 1.1 * np.arange(secs(9.0)) / SR + 1.0) ** 2)[:, None]
+    bumps = scatter(["wooden_02", "wood_hit_08", "bfh1_wood_hit_03"], 46, 8.4, 77, 0.45, 0.7, 0.8)
+    x = low * 1.0 + slosh * 0.16
+    n = min(len(x), len(bumps))
+    x[:n] += band(bumps[:n], 60, 2600) * 0.7
+    return dsp.limit(dsp.loud(dsp.loop(x, 6.5, 1.5), -22), -3)
+
+
+@recipe("sails", 1, 0.4)
+def sails(_k: int) -> np.ndarray:
+    """Loop: four arms going round, one of them without canvas."""
+    length, cross, turn = 8.0, 1.0, 8.0
+    t = np.arange(secs(length + cross)) / SR
+    out = np.zeros((len(t), 2))
+    for arm in range(4):
+        swell = np.clip(np.cos(2 * np.pi * (t / turn - arm / 4.0)), 0, 1) ** 5
+        swish = band(noise(length + cross, 60 + arm), 180, 1100 if arm != 2 else 500)
+        out += swish * swell[:, None] * (1.0 if arm != 2 else 0.35)
+    h = src("hinge")
+    for arm in range(4):
+        c = fade(speed(cut(h, 0.4 + 0.7 * arm, 0.9, 0.3), 0.4), 0.2, 0.5)
+        i = secs(turn * arm / 4.0 + 0.7)
+        c = c[: len(out) - i]
+        out[i:i + len(c)] += band(c, 90, 2600) * 0.22
+    return dsp.loud(dsp.loop(out, length, cross), -26)
+
+
+@recipe("organ", 3, 0.45)
+def organ(k: int) -> np.ndarray:
+    """What an organ says when it is hit: everything at once, then less and less."""
+    dur = [2.6, 3.4, 1.6][k]
+    notes = [[130.8, 155.6, 185.0, 233.1, 311.1], [98.0, 103.8, 146.8, 174.6, 207.7, 277.2], [261.6, 277.2, 370.0]][k]
+    t = np.arange(secs(dur)) / SR
+    rng = np.random.default_rng(80 + k)
+    x = np.zeros((len(t), 2))
+    for f in notes:
+        # The bellows run out: pitch and breath go together, not all pipes at once.
+        die = rng.uniform(0.45, 0.95) * dur
+        wind = np.clip(t / 0.05, 0, 1) * np.clip((die - t) / (die * 0.55), 0, 1)
+        phase = 2 * np.pi * np.cumsum(f * (0.93 + 0.07 * wind)) / SR
+        pipe = sum(a * np.sin(phase * h + rng.uniform(0, 6)) for h, a in [(1, 1.0), (2, 0.5), (3, 0.34), (4, 0.16), (5, 0.1), (6, 0.06)])
+        x += dsp.pan(np.repeat((pipe * wind ** 0.7)[:, None], 2, axis=1), float(rng.uniform(-0.5, 0.5))) * 0.2
+    breath = band(noise(dur, 90 + k), 500, 5000) * np.exp(-t / dur * 2.0)[:, None] * 0.12
+    clank = band(hit("metal_sheet_03", 0.7, length=1.0), 200, 6000)
+    return done(dsp.reverb(mix((0, 0, soft(x + breath, 1.4)), (0, -8, clank)), CAVE, -13), -19, 1.2)
+
+
+@recipe("scales", 3)
+def scales(k: int) -> np.ndarray:
+    """A long beam changing its mind."""
+    a = speed(cut(src("hinge"), [0.2, 1.5, 2.6][k], 1.3, 0.3), [0.72, 0.62, 0.8][k])
+    links = scatter(["chain_01", "chain_02", "chain_03"], 7, 0.9, 130 + k, 0.55, 0.8, 0.5)
+    return done(air(mix((0, 0, band(a, 120, 5200)), (0.08, -9, links)), -15), -24, 0.4)
+
+
 # --------------------------------------------------------------- open loops
 @recipe("meadow", 1, 0.35)
 def meadow(_k: int) -> np.ndarray:

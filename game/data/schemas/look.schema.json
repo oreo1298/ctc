@@ -148,6 +148,11 @@
 				"additionalProperties": false
 			}
 		},
+		"dust": {
+			"type": "number",
+			"minimum": 0.1,
+			"maximum": 1.5
+		},
 		"wet": {
 			"type": "number",
 			"minimum": 0,

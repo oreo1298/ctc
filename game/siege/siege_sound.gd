@@ -14,6 +14,7 @@ var _strain: AudioStreamPlayer
 var _wind: AudioStreamPlayer
 var _blaze: AudioStreamPlayer
 var _mouth: Voicebox
+var _machines: MachineSound
 var _low: AudioEffectLowPassFilter
 var _burning: Dictionary[int, bool] = {}
 var _tension: float = 0.0
@@ -51,6 +52,7 @@ func setup(stage: Stage, camera: StageCamera, tune_book: String = "greenmantle")
 	_blaze = foley.bed("blaze")
 	_mouth = Voicebox.new()
 	stage.add_child(_mouth)
+	_machines = MachineSound.new(stage, foley)
 	_low = Mixer.low_pass()
 	stage.shown.connect(_on_shown)
 
@@ -168,6 +170,9 @@ func _on_shown(e: Dictionary) -> void:
 			_hit(e)
 		&"broken":
 			_broken(e)
+		&"laid":
+			foley.play("mason", _at(e), -1.0)
+			foley.play("stone_small", _at(e), -4.0, 0.8)
 		&"splash":
 			var k: float = float(e["v"]) * sqrt(float(e["mass"]))
 			foley.play(
@@ -287,6 +292,8 @@ func _hit(e: Dictionary) -> void:
 	if tag == "bell":
 		foley.play("bell", p, clampf(g + 8.0, -14.0, 3.0))
 		return
+	if tag == "organ" and g > -20.0:
+		foley.play("organ", p, clampf(g + 6.0, -12.0, 1.0))
 	var size: String = "small" if n < 500.0 else ("medium" if n < 3200.0 else "large")
 	match str(e["m"]):
 		"wood":
@@ -320,6 +327,8 @@ func _broken(e: Dictionary) -> void:
 		_:
 			foley.play("stone_break", p, g)
 			_debris += area
+	if str(e["tag"]) == "organ":
+		foley.play("organ", p, 2.0, 0.8)
 	if str(e["tag"]) == "bathtub":
 		foley.play("splash_big", p, 2.0)
 	_debris_at = _debris_at.lerp(p, 0.4) if _debris + _timber > area * 1.5 else p
@@ -350,6 +359,7 @@ func show_frame(real: float) -> void:
 	_tails(real)
 	_music(real)
 	_beds(real)
+	_machines.show_frame(real)
 	band.show_frame(real)
 	# Slow motion and held breath close the curtains on the treble.
 	var open: float = 20500.0 if slow > 0.8 else 2600.0
