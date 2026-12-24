@@ -157,15 +157,18 @@ func _hunch(sim: Simulation, rng: RandomNumberGenerator) -> Dictionary:
 		return {}
 	var tell: Dictionary = sim.castle.tells[rng.randi() % sim.castle.tells.size()]
 	var goal: Vector2
+	var thing: SimBody
 	if tell.has("link"):
 		var k: SimLink = sim.links[int(tell["link"])]
 		if k.cut:
 			return {}
+		thing = k.b
 		goal = Units.to_m(k.anchor_a().lerp(k.anchor_b(), rng.randf_range(0.2, 0.8)))
 	else:
 		var p: SimPart = sim.part_named(str(tell["part"]))
 		if p == null or p.position.distance_to(p.home) > 60.0:
 			return {}
+		thing = p
 		goal = p.pos_m()
 	goal += Vector2(rng.randfn(0.0, 0.25), rng.randfn(0.0, 0.25))
 	var best: Dictionary = {}
@@ -177,13 +180,12 @@ func _hunch(sim: Simulation, rng: RandomNumberGenerator) -> Dictionary:
 		for load: int in range(1, sim.model.load_scales.size() + 1):
 			var scale: float = sim.model.load_scale(load) * float(def.get("speed_scale", 1.0))
 			var wind: float = SimShot.wind_accel_for(sim.castle.wind, def)
-			for f: Dictionary in AimSolver.phases_through(
-				sim.model, sim.castle.trebuchet, scale, wind, goal
-			):
+			for f: Dictionary in _ways(sim, thing, goal, scale, wind):
 				if not _curves[load - 1].in_band(f["phase"]):
 					continue
 				var v: float = (
-					_judge(sim, goal, f["phase"], scale, def, ammo, wind) + rng.randfn(0.0, 0.55)
+					_judge(sim, f["goal"], f["phase"], scale, def, ammo, wind)
+					+ rng.randfn(0.0, 0.55)
 				)
 				if v > best_v:
 					best_v = v
@@ -201,11 +203,15 @@ func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) ->
 	var weather: Array[float] = [0.0]
 	if not sim.castle.gusts.is_empty():
 		weather.append(1.0)
-	var goals: Dictionary[SimActor, Vector2] = {}
+	var goals: Dictionary[SimBody, Vector2] = {}
 	for a: SimActor in sim.actors:
 		if a.is_target and not a.is_out():
 			# People aim at the body, near enough.
-			goals[a] = a.pos_m() + Vector2(rng.randfn(0.0, 0.25), rng.randfn(0.0, 0.25))
+			goals[a as SimBody] = a.pos_m() + Vector2(rng.randfn(0.0, 0.25), rng.randfn(0.0, 0.25))
+	if sim.marsh != null:
+		# From where they stand, a well-painted aunt is an aunt.
+		for p: SimPart in sim.marsh.plausible():
+			goals[p as SimBody] = p.pos_m() + Vector2(rng.randfn(0.0, 0.25), rng.randfn(0.0, 0.25))
 	for ammo: String in sim.supply:
 		if not sim.has_supply(ammo) or (not only.is_empty() and not ammo in only):
 			continue
@@ -216,13 +222,13 @@ func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) ->
 				var mps: float = sim.castle.wind + gust * float(sim.castle.gusts.get("speed", 0.0))
 				var wind: float = SimShot.wind_accel_for(mps, def)
 				var plans: Array[Dictionary] = _banks(sim, goals, load, scale, def)
-				for a: SimActor in goals:
-					for f: Dictionary in AimSolver.phases_through(
-						sim.model, sim.castle.trebuchet, scale, wind, goals[a]
-					):
+				for a: SimBody in goals:
+					for f: Dictionary in _ways(sim, a, goals[a], scale, wind):
 						if _curves[load - 1].in_band(f["phase"]):
-							var v: float = _judge(sim, goals[a], f["phase"], scale, def, ammo, wind)
-							plans.append({"phase": f["phase"], "who": a.actor_name, "v": v})
+							var v: float = _judge(
+								sim, f["goal"], f["phase"], scale, def, ammo, wind
+							)
+							plans.append({"phase": f["phase"], "who": _called(a), "v": v})
 				for p: Dictionary in plans:
 					var bored: float = float(misses.get(p["who"], 0))
 					var v: float = (
@@ -240,9 +246,45 @@ func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) ->
 	return best
 
 
+## Releases that end at a goal; for one that is under way, at where it will
+## have got to by then.
+func _ways(
+	sim: Simulation, who: SimBody, goal: Vector2, scale: float, wind: float
+) -> Array[Dictionary]:
+	var out: Array[Dictionary] = AimSolver.phases_through(
+		sim.model, sim.castle.trebuchet, scale, wind, goal
+	)
+	var deck: Carrier = sim.marsh.deck_under(who) if sim.marsh != null else null
+	var under_way: bool = deck != null and deck.kind == "sail"
+	for i: int in out.size():
+		out[i]["goal"] = goal
+		if not under_way:
+			continue
+		var aim: Vector2 = goal
+		for again: int in 3:
+			var from: Vector2 = sim.launch_position(out[i]["phase"])
+			var vx: float = sim.model.launch_velocity(out[i]["phase"], scale).x
+			aim = goal + deck.ahead((aim.x - from.x) / maxf(vx, 1.0) * Units.TICKS_PER_SECOND)
+			var best: float = INF
+			var kept: float = out[i]["phase"]
+			for f: Dictionary in AimSolver.phases_through(
+				sim.model, sim.castle.trebuchet, scale, wind, aim
+			):
+				if absf(float(f["phase"]) - float(out[i]["phase"])) < best:
+					best = absf(float(f["phase"]) - float(out[i]["phase"]))
+					kept = f["phase"]
+			out[i]["phase"] = kept
+		out[i]["goal"] = aim
+	return out
+
+
+func _called(b: SimBody) -> String:
+	return (b as SimActor).actor_name if b is SimActor else "a board"
+
+
 ## Off an awning and up again: which of a handful of arcs ends near somebody.
 func _banks(
-	sim: Simulation, goals: Dictionary[SimActor, Vector2], load: int, scale: float, def: Dictionary
+	sim: Simulation, goals: Dictionary[SimBody, Vector2], load: int, scale: float, def: Dictionary
 ) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not _has_awnings(sim) or str(def.get("material", "")) == "iron" or def["shape"] == "flask":
@@ -261,7 +303,7 @@ func _banks(
 			var next: Vector2 = p + v / 30.0
 			v.y += 980.0 / 30.0
 			if bounced:
-				for a: SimActor in goals:
+				for a: SimBody in goals:
 					var d: float = (
 						Geometry2D
 						. get_closest_point_to_segment(a.position, p, next)
@@ -269,7 +311,7 @@ func _banks(
 					)
 					if d < near:
 						near = d
-						who = a.actor_name
+						who = _called(a)
 			var q := PhysicsRayQueryParameters2D.create(p, next)
 			q.collision_mask = SimBody.Layer.PARTS | SimBody.Layer.WORLD
 			var hit: Dictionary = space.intersect_ray(q)

@@ -1,0 +1,56 @@
+{
+	"$schema": "../schemas/look.schema.json",
+	"name": "Fog after Dark",
+	"blurb": "A drowned moon, and lanterns on the water. Something out there is singing hymns.",
+	"light": {
+		"sun": "#a8bcd2",
+		"sun_energy": 2.1,
+		"sun_height": 46,
+		"sun_side": -38,
+		"rim": "#8fb0b4",
+		"rim_energy": 0.5,
+		"ambient": "#46585f",
+		"ambient_energy": 1.05,
+		"horizon": "#4a5a5c",
+		"haze": "#4d5f60",
+		"haze_energy": 0.9,
+		"haze_density": 0.96,
+		"dust_density": 0.006,
+		"exposure": 1.2,
+		"contrast": 1.14,
+		"saturation": 0.9,
+		"sky_energy": 0.5,
+		"haze_begin": 30,
+		"haze_end": 120,
+		"mist_height": 0.8,
+		"plate": "tempest",
+		"sky_tint": "#a6bcbc",
+		"mist": 0.12
+	},
+	"land": {
+		"grass_dark": "#2b261b",
+		"grass": "#554c36",
+		"grass_light": "#84764f"
+	},
+	"surfaces": {
+		"stone": {
+			"tint": "#cdd0d4"
+		},
+		"wood": {
+			"tint": "#d6cfc6"
+		},
+		"thatch": {
+			"tint": "#e8e2d6"
+		},
+		"plaster": {
+			"tint": "#cdd0d4"
+		}
+	},
+	"dust": 0.7,
+	"wet": 0.75,
+	"snow": 0.0,
+	"grime": 0.7,
+	"lamps": 3.0,
+	"weather": "",
+	"tree_share": 0.75
+}

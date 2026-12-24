@@ -91,6 +91,13 @@
 					},
 					"bottom": {
 						"type": "number"
+					},
+					"kind": {
+						"enum": [
+							"water",
+							"bog"
+						],
+						"description": "A bog holds nothing up and lets nothing go."
 					}
 				},
 				"required": [
@@ -315,6 +322,11 @@
 					"comes_off": {
 						"type": "boolean",
 						"description": "Is knocked off what holds it instead of to pieces."
+					},
+					"of": {
+						"type": "string",
+						"minLength": 1,
+						"description": "Decoy: whose likeness it is."
 					}
 				},
 				"required": [
@@ -452,7 +464,9 @@
 							"sweep",
 							"sunbathe",
 							"skate",
-							"polish"
+							"polish",
+							"sob",
+							"keep"
 						]
 					},
 					"pos": {
@@ -770,6 +784,210 @@
 						"aim"
 					],
 					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		},
+		"marsh": {
+			"type": "object",
+			"description": "What the fen does here (game/sim/marsh.gd).",
+			"properties": {
+				"decks": {
+					"type": "array",
+					"minItems": 1,
+					"description": "Parts that carry whatever stands on them.",
+					"items": {
+						"type": "object",
+						"properties": {
+							"part": {
+								"type": "string",
+								"minLength": 1
+							},
+							"kind": {
+								"enum": [
+									"raft",
+									"ark",
+									"sail",
+									"sink",
+									"walk"
+								]
+							},
+							"roll": {
+								"type": "number",
+								"description": "How far it leans for a load that is out of place; 1 is a real raft."
+							},
+							"most": {
+								"type": "number",
+								"description": "Degrees it leans at the very most."
+							},
+							"draft": {
+								"type": "number",
+								"description": "Ark: how deep it sits before it floats."
+							},
+							"from": {
+								"type": "number"
+							},
+							"to": {
+								"type": "number"
+							},
+							"speed": {
+								"type": "number",
+								"exclusiveMinimum": 0,
+								"description": "Sail: m/s, there and back between `from` and `to` (m from where it was built; as far one way as the other)."
+							},
+							"breaks": {
+								"type": "boolean",
+								"description": "Can be holed."
+							},
+							"steps": {
+								"type": "integer",
+								"minimum": 1,
+								"description": "Sink, walk: how many, one after each shot."
+							},
+							"by": {
+								"type": "number",
+								"description": "Metres to a step."
+							},
+							"time": {
+								"type": "number",
+								"description": "Seconds to a step."
+							},
+							"strides": {
+								"type": "integer",
+								"minimum": 1
+							},
+							"rock": {
+								"type": "number",
+								"description": "Walk: degrees it rolls with each stride."
+							},
+							"duck": {
+								"type": "number",
+								"description": "Walk: metres it drops when it is struck."
+							},
+							"heave": {
+								"type": "number",
+								"description": "Walk: metres its back goes up and down."
+							}
+						},
+						"required": [
+							"part",
+							"kind"
+						],
+						"additionalProperties": false
+					}
+				},
+				"flood": {
+					"type": "object",
+					"description": "The gate that keeps the water out, and the pool that fills once it does not.",
+					"properties": {
+						"gate": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"minItems": 1
+						},
+						"pool": {
+							"type": "integer",
+							"minimum": 0
+						},
+						"to": {
+							"type": "number"
+						},
+						"time": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						}
+					},
+					"required": [
+						"gate",
+						"pool",
+						"to",
+						"time"
+					],
+					"additionalProperties": false
+				},
+				"gas": {
+					"type": "array",
+					"description": "Where bad air gathers: how big to begin with, how much more after every shot, and when it is full (m).",
+					"items": {
+						"type": "object",
+						"properties": {
+							"at": {
+								"type": "array",
+								"items": {
+									"type": "number"
+								},
+								"minItems": 2,
+								"maxItems": 2
+							},
+							"first": {
+								"type": "number"
+							},
+							"grow": {
+								"type": "number"
+							},
+							"most": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"at",
+							"first",
+							"grow",
+							"most"
+						],
+						"additionalProperties": false
+					}
+				},
+				"vents": {
+					"type": "array",
+					"description": "Hot springs: how wide, how high they throw, every how many seconds, for how long.",
+					"items": {
+						"type": "object",
+						"properties": {
+							"at": {
+								"type": "array",
+								"items": {
+									"type": "number"
+								},
+								"minItems": 2,
+								"maxItems": 2
+							},
+							"width": {
+								"type": "number"
+							},
+							"high": {
+								"type": "number"
+							},
+							"every": {
+								"type": "number"
+							},
+							"late": {
+								"type": "number"
+							},
+							"lasts": {
+								"type": "number"
+							},
+							"plug": {
+								"type": "string",
+								"minLength": 1,
+								"description": "The part that keeps the lid on."
+							}
+						},
+						"required": [
+							"at",
+							"width",
+							"high",
+							"every"
+						],
+						"additionalProperties": false
+					}
+				},
+				"decoys": {
+					"const": true,
+					"description": "Some of the family (tag \"decoy\") are painted wood."
 				}
 			},
 			"additionalProperties": false

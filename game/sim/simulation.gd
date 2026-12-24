@@ -68,6 +68,10 @@ var won_tick: int = -1
 var journal: Array[Dictionary] = []
 ## Only where it is cold.
 var winter: Winter = null
+## Only where it is wet.
+var marsh: Marsh = null
+## Pools as they are now: the castle's own, and a flood moves one of them.
+var waters: Array[Dictionary] = []
 
 var _names: Dictionary[String, int] = {}
 var _next_id: int = 1
@@ -106,6 +110,8 @@ func _init() -> void:
 func build(data: CastleData) -> void:
 	castle = data
 	supply = data.supply.duplicate()
+	for w: Dictionary in data.water:
+		waters.append(w.duplicate())
 	model = TrebuchetModel.from_dict(Data.engine)
 	score = Scorekeeper.new(self)
 	_rng.seed = hash(data.id)
@@ -138,6 +144,9 @@ func build(data: CastleData) -> void:
 			p.held.append(part_named(n))
 		if p.spec.has("beam"):
 			_beams.append(p)
+	if not data.marsh.is_empty():
+		marsh = Marsh.new(self)
+		marsh.built()
 	for a: Dictionary in data.actors:
 		var actor := SimActor.new()
 		actor.sim = self
@@ -348,7 +357,7 @@ func has_supply(ammo_id: String) -> bool:
 func calm() -> bool:
 	for id: int in bodies:
 		var b: SimBody = bodies[id]
-		if not b.freeze and not b.sleeping and b.linear_velocity.length() > 18.0:
+		if not b.freeze and not b.sleeping and (b.linear_velocity - b.carry).length() > 18.0:
 			return false
 	return true
 
@@ -420,6 +429,8 @@ func _carry_out(o: Dictionary) -> void:
 	score.new_shot()
 	if winter != null:
 		winter.new_shot()
+	if marsh != null:
+		marsh.new_shot()
 	_shot_open = true
 	_since_done = 0
 	_since_impact = -1
@@ -480,6 +491,8 @@ func _physics_process(_delta: float) -> void:
 	if winter != null:
 		winter.tick()
 		score.watch()
+	if marsh != null:
+		marsh.tick()
 	_tick_water()
 	_tick_debris()
 	_tick_flow()
@@ -495,6 +508,8 @@ func _settle_in() -> void:
 		var p := bodies[id] as SimPart
 		if p != null:
 			p.home = p.position
+	if marsh != null:
+		marsh.trim()
 	emit(&"ready")
 
 
@@ -533,6 +548,8 @@ func _close_shot() -> void:
 	emit(&"shot_over", {"n": shots_fired, "left": royals_left})
 	if winter != null:
 		winter.shot_over()
+	if marsh != null:
+		marsh.shot_over()
 	for a: SimActor in actors:
 		if not a.is_out():
 			a.consider_leaving(_scares)
@@ -547,6 +564,8 @@ func scare(at_m: Vector2) -> void:
 func struck(at_m: Vector2, momentum: float, on: StringName, tag: StringName) -> void:
 	if winter != null:
 		winter.struck(at_m, momentum, on, tag)
+	if marsh != null:
+		marsh.struck(at_m, momentum)
 
 
 func live_shots() -> Array[SimShot]:
@@ -571,8 +590,16 @@ func add_thrown(b: SimThrown, n: int) -> void:
 	)
 
 
+## Height of the water at `x`, or far below everything.
+func level_at(x: float) -> float:
+	for w: Dictionary in waters:
+		if x > float(w["x0"]) and x < float(w["x1"]):
+			return w["y"]
+	return -INF
+
+
 func _tick_water() -> void:
-	if castle.water.is_empty():
+	if waters.is_empty():
 		return
 	for id: int in bodies.keys():
 		var b: SimBody = bodies[id]
@@ -580,27 +607,42 @@ func _tick_water() -> void:
 			continue
 		var m: Vector2 = b.pos_m()
 		var depth: float = 0.0
-		for w: Dictionary in castle.water:
+		var bog: bool = false
+		for w: Dictionary in waters:
 			if m.x > float(w["x0"]) and m.x < float(w["x1"]):
 				depth = float(w["y"]) - m.y
+				bog = w["kind"] == "bog"
 		if depth <= 0.0:
 			_in_water.erase(id)
 			continue
 		if not _in_water.has(id):
 			_in_water[id] = true
-			var speed: float = b.linear_velocity.length() / Units.PX_PER_M
-			emit(&"splash", {"id": id, "p": m, "v": speed, "mass": b.mass})
+			var speed: float = (b.linear_velocity - b.carry).length() / Units.PX_PER_M
+			emit(&"splash", {"id": id, "p": m, "v": speed, "mass": b.mass, "bog": bog})
 			if b is SimPart:
 				(b as SimPart).douse()
 			elif b is SimActor:
-				(b as SimActor).go_out(&"water")
+				(b as SimActor).go_out(&"bog" if bog else &"water")
 				continue
+		if bog:
+			_wade(b)
+			continue
 		b.linear_velocity *= 0.95
 		b.angular_velocity *= 0.95
 		if b is SimPart:
 			var density: float = float((b as SimPart).mat.get("density", 600.0))
 			var lift: float = clampf(1000.0 / density, 0.0, 1.6) * clampf(depth * 2.0, 0.0, 1.0)
 			b.apply_central_impulse(Vector2(0.0, -lift * b.mass * 980.0 / Units.TICKS_PER_SECOND))
+
+
+## A bog holds nothing up and lets nothing go. What is still where it was
+## built goes down with the house, in good order.
+func _wade(b: SimBody) -> void:
+	var p := b as SimPart
+	if p != null and p.generation == 0 and p.position.distance_to(p.home) < 40.0:
+		return
+	b.linear_velocity = b.linear_velocity.limit_length(110.0)
+	b.angular_velocity *= 0.9
 
 
 # ----------------------------------------------------------------- links ---
@@ -692,6 +734,8 @@ func part_broken(
 		scare(p.pos_m())
 		if winter != null:
 			winter.broke(p)
+		if marsh != null:
+			marsh.broke(p)
 	if not cells.is_empty():
 		_jobs.append(_piece_job(p, cells, impact_local))
 	_shake_neighbours(p)
@@ -1005,6 +1049,9 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 	score.bang(Units.to_m(center))
 	if winter != null:
 		winter.hear(Units.to_m(center), show)
+	if marsh != null:
+		marsh.startle(Units.to_m(center))
+		marsh.flame(center, radius / Units.PX_PER_M * 0.5)
 	scare(Units.to_m(center))
 	for b: SimBody in _near(center, radius, skip):
 		var off: Vector2 = b.position - center
@@ -1024,7 +1071,7 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 			p.damage(dmg * f * f * factor, impulse * f / 100.0, center)
 		elif b is SimActor:
 			(b as SimActor).hurt(
-				dmg * f * f * 0.6, by if by in [&"flour", &"rocket"] else &"powder"
+				dmg * f * f * 0.6, by if by in [&"flour", &"rocket", &"gas"] else &"powder"
 			)
 	for k: SimLink in links:
 		if k.cut or not k.visible_line():
@@ -1036,6 +1083,8 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 
 func ignite_area(center: Vector2, radius_m: float, dmg: float) -> void:
 	emit(&"burst", {"p": Units.to_m(center), "r": radius_m, "what": "fire"})
+	if marsh != null:
+		marsh.flame(center, radius_m)
 	var r: float = radius_m * Units.PX_PER_M
 	for b: SimBody in _near(center, r * 2.5):
 		if b is SimPart:

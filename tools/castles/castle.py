@@ -93,6 +93,23 @@ class Castle:
                 self.on(x, y + i * ch, w, ch, mat, **kw)
         return y + h
 
+    def storey(self, xs, y, h, t=0.8, course=0.9, mat="stone", wall=None, slab=None, over=0.5, thick=0.32,
+               floor="wood", ids=None):
+        """Walls at `xs` and a floor across them, in one piece or (with a list
+        of `ids`) one to a bay. Returns the height one stands on upstairs."""
+        for x in xs:
+            self.wall(x, y, t, h, course, mat, **(wall or {}))
+        slab = {"style": "floor" if floor == "wood" else "cornice", **(slab or {})}
+        if isinstance(ids, (list, tuple)):
+            for i, n in enumerate(ids):
+                a = xs[i] - (t / 2 + over if i == 0 else 0)
+                b = xs[i + 1] + (t / 2 + over if i == len(ids) - 1 else 0)
+                self.on((a + b) / 2, y + h, b - a - 0.01, thick, floor, id=n, **slab)
+        else:
+            a, b = xs[0] - t / 2 - over, xs[-1] + t / 2 + over
+            self.on((a + b) / 2, y + h, b - a, thick, floor, **({"id": ids} if ids else {}), **slab)
+        return y + h + thick
+
     def merlons(self, x0, x1, y, w=0.55, h=0.75, gap=0.5, mat="stone", **kw):
         n = max(2, int((x1 - x0 + gap) // (w + gap)))
         step = (x1 - x0 - w) / (n - 1)

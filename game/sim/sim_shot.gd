@@ -166,7 +166,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			if p != null:
 				_impact_tag = p.blame()
 				_impact_mat = StringName(p.material_id)
-		if p != null and not p.held.is_empty():
+		if p != null and p.stoic():
 			var ns: float = state.get_contact_impulse(i).length() / Units.PX_PER_M
 			p.feel(self, ns, state.get_contact_local_position(i))
 

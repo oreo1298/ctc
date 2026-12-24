@@ -43,6 +43,14 @@ const STYLES: Dictionary[StringName, int] = {
 	&"woke_the_lodger": 1000,
 	&"off_with_my_head": 1200,
 	&"last_word": 1500,
+	&"slight_list": 1000,
+	&"not_fooled": 1500,
+	&"high_water": 1200,
+	&"excuse_me": 1200,
+	&"sinking_feeling": 1200,
+	&"on_the_hour": 1200,
+	&"burial_at_sea": 1200,
+	&"shaken_off": 1200,
 }
 ## What everything else rests on.
 const LOAD_BEARING: Array[StringName] = [&"keystone", &"flyer", &"prop", &"chock"]
@@ -239,6 +247,8 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 			award(&"self_raising", at)
 		&"water":
 			award(&"swimming_lesson", at)
+		&"bog":
+			award(&"sinking_feeling", at)
 		&"powder", &"keg":
 			award(&"boom", at)
 		&"boulder", &"iron", &"scatter", &"chain", &"firepot", &"frost", &"void":
@@ -261,6 +271,8 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 		award(&"family_tree", at)
 	if _slipped():
 		award(&"down_to_earth", at)
+	if _sim.marsh != null:
+		_wet_feet(actor, at)
 	if _royals == 2:
 		award(&"two_birds", at)
 	elif _royals == 3 and &"full_house" not in styles:
@@ -289,11 +301,23 @@ func _culprit(actor: SimActor, by: StringName) -> StringName:
 	return by
 
 
+## The fen had a hand in it.
+func _wet_feet(actor: SimActor, at: Vector2) -> void:
+	if _sim.marsh.was_tossed(actor.eid):
+		award(&"on_the_hour", at)
+	if _sim.marsh.was_holed(at):
+		award(&"burial_at_sea", at)
+	if _sim.marsh.was_shaken():
+		award(&"shaken_off", at)
+
+
 func finish(shots: int, friends_ok: bool, had_friends: bool, wrecked: float) -> void:
 	var at := Vector2.ZERO
 	if had_friends and friends_ok:
 		award(&"goat_unharmed", at)
 	if wrecked >= 0.75:
 		award(&"rubble", at)
+	if _sim.marsh != null and _sim.marsh.saw_through():
+		award(&"not_fooled", at)
 	if shots == 1:
 		award(&"one_shot", at)

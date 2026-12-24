@@ -107,8 +107,9 @@ func setup(p_def: Dictionary, id: int) -> void:
 	center_of_mass = Vector2(0.0, hh * 0.35)
 	_foot_probe = RectangleShape2D.new()
 	_foot_probe.size = Vector2(hw * 2.0, _height_px * 0.86)
-	for h: Variant in def.get("hideouts", []):
-		hideouts.append(h)
+	for h: Dictionary in def.get("hideouts", []):
+		# Its own copy: some houses take their rooms with them.
+		hideouts.append(h.duplicate())
 	if hideouts.is_empty():
 		stand_at(def.get("pos", Vector2.ZERO))
 	else:
@@ -166,7 +167,7 @@ func tick_rules() -> void:
 		if state == State.OUT:
 			return
 	pre_velocity = linear_velocity
-	var moving: bool = linear_velocity.length() > 140.0
+	var moving: bool = (linear_velocity - carry).length() > 140.0
 	_air = _air + 1 if moving else 0
 	match state:
 		State.CALM:
@@ -279,6 +280,18 @@ func consider_leaving(scares: PackedVector2Array) -> void:
 	var here: Vector2 = Units.to_px(hideouts[hideout]["pos"])
 	if absf(here.x - position.x) > DOOR_REACH_PX or absf(here.y - position.y) > 260.0:
 		sim.emit(&"stuck", {"id": eid})
+		return
+	_next = _next_door()
+	if _next < 0:
+		sim.emit(&"cornered", {"id": eid})
+		return
+	_fled[hideout] = true
+	_set_state(State.SHOUT, {"to": _next, "room": hideouts[_next].get("room", "")})
+
+
+## The floor is going under. No time to be frightened first.
+func go_up() -> void:
+	if state in [State.OUT, State.HIDDEN, State.DASH, State.SHOUT] or frozen:
 		return
 	_next = _next_door()
 	if _next < 0:

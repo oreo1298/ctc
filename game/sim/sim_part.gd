@@ -53,6 +53,8 @@ var calm_ticks: int = 0
 ## room.
 var aloof: bool = false
 var let_loose: bool = false
+## A hull: carried along by a plan, and can still be holed.
+var vessel: bool = false
 
 ## Stands still for as long as these do: awnings between their poles, rockets
 ## in their rack.
@@ -282,8 +284,22 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		_pending += (
 			ns / 100.0 * float(mat.get("damage_scale", 1.0)) * mult * (2.5 if frozen else 1.0)
 		)
-		if other is SimPart and not (other as SimPart).held.is_empty():
+		if other is SimPart and (other as SimPart).stoic():
 			(other as SimPart).feel(self, ns, state.get_contact_local_position(i))
+
+
+## Can come to harm at all.
+func feels() -> bool:
+	return not freeze or stoic()
+
+
+## Does not move, and can be damaged all the same.
+func stoic() -> bool:
+	return vessel or not held.is_empty()
+
+
+func girth_px() -> float:
+	return (spec.get("size", Vector2.ONE) as Vector2).x * 0.5 * Units.PX_PER_M
 
 
 ## What does not move does not notice being hit; whoever hit it says so.
@@ -301,7 +317,7 @@ func feel(by: SimBody, ns: float, at: Vector2) -> void:
 
 ## `point` is global px.
 func damage(amount: float, impulse_ns: float = 0.0, point: Vector2 = Vector2.INF) -> void:
-	if gone or (freeze and held.is_empty()) or sim.warming_up() or mat.has("grains"):
+	if gone or not feels() or sim.warming_up() or mat.has("grains"):
 		return
 	hp -= amount
 	if point != Vector2.INF:

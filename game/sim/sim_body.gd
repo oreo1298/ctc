@@ -12,6 +12,8 @@ var sim: Simulation = null
 ## judge how hard two things were closing before the solver changed both.
 var pre_velocity: Vector2 = Vector2.ZERO
 var gone: bool = false
+## What whatever it stands on is doing, px/s: a boat's way, a raft's roll.
+var carry: Vector2 = Vector2.ZERO
 ## Transform last written to the timeline.
 var _sent: Vector3 = Vector3(INF, INF, INF)
 
@@ -37,6 +39,11 @@ func write_move(tl: Timeline) -> void:
 
 ## Radius (m) of something that rolls; 0 for everything else.
 func ball_radius() -> float:
+	return 0.0
+
+
+## Half its width on the ground.
+func girth_px() -> float:
 	return 0.0
 
 
