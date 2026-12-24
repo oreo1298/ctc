@@ -5,6 +5,18 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Roadmap
 
+## 2.0 (branch `siegefall-2.0`)
+
+| # | Step | Status |
+|---|---|---|
+| 1 | Build fix and engine upgrade; simulation/presentation split; art direction | in progress |
+| 2 | One castle, completely finished: Greenmantle Keep | in progress |
+| 3 | Stop and show it | |
+| 4 | Rest of Greenmantle; war table and progression; then one realm at a time (48 castles) | |
+| 5 | Castle editor on the new look and parts; performance tiers; packages; iOS | |
+
+## 1.0 (classic)
+
 Milestones are worked in order. Each ends with a commit and a short summary.
 
 | # | Milestone | Status |

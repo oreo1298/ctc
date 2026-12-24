@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 extends Node
 ## Player settings. Stored in $XDG_CONFIG_HOME/<slug>/settings.cfg on Linux
-## (docs/DESIGN.md §8.7) and in user://settings.cfg elsewhere.
+## (docs/classic/DESIGN.md §8.7) and in user://settings.cfg elsewhere.
 
 signal changed
 

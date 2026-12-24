@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 class_name SaveGame
 extends RefCounted
-## Versioned save data with step-by-step migrations (docs/DESIGN.md §8.7).
+## Versioned save data with step-by-step migrations (docs/classic/DESIGN.md §8.7).
 ## Pure data + JSON (de)serialisation; file IO lives in the Game autoload.
 
 const FORMAT_SUFFIX: String = "-save"

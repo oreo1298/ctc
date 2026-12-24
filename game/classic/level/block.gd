@@ -5,7 +5,7 @@ extends RigidBody2D
 ## A breakable castle block built from a normalised level spec and a
 ## material definition (game/data/materials.json).
 ##
-## Damage model (docs/DESIGN.md §8.5): every contact reports its impulse, but
+## Damage model (docs/classic/DESIGN.md §8.5): every contact reports its impulse, but
 ## only contacts where the two bodies were approaching faster than the
 ## material's `impact_speed` count, so resting weight never cracks anything.
 ## At 0 HP the block fractures (runtime Voronoi, style per material) into

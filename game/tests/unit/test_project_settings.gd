@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
 extends GutTest
-## Guards the engine-level decisions recorded in docs/DESIGN.md §8.
+## Guards the engine-level decisions recorded in docs/classic/DESIGN.md §8.
 
 
 func test_fixed_physics_tick_with_interpolation() -> void:

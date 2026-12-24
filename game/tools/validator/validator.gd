@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
 extends Node
-## Level validator bot (docs/DESIGN.md §6.4).
+## Level validator bot (docs/classic/DESIGN.md §6.4).
 ##
 ##   search: find the fewest-shot winning sequence for every level, with any
 ##           ammo (gold) and with only the ammo available on first visit
@@ -16,7 +16,7 @@ extends Node
 ##     res://tools/validator/validator.tscn -- --validate=all --mode=search \
 ##     --out=/tmp/report.json --no-save --no-slowmo
 
-const LEVEL_SCENE: PackedScene = preload("res://scenes/level/level.tscn")
+const LEVEL_SCENE: PackedScene = preload("res://classic/level/level.tscn")
 const PHASE_MIN: float = 0.46
 const PHASE_MAX: float = 0.74
 const COARSE: float = 0.0075

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 class_name Fracture
 extends RefCounted
-## Voronoi fracture of convex polygons (docs/DESIGN.md §8.5).
+## Voronoi fracture of convex polygons (docs/classic/DESIGN.md §8.5).
 ##
 ## Cells are computed by clipping the source polygon with the bisector
 ## half-planes between seed points (Sutherland-Hodgman), which keeps every

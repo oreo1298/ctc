@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
 extends GutTest
-## Slow motion must never change the physics step (docs/DESIGN.md §8.2).
+## Slow motion must never change the physics step (docs/classic/DESIGN.md §8.2).
 
 
 func after_each() -> void:

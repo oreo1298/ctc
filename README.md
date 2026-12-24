@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Siegefall
 
-*Working title, see [docs/DESIGN.md §10](docs/DESIGN.md#10-naming).*
+*Working title, see [docs/classic/DESIGN.md §10](docs/DESIGN.md#10-naming).*
 
 A free and open-source 2D physics game. A petty king wants his rivals'
 castles flattened, and you have a trebuchet. Tap once to start the swing and

@@ -13,7 +13,7 @@ func before_each() -> void:
 	CustomLevels.dir_override = DIR
 	_wipe()
 	Game.editor = null
-	ed = (load("res://scenes/editor/editor.tscn") as PackedScene).instantiate()
+	ed = (load("res://classic/editor/editor.tscn") as PackedScene).instantiate()
 	add_child_autofree(ed)
 	await wait_physics_frames(2)
 

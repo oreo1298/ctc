@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 extends GutTest
 ## The trebuchet must give exactly the same shot for the same release phase
-## (docs/DESIGN.md §8.3), independent of animation speed.
+## (docs/classic/DESIGN.md §8.3), independent of animation speed.
 
 var model: TrebuchetModel
 

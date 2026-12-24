@@ -21,7 +21,7 @@ GUT_REPO="https://github.com/bitwes/Gut"
 GUT_TAG="v9.7.1"
 GUT_COMMIT="aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605"
 
-# godot-rapier 2D (MIT). The game's physics engine (docs/DESIGN.md §8.2):
+# godot-rapier 2D (MIT). The game's physics engine (docs/classic/DESIGN.md §8.2):
 # installed into game/addons by bootstrap and shipped with every export.
 # Upstream sometimes moves a release tag and replaces its files: v0.36.1 was
 # re-released on 2026-11-20 with a macOS signing fix, which broke our pin.

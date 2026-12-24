@@ -18,7 +18,7 @@ func _load(level: Dictionary) -> void:
 	Game.custom_from_editor = false
 	Game.custom_level = level
 	Game.current_level_id = ""
-	lv = (load("res://scenes/level/level.tscn") as PackedScene).instantiate()
+	lv = (load("res://classic/level/level.tscn") as PackedScene).instantiate()
 	add_child_autofree(lv)
 	await wait_physics_frames(3)
 

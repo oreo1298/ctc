@@ -6,11 +6,11 @@ extends Node
 signal save_changed
 
 const SAVE_PATH: String = "user://save.json"
-const MENU_SCENE: String = "res://scenes/menu/main_menu.tscn"
-const LEVEL_SCENE: String = "res://scenes/level/level.tscn"
-const LEVEL_SELECT_SCENE: String = "res://scenes/menu/level_select.tscn"
-const SETTINGS_SCENE: String = "res://scenes/menu/settings.tscn"
-const EDITOR_SCENE: String = "res://scenes/editor/editor.tscn"
+const MENU_SCENE: String = "res://classic/menu/main_menu.tscn"
+const LEVEL_SCENE: String = "res://classic/level/level.tscn"
+const LEVEL_SELECT_SCENE: String = "res://classic/menu/level_select.tscn"
+const SETTINGS_SCENE: String = "res://classic/menu/settings.tscn"
+const EDITOR_SCENE: String = "res://classic/editor/editor.tscn"
 const FADE_TIME: float = 0.22
 
 var save: SaveGame = SaveGame.new()

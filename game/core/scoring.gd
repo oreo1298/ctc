@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 class_name Scoring
 extends RefCounted
-## Medal and points rules (docs/DESIGN.md §3.6). Pure functions.
+## Medal and points rules (docs/classic/DESIGN.md §3.6). Pure functions.
 
 enum Medal { NONE, BRONZE, SILVER, GOLD }
 

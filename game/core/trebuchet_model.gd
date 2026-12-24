@@ -3,7 +3,7 @@
 class_name TrebuchetModel
 extends RefCounted
 ## Analytic trebuchet: everything (rig pose and launch state) is a pure
-## function of the swing phase p in [0, 1]. See docs/DESIGN.md §8.3.
+## function of the swing phase p in [0, 1]. See docs/classic/DESIGN.md §8.3.
 ##
 ## Units are metres and seconds, y up, origin at the trebuchet's base.
 ## The arm turns clockwise (angle decreasing); the sling's absolute angle

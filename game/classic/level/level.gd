@@ -578,7 +578,7 @@ func _process(delta: float) -> void:
 
 
 ## After impact, keep everything that is still moving in frame
-## (docs/DESIGN.md §5: "pull back to frame the collapse").
+## (docs/classic/DESIGN.md §5: "pull back to frame the collapse").
 func _frame_collapse() -> void:
 	if _going_home and not _won_pending:
 		return

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 class_name CameraRig
 extends Camera2D
-## Gameplay camera (docs/DESIGN.md §5): intro flyover -> aim framing ->
+## Gameplay camera (docs/classic/DESIGN.md §5): intro flyover -> aim framing ->
 ## projectile follow with look-ahead -> collapse framing -> back to aim.
 ## All motion is exponentially smoothed; shake is trauma-based.
 

@@ -3,7 +3,7 @@
 class_name DebrisManager
 extends Node
 ## Turns fractured blocks into physical pieces under a body budget
-## (docs/DESIGN.md §8.2: ~300 dynamic bodies) and retires settled debris.
+## (docs/classic/DESIGN.md §8.2: ~300 dynamic bodies) and retires settled debris.
 
 signal piece_spawned(piece: Block)
 

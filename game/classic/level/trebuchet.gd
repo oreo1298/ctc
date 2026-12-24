@@ -4,7 +4,7 @@ class_name Trebuchet
 extends Node2D
 ## The player's trebuchet: a visual rig posed entirely from TrebuchetModel.
 ## Tap 1 -> start_swing(); tap 2 -> release() returns the swing phase p.
-## The shot itself is launch_velocity(p): see docs/DESIGN.md §8.3.
+## The shot itself is launch_velocity(p): see docs/classic/DESIGN.md §8.3.
 
 signal released(phase: float, pos_px: Vector2, vel_px: Vector2)
 signal ready_to_fire

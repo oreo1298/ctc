@@ -45,7 +45,7 @@ built-in engine its best shot.
   runs. Rapier also advertises *cross-platform* determinism, which lets the
   level-validator bot's proofs hold on every platform.
 * **Platform gate:** the release ships binaries for Linux x86_64 and arm64,
-  Windows x86_64, macOS and iOS arm64, as required (docs/DESIGN.md §8.2).
+  Windows x86_64, macOS and iOS arm64, as required (docs/classic/DESIGN.md §8.2).
 
 ## Costs and risks of the extension
 

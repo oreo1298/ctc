@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
 #
-# Run the level-validator bot over the campaign (docs/DESIGN.md §6.4).
+# Run the level-validator bot over the campaign (docs/classic/DESIGN.md §6.4).
 set -Eeuo pipefail
 # shellcheck source=lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
