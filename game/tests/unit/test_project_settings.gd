@@ -18,8 +18,10 @@ func test_custom_xdg_user_dir() -> void:
 	)
 
 
-func test_mobile_renderer_with_gl_fallback() -> void:
-	assert_eq(ProjectSettings.get_setting("rendering/renderer/rendering_method"), "mobile")
+func test_renderers_and_fallback() -> void:
+	var key: String = "rendering/renderer/rendering_method"
+	assert_eq(ProjectSettings.get_setting(key), "forward_plus")
+	assert_eq(ProjectSettings.get_setting(key + ".mobile"), "mobile")
 	assert_true(ProjectSettings.get_setting("rendering/rendering_device/fallback_to_opengl3"))
 
 

@@ -1,0 +1,95 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+extends GutTest
+## The 2.0 simulation: the same orders always end the same way, and a castle
+## left alone stays up.
+
+const KEEP: String = "res://data/castles/greenmantle-keep.json"
+const SHOTS: Array[String] = ["keg:4:0.5479", "boulder:3:0.6357", "iron:3:0.6154"]
+
+
+func _shots() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for s: String in SHOTS:
+		out.append(ShotText.parse(s))
+	return out
+
+
+## Runs a siege; hands back [state hash, events, code].
+func _siege(ticks: int, orders: Array[Dictionary] = []) -> Array:
+	var sim := Simulation.new()
+	add_child(sim)
+	sim.build(CastleData.load_file(KEEP))
+	var queue: Array[Dictionary] = _shots()
+	var given: Array[Dictionary] = orders.duplicate()
+	while sim.tick < ticks:
+		if not orders.is_empty():
+			while not given.is_empty() and sim.tick >= int(given[0]["t"]) - 1:
+				var o: Dictionary = given.pop_front()
+				if o["what"] == "trick":
+					sim.order_trick()
+				else:
+					sim.order_fire(str(o["ammo"]), int(o["load"]), float(o["phase"]))
+		elif (
+			not queue.is_empty() and sim.tick >= Simulation.WARMUP_TICKS and not sim.shot_in_play()
+		):
+			var s: Dictionary = queue.pop_front()
+			sim.order_fire(str(s["ammo"]), int(s["load"]), float(s["phase"]))
+		await get_tree().physics_frame
+	var code: String = ReplayCode.encode(sim.castle.id, sim.journal)
+	var out: Array = [sim.state_hash(), sim.timeline.events.size(), code, sim.wrecked()]
+	remove_child(sim)
+	sim.queue_free()
+	return out
+
+
+func test_same_orders_same_ruins() -> void:
+	Engine.time_scale = 4.0
+	Engine.physics_ticks_per_second = 240
+	var a: Array = await _siege(900)
+	# A different siege in between must leave nothing behind.
+	var other: Dictionary = {"t": 95, "what": "fire", "ammo": "keg", "load": 5, "phase": 0.5332}
+	await _siege(500, [other] as Array[Dictionary])
+	var b: Array = await _siege(900)
+	var journal: Array[Dictionary] = ReplayCode.decode(a[2])["journal"]
+	var c: Array = await _siege(900, journal)
+	Engine.time_scale = 1.0
+	Engine.physics_ticks_per_second = 60
+	assert_eq(a, b, "two runs")
+	assert_eq(a, c, "a replay code gives the same siege")
+	assert_gt(float(a[3]), 0.05, "three good shots leave a mark")
+
+
+func test_an_untouched_castle_stands() -> void:
+	var sim := Simulation.new()
+	add_child_autofree(sim)
+	sim.build(CastleData.load_file(KEEP))
+	Engine.time_scale = 4.0
+	Engine.physics_ticks_per_second = 240
+	while sim.tick < 900:
+		await get_tree().physics_frame
+	Engine.time_scale = 1.0
+	Engine.physics_ticks_per_second = 60
+	assert_eq(sim.timeline.count(&"broken"), 0)
+	assert_eq(sim.wrecked(), 0.0)
+	assert_eq(sim.royals_left, 3)
+	assert_false(sim.won)
+
+
+func test_replay_codes_reject_nonsense() -> void:
+	for bad: String in ["", "SR1", "SR1.x.y.z", "SF1.greenmantle-keep.91bou3_6000.abcdef"]:
+		assert_ne(str(ReplayCode.decode(bad)["error"]), "", bad)
+	var good: String = ReplayCode.encode(
+		"greenmantle-keep",
+		[{"t": 95, "what": "fire", "ammo": "iron", "load": 4, "phase": 0.61}] as Array[Dictionary]
+	)
+	assert_eq(str(ReplayCode.decode(good)["error"]), "")
+	assert_ne(str(ReplayCode.decode(good.replace("61", "62"))["error"]), "", "typos are caught")
+
+
+func test_wendel_only_runs_from_near_misses() -> void:
+	var a := SimActor.new()
+	autofree(a)
+	a.position = Units.to_px(Vector2(28.4, 0.8))
+	assert_false(a._rattled(PackedVector2Array([Vector2(12.0, 0.0), Vector2(36.0, 9.0)])))
+	assert_true(a._rattled(PackedVector2Array([Vector2(12.0, 0.0), Vector2(27.0, 5.0)])))

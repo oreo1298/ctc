@@ -1,13 +1,18 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
 class_name Simulation
-extends Node2D
+extends SubViewport
 ## The whole siege as rigid bodies and rules. Draws nothing, plays nothing,
 ## and never looks at the clock: one physics tick in, one timeline tick out
 ## (docs/DESIGN.md §6.1). Runs headless for tests and the bot.
 ##
 ## Everything that can change the outcome happens inside `_physics_process`,
 ## in id order, and every random number comes from a seeded generator.
+##
+## It is a viewport only because that is how a node gets a physics world of its
+## own. Every siege needs a brand-new one: a used world hands out its internal
+## slots in another order, which changes the order contacts are solved in, and
+## a replay code would then end differently the second time.
 ##
 ## Timeline events ("k"):
 ##   part, broken, gone, hit, worn, fuse, fire, frost   parts
@@ -71,6 +76,15 @@ var _rng := RandomNumberGenerator.new()
 
 
 # ----------------------------------------------------------------- build ---
+func _init() -> void:
+	world_2d = World2D.new()
+	size = Vector2i(2, 2)
+	disable_3d = true
+	gui_disable_input = true
+	physics_object_picking = false
+	render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+
 func build(data: CastleData) -> void:
 	castle = data
 	supply = data.supply.duplicate()

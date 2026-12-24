@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Siegefall contributors
+# SPDX-License-Identifier: MIT
+extends GutTest
+## A real siege on the real stage: two taps fire, a third brings the camera
+## home, and the tea break can always be ended.
+
+var siege: Siege
+
+
+func before_each() -> void:
+	Game.cli["no-save"] = "true"
+	Game.seen_intro = "greenmantle-keep"
+	Game.replay = {}
+	Game.castle_id = "greenmantle-keep"
+	siege = (load("res://siege/siege.tscn") as PackedScene).instantiate()
+	add_child_autofree(siege)
+	await wait_until(func() -> bool: return siege.phase == Siege.Phase.READY, 6.0)
+
+
+func after_each() -> void:
+	get_tree().paused = false
+	Game.cli.erase("no-save")
+	Engine.time_scale = 1.0
+	Engine.physics_ticks_per_second = 60
+
+
+func test_two_taps_fire_and_a_third_goes_home() -> void:
+	assert_eq(siege.phase, Siege.Phase.READY)
+	assert_eq(siege.camera.mode, StageCamera.Mode.HOME)
+	siege.tap()
+	assert_eq(siege.phase, Siege.Phase.SWING, "the first tap swings")
+	await wait_seconds(1.0)
+	siege.tap()
+	await wait_until(func() -> bool: return siege.sim.shots_fired == 1, 2.0)
+	assert_eq(siege.sim.shots_fired, 1, "the second lets go")
+	await wait_until(func() -> bool: return siege.camera.mode != StageCamera.Mode.HOME, 2.0)
+	assert_ne(siege.camera.mode, StageCamera.Mode.HOME, "the camera goes after the shot")
+	await wait_seconds(0.6)
+	siege.tap()
+	assert_eq(siege.phase, Siege.Phase.READY, "a tap skips the wait")
+	assert_eq(siege.camera.mode, StageCamera.Mode.HOME)
+
+
+func test_the_camera_comes_home_by_itself() -> void:
+	siege.tap()
+	await wait_seconds(0.9)
+	siege.tap()
+	await wait_until(func() -> bool: return siege.sim.shots_fired == 1, 2.0)
+	await wait_until(func() -> bool: return siege.phase == Siege.Phase.READY, 12.0)
+	assert_eq(siege.phase, Siege.Phase.READY)
+	assert_eq(siege.camera.mode, StageCamera.Mode.HOME)
+
+
+func test_the_tea_break_ends() -> void:
+	siege.pause()
+	assert_true(get_tree().paused)
+	var card: PauseCard = siege.hud.find_children("*", "PauseCard", true, false)[0]
+	assert_true(card.can_process())
+	card.open_settings()
+	assert_true(card.back(), "Esc first closes the settings")
+	card.resume.emit()
+	assert_false(get_tree().paused, "Carry on carries on")
+	siege.pause()
+	var esc := InputEventAction.new()
+	esc.action = "pause"
+	esc.pressed = true
+	siege.hud._unhandled_input(esc)
+	assert_false(get_tree().paused, "so does Esc")
+	siege.tap()
+	assert_eq(siege.phase, Siege.Phase.SWING, "and the siege goes on")

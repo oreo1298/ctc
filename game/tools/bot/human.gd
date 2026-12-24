@@ -187,7 +187,7 @@ func _judge(
 	var p: Vector2 = sim.launch_position(phase)
 	var v: Vector2 = sim.model.launch_velocity(phase, scale)
 	var blocked: float = 0.0
-	var space: PhysicsDirectSpaceState2D = get_viewport().world_2d.direct_space_state
+	var space: PhysicsDirectSpaceState2D = sim.world_2d.direct_space_state
 	var seen: Dictionary = {}
 	var pts: PackedVector2Array = AimSolver.arc(p, v, 0.0, -5.0, 9.0, 3)
 	for i: int in pts.size() - 1:

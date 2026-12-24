@@ -42,7 +42,7 @@ func visible_line() -> bool:
 	return type != "hinge"
 
 
-func attach(sim: Node2D) -> void:
+func attach(sim: Node) -> void:
 	var first: PhysicsBody2D = a
 	if first == null:
 		_anchor = StaticBody2D.new()
