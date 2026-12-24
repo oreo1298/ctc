@@ -19,6 +19,9 @@ var engine: Dictionary = {}
 var stage: Dictionary = {}
 ## Who says what (lines.json).
 var lines: Dictionary = {}
+## The visual look laid over stage.json ("" = the storybook one).
+var look_id: String = ""
+var look: Dictionary = {}
 ## Realms sorted by "order".
 var realms: Array[Dictionary] = []
 var realm_by_id: Dictionary = {}
@@ -52,6 +55,31 @@ func reload() -> void:
 	_load_realms()
 	for e: String in load_errors:
 		push_error(e)
+
+
+## Lay a look (looks/<id>.json) over the stage data. Pictures only.
+func set_look(id: String) -> void:
+	stage = load_json("stage.json")
+	look_id = id if FileAccess.file_exists(DATA_DIR.path_join("looks/%s.json" % id)) else ""
+	look = load_json("looks/%s.json" % look_id) if look_id != "" else {}
+	if look.is_empty():
+		return
+	for group: String in ["lights", "lands"]:
+		var over: Dictionary = look.get(group.trim_suffix("s"), {})
+		for k: String in stage[group]:
+			(stage[group][k] as Dictionary).merge(over, true)
+	for s: Dictionary in [look.get("surfaces", {})]:
+		for k: String in s:
+			(stage["surfaces"][k] as Dictionary).merge(s[k], true)
+
+
+## Every look there is, the storybook one first.
+func looks() -> PackedStringArray:
+	var out := PackedStringArray([""])
+	for f: String in ResourceLoader.list_directory(DATA_DIR.path_join("looks")):
+		if f.ends_with(".json"):
+			out.append(f.get_basename())
+	return out
 
 
 func load_json(rel_path: String) -> Dictionary:

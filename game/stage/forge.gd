@@ -12,10 +12,14 @@ const MORTAR := Color(0.62, 0.57, 0.5)
 
 static var _layouts: Dictionary = {}
 static var _materials: Dictionary = {}
+static var _look: String = ""
 
 
 static func clear() -> void:
 	_layouts.clear()
+	if _look != Data.look_id:
+		_look = Data.look_id
+		_materials.clear()
 
 
 # ------------------------------------------------------------- materials ---
@@ -27,8 +31,15 @@ static func material(id: String) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/surface.gdshader")
 	var tex: String = str(look["texture"])
-	m.set_shader_parameter("paint", load("res://art/surfaces/%s.webp" % tex))
-	m.set_shader_parameter("relief", load("res://art/surfaces/%s_n.webp" % tex))
+	var from: String = "res://art/surfaces/" + tex
+	if look.has("scan"):
+		from = "res://art/scans/" + str(look["scan"])
+		m.set_shader_parameter("scanned", true)
+		m.set_shader_parameter("tint", Units.color(look["tint"]))
+	m.set_shader_parameter("paint", load(from + ".webp"))
+	m.set_shader_parameter("relief", load(from + "_n.webp"))
+	for k: String in ["grime", "wet", "snow"]:
+		m.set_shader_parameter(k, float(Data.look.get(k, 0.0)))
 	m.set_shader_parameter("dark", Units.color(look["dark"]))
 	m.set_shader_parameter("base", Units.color(look["base"]))
 	m.set_shader_parameter("light", Units.color(look["light"]))

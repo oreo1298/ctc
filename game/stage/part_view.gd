@@ -39,6 +39,25 @@ func setup(e: Dictionary) -> void:
 	home = position
 	_worn = float(e.get("worn", 0.0))
 	_push()
+	if style == "chandelier" and generation == 0 and Data.look.has("lamps"):
+		_candles()
+
+
+## In the darker looks its candles really light the room, and the light comes
+## down with it.
+func _candles() -> void:
+	var l := OmniLight3D.new()
+	l.position = Vector3(0.0, 0.1, 0.9)
+	l.light_color = Color(1.0, 0.66, 0.34)
+	l.light_energy = 1.1 * float(Data.look["lamps"])
+	l.omni_range = 7.5
+	l.omni_attenuation = 1.2
+	add_child(l)
+
+
+## Half its width as it stood when built.
+func reach() -> float:
+	return mesh.get_aabb().size.x * 0.5 if mesh != null else 0.0
 
 
 func set_worn(d: float) -> void:

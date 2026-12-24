@@ -36,7 +36,7 @@ func setup(mood: String, tier: Tier) -> void:
 	sun.directional_shadow_split_2 = 0.58
 	sun.directional_shadow_split_3 = 0.76
 	sun.directional_shadow_blend_splits = tier == Tier.HIGH
-	sun.light_volumetric_fog_energy = 1.4
+	sun.light_volumetric_fog_energy = float(m.get("shafts", 1.4))
 	add_child(sun)
 	rim = DirectionalLight3D.new()
 	rim.rotation_degrees = Vector3(-24.0, float(m["sun_side"]) + 168.0, 0.0)
@@ -59,7 +59,12 @@ func setup(mood: String, tier: Tier) -> void:
 func _sky(m: Dictionary) -> void:
 	var sky := Sky.new()
 	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://stage/shaders/sky.gdshader")
+	if m.has("plate"):
+		mat.shader = preload("res://stage/shaders/sky_real.gdshader")
+		mat.set_shader_parameter("plate", load("res://art/scans/sky_%s.webp" % m["plate"]))
+		mat.set_shader_parameter("tint", Units.color(m["sky_tint"]))
+	else:
+		mat.shader = preload("res://stage/shaders/sky.gdshader")
 	mat.set_shader_parameter("top", Units.color(m["sky_top"]))
 	mat.set_shader_parameter("middle", Units.color(m["sky_mid"]))
 	mat.set_shader_parameter("horizon", Units.color(m["horizon"]))
@@ -90,8 +95,10 @@ func _air(m: Dictionary, tier: Tier) -> void:
 	env.fog_light_energy = float(m.get("haze_energy", 1.0))
 	env.fog_sun_scatter = 0.12
 	env.fog_density = float(m.get("haze_density", 0.75))
-	env.fog_depth_begin = 75.0
-	env.fog_depth_end = 330.0
+	env.fog_depth_begin = float(m.get("haze_begin", 75.0))
+	env.fog_depth_end = float(m.get("haze_end", 330.0))
+	env.fog_height = float(m.get("mist_height", 0.0))
+	env.fog_height_density = float(m.get("mist", 0.0))
 	env.fog_depth_curve = 0.85
 	env.fog_sky_affect = 0.0
 	if tier == Tier.HIGH:

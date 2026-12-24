@@ -430,7 +430,8 @@ func _hearth(x: float, box: Rect2, parts: Dictionary[int, Node3D], tier: StageLi
 		0.012
 	)
 	var p: Patch = _patch(b, Vector3(x, box.position.y + 0.1, Z), parts)
-	_glow(p.node, Vector3(0, 0.6, 0.8), 4.2, 6.0, tier)
+	# No shadows: the table stands right in front of it.
+	_glow(p.node, Vector3(0, 0.6, 0.8), 4.2, 6.0, tier, false)
 
 
 func _banner(at: Vector3, h: float, parts: Dictionary[int, Node3D]) -> void:
@@ -545,17 +546,28 @@ func _shelf(at: Vector3, parts: Dictionary[int, Node3D]) -> void:
 	_patch(b, at, parts)
 
 
-func _glow(on: Node3D, at: Vector3, energy: float, reach: float, tier: StageLight.Tier) -> void:
+func _glow(
+	on: Node3D,
+	at: Vector3,
+	energy: float,
+	reach: float,
+	tier: StageLight.Tier,
+	shadows: bool = true
+) -> void:
 	if tier == StageLight.Tier.LOW and _lights.size() >= 2:
 		return
 	var l := OmniLight3D.new()
 	l.position = at
-	l.light_color = Color(1.0, 0.6, 0.26)
-	l.light_energy = energy
-	l.omni_range = reach
+	var lamps: float = float(Data.look.get("lamps", 1.0))
+	l.light_color = Color(1.0, 0.6, 0.26) if lamps <= 1.0 else Color(1.0, 0.68, 0.4)
+	l.light_energy = energy * lamps
+	l.omni_range = reach * (1.35 if lamps > 1.0 else 1.0)
 	l.omni_attenuation = 1.3
-	l.shadow_enabled = false
-	l.set_meta(&"e", energy)
+	# Firelight that throws shadows, where it is the main light.
+	l.shadow_enabled = (
+		shadows and lamps > 1.0 and tier == StageLight.Tier.HIGH and _lights.size() < 6
+	)
+	l.set_meta(&"e", energy * lamps)
 	on.add_child(l)
 	_lights.append(l)
 
@@ -564,6 +576,7 @@ func _glow(on: Node3D, at: Vector3, energy: float, reach: float, tier: StageLigh
 func _patch(b: Bundle, at: Vector3, parts: Dictionary[int, Node3D]) -> Patch:
 	var p := Patch.new()
 	p.node = b.instance()
+	p.node.set_instance_shader_parameter(&"sheltered", 1.0)
 	p.node.position = at
 	p.home = at
 	add_child(p.node)

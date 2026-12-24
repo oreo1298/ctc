@@ -17,6 +17,7 @@ var timeline: Timeline
 var tier: StageLight.Tier = StageLight.Tier.HIGH
 var light: StageLight
 var land: Diorama
+var weather: Weather
 var backing: Backing
 var engine: EngineView
 var camp: Camp
@@ -57,6 +58,10 @@ func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
 	add_child(land)
 	land.setup(data, tier)
 	RenderingServer.global_shader_parameter_set(&"breeze", Vector2(data.wind * 0.3, 0.0))
+	if not Data.look.is_empty():
+		weather = Weather.new()
+		add_child(weather)
+		weather.setup(light, tier, data.bounds)
 	_castle_root = Node3D.new()
 	_castle_root.name = "Castle"
 	add_child(_castle_root)
@@ -75,6 +80,22 @@ func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
 		func(who: StringName, what: StringName) -> void:
 			_speak(who, what, camp.king if who == &"king" else camp.squire)
 	)
+
+
+## Parts with something of the castle above them keep dry: snow only settles
+## where it can fall.
+func _find_shelter() -> void:
+	for v: Node3D in things.values():
+		if not v is PartView:
+			continue
+		for o: Node3D in things.values():
+			if (
+				o is PartView
+				and o.position.y > v.position.y + 0.6
+				and absf(o.position.x - v.position.x) < (o as PartView).reach() * 0.9
+			):
+				(v as PartView).set_instance_shader_parameter(&"sheltered", 1.0)
+				break
 
 
 func _speak(who: StringName, what: StringName, from: Node3D) -> void:
@@ -134,6 +155,8 @@ func advance(to_cursor: float, dt: float) -> void:
 			_castle_root.add_child(backing)
 			backing.setup(castle, things, tier)
 			backing.landed.connect(effects.on_landed)
+			if float(Data.look.get("snow", 0.0)) > 0.0:
+				_find_shelter()
 			for id: int in actors:
 				actors[id].setup(_cast[id], backing)
 	_to.clear()
@@ -159,6 +182,8 @@ func advance(to_cursor: float, dt: float) -> void:
 	backing.show_frame(dt)
 	effects.show_frame(dt, things, castle.wind * 0.3)
 	engine.show_frame(dt, true)
+	if weather != null:
+		weather.show_frame(dt, effects.gentle)
 
 
 func _play_events(t: int) -> void:

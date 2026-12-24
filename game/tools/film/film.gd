@@ -37,6 +37,8 @@ func _ready() -> void:
 				pitch = v.get_slice(",", 1).to_float()
 			"out":
 				out_dir = v
+			"look":
+				Data.set_look(v)
 			"tier":
 				tier = int(v)
 	_run.call_deferred()

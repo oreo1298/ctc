@@ -20,6 +20,8 @@ var _fine := FastNoiseLite.new()
 var _rng := RandomNumberGenerator.new()
 var _look: Dictionary = {}
 var _xs := PackedFloat32Array()
+## Scans, mud and bare trees instead of felt hills (data/looks).
+var _real: bool = false
 
 
 func setup(data: CastleData, t: StageLight.Tier) -> void:
@@ -33,6 +35,7 @@ func setup(data: CastleData, t: StageLight.Tier) -> void:
 	_fine.frequency = 0.16
 	var looks: Dictionary = Data.stage.get("lands", {})
 	_look = looks.get(data.realm, looks["greenmantle"])
+	_real = not Data.look.is_empty()
 	_make_columns()
 	_ground_sheet()
 	_cut_face()
@@ -80,6 +83,10 @@ func height(x: float, z: float) -> float:
 	)
 	y += far * hills
 	y += _fine.get_noise_2d(x, z) * 0.16 * smoothstep(1.4, 4.0, -z)
+	if _real:
+		# Churned and gullied instead of rolled out.
+		y += (0.5 - absf(_fine.get_noise_2d(x * 0.5, z * 0.7))) * 1.5 * smoothstep(5.0, 22.0, -z)
+		y += _fine.get_noise_2d(x * 2.6, z * 2.6) * 0.12 * smoothstep(1.6, 3.5, -z)
 	return y
 
 
@@ -177,6 +184,16 @@ func _trodden(x: float, z: float) -> float:
 
 func _land_material() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
+	if _real:
+		m.shader = preload("res://stage/shaders/land_real.gdshader")
+		for pair: Array in [["turf", "grass"], ["soil", "mud"], ["drift", "snow"]]:
+			m.set_shader_parameter(pair[0], load("res://art/scans/%s.webp" % pair[1]))
+			m.set_shader_parameter(pair[0] + "_n", load("res://art/scans/%s_n.webp" % pair[1]))
+		for k: String in ["grass_dark", "grass", "grass_light"]:
+			m.set_shader_parameter(k, Units.color(_look[k]))
+		for k: String in ["wet", "snow"]:
+			m.set_shader_parameter(k, float(Data.look.get(k, 0.0)))
+		return m
 	m.shader = preload("res://stage/shaders/land.gdshader")
 	for pair: Array in [["turf", "grass"], ["soil", "earth"]]:
 		m.set_shader_parameter(pair[0], load("res://art/surfaces/%s.webp" % pair[1]))
@@ -213,9 +230,10 @@ func _cut_face() -> void:
 	mi.mesh = st.commit()
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/strata.gdshader")
-	m.set_shader_parameter("soil", load("res://art/surfaces/earth.webp"))
-	m.set_shader_parameter("soil_n", load("res://art/surfaces/earth_n.webp"))
-	m.set_shader_parameter("rock", load("res://art/surfaces/rubble.webp"))
+	var from: String = "res://art/scans/" if _real else "res://art/surfaces/"
+	m.set_shader_parameter("soil", load(from + "earth.webp"))
+	m.set_shader_parameter("soil_n", load(from + "earth_n.webp"))
+	m.set_shader_parameter("rock", load(from + "rubble.webp"))
 	for k: String in ["grass", "soil_dark", "soil_mid", "soil_light", "rock_dark", "rock_light"]:
 		m.set_shader_parameter(k, Units.color(_look[k]))
 	mi.material_override = m
@@ -250,6 +268,7 @@ func _meadow() -> void:
 	# Darker than the lawn: a quiet frame for the interface to sit on.
 	for tone: String in ["grass_dark", "grass", "grass_light"]:
 		m.set_shader_parameter(tone, Units.color(_look[tone]).darkened(0.3))
+	m.set_shader_parameter("shade", 0.55)
 	mi.material_override = m
 	add_child(mi)
 
@@ -277,6 +296,9 @@ func _water() -> void:
 			)
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://stage/shaders/water.gdshader")
+		if _real:
+			m.shader = preload("res://stage/shaders/water_real.gdshader")
+			m.set_shader_parameter("rain", 1.0 if Data.look.get("weather", "") == "rain" else 0.0)
 		m.set_shader_parameter("deep", Units.color(_look["water_deep"]))
 		m.set_shader_parameter("shallow", Units.color(_look["water_light"]))
 		var mi := MeshInstance3D.new()
@@ -303,6 +325,7 @@ func _water() -> void:
 		sm.set_shader_parameter("deep", Units.color(_look["water_deep"]))
 		sm.set_shader_parameter("shallow", Units.color(_look["water_light"]))
 		sm.set_shader_parameter("surface_y", y)
+		sm.set_shader_parameter("foam", 0.12 if _real else 1.0)
 		var si := MeshInstance3D.new()
 		si.mesh = side.commit(sm)
 		si.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -317,12 +340,16 @@ func _open_ground(x: float, z: float) -> bool:
 
 
 func _scatter() -> void:
-	var share: float = [0.35, 0.7, 1.0][tier]
+	var share: float = [0.35, 0.7, 1.0][tier] * (1.0 - 0.75 * float(Data.look.get("snow", 0.0)))
 	_grass(int(9000 * share), Vector2(-14.0, 60.0), Vector2(-16.0, FACE - 0.05), 0.85, 0.0)
 	_grass(int(2600 * share), Vector2(-14.0, 60.0), Vector2(FACE - 0.22, FACE + 0.02), 1.0, 0.0)
 	_grass(int(6200 * share), Vector2(-24.0, 74.0), Vector2(2.4, 30.0), 1.7, 1.0)
-	_flowers(int(620 * share))
+	if not _real:
+		_flowers(int(620 * share))
 	_trees()
+	_smoke(int(Data.look.get("smoke", 0)))
+	if _real:
+		Battlefield.dress(self)
 
 
 func _multi(mesh: Mesh, xforms: Array[Transform3D], tints: PackedColorArray, shadow: bool) -> void:
@@ -412,7 +439,8 @@ func _trees() -> void:
 	for k: int in kinds:
 		xf.append([] as Array[Transform3D])
 		cols.append(PackedColorArray())
-	var n: int = [130, 220, 320][tier]
+	var n: int = int([130, 220, 320][tier] * float(Data.look.get("tree_share", 1.0)))
+	var bare: bool = Data.look.get("trees", "") == "bare"
 	var b: Rect2 = castle.bounds
 	for i: int in n * 9:
 		if n <= 0:
@@ -447,7 +475,27 @@ func _trees() -> void:
 		var v: float = _rng.randf_range(0.82, 1.12)
 		cols[k].append(Color(v * _rng.randf_range(0.92, 1.2), v, v * 0.9, _rng.randf()))
 	for k: int in kinds:
-		_multi(Greenery.tree(_look, k), xf[k], cols[k], true)
+		_multi(Greenery.bare_tree(k) if bare else Greenery.tree(_look, k), xf[k], cols[k], true)
+
+
+## Farms burning beyond the hills.
+func _smoke(n: int) -> void:
+	for i: int in n:
+		var quad := QuadMesh.new()
+		var tall: float = _rng.randf_range(34.0, 62.0)
+		quad.size = Vector2(tall * 0.75, tall)
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://stage/shaders/plume.gdshader")
+		m.set_shader_parameter("seed", _rng.randf() * 40.0)
+		m.set_shader_parameter("lean", _rng.randf_range(0.5, 1.0))
+		quad.material = m
+		var mi := MeshInstance3D.new()
+		mi.mesh = quad
+		var x: float = lerpf(-60.0, 112.0, (i + _rng.randf_range(0.2, 0.8)) / n)
+		var z: float = _rng.randf_range(-120.0, -92.0)
+		mi.position = Vector3(x + tall * 0.2, height(x, z) + tall * 0.44, z)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
 
 
 # ---------------------------------------------------------------- secrets ---
@@ -481,6 +529,7 @@ func _buried() -> void:
 	for m: Array in [[kit, "rubble"], [bones, "bone"]]:
 		var mi := MeshInstance3D.new()
 		mi.mesh = (m[0] as MeshKit).commit(Forge.material(m[1]))
+		mi.set_instance_shader_parameter(&"sheltered", 1.0)
 		add_child(mi)
 
 

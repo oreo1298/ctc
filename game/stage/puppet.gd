@@ -47,6 +47,8 @@ var _rng := RandomNumberGenerator.new()
 var _eye_z: float = 0.3
 var _eye_y: float = 0.4
 var _bob: float = 0.0
+## A smaller head and eyes for the darker looks.
+var _grim: bool = false
 
 
 func setup(which: String, seed_value: int) -> void:
@@ -66,9 +68,30 @@ func setup(which: String, seed_value: int) -> void:
 		):
 			player.get_animation(c).loop_mode = Animation.LOOP_LINEAR
 	PuppetLooks.build(self, which)
+	_grim = Data.look.get("cast", "") == "grim"
+	if _grim:
+		_make_grim()
 	set_mood(&"calm")
 	play("Idle")
 	player.advance(_rng.randf() * 1.5)
+
+
+## Nearer to people than to toys: head, eyes and hands in proportion, longer
+## in the leg.
+func _make_grim() -> void:
+	for p: Node3D in _pupils:
+		(p.get_parent() as Node3D).scale = Vector3.ONE * 0.68
+	for b: Node3D in _brows:
+		b.scale = Vector3(0.95, 1.1, 1.0)
+	_rig.scale = Vector3(0.96, 1.1, 0.96)
+	_shrink()
+
+
+## The clips do not animate scale, so this only has to win over their resets.
+func _shrink() -> void:
+	skeleton.set_bone_pose_scale(skeleton.find_bone("head"), Vector3.ONE * 0.74)
+	for h: String in ["hand.l", "hand.r"]:
+		skeleton.set_bone_pose_scale(skeleton.find_bone(h), Vector3.ONE * 0.8)
 
 
 # ----------------------------------------------------------------- build ---
@@ -193,6 +216,8 @@ func talk(seconds: float) -> void:
 
 func show_frame(dt: float) -> void:
 	player.advance(dt)
+	if _grim:
+		_shrink()
 	_bob += dt
 	_blink -= dt
 	if _blink < -0.12:

@@ -53,6 +53,7 @@ also machine-readable through REUSE.
 | Asset | Author | Licence | Source / how made |
 |---|---|---|---|
 | `game/art/surfaces/*.webp` (stone, rubble, plaster, wood, thatch, grass, earth, iron, cloth, bark) | [ambientCG](https://ambientcg.com), repainted by Siegefall contributors | CC0-1.0 | Rock030, Rock051, Plaster003, Wood066, ThatchedRoof001A, Grass004, Ground054, Metal021, Fabric030, Bark012, turned into brush strokes by `tools/textures/paint.py` |
+| `game/art/scans/*.webp` (the realistic surfaces and skies of the looks being tried out) | [Poly Haven](https://polyhaven.com): Dimitrios Savva, Rico Cilliers, Rob Tuytel, Charlotte Baglioni, Jarod Guest, Sergej Majboroda, Greg Zaal, Sergey Rudavin | CC0-1.0 | Rock Boulder Dry, Lichen Rock, Rough Wood, Thatch Roof Angled, Grey Plaster 03, Brown Mud 02 and 03, Withered Grass, Bark Brown 02, Snow 02, Rust Coarse 01; skies Overcast Soil, The Sky Is On Fire, Kloppenheim 07, Mud Road; packed by `tools/textures/scan.py` |
 | `game/art/puppet/moves.glb` (skeleton and animations only, no models) | [Kay Lousberg](https://kaylousberg.com) | CC0-1.0 | KayKit Character Pack: Adventurers 1.0, trimmed by `tools/models/moves.py`. The puppets themselves are built in code (`game/stage/puppet_looks.gd`) |
 | `game/art/icons/*.webp` | Siegefall contributors | CC-BY-SA-4.0 | photographs of the game's own models (`scripts/icons.sh`) |
 | `game/art/ui/*.webp` (paper, planks, ribbon, toggles) | Siegefall contributors | CC-BY-SA-4.0 | computed by `tools/ui/paper.py` |

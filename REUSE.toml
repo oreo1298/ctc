@@ -68,6 +68,13 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Siegefall contributors", "ambientCG (https://ambientcg.com)"]
 SPDX-License-Identifier = "CC0-1.0"
 
+# 2.0: photographed surfaces and skies from Poly Haven (CC0).
+[[annotations]]
+path = ["game/art/scans/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Poly Haven (https://polyhaven.com) and its artists, named in CREDITS.md"
+SPDX-License-Identifier = "CC0-1.0"
+
 # 2.0: the puppets' skeleton and movements, from KayKit's CC0 character packs.
 [[annotations]]
 path = ["game/art/puppet/moves.glb", "game/art/puppet/moves.glb.import"]

@@ -218,6 +218,10 @@ msgstr ""
 msgid "Bigger"
 msgstr ""
 
+#: data/looks/frost.json
+msgid "Black Winter"
+msgstr ""
+
 #: data/realms/cinderreach.json
 msgid "Black stone, red skies and powder magazines. Everything here is one spark from going up."
 msgstr ""
@@ -1101,6 +1105,10 @@ msgstr ""
 msgid "Much nicer in here."
 msgstr ""
 
+#: data/looks/gloom.json
+msgid "Mud and Mist"
+msgstr ""
+
 #: ui/settings_card.gd
 msgid "Music"
 msgstr ""
@@ -1729,6 +1737,10 @@ msgstr ""
 msgid "Stone"
 msgstr ""
 
+#: data/looks/tempest.json
+msgid "Storm Night"
+msgstr ""
+
 #: data/levels/skyreach/skyreach-07.json
 msgid "Storm Wall"
 msgstr ""
@@ -1964,6 +1976,10 @@ msgstr ""
 
 #: data/levels/cinderreach/cinderreach-03.json
 msgid "The Iron Duke forged himself a suit of armour. With my iron. Which I paid for. Collect."
+msgstr ""
+
+#: data/looks/embers.json
+msgid "The Last Light"
 msgstr ""
 
 #: data/levels/mirefen/mirefen-05.json

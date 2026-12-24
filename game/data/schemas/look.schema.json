@@ -1,0 +1,215 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Siegefall look",
+	"description": "A mood laid over stage.json: materials, light, land, weather and cast. Changes how things look, never how they play.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1
+		},
+		"blurb": {
+			"type": "string",
+			"minLength": 1
+		},
+		"light": {
+			"type": "object",
+			"additionalProperties": {
+				"anyOf": [
+					{
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^#[0-9a-fA-F]{6}$"
+						},
+						"minItems": 1
+					}
+				]
+			},
+			"properties": {
+				"plate": {
+					"type": "string",
+					"minLength": 1,
+					"description": "art/scans/sky_<plate>.webp"
+				}
+			}
+		},
+		"land": {
+			"type": "object",
+			"additionalProperties": {
+				"anyOf": [
+					{
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^#[0-9a-fA-F]{6}$"
+						},
+						"minItems": 1
+					}
+				]
+			},
+			"properties": {
+				"flowers": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					}
+				}
+			}
+		},
+		"surfaces": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"properties": {
+					"texture": {
+						"type": "string",
+						"minLength": 1
+					},
+					"dark": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"base": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"light": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"scale": {
+						"type": "number"
+					},
+					"rough": {
+						"type": "number"
+					},
+					"metal": {
+						"type": "number"
+					},
+					"relief": {
+						"type": "number"
+					},
+					"wear": {
+						"type": "number"
+					},
+					"weather": {
+						"type": "number"
+					},
+					"translucent": {
+						"type": "number"
+					},
+					"grain": {
+						"type": "array",
+						"items": {
+							"type": "number"
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"emit": {
+						"type": "number"
+					},
+					"scan": {
+						"type": "string",
+						"minLength": 1,
+						"description": "A scanned material in art/scans."
+					},
+					"tint": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					}
+				},
+				"additionalProperties": false
+			}
+		},
+		"wet": {
+			"type": "number",
+			"minimum": 0,
+			"maximum": 1
+		},
+		"snow": {
+			"type": "number",
+			"minimum": 0,
+			"maximum": 1
+		},
+		"grime": {
+			"type": "number",
+			"minimum": 0,
+			"maximum": 1
+		},
+		"lamps": {
+			"type": "number",
+			"minimum": 0
+		},
+		"lightning": {
+			"type": "number",
+			"minimum": 0,
+			"maximum": 1
+		},
+		"tree_share": {
+			"type": "number",
+			"minimum": 0,
+			"maximum": 1
+		},
+		"smoke": {
+			"type": "integer",
+			"minimum": 0
+		},
+		"weather": {
+			"enum": [
+				"",
+				"drizzle",
+				"rain",
+				"snow",
+				"embers"
+			]
+		},
+		"trees": {
+			"enum": [
+				"leafy",
+				"bare"
+			]
+		},
+		"cast": {
+			"enum": [
+				"puppets",
+				"grim"
+			]
+		}
+	},
+	"required": [
+		"$schema",
+		"name",
+		"blurb",
+		"light",
+		"land",
+		"surfaces"
+	],
+	"additionalProperties": false
+}

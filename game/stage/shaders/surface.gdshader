@@ -22,12 +22,20 @@ uniform float weather = 1.0;
 // How damage runs: (1, 1) cracks like stone, anything else splits along the
 // grain, in cells this many times narrower along u and v.
 uniform vec2 grain = vec2(1.0);
+// The realistic looks: colour straight from a scan, dirt, rain and snow.
+uniform bool scanned = false;
+uniform vec3 tint : source_color = vec3(1.0);
+uniform float grime = 0.0;
+uniform float wet = 0.0;
+uniform float snow = 0.0;
 
 // 0 = fresh, 1 = about to go.
 instance uniform float damage = 0.0;
 instance uniform float charred = 0.0;
 instance uniform float frost = 0.0;
 instance uniform float glow = 0.0;
+// Indoors or underground: no snow settles here.
+instance uniform float sheltered = 0.0;
 
 varying vec3 local;
 varying float up;
@@ -39,6 +47,14 @@ float hash(vec2 p) {
 
 vec2 hash2(vec2 p) {
 	return vec2(hash(p), hash(p + 17.7));
+}
+
+float noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = p - i;
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+			mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
 // Distance to the nearest crack: borders of jittered cells.
@@ -73,10 +89,13 @@ void fragment() {
 	float v = p.r * 0.3 + p.g * 0.59 + p.b * 0.11;
 	vec3 c = v < 0.5 ? mix(dark, base, smoothstep(0.05, 0.5, v)) : mix(base, light, smoothstep(0.5, 0.98, v));
 	c *= mix(vec3(1.0), p.rgb / max(v, 0.05), 0.5);
+	if (scanned) {
+		c = pow(p.rgb, vec3(2.2)) * tint * 1.5;
+	}
 	c *= COLOR.rgb;
 	// Hand-worn edges.
 	float edge = COLOR.a * (0.55 + 0.6 * p.a);
-	c = mix(c, light * COLOR.rgb * 1.05, clamp(edge * wear, 0.0, 1.0));
+	c = mix(c, scanned ? c * 1.7 : light * COLOR.rgb * 1.05, clamp(edge * wear, 0.0, 1.0));
 	// Moss and damp near the ground and on ledges.
 	float damp = clamp(UV2.x + smoothstep(1.1, -0.6, height) * 0.5, 0.0, 1.0) * weather;
 	float moss = damp * smoothstep(0.35, 0.75, p.a + up * 0.35 - 0.1) * (1.0 - metal);
@@ -86,6 +105,18 @@ void fragment() {
 	float r = rough - (p.a - 0.5) * 0.15 - damp * 0.08;
 	vec3 n = texture(relief, UV * scale).rgb;
 	float depth = relief_depth;
+	float soaked = 0.0;
+	if (grime > 0.0) {
+		// Soot and damp: broad stains, and streaks where rain runs down.
+		float stain = noise(local.xy * 0.85 + local.z) * 0.6 + noise(local.xy * 2.9 + 7.0) * 0.4;
+		float run = noise(vec2(local.x * 5.0 + local.z * 3.0, local.y * 0.55)) * 0.65 + noise(vec2(local.x * 13.0, local.y * 0.9 + 3.0)) * 0.35;
+		float dirt = smoothstep(0.38, 0.78, stain * 0.55 + run * 0.45 + (0.5 - p.a) * 0.22) * weather;
+		c = mix(c, c * vec3(0.36, 0.34, 0.31), dirt * grime);
+		c *= mix(1.0, 0.72 + 0.5 * hash(vec2(UV2.y * 91.0, 3.0)), 0.5 * weather);
+		soaked = wet * weather * clamp(0.45 + run * 0.5 + max(up, 0.0) * 0.5, 0.0, 1.0) * (1.0 - metal);
+		c *= 1.0 - 0.45 * soaked;
+		r = mix(r, 0.3, soaked * smoothstep(0.75, 0.25, p.a) * 0.85 + soaked * 0.15);
+	}
 
 	if (damage > 0.02 && grain != vec2(1.0)) {
 		// Straw and timber do not crack, they part: long dark gaps along the
@@ -115,6 +146,14 @@ void fragment() {
 		float k = frost * smoothstep(0.15, 0.7, p.a * 0.5 + up * 0.35 + 0.35);
 		c = mix(c, vec3(0.78, 0.9, 0.98), k);
 		r = mix(r, 0.22, k);
+	}
+	if (snow * (1.0 - sheltered) > 0.0) {
+		float lie = smoothstep(0.42, 0.7, up + (noise(local.xz * 3.1 + local.y) - 0.5) * 0.35 + (p.a - 0.5) * 0.2) * snow;
+		// A dusting caught on rough faces.
+		lie = max(lie, smoothstep(0.86, 0.98, p.a + noise(local.xy * 1.7) * 0.2) * 0.55 * snow * step(-0.1, up)) * weather * (1.0 - sheltered);
+		c = mix(c, vec3(0.78, 0.82, 0.88), lie);
+		r = mix(r, 0.75, lie);
+		depth *= 1.0 - lie * 0.7;
 	}
 	if (emit > 0.0) {
 		EMISSION += c * emit * (0.85 + 0.15 * sin(TIME * 13.0 + UV2.y * 40.0));

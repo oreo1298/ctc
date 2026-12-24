@@ -163,6 +163,62 @@ static func tree(look: Dictionary, kind: int) -> Mesh:
 	return mesh
 
 
+## A dead tree: crooked limbs that fork until they are twigs.
+static func bare_tree(kind: int) -> Mesh:
+	var key: String = "bare%d%s" % [kind, Data.look_id]
+	if _cache.has(key):
+		return _cache[key]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 40 + kind * 7
+	var kit := MeshKit.new()
+	kit.turn_uv = true
+	var girth: float = [0.27, 0.21, 0.33, 0.16][kind]
+	_limb(
+		kit, rng, Vector3(0, -0.2, 0), Vector3(0.05, 1.0, 0.0), girth, [2.3, 1.7, 2.6, 2.0][kind], 0
+	)
+	var mesh: ArrayMesh = kit.commit(Forge.material("bark"))
+	_cache[key] = mesh
+	return mesh
+
+
+static func _limb(
+	kit: MeshKit,
+	rng: RandomNumberGenerator,
+	from: Vector3,
+	dir: Vector3,
+	girth: float,
+	length: float,
+	depth: int
+) -> void:
+	var path := PackedVector3Array([from])
+	var d: Vector3 = dir.normalized()
+	var at: Vector3 = from
+	var bends: int = 3 if depth < 2 else 2
+	for i: int in bends:
+		d = (
+			(
+				d
+				+ (
+					Vector3(rng.randfn(), rng.randfn() * 0.4 + 0.12, rng.randfn())
+					* (0.13 + 0.05 * depth)
+				)
+			)
+			. normalized()
+		)
+		at += d * length / bends
+		path.append(at)
+	kit.rnd = rng.randf()
+	kit.tube(path, girth, maxi(3, 7 - depth), 0.62)
+	if depth >= 5:
+		return
+	var forks: int = 3 if depth in [0, 2] else 2
+	for i: int in forks:
+		var side: Vector3 = d.cross(Vector3(rng.randfn(), rng.randfn(), rng.randfn())).normalized()
+		var out: Vector3 = (d + side * rng.randf_range(0.5, 1.05)).normalized()
+		var on: Vector3 = at if i < 2 else path[path.size() - 2]
+		_limb(kit, rng, on, out, girth * 0.6, length * rng.randf_range(0.62, 0.82), depth + 1)
+
+
 ## The dark inside of a canopy.
 static func _ball(st: SurfaceTool, c: Vector3, r: float) -> void:
 	var rows: int = 5
