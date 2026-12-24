@@ -20,8 +20,6 @@ var _fine := FastNoiseLite.new()
 var _rng := RandomNumberGenerator.new()
 var _look: Dictionary = {}
 var _xs := PackedFloat32Array()
-## Scans, mud and bare trees instead of felt hills (data/looks).
-var _real: bool = false
 
 
 func setup(data: CastleData, t: StageLight.Tier) -> void:
@@ -33,9 +31,7 @@ func setup(data: CastleData, t: StageLight.Tier) -> void:
 	_noise.fractal_octaves = 3
 	_fine.seed = _noise.seed + 1
 	_fine.frequency = 0.16
-	var looks: Dictionary = Data.stage.get("lands", {})
-	_look = looks.get(data.realm, looks["greenmantle"])
-	_real = not Data.look.is_empty()
+	_look = Data.stage["land"]
 	_make_columns()
 	_ground_sheet()
 	_cut_face()
@@ -83,10 +79,9 @@ func height(x: float, z: float) -> float:
 	)
 	y += far * hills
 	y += _fine.get_noise_2d(x, z) * 0.16 * smoothstep(1.4, 4.0, -z)
-	if _real:
-		# Churned and gullied instead of rolled out.
-		y += (0.5 - absf(_fine.get_noise_2d(x * 0.5, z * 0.7))) * 1.5 * smoothstep(5.0, 22.0, -z)
-		y += _fine.get_noise_2d(x * 2.6, z * 2.6) * 0.12 * smoothstep(1.6, 3.5, -z)
+	# Churned and gullied.
+	y += (0.5 - absf(_fine.get_noise_2d(x * 0.5, z * 0.7))) * 1.5 * smoothstep(5.0, 22.0, -z)
+	y += _fine.get_noise_2d(x * 2.6, z * 2.6) * 0.12 * smoothstep(1.6, 3.5, -z)
 	return y
 
 
@@ -184,22 +179,14 @@ func _trodden(x: float, z: float) -> float:
 
 func _land_material() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	if _real:
-		m.shader = preload("res://stage/shaders/land_real.gdshader")
-		for pair: Array in [["turf", "grass"], ["soil", "mud"], ["drift", "snow"]]:
-			m.set_shader_parameter(pair[0], load("res://art/scans/%s.webp" % pair[1]))
-			m.set_shader_parameter(pair[0] + "_n", load("res://art/scans/%s_n.webp" % pair[1]))
-		for k: String in ["grass_dark", "grass", "grass_light"]:
-			m.set_shader_parameter(k, Units.color(_look[k]))
-		for k: String in ["wet", "snow"]:
-			m.set_shader_parameter(k, float(Data.look.get(k, 0.0)))
-		return m
 	m.shader = preload("res://stage/shaders/land.gdshader")
-	for pair: Array in [["turf", "grass"], ["soil", "earth"]]:
-		m.set_shader_parameter(pair[0], load("res://art/surfaces/%s.webp" % pair[1]))
-		m.set_shader_parameter(pair[0] + "_n", load("res://art/surfaces/%s_n.webp" % pair[1]))
-	for k: String in ["grass_dark", "grass", "grass_light", "soil_dark", "soil_mid", "soil_light"]:
+	for pair: Array in [["turf", "grass"], ["soil", "mud"], ["drift", "snow"]]:
+		m.set_shader_parameter(pair[0], load("res://art/scans/%s.webp" % pair[1]))
+		m.set_shader_parameter(pair[0] + "_n", load("res://art/scans/%s_n.webp" % pair[1]))
+	for k: String in ["grass_dark", "grass", "grass_light"]:
 		m.set_shader_parameter(k, Units.color(_look[k]))
+	for k: String in ["wet", "snow"]:
+		m.set_shader_parameter(k, float(Data.look.get(k, 0.0)))
 	return m
 
 
@@ -230,7 +217,7 @@ func _cut_face() -> void:
 	mi.mesh = st.commit()
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/strata.gdshader")
-	var from: String = "res://art/scans/" if _real else "res://art/surfaces/"
+	var from: String = "res://art/scans/"
 	m.set_shader_parameter("soil", load(from + "earth.webp"))
 	m.set_shader_parameter("soil_n", load(from + "earth_n.webp"))
 	m.set_shader_parameter("rock", load(from + "rubble.webp"))
@@ -296,9 +283,7 @@ func _water() -> void:
 			)
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://stage/shaders/water.gdshader")
-		if _real:
-			m.shader = preload("res://stage/shaders/water_real.gdshader")
-			m.set_shader_parameter("rain", 1.0 if Data.look.get("weather", "") == "rain" else 0.0)
+		m.set_shader_parameter("rain", 1.0 if Data.look.get("weather", "") == "rain" else 0.0)
 		m.set_shader_parameter("deep", Units.color(_look["water_deep"]))
 		m.set_shader_parameter("shallow", Units.color(_look["water_light"]))
 		var mi := MeshInstance3D.new()
@@ -325,7 +310,7 @@ func _water() -> void:
 		sm.set_shader_parameter("deep", Units.color(_look["water_deep"]))
 		sm.set_shader_parameter("shallow", Units.color(_look["water_light"]))
 		sm.set_shader_parameter("surface_y", y)
-		sm.set_shader_parameter("foam", 0.12 if _real else 1.0)
+		sm.set_shader_parameter("foam", 0.12)
 		var si := MeshInstance3D.new()
 		si.mesh = side.commit(sm)
 		si.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -344,12 +329,9 @@ func _scatter() -> void:
 	_grass(int(9000 * share), Vector2(-14.0, 60.0), Vector2(-16.0, FACE - 0.05), 0.85, 0.0)
 	_grass(int(2600 * share), Vector2(-14.0, 60.0), Vector2(FACE - 0.22, FACE + 0.02), 1.0, 0.0)
 	_grass(int(6200 * share), Vector2(-24.0, 74.0), Vector2(2.4, 30.0), 1.7, 1.0)
-	if not _real:
-		_flowers(int(620 * share))
 	_trees()
 	_smoke(int(Data.look.get("smoke", 0)))
-	if _real:
-		Battlefield.dress(self)
+	Battlefield.dress(self)
 
 
 func _multi(mesh: Mesh, xforms: Array[Transform3D], tints: PackedColorArray, shadow: bool) -> void:
@@ -403,35 +385,6 @@ func _grass(n: int, xr: Vector2, zr: Vector2, size: float, low: float) -> void:
 	_multi(mesh, xf, cols, false)
 
 
-func _flowers(n: int) -> void:
-	var by_kind: Array = _look.get("flowers", ["#f4efe2", "#e7b43c", "#c9566a"])
-	for kind: int in by_kind.size():
-		var xf: Array[Transform3D] = []
-		var cols := PackedColorArray()
-		for i: int in n / by_kind.size():
-			var low: bool = _rng.randf() < 0.55
-			var x: float = _rng.randf_range(-14.0, 58.0)
-			var clump: float = _noise.get_noise_2d(x * 4.0 + kind * 90.0, kind * 50.0)
-			if clump < -0.02:
-				continue
-			var z: float = _rng.randf_range(2.6, 10.0) if low else _rng.randf_range(-9.0, 1.6)
-			if not low and (not _open_ground(x, z) or absf(castle.ground_y(x) - _lid(x)) > 0.05):
-				continue
-			var y: float = (
-				MEADOW_Y + _fine.get_noise_2d(x * 0.6, z) * 0.5 - (z - 2.0) * 0.12
-				if low
-				else height(x, z)
-			)
-			var s: float = _rng.randf_range(0.7, 1.25) * (1.7 if low else 1.0)
-			xf.append(
-				Transform3D(
-					Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * s), Vector3(x, y, z)
-				)
-			)
-			cols.append(Color(1, 1, 1, _rng.randf()))
-		_multi(Greenery.flower(_look, Units.color(by_kind[kind])), xf, cols, false)
-
-
 func _trees() -> void:
 	var kinds: int = 4
 	var xf: Array = []
@@ -440,7 +393,6 @@ func _trees() -> void:
 		xf.append([] as Array[Transform3D])
 		cols.append(PackedColorArray())
 	var n: int = int([130, 220, 320][tier] * float(Data.look.get("tree_share", 1.0)))
-	var bare: bool = Data.look.get("trees", "") == "bare"
 	var b: Rect2 = castle.bounds
 	for i: int in n * 9:
 		if n <= 0:
@@ -475,7 +427,7 @@ func _trees() -> void:
 		var v: float = _rng.randf_range(0.82, 1.12)
 		cols[k].append(Color(v * _rng.randf_range(0.92, 1.2), v, v * 0.9, _rng.randf()))
 	for k: int in kinds:
-		_multi(Greenery.bare_tree(k) if bare else Greenery.tree(_look, k), xf[k], cols[k], true)
+		_multi(Greenery.bare_tree(k), xf[k], cols[k], true)
 
 
 ## Farms burning beyond the hills.
@@ -512,19 +464,13 @@ func _buried() -> void:
 		if y < MEADOW_Y + 0.2:
 			continue
 		var r: float = _rng.randf_range(0.1, 0.34)
-		var rings := PackedVector2Array()
-		for k: int in 7:
-			var a: float = PI * k / 6.0
-			rings.append(Vector2(sin(a) * r * _rng.randf_range(0.9, 1.1), -cos(a) * r * 0.72))
 		kit.tint = Color.WHITE * _rng.randf_range(0.75, 1.1)
 		kit.rnd = _rng.randf()
-		kit.uv_shift = Vector2(_rng.randf(), _rng.randf()) * 5.0
-		kit.xf = Transform3D(Basis(Vector3(0, 0, 1), _rng.randf_range(-0.5, 0.5)), Vector3.ZERO)
-		kit.lathe(rings, Vector3(0, 0, 0), 9)
-		kit.xf = Transform3D.IDENTITY
-		var from: int = kit.verts.size() - 7 * 10
-		for v: int in range(from, kit.verts.size()):
-			kit.verts[v] += Vector3(x, y, FACE + 0.1 + (lid - y) * 0.06)
+		kit.xf = Transform3D(
+			Basis(Vector3(0, 0, 1), _rng.randf_range(-0.5, 0.5)).scaled(Vector3(1.0, 0.75, 1.0)),
+			Vector3(x, y, FACE + 0.1 + (lid - y) * 0.06)
+		)
+		kit.rock(Vector3.ZERO, r, _rng, 12)
 	_skeleton(bones, Vector3(8.4, -2.6, FACE + 0.22))
 	for m: Array in [[kit, "rubble"], [bones, "bone"]]:
 		var mi := MeshInstance3D.new()

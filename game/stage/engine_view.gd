@@ -41,11 +41,7 @@ func setup(m: TrebuchetModel) -> void:
 	for k: int in 5:
 		var b := Bundle.new()
 		b.rng.seed = 40 + k
-		var rings := PackedVector2Array()
-		for i: int in 8:
-			var a: float = PI * i / 7.0
-			rings.append(Vector2(sin(a) * 0.27 * b.rng.randf_range(0.9, 1.08), -cos(a) * 0.23))
-		b.on("rubble", Color(1.25, 1.2, 1.12)).lathe(rings, Vector3.ZERO, 10)
+		b.on("stone", Color(0.7, 0.68, 0.65)).rock(Vector3.ZERO, 0.28, b.rng, 14)
 		var s: MeshInstance3D = b.instance()
 		s.position = [
 			Vector3(-0.3, -0.66, 0.2),

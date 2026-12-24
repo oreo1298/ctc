@@ -127,6 +127,8 @@ func chips(
 	stretch: float,
 	box: Vector2 = Vector2.ZERO
 ) -> void:
+	# Nothing that breaks out here is clean.
+	color = color.lerp(Color.WHITE * color.get_luminance(), 0.4) * 0.72
 	for i: int in ceili(n * amount):
 		var p: Vector3 = (
 			at

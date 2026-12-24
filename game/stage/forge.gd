@@ -26,14 +26,17 @@ static func clear() -> void:
 static func material(id: String) -> ShaderMaterial:
 	if _materials.has(id):
 		return _materials[id]
+	if id == "fire":
+		_materials[id] = ShaderMaterial.new()
+		_materials[id].shader = preload("res://stage/shaders/fire.gdshader")
+		return _materials[id]
 	var looks: Dictionary = Data.stage.get("surfaces", {})
 	var look: Dictionary = looks.get(id, looks["stone"])
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/surface.gdshader")
-	var tex: String = str(look["texture"])
-	var from: String = "res://art/surfaces/" + tex
+	# A scan keeps its own colours; a texture only lends its light and dark.
+	var from: String = "res://art/scans/" + str(look.get("scan", look.get("texture", "")))
 	if look.has("scan"):
-		from = "res://art/scans/" + str(look["scan"])
 		m.set_shader_parameter("scanned", true)
 		m.set_shader_parameter("tint", Units.color(look["tint"]))
 	m.set_shader_parameter("paint", load(from + ".webp"))

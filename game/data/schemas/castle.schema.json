@@ -45,9 +45,10 @@
 			"type": "string",
 			"minLength": 1
 		},
-		"light": {
+		"look": {
 			"type": "string",
-			"minLength": 1
+			"minLength": 1,
+			"description": "Its weather: data/looks/<look>.json"
 		},
 		"wind": {
 			"type": "number"
@@ -512,7 +513,7 @@
 		"hook",
 		"grievance",
 		"verdict",
-		"light",
+		"look",
 		"trebuchet",
 		"ground",
 		"supply",

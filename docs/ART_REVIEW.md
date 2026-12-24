@@ -43,15 +43,14 @@ Things a paying player could fairly complain about, worst first.
    motion were set from numbers and still frames. The feel of the release,
    which the whole game rests on, is unproven until a hand is on it.
 3. **Speed on real graphics cards is unknown** for every tier.
-4. **Faces are simple.** The puppets have moods, blinks and a gaze, and their
-   mouths flap while they speak, but not in time with the syllables.
-5. **The far landscape is plainer than the castle.** The hills are soft and
-   pleasant and there is nothing to discover in them: no village, no birds,
-   no weather.
+4. **Mouths are not lip-synced.** People have moods, blinks and a gaze, and
+   their jaws move while they speak, but not in time with the syllables.
+5. **The far landscape is plainer than the castle.** It has weather, dead
+   trees and the marks of a siege, and little else to discover.
 6. **Water is the weakest surface.** It has ripples and splashes, no real
    reflections.
-7. **Interiors are a little flat** at the home distance; rooms could be
-   darker, with stronger pools of lamplight.
+7. **Clothes do not move by themselves.** They were draped with a cloth
+   simulation once and then follow the body, so a cloak does not swing.
 8. **Trees do not react** to blasts or to shots that hit them.
 9. **The Low tier has only been looked at briefly**, and never on the Mobile
    renderer of a phone.

@@ -61,18 +61,11 @@ precedence = "override"
 SPDX-FileCopyrightText = "2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)"
 SPDX-License-Identifier = "OFL-1.1"
 
-# 2.0: painted surfaces made from ambientCG photographs (CC0).
-[[annotations]]
-path = ["game/art/surfaces/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["2026 Siegefall contributors", "ambientCG (https://ambientcg.com)"]
-SPDX-License-Identifier = "CC0-1.0"
-
 # 2.0: photographed surfaces and skies from Poly Haven (CC0).
 [[annotations]]
 path = ["game/art/scans/**"]
 precedence = "override"
-SPDX-FileCopyrightText = "Poly Haven (https://polyhaven.com) and its artists, named in CREDITS.md"
+SPDX-FileCopyrightText = ["2026 Siegefall contributors", "Poly Haven (https://polyhaven.com) and its artists, named in CREDITS.md", "ambientCG (https://ambientcg.com)"]
 SPDX-License-Identifier = "CC0-1.0"
 
 # 2.0: people, from Blender Studio's CC0 bodies, Mesh2Motion's CC0 clips and

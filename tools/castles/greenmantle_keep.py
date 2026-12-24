@@ -24,7 +24,7 @@ d["grievance"] = [
     "Flatten his keep. Mind the goat.",
 ]
 d["verdict"] = "The crown was always too big for him."
-d["light"] = "golden"
+d["look"] = "gloom"
 d["wind"] = 0
 # From 32 sieges by the human-like bot (make human): it wins in 3 to 7.
 d["par"] = {"gold": 3, "silver": 5, "bronze": 8}

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwmw2hywqls3i"
-path="res://.godot/imported/thatch.webp-219fb5008d9bc36e6783f026ca224be8.ctex"
+uid="uid://bp6i3jggapylr"
+path="res://.godot/imported/iron_n.webp-f543ebb82b1f732699cd3157c3980c66.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/surfaces/thatch.webp"
-dest_files=["res://.godot/imported/thatch.webp-219fb5008d9bc36e6783f026ca224be8.ctex"]
+source_file="res://art/scans/iron_n.webp"
+dest_files=["res://.godot/imported/iron_n.webp-f543ebb82b1f732699cd3157c3980c66.ctex"]
 
 [params]
 

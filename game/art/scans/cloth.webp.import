@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgok3c7eoyog4"
-path="res://.godot/imported/bark.webp-c99634dcc19467a770cc8f38b8687059.ctex"
+uid="uid://bo8adasnb8mrh"
+path="res://.godot/imported/cloth.webp-b90988e754e0015b5f83c5ede4d9049a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/surfaces/bark.webp"
-dest_files=["res://.godot/imported/bark.webp-c99634dcc19467a770cc8f38b8687059.ctex"]
+source_file="res://art/scans/cloth.webp"
+dest_files=["res://.godot/imported/cloth.webp-b90988e754e0015b5f83c5ede4d9049a.ctex"]
 
 [params]
 

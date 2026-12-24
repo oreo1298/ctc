@@ -9,7 +9,9 @@ const INK := Color("33241b")
 const INK_SOFT := Color("6d5542")
 const CRIMSON := Color("9c1f24")
 const CREAM := Color("fbf1d8")
-const GOLD := Color("f0c25e")
+const GOLD := Color("d9a94a")
+const BONE := Color("ece2cc")
+const NIGHT := Color("120e0c")
 
 const SHEET: Texture2D = preload("res://art/ui/paper.webp")
 const CARD: Texture2D = preload("res://art/ui/card.webp")
@@ -79,7 +81,7 @@ static func theme(scale: float) -> Theme:
 			"font_hover_pressed_color"
 		]:
 			t.set_color(c, type, kind[2])
-		t.set_font("font", type, UiTheme.heading_font(680))
+		t.set_font("font", type, heading(640))
 		t.set_font_size("font_size", type, roundi(24 * scale))
 	t.set_stylebox("panel", "PanelContainer", sheet())
 	var on: Texture2D = _small("toggle_on", 64)
@@ -104,6 +106,19 @@ static func _small(name: String, width: int) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 
+## Fraunces with its corners left on: cut with a knife, not rolled.
+static func heading(weight: int, size: int = 24) -> FontVariation:
+	var f: FontVariation = UiTheme.heading_font(weight)
+	var ts: TextServer = TextServerManager.get_primary_interface()
+	var axes: Dictionary = f.variation_opentype
+	axes[ts.name_to_tag("SOFT")] = 0
+	axes[ts.name_to_tag("WONK")] = 0
+	# Hairlines only where they are thick enough to see.
+	axes[ts.name_to_tag("opsz")] = 144 if size > 44 else 26
+	f.variation_opentype = axes
+	return f
+
+
 static func label(text: String, size: int, color: Color = INK, heading: bool = false) -> Label:
 	var l := Label.new()
 	l.text = text
@@ -111,15 +126,20 @@ static func label(text: String, size: int, color: Color = INK, heading: bool = f
 	l.add_theme_font_size_override("font_size", roundi(size * Settings.text_scale))
 	l.add_theme_color_override("font_color", color)
 	if heading:
-		l.add_theme_font_override("font", UiTheme.heading_font(760))
+		l.add_theme_font_override("font", heading(660 if size > 44 else 700, size))
 	return l
 
 
-## Cream letters with an ink edge, for text straight on the picture.
+## Pale letters with a soft shadow, for text straight on the picture. `edge`
+## is how far the shadow reaches.
 static func on_picture(l: Label, edge: int = 9) -> Label:
-	l.add_theme_color_override("font_color", CREAM)
-	l.add_theme_color_override("font_outline_color", INK)
-	l.add_theme_constant_override("outline_size", edge)
+	l.add_theme_color_override("font_color", BONE)
+	l.add_theme_color_override("font_outline_color", Color(NIGHT, 0.55))
+	l.add_theme_constant_override("outline_size", maxi(3, edge / 3))
+	l.add_theme_color_override("font_shadow_color", Color(NIGHT, 0.5))
+	l.add_theme_constant_override("shadow_outline_size", edge + 3)
+	l.add_theme_constant_override("shadow_offset_x", 0)
+	l.add_theme_constant_override("shadow_offset_y", maxi(2, edge / 5))
 	return l
 
 

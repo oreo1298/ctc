@@ -24,7 +24,7 @@ func setup(id: String, n: int, hotkey: int) -> void:
 	count = n
 	key = hotkey
 	_icon = Paper.icon("ammo_" + id)
-	_font = UiTheme.heading_font(760)
+	_font = Paper.heading(680)
 	_on = Paper.box(Paper.CARD_ON, 40.0, Vector2.ZERO, 15.0)
 	_off = Paper.box(Paper.CARD, 40.0, Vector2.ZERO, 15.0)
 	custom_minimum_size = SIZE

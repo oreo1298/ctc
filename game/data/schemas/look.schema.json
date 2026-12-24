@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"title": "Siegefall look",
-	"description": "A mood laid over stage.json: materials, light, land, weather and cast. Changes how things look, never how they play.",
+	"description": "The weather of a castle, laid over stage.json. Changes how things look, never how they play.",
 	"type": "object",
 	"properties": {
 		"$schema": {
@@ -189,18 +189,6 @@
 				"snow",
 				"embers"
 			]
-		},
-		"trees": {
-			"enum": [
-				"leafy",
-				"bare"
-			]
-		},
-		"cast": {
-			"enum": [
-				"puppets",
-				"grim"
-			]
 		}
 	},
 	"required": [
@@ -208,8 +196,7 @@
 		"name",
 		"blurb",
 		"light",
-		"land",
-		"surfaces"
+		"land"
 	],
 	"additionalProperties": false
 }

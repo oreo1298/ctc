@@ -52,9 +52,10 @@ also machine-readable through REUSE.
 
 | Asset | Author | Licence | Source / how made |
 |---|---|---|---|
-| `game/art/surfaces/*.webp` (stone, rubble, plaster, wood, thatch, grass, earth, iron, cloth, bark) | [ambientCG](https://ambientcg.com), repainted by Siegefall contributors | CC0-1.0 | Rock030, Rock051, Plaster003, Wood066, ThatchedRoof001A, Grass004, Ground054, Metal021, Fabric030, Bark012, turned into brush strokes by `tools/textures/paint.py` |
+| `game/art/scans/{iron,cloth}*.webp` | [ambientCG](https://ambientcg.com), repainted by Siegefall contributors | CC0-1.0 | Metal021 and Fabric030, evened out |
 | `game/art/scans/*.webp` (surfaces and skies) | [Poly Haven](https://polyhaven.com): Dimitrios Savva, Rico Cilliers, Rob Tuytel, Charlotte Baglioni, Jarod Guest, Sergej Majboroda, Greg Zaal, Sergey Rudavin | CC0-1.0 | Rock Boulder Dry, Lichen Rock, Rough Wood, Thatch Roof Angled, Grey Plaster 03, Brown Mud 02 and 03, Withered Grass, Bark Brown 02, Snow 02, Rust Coarse 01; skies Overcast Soil, The Sky Is On Fire, Kloppenheim 07, Mud Road; packed by `tools/textures/scan.py` |
 | `game/art/people/*.glb`, `*_skin*.webp` (everybody in the game) | Bodies by Blender Studio (Dan Ulrich); shapes, faces, clothes, hair and skin by Siegefall contributors | CC0-1.0 | [Human Base Meshes](https://www.blender.org/download/demo-files/) v1.4.1, dressed by `tools/people` |
+| `game/art/people/goat.glb` (Bernard) | Siegefall contributors | CC0-1.0 | sculpted by `tools/people/goat.py` |
 | `game/art/people/moves.glb` (skeleton and movements) | [Mesh2Motion](https://github.com/scottpetrovic/mesh2motion-app) (Scott Petrovic and contributors) | CC0-1.0 | 69 clips at `342da14`, packed by `tools/people/clips.py` |
 | `game/art/people/cloth/{linen,wool,velvet,leather}*.webp` | [Poly Haven](https://polyhaven.com) | CC0-1.0 | Rough Linen, Caban, Velour Velvet, Brown Leather, packed by `tools/textures/scan.py` |
 | `game/art/people/cloth/{mail,hair}*.webp` | Siegefall contributors | CC0-1.0 | drawn by `tools/people/textures.py` |

@@ -55,7 +55,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 tint = pow(COLOR.rgb, vec3(2.2)) * base;
+	vec3 tint = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2)) * base;
 	vec2 uv = scale > 0.0 ? UV * scale : UV;
 	vec4 p = texture(paint, uv);
 	vec3 c = p.rgb * tint;
@@ -82,7 +82,7 @@ void fragment() {
 	ROUGHNESS = clamp(r, 0.05, 1.0);
 	METALLIC = metal * (1.0 - white);
 	SPECULAR = mix(mix(0.18, 0.5, max(metal, step(rough, 0.6))), 0.35, flesh);
-	if (!(dot(NORMAL, NORMAL) > 0.0) || !(dot(TANGENT, TANGENT) > 0.0) || !(dot(BINORMAL, BINORMAL) > 0.0)) {
+	if (!(abs(dot(NORMAL, NORMAL) + dot(TANGENT, TANGENT) + dot(BINORMAL, BINORMAL) - 3.0) < 0.1)) {
 		NORMAL = vec3(0.0, 0.0, 1.0);
 		TANGENT = vec3(1.0, 0.0, 0.0);
 		BINORMAL = vec3(0.0, 1.0, 0.0);

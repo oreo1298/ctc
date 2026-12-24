@@ -15,6 +15,7 @@ results are in `game/art/people`.
 | `body.py` | One person: shape, face, expressions, painted skin |
 | `wardrobe.py` | Cuts clothes, drapes them with Blender's cloth simulation, combs hair, writes the file |
 | `cast.py` | Who there is, and what they are wearing |
+| `goat.py` | Bernard: sculpted, combed and given a rug |
 | `textures.py` | Draws chainmail and strands of hair |
 | `rig.py` | The shared skeleton and a small glTF writer |
 

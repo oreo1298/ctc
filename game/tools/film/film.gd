@@ -37,7 +37,7 @@ func _ready() -> void:
 			"out":
 				out_dir = v
 			"look":
-				Data.set_look(v)
+				Data.only_look = v
 			"tier":
 				tier = int(v)
 	_run.call_deferred()

@@ -148,9 +148,10 @@ void fragment() {
 		r = mix(r, 0.22, k);
 	}
 	if (snow * (1.0 - sheltered) > 0.0) {
-		float lie = smoothstep(0.42, 0.7, up + (noise(local.xz * 3.1 + local.y) - 0.5) * 0.35 + (p.a - 0.5) * 0.2) * snow;
+		// It lies on what is nearly level, and slides off what is not.
+		float lie = smoothstep(0.62, 0.86, up + (noise(local.xz * 9.0 + local.y * 5.0) - 0.5) * 0.2 + (p.a - 0.5) * 0.25) * snow;
 		// A dusting caught on rough faces.
-		lie = max(lie, smoothstep(0.86, 0.98, p.a + noise(local.xy * 1.7) * 0.2) * 0.55 * snow * step(-0.1, up)) * weather * (1.0 - sheltered);
+		lie = max(lie, smoothstep(0.86, 1.0, p.a + noise(local.xy * 1.7) * 0.2) * 0.4 * snow * smoothstep(-0.1, 0.4, up)) * weather * (1.0 - sheltered);
 		c = mix(c, vec3(0.78, 0.82, 0.88), lie);
 		r = mix(r, 0.75, lie);
 		depth *= 1.0 - lie * 0.7;

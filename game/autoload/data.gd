@@ -5,6 +5,7 @@ extends Node
 ## Content lives in data; this script only loads and indexes it.
 
 const DATA_DIR: String = "res://data"
+const FIRST_LOOK: String = "gloom"
 
 var materials: Dictionary = {}
 var ammo: Array[Dictionary] = []
@@ -19,9 +20,11 @@ var engine: Dictionary = {}
 var stage: Dictionary = {}
 ## Who says what (lines.json).
 var lines: Dictionary = {}
-## The visual look laid over stage.json ("" = the storybook one).
+## The weather laid over stage.json (data/looks). Every castle names its own.
 var look_id: String = ""
 var look: Dictionary = {}
+## For trying things out (--look=…): every castle gets this one.
+var only_look: String = ""
 ## Realms sorted by "order".
 var realms: Array[Dictionary] = []
 var realm_by_id: Dictionary = {}
@@ -41,7 +44,7 @@ func reload() -> void:
 	trebuchet = load_json("trebuchet.json")
 	time_of_day = _dict(load_json("time_of_day.json").get("grades", {}))
 	editor = load_json("editor.json")
-	stage = load_json("stage.json")
+	set_look(FIRST_LOOK)
 	lines = load_json("lines.json")
 	engine = load_json("engine.json")
 	ammo.clear()
@@ -57,25 +60,27 @@ func reload() -> void:
 		push_error(e)
 
 
-## Lay a look (looks/<id>.json) over the stage data. Pictures only.
+## Lay a castle's weather (looks/<id>.json) over the stage data. Pictures only.
 func set_look(id: String) -> void:
-	stage = load_json("stage.json")
-	look_id = id if FileAccess.file_exists(DATA_DIR.path_join("looks/%s.json" % id)) else ""
-	look = load_json("looks/%s.json" % look_id) if look_id != "" else {}
-	if look.is_empty():
+	if only_look != "":
+		id = only_look
+	if not FileAccess.file_exists(DATA_DIR.path_join("looks/%s.json" % id)):
+		push_warning("There is no look called %s" % id)
+		id = FIRST_LOOK
+	if id == look_id:
 		return
-	for group: String in ["lights", "lands"]:
-		var over: Dictionary = look.get(group.trim_suffix("s"), {})
-		for k: String in stage[group]:
-			(stage[group][k] as Dictionary).merge(over, true)
-	for s: Dictionary in [look.get("surfaces", {})]:
-		for k: String in s:
-			(stage["surfaces"][k] as Dictionary).merge(s[k], true)
+	look_id = id
+	stage = load_json("stage.json")
+	look = load_json("looks/%s.json" % id)
+	for group: String in ["light", "land"]:
+		(stage[group] as Dictionary).merge(look[group], true)
+	var surfaces: Dictionary = look.get("surfaces", {})
+	for k: String in surfaces:
+		(stage["surfaces"][k] as Dictionary).merge(surfaces[k], true)
 
 
-## Every look there is, the storybook one first.
 func looks() -> PackedStringArray:
-	var out := PackedStringArray([""])
+	var out := PackedStringArray()
 	for f: String in ResourceLoader.list_directory(DATA_DIR.path_join("looks")):
 		if f.ends_with(".json"):
 			out.append(f.get_basename())

@@ -15,7 +15,6 @@ func _ready() -> void:
 		"mood": "calm",
 		"turn": "-0.35",
 		"time": "0.6",
-		"light": "golden",
 		"name": "",
 		"hold": "",
 		"apart": "",
@@ -33,7 +32,7 @@ func _ready() -> void:
 	var n: int = maxi(maxi(looks.size(), clips.size()), maxi(moods.size(), turns.size()))
 	var light := StageLight.new()
 	add_child(light)
-	light.setup(o["light"], StageLight.Tier.HIGH)
+	light.setup(StageLight.Tier.HIGH)
 	light.env.volumetric_fog_enabled = false
 	if o.has("sun"):
 		var q: PackedStringArray = str(o["sun"]).split(",")
@@ -58,6 +57,10 @@ func _ready() -> void:
 		apart = float(o["apart"])
 	var top: float = 0.0
 	for i: int in n:
+		if looks[i % looks.size()] == "goat":
+			_goat((i - (n - 1) * 0.5) * apart, turns[i % turns.size()].to_float())
+			top = maxf(top, 1.1)
+			continue
 		var p := Person.new()
 		add_child(p)
 		var which: String = looks[i % looks.size()]
@@ -93,3 +96,13 @@ func _ready() -> void:
 	visible = false
 	await get_tree().create_timer(1.5).timeout
 	get_tree().quit()
+
+
+func _goat(x: float, turn: float) -> void:
+	var g := GoatView.new()
+	add_child(g)
+	g.setup(Vector2(1.25, 1.3))
+	g.free_from_cage()
+	g.position.x = x
+	g.rotation.y = turn
+	g.show_frame(0.4)

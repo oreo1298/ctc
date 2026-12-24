@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 class_name Curtain
 extends ColorRect
-## The theatre curtain that hides every change of scene.
+## The flaps of the king's tent, which hide every change of scene.
 
 signal closed
 

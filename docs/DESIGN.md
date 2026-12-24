@@ -26,72 +26,76 @@ castle comes down on the people responsible.
    them is the problem.
 3. **Every action gets a full answer** from camera, animation, sound,
    particles and characters together.
-4. **Dry, petty, kind.** Slapstick without gore. The joke is always on
-   somebody's dignity.
+4. **Dry, petty, kind.** It looks like a war and is about a goat. Slapstick
+   without gore, played straight: the joke is always on somebody's dignity.
 5. **Finished or absent.** When time is short we cut quantity, never quality.
 
-## 2. Art direction: the King's model theatre
+## 2. Art direction: a grim war over nothing
 
-**One sentence:** everything on screen is a hand-made miniature on a table in
-Grumbold's war room: painted plaster stone, carved limewood, felt hills and
-puppets with big noses, lit like a late afternoon.
+**One sentence:** a real war, photographed in bad weather, fought by real
+people for the most ridiculous reasons.
 
-That idea answers the questions a style guide exists to answer:
+Nothing in the picture knows it is a comedy. The mud is mud, the stone is wet,
+the king is a tired man with a saucepan on his head because his crown has been
+stolen. The joke is the distance between how serious it looks and what it is
+about.
 
 | Question | Answer |
 |---|---|
-| Why is the front of the castle open? | It is a cutaway model. Rooms are built to be looked into. |
-| Why does it break so nicely? | It is plaster and limewood. Things snap, crumble and splinter in chunks you can see. |
-| Why no blood? | They are puppets. They go *clonk*, see stars, and lose their hats. |
-| How detailed is a stone? | As detailed as a careful person with a brush would paint it at that size, and no more. |
-| What is the level select? | The same table, further back *(planned)*. |
+| Why is the front of the castle open? | It is a cutaway, like the drawings in a book on castles. Rooms are lit from inside, so your eye goes to the people. |
+| How does it break? | Like masonry and old timber: it cracks, splits along the grain, sags, and then lets go with a great deal of dust. |
+| Why no blood? | People are knocked flying, land in the front meadow, and sit there with a white flag feeling sorry for themselves. Nobody dies. Nobody even apologises. |
+| How is it funny, then? | Played straight. A duck in the bath, a goose left in the oven, a crown that slips over one ear. No winks, no cartoon sounds, no faces pulled at the camera. |
+| How dark is dark? | You must always be able to read the castle at a glance while aiming. Mood never hides a target. |
 
-**Shape.** Chunky, slightly crooked, wider at the bottom. Everything has a
-bevel you could feel with a thumb, 2 to 5 cm. No perfectly straight long edge
-and no perfectly repeated element: every stone, plank and merlon has its own
-offset, tilt and tint. Roofs are too tall. Doors are too small. Noses are too
-big.
+**Materials.** Photographed surfaces (Poly Haven, CC0) in real sizes, then made
+to belong together: soot, rain streaks, damp at the foot, moss, and snow or wet
+according to the weather. Nothing is one flat colour, nothing is new, and
+nothing repeats: every stone, plank and merlon has its own offset, tilt and
+tint.
 
-**Colour.** A warm key against cool shadow, always. Castles are light and
-warm, landscape is mid-value and olive, and **the only saturated red and gold
-in the frame belong to royals and what they own**, so your eye finds the
-target first. Greenmantle:
+**Colour.** Earth, stone and bad light. **The only red and gold in the frame
+belong to royals and what they own**, and they are old red and dull gold.
+Plum is Grumbold's alone. Fire is the only warm light, and people live next to
+it.
 
-| Role | Colour |
-|---|---|
-| Sunlight | `#ffd9a0` low sun, 28° up, from the front left |
-| Shadow fill | `#6f86a8` |
-| Limestone | `#cdbb98`, weathered to `#9a8d78`, damp at the foot |
-| Limewood and oak | `#b07c48`, `#6b4528` |
-| Grass | `#8a9a48` in light, `#4f6238` in shade; never pure green |
-| Slate and tile | `#5b6270`, `#a4553a` |
-| Royals only | crimson `#b3202a`, gold `#e6b23c` |
-| Grumbold only | plum `#5b2a55` and a very large orange beard |
+**Weather.** Every castle names its weather (`game/data/looks`), which sets
+light, sky, ground, wetness, snow, lamps, smoke and what falls out of the sky.
+It changes the picture and never the simulation. Each realm has its own, and
+the campaign gets darker as it goes:
 
-**Surface.** Brush marks. Photographic CC0 textures are put through a painterly
-filter and re-coloured to this palette, so nothing on screen is a photo and
-nothing is flat. Edges are worn lighter, joints are darker, and damp and moss
-collect where they would.
+| Realm | Weather | |
+|---|---|---|
+| Greenmantle | **Mud and Mist** | a cold, wet morning after three weeks of siege |
+| Saffron Reach | *(planned)* a dust storm with the sun behind it | |
+| Frostfang | **Black Winter** | snow, crows and no food |
+| Mirefen | *(planned)* fog after dark, lanterns on the water | |
+| Cinderreach | **The Last Light** | sunset, the fields already burning |
+| Skyreach | **Storm Night** | moon, rain and lightning |
 
-**Light.** One low sun with soft shadows; sky fill; ambient occlusion so that
-things sit on each other; and small warm practical lights (candles, hearths)
-that make rooms glow. Air has depth: haze, dust in the beams, pollen.
+**Light.** One low sun or moon, thick air, a grey fill, and small fires that do
+the real work indoors: hearths, torches and candles that flicker and throw
+shadows. Depth comes from haze: the castle is always darker than the hills
+behind it.
 
-**Lens.** A long lens (24° field of view) from slightly above, with shallow
-focus, so it reads as a miniature. The physics plane is always in focus.
-Foreground and background are allowed to go soft. While aiming, the camera
-does not roll, sway or move by itself.
+**Lens.** A long lens (24° field of view) from slightly above. The physics
+plane is always in focus. While aiming, the camera does not roll, sway or move
+by itself.
 
-**Characters.** Carved puppets about 1.7 m tall in a world of 3 m rooms: large
-heads, large hands, simple bodies, painted faces with movable brows, eyelids
-and mouths. Readable as a silhouette at 60 pixels high. Everybody has idle,
-alert, panic, hit and defeat animations and something to be doing when the
-siege interrupts them.
+**People.** Real proportions, real faces, clothes that hang and hair that was
+cut with a knife. They are about 65 pixels tall while you aim, so everyone has
+a silhouette that reads at that size (a saucepan, a turban, a nightcap, a
+helmet) and a face worth looking at when the camera comes in. Everybody has
+idle, alert, panic, hit and defeat animations, expressions made of ten movable
+shapes, and something to be doing when the siege interrupts them. They stay
+decently dressed, whatever happens to them.
 
-**Interface.** Things from the king's desk: laid paper, iron-gall ink, wax
-seals, a wooden rack. *Fraunces* for anything the king would say, *Nunito* for
-anything the player must read quickly. No gradients, no glass, no floating
-rounded rectangles.
+**Bernard** is a goat. He is drawn with exactly the same care as the king.
+
+**Interface.** Things from a campaign desk: stained parchment, iron-gall ink,
+wax seals, a rack of old oak. *Fraunces*, hard-edged, for anything the king
+would say; *Nunito* for anything the player must read quickly. No gradients,
+no glass, no floating rounded rectangles.
 
 **Sound.** The king can afford one small village band and it is trying its
 best: lute, recorder, bass viol, bassoon, frame drum, two brass players. All
@@ -101,7 +105,8 @@ beat of near silence just before it.
 
 **What we refuse.** Recognisable asset packs. Untextured primitives. Text
 where a picture would do. Effects that hide the target. Camera moves the
-player did not cause while they are aiming. Gore.
+player did not cause while they are aiming. Gore. Cruelty. Jokes that explain
+themselves.
 
 ## 3. The shot
 
@@ -243,11 +248,12 @@ looking at: masonry is built stone by stone, timber plank by plank, and roofs
 become real cones. When a block fractures, its pieces are cut from the same
 pattern, so a broken wall is made of the stones it was built from.
 
-Characters, furniture, the trebuchet and vegetation are built by code when a
-siege loads (`puppet_looks.gd`, `props.gd`, `engine_view.gd`, `greenery.gd`),
-out of the same small kit of lathes, slabs and lumps, so everything shares one
-hand. Only the puppets' skeleton and movements are a file (`moves.glb`, from
-KayKit). Surfaces are CC0 photographs repainted by `tools/textures/paint.py`.
+Furniture, the trebuchet and vegetation are built by code when a siege loads
+(`props.gd`, `engine_view.gd`, `greenery.gd`). People and the goat are files in
+`game/art/people`, made by the scripts in `tools/people` from Blender Studio's
+CC0 bodies: shaped, dressed with a cloth simulation, combed, and given one
+shared skeleton with movements from Mesh2Motion (`moves.glb`). Surfaces and
+skies are CC0 scans packed by `tools/textures/scan.py`.
 
 ### 6.4 Quality tiers
 
@@ -361,4 +367,7 @@ that no single one wins too easily.
 | 2026-12-24 | **The first castle, rebalanced after sweeping 168 first shots:** six of them won outright, all with iron or powder. Lord Pumble got a canopy, the goat is freed by a fall rather than hurt by it, Wendel's second refuge became the bell tower, and a rattled royal surrenders after ten shots. Four of the 168 still win outright, all iron or powder, each a narrow window; the default boulder never does. |
 | 2026-12-24 | **Puppets and furniture are built in code**, not in Blender as first planned: the same kit that builds the masonry builds them, they load as fast, and there is nothing to export. |
 | 2026-12-24 | **Licences:** adapted CC0 photographs stay CC0. Hortensia's voice comes from a model trained on CC BY recordings, so her lines are CC BY 4.0. Everything is in `CREDITS.md` and `REUSE.toml`. |
-| 2026-12-24 | **A darker, more realistic direction is being chosen.** Four *looks* can be laid over any castle: Mud and Mist, The Last Light, Storm Night, Black Winter (`game/data/looks/`, F6 in a siege or on the title, or `--look=`). They use photographed surfaces and skies, wet and dirty stone, bare trees, weather and firelight. They change pictures only, never the simulation. The storybook look stays the default, and §2 stays in force, until one is picked; then §2 is rewritten and the rest is deleted. |
+| 2026-12-24 | **A darker, more realistic direction (§2).** Four drafts were shown (Mud and Mist, The Last Light, Storm Night, Black Winter) with three kinds of people; the answer was all four and the realistic people. The four became the weather of the realms, so the campaign darkens as it goes. The model theatre, its painted textures and its puppets are gone. |
+| 2026-12-24 | **People are made, not downloaded.** Finished CC0 characters all look like the pack they come from. Ours start as plain anatomical bodies and get their shape, faces, clothes and hair from scripts in `tools/people`, so a new relative costs 40 seconds and nobody else has them. |
+| 2026-12-24 | **Realm weather is data, not code.** A castle names a look and the stage lays it over the shared materials. `--look=` still forces one for trying things out; the F6 preview is gone. |
+| 2026-12-24 | **Fire is a card that turns to the camera**, not a solid shape. It costs two triangles, and it is the first thing anyone looks at in a dark room. |

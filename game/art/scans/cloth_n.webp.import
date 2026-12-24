@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3nrw8x85yjr0"
-path="res://.godot/imported/rubble.webp-e991b0e0769c99fb32528a3ac14ff691.ctex"
+uid="uid://djw7ghs33xrt2"
+path="res://.godot/imported/cloth_n.webp-af8d2bccf1160a31019bfb879e2b7da8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/surfaces/rubble.webp"
-dest_files=["res://.godot/imported/rubble.webp-e991b0e0769c99fb32528a3ac14ff691.ctex"]
+source_file="res://art/scans/cloth_n.webp"
+dest_files=["res://.godot/imported/cloth_n.webp-af8d2bccf1160a31019bfb879e2b7da8.ctex"]
 
 [params]
 

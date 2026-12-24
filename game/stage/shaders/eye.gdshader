@@ -24,7 +24,7 @@ void fragment() {
 	vec2 q = UV - 0.5;
 	float d = length(q) / 0.178;
 	float a = atan(q.y, q.x);
-	vec3 tint = pow(COLOR.rgb, vec3(2.2));
+	vec3 tint = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	vec3 white = mix(vec3(0.44, 0.4, 0.36), vec3(0.36, 0.15, 0.11), smoothstep(1.1, 2.4, d) * (0.35 + COLOR.a * 0.6));
 	float vein = smoothstep(0.1, 0.0, abs(noise(vec2(a * 9.0, d * 3.0)) - 0.5)) * smoothstep(1.2, 2.0, d);
 	white = mix(white, vec3(0.45, 0.07, 0.05), vein * COLOR.a * 0.8);

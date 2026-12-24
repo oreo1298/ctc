@@ -12,9 +12,9 @@ All notable changes are documented here. The format follows
 ## [Unreleased]
 
 ### 2.0, the rebuild (branch `siegefall-2.0`, one castle so far)
-- **A new look.** The physics stays flat, the picture is real 3D: a model
-  theatre with jointed wooden puppets, stone-by-stone masonry, soft shadows,
-  depth of field and paper-and-wax menus.
+- **A new look.** The physics stays flat, the picture is real 3D: a grim,
+  muddy little war with real-looking people, stone-by-stone masonry, firelight
+  and four kinds of weather, over reasons that stay as petty as ever.
 - **Greenmantle Keep**, a castle of 128 pieces with rooms, furniture, a powder
   cellar, a drawbridge, a chandelier, a bell and seven characters.
 - **Aiming is a skill.** The whole castle is in view. Choose the counterweight,

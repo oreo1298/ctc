@@ -182,25 +182,9 @@ static func _table(b: Bundle, s: Vector2) -> void:
 		Vector3(0.05, 0, 0.1),
 		16
 	)
-	var ham := Color(0.78, 0.4, 0.2)
-	b.on("glaze", ham).lump(Vector3(0.05, y + 0.14, 0.1), Vector3(0.24, 0.13, 0.15), 12)
-	b.on("glaze", ham).lump(Vector3(0.3, y + 0.17, 0.1), Vector3(0.09, 0.085, 0.09), 9)
-	b.on("glaze", ham * 0.85).lump(Vector3(0.38, y + 0.155, 0.1), Vector3(0.05, 0.045, 0.05), 8)
-	b.on("glaze", Color(0.75, 0.12, 0.08)).lump(
-		Vector3(0.44, y + 0.15, 0.1), Vector3(0.04, 0.04, 0.04), 8
-	)
-	for sz: float in [-0.05, 0.05]:
-		b.on("glaze", ham).slab(
-			PackedVector2Array(
-				[Vector2(0.26, y + 0.23), Vector2(0.32, y + 0.24), Vector2(0.27, y + 0.32)]
-			),
-			0.1 + sz - 0.012,
-			0.1 + sz + 0.012,
-			0.004,
-			true
-		)
+	_roast(b, Vector3(0.05, y, 0.1))
 	for p: Array in [[-0.55, 0.28, 0.1], [0.62, -0.2, 0.09]]:
-		b.on("glaze", Color(0.86, 0.6, 0.3)).lathe(
+		b.on("rubble", Color(0.62, 0.4, 0.2)).lathe(
 			PackedVector2Array(
 				[
 					Vector2(0.08, y),
@@ -214,11 +198,67 @@ static func _table(b: Bundle, s: Vector2) -> void:
 		)
 	for p: Vector2 in [Vector2(-0.34, 0.35), Vector2(0.56, 0.36), Vector2(-0.66, -0.1)]:
 		goblet(b, Vector3(p.x, y, p.y))
-	for k: int in 6:
-		b.on("glaze", Color(0.42, 0.1, 0.3)).lump(
-			Vector3(-0.4 + (k % 3) * 0.045, y + 0.04 + (k / 3) * 0.05, 0.02 + (k % 2) * 0.05),
-			Vector3.ONE * 0.035,
+	for k: int in 22:
+		var spread: float = sqrt(k / 22.0) * 0.1
+		b.on("glaze", Color(0.13, 0.05, 0.1)).lump(
+			Vector3(
+				-0.36 + cos(k * 2.4) * spread * 1.5,
+				y + 0.02 + 0.055 * (1.0 - spread * 9.0) + 0.012 * (k % 3),
+				0.04 + sin(k * 2.4) * spread
+			),
+			Vector3.ONE * b.rng.randf_range(0.017, 0.024),
 			7
+		)
+
+
+## A goose that was in the oven when the siege began, and stayed there.
+static func _roast(b: Bundle, at: Vector3) -> void:
+	var skin := Color(0.4, 0.19, 0.08)
+	b.on("glaze", skin).lump(at + Vector3(0.0, 0.12, 0), Vector3(0.23, 0.115, 0.14), 18, 0.92)
+	b.on("glaze", skin * 0.8).lump(at + Vector3(-0.08, 0.165, 0), Vector3(0.14, 0.085, 0.1), 14)
+	for s: float in [-1.0, 1.0]:
+		# Drumsticks, trussed, and the wings tucked in.
+		b.on("glaze", skin * 0.9).tube(
+			PackedVector3Array(
+				[
+					at + Vector3(0.02, 0.09, s * 0.11),
+					at + Vector3(0.11, 0.1, s * 0.125),
+					at + Vector3(0.21, 0.145, s * 0.075),
+					at + Vector3(0.265, 0.165, s * 0.045)
+				]
+			),
+			0.062,
+			10,
+			0.28
+		)
+		b.on("bone").lump(at + Vector3(0.285, 0.172, s * 0.038), Vector3(0.022, 0.016, 0.016), 7)
+		b.on("glaze", skin * 0.7).tube(
+			PackedVector3Array(
+				[
+					at + Vector3(-0.17, 0.15, s * 0.1),
+					at + Vector3(-0.06, 0.12, s * 0.15),
+					at + Vector3(-0.15, 0.09, s * 0.14)
+				]
+			),
+			0.032,
+			8,
+			0.6
+		)
+	b.on("rope").tube(
+		PackedVector3Array(
+			[
+				at + Vector3(0.23, 0.13, 0.09),
+				at + Vector3(0.24, 0.2, 0.0),
+				at + Vector3(0.23, 0.13, -0.09)
+			]
+		),
+		0.007,
+		5
+	)
+	for k: int in 7:
+		var a: float = TAU * k / 7.0
+		b.on("cloth", Color(0.5, 0.75, 0.3)).lump(
+			at + Vector3(cos(a) * 0.27, 0.045, sin(a) * 0.17), Vector3(0.045, 0.012, 0.03), 6
 		)
 
 
@@ -434,29 +474,44 @@ static func _bathtub(b: Bundle, s: Vector2) -> void:
 	for y: float in [0.16, 0.7]:
 		var r: float = hw * lerpf(0.87, 0.98, y) + 0.004
 		b.on("bronze").lathe(ring(r, y0 + s.y * y, 0.06), Vector3.ZERO, n, squash)
-	b.on("foam", Color(0.75, 0.93, 0.97), 0.0).lathe(
+	# Grey water, thin suds, and a duck somebody carved for her.
+	b.on("foam", Color(0.42, 0.44, 0.4), 0.0).lathe(
 		PackedVector2Array([Vector2(hw * 0.93, y1 - 0.09), Vector2(0.0, y1 - 0.08)]),
 		Vector3.ZERO,
 		n,
 		squash
 	)
-	for k: int in 34:
-		var a: float = b.rng.randf() * TAU
-		var r: float = sqrt(b.rng.randf()) * 0.84
-		var z: float = b.rng.randf_range(0.04, 0.12)
-		b.on("foam", Color.WHITE, 0.03).lump(
-			Vector3(sin(a) * hw * r, y1 - 0.06 + z * 0.35, cos(a) * hw * r * squash),
-			Vector3(z, z * 0.8, z),
-			8
+	for k: int in 150:
+		# They gather round the rim, and round her.
+		var a: float = floorf(b.rng.randf() * 9.0) * 0.7 + b.rng.randfn() * 0.16
+		var r: float = clampf(0.8 - absf(b.rng.randfn()) * 0.16, 0.2, 0.86)
+		var z: float = b.rng.randf_range(0.012, 0.045)
+		b.on("foam", Color(0.8, 0.82, 0.8), 0.0).lump(
+			Vector3(sin(a) * hw * r, y1 - 0.082 + z * 0.4, cos(a) * hw * r * squash),
+			Vector3(z, z * 0.75, z),
+			6
 		)
-	b.on("glaze", Color(1.0, 0.78, 0.2)).lump(
-		Vector3(hw * 0.62, y1 + 0.02, 0.22), Vector3(0.08, 0.055, 0.055), 9
+	_duck(b, Vector3(hw * 0.6, y1 - 0.05, 0.22))
+
+
+static func _duck(b: Bundle, at: Vector3) -> void:
+	var paint := Color(1.25, 0.86, 0.3)
+	b.on("wood", paint, 0.2).lump(at + Vector3(0, 0.035, 0), Vector3(0.085, 0.045, 0.045), 12)
+	b.on("wood", paint, 0.2).tube(
+		PackedVector3Array(
+			[
+				at + Vector3(-0.05, 0.05, 0),
+				at + Vector3(-0.09, 0.075, 0),
+				at + Vector3(-0.115, 0.1, 0)
+			]
+		),
+		0.025,
+		8,
+		0.3
 	)
-	b.on("glaze", Color(1.0, 0.78, 0.2)).lump(
-		Vector3(hw * 0.62 + 0.05, y1 + 0.09, 0.22), Vector3.ONE * 0.04, 8
-	)
-	b.on("glaze", Color(0.95, 0.42, 0.1)).lump(
-		Vector3(hw * 0.62 + 0.095, y1 + 0.085, 0.22), Vector3(0.025, 0.01, 0.02), 6
+	b.on("wood", paint, 0.2).lump(at + Vector3(0.055, 0.105, 0), Vector3.ONE * 0.036, 11)
+	b.on("wood", Color(0.9, 0.35, 0.15), 0.1).lump(
+		at + Vector3(0.1, 0.1, 0), Vector3(0.026, 0.009, 0.02), 7
 	)
 
 
@@ -579,22 +634,14 @@ static func _chandelier(b: Bundle, s: Vector2) -> void:
 
 
 static func flame(b: Bundle, at: Vector3, size: float) -> void:
-	b.on("flame", Color.WHITE, 0.0).lathe(
-		(
-			PackedVector2Array(
-				[
-					Vector2(0.0, 0.0),
-					Vector2(0.018, 0.018),
-					Vector2(0.022, 0.04),
-					Vector2(0.012, 0.075),
-					Vector2(0.0, 0.115)
-				]
-			)
-			* Transform2D().scaled(Vector2.ONE * size)
-		),
-		at,
-		7
-	)
+	var k: MeshKit = b.on("fire", Color.WHITE, 0.0)
+	k.uv_shift = Vector2.ZERO
+	k.moss = size
+	var from: int = k.verts.size()
+	for c: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(1, 1), Vector2(-1, 1)]:
+		var o: Vector2 = c * Vector2(0.05, 0.17) * size
+		k._v(at + Vector3(o.x, o.y - 0.004 * size, 0), Vector3.BACK, Vector3.RIGHT, c, 0.0)
+	k.idx.append_array([from, from + 1, from + 2, from, from + 2, from + 3])
 
 
 static func _awning(b: Bundle, s: Vector2) -> void:
@@ -603,7 +650,8 @@ static func _awning(b: Bundle, s: Vector2) -> void:
 	for k: int in n:
 		var x0: float = lerpf(-hw, hw, k / float(n))
 		var x1: float = lerpf(-hw, hw, (k + 1) / float(n))
-		var c: Color = CRIMSON if k % 2 == 0 else CREAM
+		# Sun-bleached and never washed.
+		var c: Color = CRIMSON * 0.75 if k % 2 == 0 else CREAM * 0.68
 		var cloth: MeshKit = b.on("linen", c, 0.02)
 		var rings: Array[PackedVector3Array] = []
 		# Ridge at the back, scalloped valance at the front.

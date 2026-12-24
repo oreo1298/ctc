@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yfncq21sdvm0"
-path="res://.godot/imported/earth.webp-b565d3c93bd59e617a76a0f23ccbde0a.ctex"
+uid="uid://bbgsjnerqyiaj"
+path="res://.godot/imported/iron.webp-75f0d2789dea559d6daff926e5d190a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/surfaces/earth.webp"
-dest_files=["res://.godot/imported/earth.webp-b565d3c93bd59e617a76a0f23ccbde0a.ctex"]
+source_file="res://art/scans/iron.webp"
+dest_files=["res://.godot/imported/iron.webp-75f0d2789dea559d6daff926e5d190a3.ctex"]
 
 [params]
 

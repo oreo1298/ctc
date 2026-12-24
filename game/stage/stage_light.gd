@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 class_name StageLight
 extends Node3D
-## Sun, sky, air and lens for one castle (docs/DESIGN.md §2.3). The moods
-## are data (stage.json "lights"); the quality tier decides what is affordable.
+## Sun, sky, air and lens for one castle (docs/DESIGN.md §2). The weather is
+## data (data/looks); the quality tier decides what is affordable.
 
 enum Tier { LOW, MEDIUM, HIGH }
 
@@ -14,9 +14,8 @@ var env: Environment
 var attributes: CameraAttributesPractical
 
 
-func setup(mood: String, tier: Tier) -> void:
-	var moods: Dictionary = Data.stage.get("lights", {})
-	var m: Dictionary = moods.get(mood, moods["golden"])
+func setup(tier: Tier) -> void:
+	var m: Dictionary = Data.stage["light"]
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-float(m["sun_height"]), float(m["sun_side"]), 0.0)
 	sun.light_color = Units.color(m["sun"])
@@ -59,19 +58,11 @@ func setup(mood: String, tier: Tier) -> void:
 func _sky(m: Dictionary) -> void:
 	var sky := Sky.new()
 	var mat := ShaderMaterial.new()
-	if m.has("plate"):
-		mat.shader = preload("res://stage/shaders/sky_real.gdshader")
-		mat.set_shader_parameter("plate", load("res://art/scans/sky_%s.webp" % m["plate"]))
-		mat.set_shader_parameter("tint", Units.color(m["sky_tint"]))
-	else:
-		mat.shader = preload("res://stage/shaders/sky.gdshader")
-	mat.set_shader_parameter("top", Units.color(m["sky_top"]))
-	mat.set_shader_parameter("middle", Units.color(m["sky_mid"]))
+	mat.shader = preload("res://stage/shaders/sky.gdshader")
+	mat.set_shader_parameter("plate", load("res://art/scans/sky_%s.webp" % m["plate"]))
+	mat.set_shader_parameter("tint", Units.color(m["sky_tint"]))
 	mat.set_shader_parameter("horizon", Units.color(m["horizon"]))
-	mat.set_shader_parameter("cloud", Units.color(m["cloud"]))
-	mat.set_shader_parameter("cloud_shade", Units.color(m["cloud_shade"]))
 	mat.set_shader_parameter("sun_glow", Units.color(m["sun"]))
-	mat.set_shader_parameter("cover", float(m.get("cover", 0.5)))
 	sky.sky_material = mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_128
 	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL

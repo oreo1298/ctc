@@ -5,6 +5,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Art pipeline
 
+The 2.0 art is described in `docs/DESIGN.md` §2 and §6.3, and made by the
+scripts in `tools/people`, `tools/textures` and `tools/ui`. The rest of this
+page is about the classic game.
+
 Most visuals are procedural: shaders under `game/shaders/` and polygons
 generated from data. Hand-made art lives here as **hand-written SVG**, which
 Godot imports as textures at the scale set in each `.import` file.

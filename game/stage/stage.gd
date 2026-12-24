@@ -49,19 +49,19 @@ func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
 	tier = quality
 	# The stage blends between ticks itself.
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	Data.set_look(data.look)
 	Forge.clear()
 	light = StageLight.new()
 	add_child(light)
-	light.setup(data.light, tier)
+	light.setup(tier)
 	light.set_cloud_seed(float(hash(data.id) % 1000) * 0.37)
 	land = Diorama.new()
 	add_child(land)
 	land.setup(data, tier)
 	RenderingServer.global_shader_parameter_set(&"breeze", Vector2(data.wind * 0.3, 0.0))
-	if not Data.look.is_empty():
-		weather = Weather.new()
-		add_child(weather)
-		weather.setup(light, tier, data.bounds)
+	weather = Weather.new()
+	add_child(weather)
+	weather.setup(light, tier, data.bounds)
 	_castle_root = Node3D.new()
 	_castle_root.name = "Castle"
 	add_child(_castle_root)

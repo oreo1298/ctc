@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"title": "Siegefall stage",
-	"description": "Painted surfaces, light and land for the 3D picture. Changes how things look, never how they play.",
+	"description": "What things are made of, and the light and land every look starts from. Changes how things look, never how they play.",
 	"type": "object",
 	"properties": {
 		"$schema": {
@@ -15,7 +15,8 @@
 				"properties": {
 					"texture": {
 						"type": "string",
-						"minLength": 1
+						"minLength": 1,
+						"description": "A scan of which only light and dark are used"
 					},
 					"dark": {
 						"type": "string",
@@ -60,72 +61,95 @@
 					},
 					"emit": {
 						"type": "number"
+					},
+					"scan": {
+						"type": "string",
+						"minLength": 1,
+						"description": "A scanned material in art/scans."
+					},
+					"tint": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
 					}
 				},
+				"additionalProperties": false,
 				"required": [
-					"texture",
 					"dark",
 					"base",
 					"light",
 					"scale",
 					"rough"
 				],
-				"additionalProperties": false
+				"anyOf": [
+					{
+						"required": [
+							"scan"
+						]
+					},
+					{
+						"required": [
+							"texture"
+						]
+					}
+				]
 			}
 		},
-		"lights": {
+		"light": {
 			"type": "object",
 			"additionalProperties": {
-				"type": "object",
-				"additionalProperties": {
-					"anyOf": [
-						{
+				"anyOf": [
+					{
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "array",
+						"items": {
 							"type": "string",
 							"pattern": "^#[0-9a-fA-F]{6}$"
 						},
-						{
-							"type": "number"
-						},
-						{
-							"type": "boolean"
-						},
-						{
-							"type": "array",
-							"items": {
-								"type": "string",
-								"pattern": "^#[0-9a-fA-F]{6}$"
-							},
-							"minItems": 1
-						}
-					]
-				}
+						"minItems": 1
+					}
+				]
 			}
 		},
-		"lands": {
+		"land": {
 			"type": "object",
 			"additionalProperties": {
-				"type": "object",
-				"additionalProperties": {
-					"anyOf": [
-						{
+				"anyOf": [
+					{
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "array",
+						"items": {
 							"type": "string",
 							"pattern": "^#[0-9a-fA-F]{6}$"
 						},
-						{
-							"type": "number"
-						},
-						{
-							"type": "boolean"
-						},
-						{
-							"type": "array",
-							"items": {
-								"type": "string",
-								"pattern": "^#[0-9a-fA-F]{6}$"
-							},
-							"minItems": 1
-						}
-					]
+						"minItems": 1
+					}
+				]
+			},
+			"properties": {
+				"flowers": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					}
 				}
 			}
 		}
@@ -133,8 +157,8 @@
 	"required": [
 		"$schema",
 		"surfaces",
-		"lights",
-		"lands"
+		"light",
+		"land"
 	],
 	"additionalProperties": false
 }

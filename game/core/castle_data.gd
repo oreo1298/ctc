@@ -18,7 +18,8 @@ var hook: String = ""
 var subtitle: String = ""
 var grievance: PackedStringArray = PackedStringArray()
 var verdict: String = ""
-var light: String = "golden"
+## Its weather (data/looks).
+var look: String = "gloom"
 var wind: float = 0.0
 var trebuchet: Vector2 = Vector2.ZERO
 var ground: PackedVector2Array = PackedVector2Array()
@@ -61,7 +62,7 @@ static func parse(d: Dictionary) -> CastleData:
 	c.hook = str(d.get("hook", ""))
 	c.subtitle = str(d.get("subtitle", ""))
 	c.verdict = str(d.get("verdict", ""))
-	c.light = str(d.get("light", "golden"))
+	c.look = str(d.get("look", c.look))
 	c.wind = float(d.get("wind", 0.0))
 	c.trebuchet = Units.vec2(d.get("trebuchet"), Vector2.ZERO)
 	for s: Variant in _list(d.get("grievance")):

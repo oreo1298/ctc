@@ -19,7 +19,7 @@ var _font: Font
 func _init() -> void:
 	custom_minimum_size = Vector2(STONE * 5 + 10, 92)
 	_icon = Paper.icon("stone")
-	_font = UiTheme.heading_font(700)
+	_font = Paper.heading(680)
 	tooltip_text = tr("Counterweight: more stones throw further")
 
 

@@ -36,7 +36,6 @@ var cli: Dictionary = {}
 ## Set by a level when it is won (for --quit-after exit codes).
 var last_level_won: bool = false
 
-var _look_label: Label
 var _fade: ColorRect
 var _fade_layer: CanvasLayer
 var _changing: bool = false
@@ -51,7 +50,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_parse_cli()
 	if cli.has("look"):
-		Data.set_look(str(cli["look"]))
+		Data.only_look = str(cli["look"])
+		Data.set_look(Data.only_look)
 	_build_fade()
 	load_save()
 	_setup_dev_options()
@@ -116,42 +116,6 @@ func _parse_cli() -> void:
 		if arg.begins_with("--"):
 			var kv: PackedStringArray = arg.substr(2).split("=", true, 1)
 			cli[kv[0]] = kv[1] if kv.size() > 1 else "true"
-
-
-## F6 tries the next look on the castle in front of you (data/looks). A
-## preview while the art direction is being chosen: nothing is saved.
-func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if key == null or not key.pressed or key.echo or key.keycode != KEY_F6:
-		return
-	var scene: Node = get_tree().current_scene
-	if scene == null or not scene.scene_file_path.begins_with("res://siege/"):
-		return
-	var all: PackedStringArray = Data.looks()
-	Data.set_look(all[(all.find(Data.look_id) + 1) % all.size()])
-	get_tree().reload_current_scene()
-	_say_look()
-
-
-func _say_look() -> void:
-	if _look_label == null:
-		var layer := CanvasLayer.new()
-		layer.layer = 120
-		add_child(layer)
-		_look_label = Label.new()
-		_look_label.set_anchors_and_offsets_preset(
-			Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 84
-		)
-		_look_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		_look_label.add_theme_font_size_override("font_size", 30)
-		_look_label.add_theme_constant_override("outline_size", 10)
-		_look_label.add_theme_color_override("font_outline_color", Color(0.1, 0.08, 0.07))
-		layer.add_child(_look_label)
-	_look_label.text = str(Data.look.get("name", "Storybook"))
-	_look_label.modulate.a = 1.0
-	var t: Tween = create_tween()
-	t.tween_interval(4.0)
-	t.tween_property(_look_label, "modulate:a", 0.0, 0.8)
 
 
 func _build_fade() -> void:

@@ -169,7 +169,7 @@
   "hook": "Cousin Wendel will not stay put: when a shot lands near him he bolts through a door into another room, until he runs out of rooms.",
   "grievance": ["Cousin Wendel is wearing my crown.", "He also has my goat.", "Flatten his keep. Mind the goat."],
   "verdict": "The crown was always too big for him.",
-  "light": "golden",
+  "look": "gloom",
   "wind": 0,
   "par": {"gold": 3, "silver": 5, "bronze": 8},
   "trebuchet": [0, 0],

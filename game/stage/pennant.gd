@@ -32,7 +32,7 @@ static func make(at: Vector3, size: Vector2, color: Color, forked: bool) -> Mesh
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/flag.gdshader")
 	m.set_shader_parameter("color", color)
-	m.set_shader_parameter("weave", load("res://art/surfaces/cloth.webp"))
+	m.set_shader_parameter("weave", load("res://art/scans/cloth.webp"))
 	mi.material_override = m
 	mi.position = at
 	mi.custom_aabb = AABB(

@@ -93,11 +93,7 @@ func _shoot() -> void:
 		await _snap(n, "ammo_" + id)
 	var stone := Bundle.new()
 	stone.rng.seed = 41
-	var rings := PackedVector2Array()
-	for i: int in 10:
-		var a: float = PI * i / 9.0
-		rings.append(Vector2(sin(a) * stone.rng.randf_range(0.94, 1.06), -cos(a) * 0.84))
-	stone.on("rubble", Color(1.25, 1.2, 1.12)).lathe(rings, Vector3.ZERO, 12)
+	stone.on("stone", Color(0.8, 0.77, 0.72)).rock(Vector3.ZERO, 0.98, stone.rng)
 	_look(Vector3.ZERO, 2.5, -12.0, -14.0)
 	await _snap(stone.instance(), "stone")
 	for m: String in ["angry", "joy", "alert", "smug", "beaten"]:
@@ -108,8 +104,8 @@ func _shoot() -> void:
 	var goat := GoatView.new()
 	goat.setup(Vector2(1.25, 1.3))
 	goat.free_from_cage()
-	goat.rotation_degrees.y = 52.0
-	_look(Vector3(-0.12, 1.02, 0.3), 0.9, 0.0, -3.0)
+	goat.rotation_degrees.y = 62.0
+	_look(Vector3(-0.15, 0.93, 0.3), 0.62, 0.0, -3.0)
 	await _snap(goat, "goat")
 	for tone: Array in [
 		["gold", Color(0.5, 0.29, 0.012)],

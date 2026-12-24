@@ -4,7 +4,7 @@
 
     python3 tools/ui/paper.py game/art/ui
 
-Everything is computed; the only picture read is the game's own painted wood.
+Everything is computed; the only picture read is the game's own wood.
 """
 import sys
 from pathlib import Path
@@ -56,25 +56,25 @@ def main(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     n = 256
     d = sheet(n, n, 18, 1.8, 7)
-    save(out / "paper.webp", shade(d, (246, 234, 207), (160, 116, 66), n, n), d, n, n)
+    save(out / "paper.webp", shade(d, (216, 199, 165), (104, 72, 41), n, n), d, n, n)
     d = sheet(n, n, 18, 1.2, 14)
-    save(out / "card.webp", shade(d, (238, 220, 184), (140, 98, 58), n, n), d, n, n, 0.36, 3, 4.0)
+    save(out / "card.webp", shade(d, (202, 181, 143), (92, 63, 38), n, n), d, n, n, 0.36, 3, 4.0)
     d = sheet(n, n, 18, 1.2, 14)
-    save(out / "card_on.webp", shade(d, (255, 240, 198), (214, 140, 30), n, n), d, n, n, 0.36, 3, 4.0)
+    save(out / "card_on.webp", shade(d, (231, 208, 158), (166, 96, 22), n, n), d, n, n, 0.36, 3, 4.0)
     d = sheet(n, n, 18, 1.6, 16)
-    save(out / "button.webp", shade(d, (182, 46, 40), (92, 18, 20), n, n), d, n, n, 0.45, 5, 5.0)
+    save(out / "button.webp", shade(d, (136, 31, 29), (52, 11, 13), n, n), d, n, n, 0.45, 5, 5.0)
     d = sheet(n, n, 18, 1.6, 16)
-    save(out / "button_plain.webp", shade(d, (226, 203, 160), (134, 92, 50), n, n), d, n, n, 0.45, 5, 5.0)
+    save(out / "button_plain.webp", shade(d, (188, 165, 126), (88, 60, 35), n, n), d, n, n, 0.45, 5, 5.0)
 
-    # A plank to stand things on, from the game's own painted wood.
+    # A plank to stand things on, from the game's own wood.
     h, w = 160, 768
-    wood = Image.open("game/art/surfaces/wood.webp").convert("RGB")
+    wood = Image.open("game/art/scans/wood.webp").convert("RGB")
     grain = np.asarray(wood.resize((w, w)), float)[200 : 200 + h].mean(axis=2) / 255.0
     grain = (grain - grain.mean()) / (grain.std() + 1e-6)
     d = sheet(h, w, 16, 1.4, 9)
     t = np.clip(0.42 + 0.17 * grain + 0.5 * np.exp(-np.clip(d, 0, None) / 4.0), 0, 1)[..., None]
-    rgb = np.array((178, 116, 66)) * (1 - t) + np.array((74, 41, 24)) * t
-    rgb[18:24] = rgb[18:24] * 0.6 + np.array((232, 178, 112)) * 0.4
+    rgb = np.array((104, 79, 58)) * (1 - t) + np.array((34, 24, 18)) * t
+    rgb[18:24] = rgb[18:24] * 0.6 + np.array((140, 112, 84)) * 0.4
     y, x = np.mgrid[0:h, 0:w].astype(float)
     for cx in (40, w - 41):
         for cy in (44, h - 46):
@@ -92,7 +92,7 @@ def main(out: Path) -> None:
         h, w = 72, 128
         y, x = np.mgrid[0:h, 0:w].astype(float)
         slot = 23 - np.hypot(np.maximum(np.abs(x - 63.5) - 30, 0), y - 35.5) + noise(h, w, 9, 0.8)
-        tone = ((116, 142, 74), (70, 92, 44)) if on else ((176, 150, 112), (112, 84, 54))
+        tone = ((92, 108, 62), (50, 62, 34)) if on else ((136, 116, 88), (78, 58, 40))
         ground = shade(slot, *tone, h, w)
         cx = 93.5 if on else 33.5
         r = np.hypot(x - cx, y - 34.0)

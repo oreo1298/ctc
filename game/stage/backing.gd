@@ -396,7 +396,7 @@ func _hearth(x: float, box: Rect2, parts: Dictionary[int, Node3D], tier: StageLi
 	b.move(Transform3D.IDENTITY)
 	for k: int in 5:
 		Props.flame(
-			b, Vector3(-0.24 + k * 0.12, 0.17, 0.17 + 0.03 * (k % 2)), [4.2, 6.4, 8.0, 5.8, 4.4][k]
+			b, Vector3(-0.24 + k * 0.12, 0.17, 0.17 + 0.03 * (k % 2)), [3.0, 4.2, 5.2, 4.0, 3.2][k]
 		)
 	# The shield over the fire.
 	b.on("linen", Props.CRIMSON).slab(
@@ -466,22 +466,22 @@ func _banner(at: Vector3, h: float, parts: Dictionary[int, Node3D]) -> void:
 			0.005
 		)
 	# A goose: the arms of the Greenmantles.
-	b.on("linen", Props.CREAM, 0.0).lump(
-		Vector3(-0.01, -h * 0.5, 0.03), Vector3(0.15, 0.1, 0.02), 12
+	b.on("linen", Props.CREAM * 0.7, 0.0).lump(
+		Vector3(-0.01, -h * 0.5, 0.058), Vector3(0.15, 0.1, 0.006), 12
 	)
-	b.on("linen", Props.CREAM, 0.0).tube(
+	b.on("linen", Props.CREAM * 0.7, 0.0).tube(
 		PackedVector3Array(
 			[
-				Vector3(0.1, -h * 0.5 + 0.04, 0.035),
-				Vector3(0.14, -h * 0.5 + 0.17, 0.035),
-				Vector3(0.12, -h * 0.5 + 0.25, 0.035)
+				Vector3(0.1, -h * 0.5 + 0.04, 0.062),
+				Vector3(0.14, -h * 0.5 + 0.17, 0.062),
+				Vector3(0.12, -h * 0.5 + 0.25, 0.062)
 			]
 		),
 		0.025,
 		6
 	)
-	b.on("linen", Props.CREAM, 0.0).lump(
-		Vector3(0.135, -h * 0.5 + 0.27, 0.035), Vector3(0.05, 0.035, 0.02), 9
+	b.on("linen", Props.CREAM * 0.7, 0.0).lump(
+		Vector3(0.135, -h * 0.5 + 0.27, 0.062), Vector3(0.05, 0.035, 0.006), 9
 	)
 	b.on("gold").slab(
 		PackedVector2Array(
@@ -491,8 +491,8 @@ func _banner(at: Vector3, h: float, parts: Dictionary[int, Node3D]) -> void:
 				Vector2(0.18, -h * 0.5 + 0.285)
 			]
 		),
-		0.03,
-		0.05,
+		0.058,
+		0.066,
 		0.004
 	)
 	b.on("oak").tube(

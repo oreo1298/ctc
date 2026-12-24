@@ -23,8 +23,13 @@ void vertex() {
 void fragment() {
 	float v = texture(weave, UV * vec2(3.0, 2.0)).g;
 	vec3 c = color * (0.75 + v * 0.5);
+	// It has been to several of these.
+	float torn = texture(weave, UV * vec2(0.9, 0.7)).g + texture(weave, UV.yx * 2.3).g * 0.5;
+	if (UV.x > 1.06 - 0.16 * torn) {
+		discard;
+	}
 	float hem = step(0.93, abs(UV.y * 2.0 - 1.0));
-	c = mix(c, vec3(0.75, 0.52, 0.16), hem);
+	c = mix(c, vec3(0.33, 0.23, 0.1), hem);
 	ALBEDO = c;
 	ROUGHNESS = 1.0;
 	BACKLIGHT = c * 0.5;

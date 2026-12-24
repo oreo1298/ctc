@@ -13,7 +13,7 @@ instance uniform float sheltered : instance_index(0) = 0.0;
 
 void fragment() {
 	vec4 s = texture(strands, UV);
-	vec3 tint = pow(COLOR.rgb, vec3(2.2));
+	vec3 tint = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	float rain = wet * (1.0 - sheltered);
 	ALBEDO = mix(tint * (0.35 + 1.5 * s.r * s.r), vec3(0.8, 0.83, 0.88), snow * (1.0 - sheltered) * 0.25 * s.r) * (1.0 - 0.3 * rain);
 	// Mipmaps thin the strands out; hold their weight at a distance.
