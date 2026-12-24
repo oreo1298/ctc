@@ -36,7 +36,7 @@ float fbm(vec2 p) {
 }
 
 void fragment() {
-	float h = 1.0 - UV.y;
+	float h = clamp(1.0 - UV.y, 0.0, 1.0);
 	vec2 q = vec2(UV.x * 3.0, h * 4.0 - TIME * 0.09) + seed;
 	float warp = fbm(q * 1.2) - 0.5;
 	float mid = 0.2 + lean * pow(h, 1.4) * 0.55 + warp * 0.16 * (0.2 + h);

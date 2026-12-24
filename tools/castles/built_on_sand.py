@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
-"""Built on Sand, fourth castle of Saffron Reach (docs/DESIGN.md §4.3).
+"""Built on Sand, fifth castle of Saffron Reach (docs/DESIGN.md §4.3).
 
 Hook: the whole house stands on a heap of sand, and one old wall holds the
 heap together.
@@ -30,7 +30,7 @@ d["wind"] = 0
 d["firm"] = 4
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "keg": 1, "iron": 1}
-d["par"] = {"gold": 2, "silver": 4, "bronze": 7}
+d["par"] = {"gold": 2, "silver": 3, "bronze": 6}
 # The hill it leans against.
 d["ground"] = [[-60, 0], [23.4, 0], [34.4, 2.1], [35.6, 4.9], [90, 4.9]]
 STONE = {"style": "ashlar"}

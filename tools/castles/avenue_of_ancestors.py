@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
-"""The Avenue of Ancestors, second castle of Saffron Reach (docs/DESIGN.md §4.3).
+"""The Avenue of Ancestors, fourth castle of Saffron Reach (docs/DESIGN.md §4.3).
 
 Hook: seven stone ancestors stand in line, each bigger than the last, and the
 smallest one is not standing very well. There is a gap in the line, though.
@@ -27,20 +27,22 @@ d["wind"] = 0
 d["firm"] = 5
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "iron": 1, "keg": 1}
-d["par"] = {"gold": 2, "silver": 4, "bronze": 7}
+d["par"] = {"gold": 3, "silver": 5, "bronze": 8}
 d["ground"] = [[-60, 0], [90, 0]]
-HALL = 1.1  # the hall stands this much further along than its drawing
+# Slim, light and well apart: a domino needs room to gather speed.
+BASE, HEAVY, STEP = 0.062, 0.8, 0.52
+HALL = 2.4  # the hall stands this much further along than its drawing
 
 
 def ancestor(x, h, n, **kw):
     """Robes to the ground, shoulders, a head: heavier above than below."""
-    b, w = h * 0.082, h * 0.118
+    b, w = h * BASE, h * 0.115
     pts = [(-b, -h / 2), (b, -h / 2), (w, h * 0.12), (w, h * 0.3), (w * 0.5, h / 2), (-w * 0.5, h / 2), (-w, h * 0.3),
            (-w, h * 0.12)]
-    return c.poly(x, 0.4 + h / 2, pts, "stone", style="ancestor", tag="ancestor", id=f"ancestor_{n}", tough=7, heavy=1.5, **kw)
+    return c.poly(x, 0.4 + h / 2, pts, "stone", style="ancestor", tag="ancestor", id=f"ancestor_{n}", tough=7, heavy=HEAVY, **kw)
 
 
-x = 17.6
+x = 17.2
 spots = []
 for n, h in enumerate((2.7, 3.2, 3.8, 4.5, 0, 5.3, 6.3, 7.4)):
     # Low enough to fall off, too low to stop anybody.
@@ -49,7 +51,7 @@ for n, h in enumerate((2.7, 3.2, 3.8, 4.5, 0, 5.3, 6.3, 7.4)):
     spots.append(x)
     if h:
         ancestor(x, h, n)
-        x += h * 0.4 + 0.3
+        x += h * STEP + 0.2
     else:
         x += 3.1
 SINCE = c.mark()

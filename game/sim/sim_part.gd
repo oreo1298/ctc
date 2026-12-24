@@ -150,6 +150,7 @@ func fling(by: SimBody, normal: Vector2) -> Vector2:
 	# The heavier and the faster, the sooner it tears.
 	var strain: float = by.mass * into / Units.PX_PER_M / (1330.0 * 16.0)
 	sim.emit(&"boing", {"id": eid, "by": by.eid, "p": by.pos_m(), "n": strain})
+	sim.score.bounced(by)
 	damage(max_hp * clampf(strain, 0.04, 1.6) / LANDINGS)
 	return v + normal * into * (1.0 + float(spec["spring"]))
 

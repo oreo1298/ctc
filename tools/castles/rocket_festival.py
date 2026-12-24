@@ -30,7 +30,7 @@ d["wind"] = 0
 d["firm"] = 4
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "firepot": 2, "frost": 1}
-d["par"] = {"gold": 2, "silver": 4, "bronze": 7}
+d["par"] = {"gold": 3, "silver": 5, "bronze": 7}
 d["ground"] = [[-60, 0], [90, 0]]
 STONE = {"style": "ashlar"}
 

@@ -10,9 +10,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | # | Step | Status |
 |---|---|---|
 | 1 | Build fix and engine upgrade; simulation/presentation split; art direction | **done** |
-| 2 | One castle, completely finished: Greenmantle Keep | ready to be looked at; see [ART_REVIEW.md](ART_REVIEW.md) for what falls short |
-| 3 | Stop and show it | **now** |
-| 4 | Rest of Greenmantle; war table and progression; then one realm at a time (48 castles) | |
+| 2 | One castle, completely finished: Greenmantle Keep | **done** |
+| 3 | Stop and show it; a darker, more realistic direction chosen | **done** |
+| 4a | The rest of Greenmantle; war table, trophies and the yard | **done** |
+| 4b | Saffron Reach (castles 9 to 16) | **done** |
+| 4c | Frostfang, Mirefen, Cinderreach, Skyreach (castles 17 to 48), one realm at a time | next |
 | 5 | Castle editor on the new look and parts; performance tiers; packages; iOS | |
 
 ## 1.0 (classic)

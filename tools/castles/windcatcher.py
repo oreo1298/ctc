@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
-"""The Windcatcher, fifth castle of Saffron Reach (docs/DESIGN.md §4.3).
+"""The Windcatcher, first castle of Saffron Reach (docs/DESIGN.md §4.3).
 
 Hook: the storm breathes in and out like a sleeper, and a stone let go in a
 gust comes down somewhere else entirely.
@@ -30,7 +30,7 @@ d["gusts"] = {"period": 7.0, "speed": -13, "calm": 0.45}
 d["firm"] = 4
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "scatter": 1, "frost": 1, "keg": 1}
-d["par"] = {"gold": 3, "silver": 5, "bronze": 8}
+d["par"] = {"gold": 3, "silver": 4, "bronze": 6}
 d["ground"] = [[-60, 0], [90, 0]]
 STONE = {"style": "ashlar"}
 

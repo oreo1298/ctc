@@ -50,6 +50,14 @@ static func _headline(sim: Simulation, medal: Scoring.Medal) -> String:
 		return I18n.tr_noop("A fair and balanced victory")
 	if &"bottoms_up" in st:
 		return I18n.tr_noop("Drinks are on the house. So is the cellar")
+	if &"family_tree" in st:
+		return I18n.tr_noop("The family tree has been pruned")
+	if &"sunburn" in st:
+		return I18n.tr_noop("Too much sun, say doctors")
+	if &"no_returns" in st:
+		return I18n.tr_noop("Goods returned, forcefully")
+	if &"fireworks" in st:
+		return I18n.tr_noop("The display was much admired from a distance")
 	if &"full_house" in st:
 		return I18n.tr_noop("All of them at once!")
 	if &"saved_by_the_bell" in st:

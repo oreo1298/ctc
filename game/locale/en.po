@@ -974,6 +974,10 @@ msgstr "Done"
 msgid "Down the hatch!"
 msgstr "Down the hatch!"
 
+#: ui/siege_hud.gd
+msgid "Down to earth"
+msgstr "Down to earth"
+
 #: data/lines.json
 msgid "Down tools!"
 msgstr "Down tools!"
@@ -1083,6 +1087,10 @@ msgstr "Eyrie"
 msgid "Face the other way (F)"
 msgstr "Face the other way (F)"
 
+#: ui/siege_hud.gd
+msgid "Family tree"
+msgstr "Family tree"
+
 #: data/lines.json
 msgid "Fascinating. The ground is closer than I had it."
 msgstr "Fascinating. The ground is closer than I had it."
@@ -1118,6 +1126,10 @@ msgstr "Fire Sale"
 #: data/ammo.json
 msgid "Firepot"
 msgstr "Firepot"
+
+#: ui/siege_hud.gd
+msgid "Fireworks"
+msgstr "Fireworks"
 
 #: ui/yard_card.gd
 msgid "Fit it"
@@ -1306,6 +1318,10 @@ msgstr "Golden hour"
 #: data/lines.json
 msgid "Good firm landing. You know why?"
 msgstr "Good firm landing. You know why?"
+
+#: siege/verdict.gd
+msgid "Goods returned, forcefully"
+msgstr "Goods returned, forcefully"
 
 #: data/workshop.json
 msgid "Goose grease"
@@ -2832,6 +2848,10 @@ msgstr "No naked flames! Except those!"
 msgid "No refunds."
 msgstr "No refunds."
 
+#: ui/siege_hud.gd
+msgid "No returns"
+msgstr "No returns"
+
 #: data/lines.json
 msgid "Nobody look!"
 msgstr "Nobody look!"
@@ -3854,6 +3874,10 @@ msgstr "Storm Wall"
 msgid "Subtract! Subtract!"
 msgstr "Subtract! Subtract!"
 
+#: ui/siege_hud.gd
+msgid "Sunburn"
+msgstr "Sunburn"
+
 #: data/levels/mirefen/mirefen-08.json
 msgid "Sunken Chapel"
 msgstr "Sunken Chapel"
@@ -4512,6 +4536,14 @@ msgstr "The crown is home"
 msgid "The crown was always too big for him."
 msgstr "The crown was always too big for him."
 
+#: siege/verdict.gd
+msgid "The display was much admired from a distance"
+msgstr "The display was much admired from a distance"
+
+#: siege/verdict.gd
+msgid "The family tree has been pruned"
+msgstr "The family tree has been pruned"
+
 #: data/castles/rocket-festival.json
 msgid "The finale came first. It was generally agreed to be the best part."
 msgstr "The finale came first. It was generally agreed to be the best part."
@@ -4809,6 +4841,10 @@ msgstr "Too many blocks: %d is the most a castle can have."
 #, c-format
 msgid "Too many people: %d is the most."
 msgstr "Too many people: %d is the most."
+
+#: siege/verdict.gd
+msgid "Too much sun, say doctors"
+msgstr "Too much sun, say doctors"
 
 #: ui/siege_hud.gd
 msgid "Tools down"
@@ -5119,6 +5155,10 @@ msgstr "Width"
 #: classic/editor/editor.gd
 msgid "Wind"
 msgstr "Wind"
+
+#: ui/siege_hud.gd
+msgid "Wind-assisted"
+msgstr "Wind-assisted"
 
 #: data/lines.json
 msgid "Wipe that boulder!"

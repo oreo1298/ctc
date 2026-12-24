@@ -27,8 +27,8 @@ d["look"] = "dust"
 d["wind"] = 0
 d["firm"] = 5
 d["trebuchet"] = [0, 0]
-d["supply"] = {"boulder": -1, "iron": 1, "keg": 1, "chain": 1, "frost": 1}
-d["par"] = {"gold": 4, "silver": 6, "bronze": 9}
+d["supply"] = {"boulder": -1, "iron": 1, "scatter": 1, "chain": 1, "frost": 1}
+d["par"] = {"gold": 4, "silver": 5, "bronze": 8}
 d["ground"] = [[-60, 0], [90, 0]]
 STONE = {"style": "ashlar"}
 
@@ -56,8 +56,8 @@ for x, y0 in ((26.4, 0), (27.2, 0), (26.8, 0.72)):
 # ---------------------------------------------------------------- the dome ---
 # x 30.6 to 37.4: the throne room, with lamps on long ropes
 for x in (31.0, 37.0):
-    c.wall(x, 0, 0.8, 4.2, 1.05, tough=1.3, heavy=1.2, **STONE)
-c.part(34.0, 4.42, 7.0, 0.44, "wood", style="beam", id="lintel", tag="beam", tough=3)
+    c.wall(x, 0, 0.8, 4.2, 1.05, tough=2.2, heavy=1.6, **STONE)
+c.part(34.0, 4.42, 7.0, 0.44, "wood", style="beam", id="lintel", tag="beam", tough=5)
 HALF = 3.3
 for i, (w, h) in enumerate(((6.4, 0.95), (5.7, 0.95), (4.3, 0.85))):
     c.on(34.0, 4.64 + 0.95 * i, w, h, "wood", style="dome", tag="dome", heavy=2.2, tough=1.5, id=f"dome_{i}")

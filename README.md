@@ -7,9 +7,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 *Working title, see [docs/classic/DESIGN.md §10](docs/classic/DESIGN.md#10-naming).*
 
-> **This is the 2.0 rebuild (branch `siegefall-2.0`).** One castle is ready:
-> *Greenmantle Keep*, drawn in 3D, with a real cast, a band and replays. The
-> title screen starts it, and the classic game (below) is still in the menu.
+> **This is the 2.0 rebuild (branch `siegefall-2.0`).** Two of six realms are
+> ready, *Greenmantle* and *Saffron Reach*: sixteen castles in 3D, more than forty
+> relatives, a war table, trophies, a band and replays. The title screen
+> starts it, and the classic game (below) is still in the menu.
 > It is not on the repository's default branch yet, so name the branch when
 > you clone:
 >

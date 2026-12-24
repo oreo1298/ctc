@@ -67,7 +67,7 @@ the campaign gets darker as it goes:
 | Realm | Weather | |
 |---|---|---|
 | Greenmantle | **Mud and Mist** | a cold, wet morning after three weeks of siege |
-| Saffron Reach | *(planned)* a dust storm with the sun behind it | |
+| Saffron Reach | **The Yellow Wind** | three days of sand in everything, the sun somewhere behind it |
 | Frostfang | **Black Winter** | snow, crows and no food |
 | Mirefen | *(planned)* fog after dark, lanterns on the water | |
 | Cinderreach | **The Last Light** | sunset, the fields already burning |
@@ -206,6 +206,27 @@ all of them.
   one pillar in the hall is visibly cracked. The bell falls through the plank
   floors of its tower, and the tower is where Wendel runs to first.
 
+### 4.3 Saffron Reach
+
+The King's father's side. Whitewash, tiles and awnings in a dust storm, and a
+realm in which the *surroundings* join in: wind, sand, sunlight, fireworks.
+
+| | Castle | Hook | What it teaches |
+|---|---|---|---|
+| 1 | **The Windcatcher** | *The storm breathes in and out like a sleeper, and a stone let go in a gust comes down somewhere else entirely.* | Read the windsock, then the castle. |
+| 2 | **The Hanging House** | *It was built from the top down: every floor hangs from the one above it, so whatever you cut takes everything below along.* | Work from the top. Chains. |
+| 3 | **The Awning Market** | *Every stall has an awning stretched drum-tight, and an awning throws back whatever lands on it.* | Bank shots. Heavy things tear cloth. |
+| 4 | **The Avenue of Ancestors** | *Stone ancestors stand in line, each bigger than the last, and every one of them can reach the next.* | One push, well placed. |
+| 5 | **Built on Sand** | *The whole house stands on a heap of sand, and one old wall is all that holds the heap together.* | The ground is a part like any other. |
+| 6 | **The Star Shaft** | *A solid pyramid with somebody already living in it, and one narrow shaft so that he can see the stars.* | A high lob, and what a void flask is for. |
+| 7 | **The Night of Rockets** (spectacle) | *The whole place is full of festival rockets, and every one of them flies the way it happens to be pointing.* | Setting off other people's plans. |
+| 8 | **The Burning Glass** (boss) | *Aunt Zenobia owns a mirror as big as a barn door: whatever it points at catches fire, and it points at you.* | Turning their weapon round. |
+
+**Aunt Zenobia's mirror** throws the sun along its axle. Whatever the spot
+rests on for a moment catches fire, whoever owns it. Pointed at the camp it
+dazzles the crew, so winding takes longer: being hit costs time, never the
+game. Every blow turns it a little.
+
 ## 5. After the shot
 
 * The camera always comes home, and a tap brings it home at once.
@@ -216,7 +237,7 @@ all of them.
 * Style is called out as it happens: chain reactions, several royals with one
   shot, things dropped on people, a goat unharmed.
 * Every win unlocks the next castle. Medals and style are for pride and for
-  decorating the trebuchet *(planned)*, never a gate.
+  dressing up the trebuchet (§5.2), never a gate.
 * A **replay code** (`SR1…`) holds the castle and your shots in a line of
   text. Anyone can watch it.
 
@@ -234,7 +255,11 @@ holds the lantern. Every castle is a carved model on a board.
 - A first win is worked off on the table: the model drops, the seal is stamped,
   the red thread runs on and the trebuchet hops to the next castle. Any tap
   skips it.
-- Every castle can be looked at from the start, locked or not. Winning opens
+- **Every realm is a map of its own.** When the last castle of a realm falls,
+  the models are swept into the box, the map rolls up and the next one unrolls
+  across the table. Labels on the table's edge lead back to any map already
+  reached, and so does stepping off either end of the list.
+- Every castle on a map can be looked at from the start, locked or not. Winning opens
   the next one, whatever the medal.
 - `game/data/campaign.json` holds the order, the places and the drawing
   instructions; `tools/ui/map.py` inks the map from it, so the road on the
@@ -250,8 +275,8 @@ Everything it can wear is listed in `game/data/workshop.json`.
   toll board, a weathercock that still leans, half a beer cask for a
   counterweight. It goes straight onto the engine if that place is free. By the
   end of the war the engine is a rolling collection of other people's property.
-- **Groats** pay for paint, a portrait of the King and two improvements for the
-  crew. They are counted from the best result in each castle and never added
+- **Groats** pay for paint, a portrait of the King, a parasol and two
+  improvements for the crew. They are counted from the best result in each castle and never added
   up: a better medal pays the difference, the same result again pays nothing.
   There is nothing to grind, and nothing costs real money.
 - **Nothing changes the throw.** The crew's improvements make the windlass
@@ -343,11 +368,13 @@ Everything is sampled or recorded, rendered to files by Python scripts in
 
 * **The band** (`band.py`, `game/sound/band.gd`): a village band of strings,
   recorder, bassoon, harp, hammered bells and hand drums at 112 bpm in D. One
-  piece in five layers that always run in step, and a mood picks which are
+  piece per realm, in five layers that always run in step, and a mood picks which are
   heard: *stroll* while looking, *swing* while the arm turns, *hush* in the
   held breath, *mayhem* while things fall, *parade* after a win. Six short
-  stings answer a trick, a miss, a royal going out and so on.
-* **Foley** (`foley.py`, `game/sound/foley.gd`): about 130 effects, each
+  stings answer a trick, a miss, a royal going out and so on. Saffron Reach
+  (`score_saffron.py`) plays the same strut in D minor at 100 bpm, three and
+  three and two, with a psaltery, a tenor recorder and a drone.
+* **Foley** (`foley.py`, `game/sound/foley.gd`): about 155 effects, each
   layered from real recordings: a crack, a body, a low thump and a tail of
   debris. They are panned and dulled by distance, and share an outdoor reverb.
 * **Voices** (`voices.py`): gibberish spoken by open speech models, one voice
@@ -426,3 +453,10 @@ that no single one wins too easily.
 | 2026-12-24 | "Onwards" and "Back to the map" lead to the war table, and the title's red button does too. The main menu stays one tap away in the pause menu. |
 | 2026-12-24 | **Money is worked out from the save, not stored** (§5.2). The purse is what the best results are worth minus what was bought. A stored balance invites replaying an easy castle for cash; a derived one cannot be farmed, and a damaged save cannot lose it. |
 | 2026-12-24 | **Improvements never touch the throw** (§5.2). A stronger engine would make the medals of the first castles meaningless and break shared replays. |
+| 2026-12-24 | **Rooms ride on their floors.** Back walls, lamps and carpets belong to the floor they stand on, and go with it when the house slides or hangs askew. They let go when that floor tilts, strays or breaks. |
+| 2026-12-24 | **Sand is grains in the physics and one heap in the picture.** Two hundred separate lumps looked like potatoes. The skin is drawn over every grain that touches the ground through others; a grain in the air is a clod. |
+| 2026-12-24 | **Maps are changed at the table**, not in a menu (§5.1). It is the only place in the campaign where time passes, and it takes under two seconds or one tap. |
+| 2026-12-24 | **A budget for people.** Saffron Reach has twenty-four new relatives, 2.5 MB each, and brought the art to about 190 MB. The last four realms get fewer new faces and shorter hair, and relatives who have already lost come back for a second helping. |
+| 2026-12-24 | **Two more voices, chosen by licence.** Alba (CC BY 4.0) and a northern English voice (CC BY-SA 4.0) can be shipped freely and credited. Two others sounded as good and were turned down, because the recordings behind them do not allow it. |
+| 2026-12-24 | **Dominoes need room.** The Avenue of Ancestors was built with its statues shoulder to shoulder, and a hit left three of them leaning on the fourth. Slimmer, lighter and half their height apart, one shot takes the row down. Found because nobody ever earned the ribbon for it. |
+| 2026-12-24 | **A hook must be seen to work.** Each Saffron castle has a ribbon for its own idea, and the bot counts how often they come up. A ribbon that never appears means the idea does not work, however good the sentence is. |

@@ -159,3 +159,49 @@ func test_sand_runs_out_when_the_wall_goes() -> void:
 	await wait_physics_frames(500)
 	raft = s.part_named("raft")
 	assert_true(raft == null or raft.position.distance_to(raft.home) > 150.0, "and now it does not")
+
+
+func test_royals_are_told_what_hit_them() -> void:
+	var said: Dictionary[StringName, StringName] = {
+		&"rocket": &"fireworks",
+		&"mirror": &"sunburn",
+		&"sand": &"down_to_earth",
+		&"boulder": &"special_delivery",
+	}
+	for by: StringName in said:
+		var s: Simulation = await _sim(_castle(_awning(), {"actors": [_royal()]}))
+		s.actors[0].go_out(by)
+		assert_has(s.score.styles, said[by], by)
+	var bank: Simulation = await _sim(_castle(_awning(), {"actors": [_royal()]}))
+	bank.score.new_shot()
+	bank.score.bounced(_drop(bank, "boulder", Vector2(32, 9)))
+	bank.actors[0].go_out(&"boulder")
+	assert_has(bank.score.styles, &"no_returns")
+
+
+func test_a_family_falls_together() -> void:
+	var row: Array = []
+	for k: int in 4:
+		var one: Dictionary = {"id": "a%d" % k, "material": "stone", "tag": "ancestor"}
+		one.merge({"pos": [30 + 3 * k, 1.5], "size": [0.8, 3]})
+		row.append(one)
+	var s: Simulation = await _sim(_castle(row, {"actors": [_royal()]}))
+	s.score.new_shot()
+	s.part_named("a0").break_apart()
+	s.part_named("a1").break_apart()
+	assert_eq(s.score._fallen(), 2)
+	s.part_named("a2").rotation = 1.5
+	s.actors[0].go_out(&"stone")
+	assert_has(s.score.styles, &"family_tree")
+
+
+func test_a_rocket_gets_the_credit_for_its_bang() -> void:
+	var s: Simulation = await _sim(_castle(_awning(), {"actors": [_royal()]}))
+	var fx: Dictionary = {"radius": 4.0, "impulse": 100.0, "damage": 900.0}
+	s.blast(s.actors[0].position, fx, null, 1.0, &"rocket")
+	assert_true(s.actors[0].is_out())
+	assert_has(s.score.styles, &"fireworks")
+
+
+func _royal() -> Dictionary:
+	return {"name": "Aunt", "kind": "royal", "pos": [44, 0], "look": "wendel", "role": "idle"}

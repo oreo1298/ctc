@@ -28,14 +28,16 @@ times="$(awk '
 	$3 == "won" && $4 { rewon = $2 }
 	$3 == "result" { result = $2 }
 	END {
+		# Not before the curtain is open.
+		first = fired - 0.4 < 2.35 ? 2.35 : fired - 0.4
 		if (!fired) exit 1
 		if (!result) {
 			if (!hit) exit 1
-			print fired - 0.4, fired + (hit - fired) * 0.55, hit + 0.08, hit + 0.5, hit + 1.0, hit + 1.7
+			print first, fired + (hit - fired) * 0.55, hit + 0.08, hit + 0.5, hit + 1.0, hit + 1.7
 			exit
 		}
 		if (!hit) hit = won - 0.1
-		print fired - 0.4, fired + (hit - fired) * 0.55, hit + 0.08, hit + 0.75, \
+		print first, fired + (hit - fired) * 0.55, hit + 0.08, hit + 0.75, \
 			won + 0.5, again + 0.3, rewon + 0.4, result + 3.6
 	}' "${tmp}/log")" || {
 	echo "strip.sh: nothing happens in this siege" >&2

@@ -28,7 +28,7 @@ d["wind"] = 0
 d["firm"] = 2
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "keg": 1, "void": 1, "firepot": 1}
-d["par"] = {"gold": 3, "silver": 6, "bronze": 9}
+d["par"] = {"gold": 2, "silver": 4, "bronze": 8}
 d["ground"] = [[-60, 0], [90, 0]]
 ROCK = {"static": True, "style": "core"}
 

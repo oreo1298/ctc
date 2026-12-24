@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
-"""The Hanging House, third castle of Saffron Reach (docs/DESIGN.md §4.3).
+"""The Hanging House, second castle of Saffron Reach (docs/DESIGN.md §4.3).
 
 Hook: it was built from the top down. Four floors hang one under the other
 from a single beam, so the ground floor is the last to arrive.
@@ -29,7 +29,7 @@ d["wind"] = 0
 d["firm"] = 8
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "chain": 2, "firepot": 1}
-d["par"] = {"gold": 2, "silver": 4, "bronze": 7}
+d["par"] = {"gold": 2, "silver": 3, "bronze": 6}
 d["ground"] = [[-60, 0], [34.6, 0], [35.6, 13.6], [90, 13.6]]
 STONE = {"style": "ashlar"}
 CX = 29.3

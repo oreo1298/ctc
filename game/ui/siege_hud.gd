@@ -38,6 +38,12 @@ const STYLE_NAMES: Dictionary = {
 	&"topping_out": "Topping out",
 	&"grist": "Grist to the mill",
 	&"downed_tools": "Tools down",
+	&"no_returns": "No returns",
+	&"wind_assisted": "Wind-assisted",
+	&"family_tree": "Family tree",
+	&"fireworks": "Fireworks",
+	&"sunburn": "Sunburn",
+	&"down_to_earth": "Down to earth",
 }
 
 var bubble: SpeechBubble

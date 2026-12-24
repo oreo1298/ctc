@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
-"""The Awning Market, first castle of Saffron Reach (docs/DESIGN.md §4.3).
+"""The Awning Market, third castle of Saffron Reach (docs/DESIGN.md §4.3).
 
 Hook: every stall has an awning stretched drum-tight, and an awning throws
 back whatever lands on it.
@@ -28,7 +28,7 @@ d["wind"] = 0
 d["firm"] = 4
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "scatter": 2, "iron": 2}
-d["par"] = {"gold": 3, "silver": 5, "bronze": 8}
+d["par"] = {"gold": 5, "silver": 6, "bronze": 9}
 d["ground"] = [[-60, 0], [90, 0]]
 SAND = {"style": "ashlar"}
 

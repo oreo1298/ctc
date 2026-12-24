@@ -11,7 +11,7 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-### 2.0, the rebuild (branch `siegefall-2.0`, one realm so far)
+### 2.0, the rebuild (branch `siegefall-2.0`, two realms so far)
 - **A new look.** The physics stays flat, the picture is real 3D: a grim,
   muddy little war with real-looking people, stone-by-stone masonry, firelight
   and four kinds of weather, over reasons that stay as petty as ever.
@@ -21,8 +21,15 @@ All notable changes are documented here. The format follows
   on a single arch, a tower that already leans, a mill full of flour, casks
   behind one chock, brothers on a pair of scales, a castle still being built
   and a wedding held up by its own buttresses. Twenty new relatives.
+- **Saffron Reach**, eight castles in a dust storm: a wind that comes and goes,
+  awnings that throw your shot back, a house that hangs from its own attic, a
+  row of falling ancestors, a house on a heap of sand, a pyramid with one way
+  in, a festival's worth of rockets and a mirror that sets things alight,
+  including your patience. Twenty-four more relatives, and the King's tune in
+  the minor.
 - **A war table** instead of a level list: the King's map, with every castle as
-  a carved model that ends up lying exactly as you left it.
+  a carved model that ends up lying exactly as you left it. Each realm has its
+  own map, unrolled when the one before is finished.
 - **A yard** where the trebuchet is dressed up. Every castle gives up a trophy
   to nail onto it, and groats from your best results buy paint, a portrait of
   the King, a faster windlass and longer chalk. Nothing changes how it throws,

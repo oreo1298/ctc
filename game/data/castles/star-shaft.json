@@ -73,7 +73,7 @@
   "firm": 2,
   "trebuchet": [0, 0],
   "supply": {"boulder": -1, "keg": 1, "void": 1, "firepot": 1},
-  "par": {"gold": 3, "silver": 6, "bronze": 9},
+  "par": {"gold": 2, "silver": 4, "bronze": 8},
   "ground": [
     [-60, 0],
     [90, 0]

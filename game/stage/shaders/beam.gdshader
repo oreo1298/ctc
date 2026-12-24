@@ -26,7 +26,9 @@ float noise(vec2 p) {
 
 void fragment() {
 	float y = abs(UV.y * 2.0 - 1.0);
-	float soft = pow(1.0 - y, 1.6);
+	// Just outside the edge y passes 1, and a power of less than nothing is a
+	// black hole in the picture.
+	float soft = pow(max(1.0 - y, 0.0), 1.6);
 	float core = smoothstep(0.55, 0.0, y);
 	vec2 p = vec2(UV.x * metres, UV.y * 2.0);
 	float motes = noise(p * vec2(0.5, 1.4) + vec2(TIME * 0.7, TIME * 0.1));

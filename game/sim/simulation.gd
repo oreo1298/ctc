@@ -943,7 +943,9 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 				p.ignite()
 			p.damage(dmg * f * f * factor, impulse * f / 100.0, center)
 		elif b is SimActor:
-			(b as SimActor).hurt(dmg * f * f * 0.6, &"flour" if by == &"flour" else &"powder")
+			(b as SimActor).hurt(
+				dmg * f * f * 0.6, by if by in [&"flour", &"rocket"] else &"powder"
+			)
 	for k: SimLink in links:
 		if k.cut or not k.visible_line():
 			continue

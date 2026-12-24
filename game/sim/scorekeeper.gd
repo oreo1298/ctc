@@ -29,6 +29,12 @@ const STYLES: Dictionary[StringName, int] = {
 	&"topping_out": 1500,
 	&"grist": 1200,
 	&"downed_tools": 700,
+	&"no_returns": 1200,
+	&"wind_assisted": 800,
+	&"family_tree": 1200,
+	&"fireworks": 1000,
+	&"sunburn": 1200,
+	&"down_to_earth": 1000,
 }
 ## What everything else rests on.
 const LOAD_BEARING: Array[StringName] = [&"keystone", &"flyer", &"prop", &"chock"]
@@ -47,7 +53,13 @@ const DROPPABLE: Array[StringName] = [
 	&"hung_stone",
 	&"sails",
 	&"millstone",
+	&"tail_stone",
+	&"gold_cap",
+	&"dome",
 ]
+
+## Ancestors one shot has to topple before it counts as the whole family.
+const FAMILY: int = 3
 
 var points: int = 0
 var styles: Array[StringName] = []
@@ -56,6 +68,11 @@ var _royals: int = 0
 var _bangs: int = 0
 var _broken: int = 0
 var _open_plan: bool = false
+## This shot came off an awning, or was let go in a gust.
+var _bounced: bool = false
+## Stone relatives still upright when it was let go.
+var _upright: Array[SimPart] = []
+var _gusty: bool = false
 ## What has been called out during this shot. Nobody needs telling twice.
 var _called: Dictionary[StringName, bool] = {}
 
@@ -71,7 +88,26 @@ func new_shot() -> void:
 	_bangs = 0
 	_broken = 0
 	_open_plan = false
+	_bounced = false
+	_gusty = _sim.castle.gust_at(_sim.tick) > 0.5
 	_called.clear()
+	_upright.clear()
+	for id: int in _sim.bodies:
+		var p := _sim.bodies[id] as SimPart
+		if p != null and p.tag == &"ancestor" and p.generation == 0 and absf(p.rotation) < 0.15:
+			_upright.append(p)
+
+
+func _fallen() -> int:
+	var n: int = 0
+	for p: SimPart in _upright:
+		if not is_instance_valid(p) or p.gone or absf(p.rotation) > 0.3:
+			n += 1
+	return n
+
+
+func bounced(by: SimBody) -> void:
+	_bounced = _bounced or by is SimShot
 
 
 func award(style: StringName, at: Vector2) -> void:
@@ -141,10 +177,23 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 		&"powder", &"keg":
 			award(&"boom", at)
 		&"boulder", &"iron", &"scatter", &"chain", &"firepot", &"frost", &"void":
-			award(&"special_delivery", at)
+			if _gusty:
+				award(&"wind_assisted", at)
+			else:
+				award(&"special_delivery", at)
+		&"rocket":
+			award(&"fireworks", at)
+		&"mirror":
+			award(&"sunburn", at)
+		&"sand":
+			award(&"down_to_earth", at)
 		_:
 			if by in DROPPABLE:
 				award(&"dropped_on", at)
+	if _bounced:
+		award(&"no_returns", at)
+	if _fallen() >= FAMILY:
+		award(&"family_tree", at)
 	if _royals == 2:
 		award(&"two_birds", at)
 	elif _royals == 3:
