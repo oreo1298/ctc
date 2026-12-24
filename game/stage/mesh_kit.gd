@@ -229,6 +229,45 @@ func lump(at: Vector3, size: Vector3, sides: int = 10, square: float = 1.0) -> v
 			idx.append_array([a0, b0, a0 + 1, a0 + 1, b0, b0 + 1])
 
 
+## Something patted into shape by hand: a ball (`square` 2) or a cushion
+## (more), as uneven as `rough`.
+func blob(
+	at: Vector3, half: Vector3, square: float = 2.0, rough: float = 0.04, seed: int = 0, n: int = 9
+) -> void:
+	var bumps := FastNoiseLite.new()
+	bumps.seed = seed
+	bumps.frequency = 0.9
+	bumps.fractal_octaves = 3
+	var big: float = maxf(half.x, maxf(half.y, half.z))
+	var on: Callable = func(d: Vector3) -> Vector3:
+		var e: Vector3 = d.abs()
+		var k: float = pow(pow(e.x, square) + pow(e.y, square) + pow(e.z, square), -1.0 / square)
+		var p: Vector3 = d * k * half
+		return p * (1.0 + bumps.get_noise_3dv(p * 1.3) * rough / big * 2.0)
+	for side: int in 6:
+		var w: Vector3 = (
+			[Vector3.RIGHT, Vector3.UP, Vector3.BACK][side / 2] * (1.0 - 2.0 * (side % 2))
+		)
+		var u: Vector3 = Vector3(w.y, w.z, w.x)
+		var v: Vector3 = w.cross(u)
+		var i0: int = verts.size()
+		for j: int in n + 1:
+			for i: int in n + 1:
+				var q := Vector2(
+					tan((i / float(n) - 0.5) * PI * 0.5), tan((j / float(n) - 0.5) * PI * 0.5)
+				)
+				var d: Vector3 = (w + u * q.x + v * q.y).normalized()
+				var p: Vector3 = on.call(d)
+				var a: Vector3 = on.call((d + u * 0.03).normalized()) - p
+				var b: Vector3 = on.call((d + v * 0.03).normalized()) - p
+				_v(at + p, a.cross(b).normalized(), u, Vector2(p.dot(u), p.dot(v)), 0.0)
+		for j: int in n:
+			for i: int in n:
+				var a0: int = i0 + j * (n + 1) + i
+				var b0: int = a0 + n + 1
+				idx.append_array([a0, b0, a0 + 1, a0 + 1, b0, b0 + 1])
+
+
 ## A boulder: a ball with `cuts` flat faces knocked off it.
 func rock(at: Vector3, r: float, rng: RandomNumberGenerator, cuts: int = 16) -> void:
 	const N: int = 9

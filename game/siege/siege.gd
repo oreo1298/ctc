@@ -14,6 +14,10 @@ const FOLLOW_THROUGH: float = 0.75
 const REWIND: float = 1.05
 ## How fast he winds with a mirror shining in his eyes.
 const DAZZLED: float = 0.4
+## Seconds it takes to dig the engine out from under Grandmother's snowball,
+## and what every tap takes off it.
+const DIG: float = 7.0
+const SHOVELFUL: float = 0.55
 ## Longest the camera stays with the wreckage before going home by itself.
 const LINGER: float = 2.6
 const LINGER_MAX: float = 5.5
@@ -35,6 +39,8 @@ var stones: int = 3
 ## 0-1 while the engine is being wound down; 1 = ready.
 var wound: float = 1.0
 var _rewind: float = REWIND
+## Seconds of shovelling left.
+var _dig: float = 0.0
 var _squinting: bool = false
 
 var _curves: Array[SwingCurve] = []
@@ -342,7 +348,11 @@ func tap() -> void:
 		Phase.ARRIVE:
 			talk.skip()
 		Phase.READY:
-			if wound >= 1.0:
+			if _dig > 0.0:
+				_dig -= SHOVELFUL
+				sound.dig()
+				stage.effects.powder(Vector3(randf_range(-1.6, 1.8), 0.7, 0.9), 9.0)
+			elif wound >= 1.0:
 				_start_swing()
 			elif camera.is_away():
 				camera.go_home(0.16)
@@ -493,6 +503,26 @@ func _whiff() -> void:
 	sound.whiff()
 
 
+## One over, one short, and then she has it. Nothing else happens until the snow is off.
+func _on_thud(e: Dictionary) -> void:
+	if not bool(e["hit"]) or phase == Phase.WON:
+		return
+	camera.shake(0.9)
+	if _haunted:
+		return
+	_dig = DIG
+	hud.hint("buried")
+
+
+func _dig_on(dt: float) -> void:
+	if _dig <= 0.0 or phase == Phase.SWING:
+		return
+	_dig -= dt
+	stage.camp.dig(maxf(0.0, _dig / DIG))
+	if _dig <= 0.0:
+		hud.hint("")
+
+
 ## The arm follows through, then the squire winds it back down.
 func _wind_down(dt: float) -> void:
 	if wound >= 1.0 or phase == Phase.SWING:
@@ -578,6 +608,8 @@ func _on_shown(e: Dictionary) -> void:
 		return
 	hud.on_event(e, false)
 	match e["k"]:
+		&"thud":
+			_on_thud(e)
 		&"fired":
 			camera.follow()
 			camera.punch(4.5)
@@ -730,6 +762,7 @@ func _process(delta: float) -> void:
 		Phase.REPLAY:
 			_run_replay(real)
 	if phase not in [Phase.REPLAY, Phase.RESULT]:
+		_dig_on(delta)
 		_wind_down(delta)
 		stage.advance(
 			float(sim.timeline.tick - 1) + Engine.get_physics_interpolation_fraction(), delta

@@ -13,6 +13,9 @@ var threat: Vector3 = Vector3.INF
 
 var _act: float = 0.0
 var _busy: float = 0.0
+## Her snowball, on top of our engine: 1 = just landed, 0 = dug out.
+var _mound: MeshInstance3D
+var _snowed: float = 0.0
 var _home: Vector3 = Vector3(-5.3, 0.0, 0.95)
 var _post: Vector3 = Vector3(-3.6, 0.0, 1.15)
 
@@ -101,6 +104,36 @@ func on_event(e: Dictionary) -> void:
 				says.emit(&"king", &"got_one")
 
 
+func bury() -> void:
+	if _mound == null:
+		var b := Bundle.new()
+		b.rng.seed = 77
+		Frostwork._lump(b, Vector3.ZERO, Vector3(2.7, 1.3, 1.3), 2.3, 0.22, 14)
+		Frostwork._lump(b, Vector3(-1.9, -0.3, 0.45), Vector3(1.3, 0.7, 0.85), 2.2, 0.2, 9)
+		Frostwork._lump(b, Vector3(2.1, -0.35, 0.3), Vector3(1.2, 0.6, 0.95), 2.2, 0.2, 9)
+		_mound = b.instance()
+		add_child(_mound)
+	_snowed = 1.0
+	_mound.visible = true
+	_do_king("angry", &"angry", 3.0)
+	squire.play("shovel-dig", 1.5, 0.2, true)
+	squire.set_mood(&"alert")
+	says.emit(&"king", &"buried")
+
+
+## `left`: how much of it is still there, 1 to 0.
+func dig(left: float) -> void:
+	_snowed = left
+	if left <= 0.0:
+		dig_out()
+
+
+func dig_out() -> void:
+	_snowed = 0.0
+	if _mound != null:
+		_mound.visible = false
+
+
 func on_result(good: bool) -> void:
 	if _act > 30.0:
 		return
@@ -166,5 +199,13 @@ func show_frame(dt: float) -> void:
 		if _busy <= 0.0:
 			squire.play("idle-a")
 			squire.set_mood(&"calm")
+	if _mound != null and _mound.visible:
+		_snowed -= dt / 7.0
+		_busy = maxf(_busy, 0.3)
+		if _snowed <= 0.0:
+			dig_out()
+		# It goes down from the top, and shakes with every shovelful.
+		_mound.position = Vector3(0.1, 0.15 - (1.0 - _snowed) * 1.0, 0.1)
+		_mound.scale = Vector3(1.0, 0.35 + 0.65 * _snowed, 1.0)
 	king.show_frame(dt)
 	squire.show_frame(dt)

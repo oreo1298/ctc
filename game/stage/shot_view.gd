@@ -20,6 +20,15 @@ func setup(e: Dictionary) -> void:
 	add_child(model(ammo, radius))
 
 
+## Snow sticks to what rolls through it.
+func grow(r: float) -> void:
+	if not has_node(^"Coat"):
+		var c: MeshInstance3D = PartView.snowball(eid)
+		c.name = "Coat"
+		add_child(c)
+	(get_node(^"Coat") as Node3D).scale = Vector3.ONE * r
+
+
 static func model(kind: String, r: float) -> Node3D:
 	var b := Bundle.new()
 	b.rng.seed = hash(kind)

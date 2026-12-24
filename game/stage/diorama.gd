@@ -9,6 +9,7 @@ extends Node3D
 
 ## Where the front of the ground is cut, metres towards the viewer.
 const FACE: float = 1.75
+const PACED_FROM: float = -40.0
 const BACK: float = -150.0
 const MEADOW_Y: float = -4.6
 
@@ -19,6 +20,7 @@ var _noise := FastNoiseLite.new()
 var _fine := FastNoiseLite.new()
 var _rng := RandomNumberGenerator.new()
 var _look: Dictionary = {}
+var _paces: PackedFloat32Array = PackedFloat32Array()
 var _xs := PackedFloat32Array()
 var _sandy: bool = false
 
@@ -73,7 +75,7 @@ func height(x: float, z: float) -> float:
 		return sim_y
 	# The moat swings away behind the castle instead of running straight.
 	var bend: float = maxf(0.0, -z - 3.0)
-	var y: float = _lid(x + bend * bend * 0.011 * (1.0 if x < 30.0 else 0.6))
+	var y: float = _lid(x + bend * bend * 0.011 * lerpf(1.0, 0.6, smoothstep(18.0, 42.0, x)))
 	var far: float = smoothstep(4.0, 34.0, -z)
 	if _sandy:
 		return y + far * _dunes(x, z) + _fine.get_noise_2d(x, z) * 0.12 * smoothstep(1.4, 4.0, -z)
@@ -175,7 +177,7 @@ func _ground_sheet() -> void:
 				dug = maxf(dug, smoothstep(-0.1, -0.7, y))
 			var worn: float = _trodden(fx, zs[r])
 			st.set_color(Color(dug, worn, smoothstep(30.0, 130.0, -zs[r]), 1.0))
-			st.set_uv(Vector2(fx, zs[r]))
+			st.set_uv(Vector2(_paced(fx), zs[r]))
 			st.add_vertex(Vector3(fx, y, zs[r]))
 	for r: int in zs.size() - 1:
 		for k: int in n - 1:
@@ -188,6 +190,21 @@ func _ground_sheet() -> void:
 	mi.mesh = st.commit()
 	mi.material_override = _land_material()
 	add_child(mi)
+
+
+## Metres walked to get to x, so that a hillside is not one long smear.
+func _paced(x: float) -> float:
+	if _paces.is_empty():
+		var sum: float = PACED_FROM
+		for i: int in 1100:
+			_paces.append(sum)
+			var a: float = castle.ground_y(PACED_FROM + i * 0.1)
+			var b: float = castle.ground_y(PACED_FROM + (i + 1) * 0.1)
+			# Pits and ditches have their own way of dealing with this.
+			sum += 0.1 * (sqrt(1.0 + pow((b - a) * 10.0, 2.0)) if b > a and a >= 0.0 else 1.0)
+	var at: float = (x - PACED_FROM) * 10.0
+	var k: int = clampi(floori(at), 0, _paces.size() - 1)
+	return _paces[k] + (at - k) * 0.1
 
 
 ## The path from the trebuchet to the gate, and the yard inside.
@@ -256,6 +273,7 @@ func _cut_face() -> void:
 	m.set_shader_parameter("rock", load(from + "rubble.webp"))
 	for k: String in ["grass", "soil_dark", "soil_mid", "soil_light", "rock_dark", "rock_light"]:
 		m.set_shader_parameter(k, Units.color(_look[k]))
+	m.set_shader_parameter("snow", 0.26 * smoothstep(0.5, 0.9, float(Data.look.get("snow", 0.0))))
 	mi.material_override = m
 	add_child(mi)
 
@@ -294,6 +312,42 @@ func _meadow() -> void:
 
 
 # ----------------------------------------------------------------- water ---
+## A lake somebody is standing on. The part that can break is made of floes.
+func _frozen() -> bool:
+	for p: Dictionary in castle.parts:
+		if str(p.get("tag", "")) == "lake":
+			return true
+	return false
+
+
+func _ice_sheet(x0: float, x1: float) -> void:
+	var kit := MeshKit.new()
+	var y: float = castle.ground_y(x0 - 0.5) - 0.05
+	var zs := PackedFloat32Array([-2.72, -4.0, -6.0, -9.0, -13.0, -18.0, -24.0, -31.0])
+	for k: int in zs.size() - 1:
+		var s0: float = maxf(0.0, -zs[k] - 3.0)
+		var s1: float = maxf(0.0, -zs[k + 1] - 3.0)
+		var o0: float = s0 * s0 * 0.011
+		var o1: float = s1 * s1 * 0.011
+		kit.quad(
+			Vector3(x0 - 0.8 - o0, y, zs[k]),
+			Vector3(x1 + 0.8 - o0, y, zs[k]),
+			Vector3(x1 + 0.8 - o1, y, zs[k + 1]),
+			Vector3(x0 - 0.8 - o1, y, zs[k + 1])
+		)
+	kit.quad(
+		Vector3(x0 - 0.8, y - 0.4, -2.72),
+		Vector3(x1 + 0.8, y - 0.4, -2.72),
+		Vector3(x1 + 0.8, y, -2.72),
+		Vector3(x0 - 0.8, y, -2.72)
+	)
+	var m: ShaderMaterial = Forge.material("ice").duplicate()
+	m.set_shader_parameter("swept", 1.0)
+	var mi := MeshInstance3D.new()
+	mi.mesh = kit.commit(m)
+	add_child(mi)
+
+
 func _water() -> void:
 	for w: Dictionary in castle.water:
 		var x0: float = w["x0"]
@@ -323,6 +377,8 @@ func _water() -> void:
 		mi.mesh = kit.commit(m)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
+		if _frozen():
+			_ice_sheet(x0, x1)
 		# The slice through the water.
 		var side := MeshKit.new()
 		var bottom: float = w["bottom"]

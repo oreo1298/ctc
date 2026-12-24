@@ -45,10 +45,9 @@ const CRACK: float = 0.4
 const GROW: float = 0.05
 const BIGGEST: float = 1.9
 ## The engine on the other side: how high it throws (m above the higher end),
-## how near is near enough, and how long it takes to dig ours out.
+## and how near is near enough.
 const LOB: float = 9.0
 const ON_US: float = 2.5
-const DIG_TICKS: int = 900
 
 ## Noise so far; 1 is all the snow will stand.
 var heard: float = 0.0
@@ -72,7 +71,6 @@ var _break_lip: bool = false
 var _reply_at: int = -1
 ## She could still answer when this shot was let go.
 var _answering: bool = false
-var _buried_until: int = -1
 var _thrown: SimThrown = null
 var _rng := RandomNumberGenerator.new()
 
@@ -258,8 +256,6 @@ func _answer() -> void:
 			_throw()
 	if _thrown != null and _thrown.landed:
 		var hit: bool = absf(_thrown.pos_m().x - _sim.castle.trebuchet.x) < ON_US
-		if hit:
-			_buried_until = _sim.tick + DIG_TICKS
 		_sim.emit(
 			&"thud", {"id": _thrown.eid, "p": _thrown.pos_m(), "hit": hit, "r": _thrown.radius_m}
 		)
@@ -278,8 +274,3 @@ func _throw() -> void:
 	_thrown = SimThrown.new()
 	_thrown.aim(from, to, maxf(from.y, to.y) + LOB, float(rule.get("radius", 0.7)))
 	_sim.add_thrown(_thrown, replies)
-
-
-## Snowed in: there is digging to do before there is any winding.
-func buried() -> bool:
-	return _sim.tick < _buried_until

@@ -935,11 +935,6 @@ func _tick_beams() -> void:
 				_light_link(k)
 
 
-## Snowed under by the other side.
-func buried() -> bool:
-	return winter != null and winter.buried()
-
-
 ## Somebody is shining the sun at our engine.
 func dazzled() -> bool:
 	for id: int in _shine:

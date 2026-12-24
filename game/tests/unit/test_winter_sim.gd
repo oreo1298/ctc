@@ -243,12 +243,10 @@ func test_she_throws_back_after_every_shot_until_the_engine_is_down() -> void:
 	while _events(s, &"thud").is_empty():
 		await _run(1)
 	assert_false(bool(_events(s, &"thud")[0]["hit"]), "the first one is only ranging")
-	assert_false(s.buried())
 	s.order_fire("boulder", 2, 0.05)
 	while _events(s, &"thud").size() < 2:
 		await _run(1)
 	assert_true(bool(_events(s, &"thud")[1]["hit"]))
-	assert_true(s.buried(), "it costs time")
 	s.part_named("frame").break_apart()
 	assert_false(s.winter.answers())
 

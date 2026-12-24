@@ -131,6 +131,10 @@ msgstr ""
 msgid "A petty king. A trebuchet. Your timing."
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "A pointed remark"
+msgstr ""
+
 #: ui/result_card.gd
 msgid "A replay code. Paste it on the title screen to watch this siege."
 msgstr ""
@@ -141,6 +145,10 @@ msgstr ""
 
 #: data/workshop.json
 msgid "A spare crown"
+msgstr ""
+
+#: siege/verdict.gd
+msgid "A thaw, against all expectations"
 msgstr ""
 
 #: data/workshop.json
@@ -186,6 +194,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Ah! The practical part!"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "All downhill from here"
 msgstr ""
 
 #: data/castles/hanging-house.json
@@ -262,6 +274,10 @@ msgstr ""
 
 #: data/levels/cinderreach/cinderreach-02.json
 msgid "Ash Steps"
+msgstr ""
+
+#: ui/hush_gauge.gd
+msgid "Asleep"
 msgstr ""
 
 #: data/lines.json
@@ -355,6 +371,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Avert your eyes!"
+msgstr ""
+
+#: ui/hush_gauge.gd
+msgid "Awake"
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -519,6 +539,10 @@ msgstr ""
 
 #: data/levels/frostfang/frostfang-03.json
 msgid "Brittle Bones"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Broke the ice"
 msgstr ""
 
 #: ui/hud.gd
@@ -941,6 +965,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Dearly beloved. Duck."
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Defrosted"
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -1663,8 +1691,16 @@ msgstr ""
 msgid "Hot Welcome"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "House moves, with contents"
+msgstr ""
+
 #: data/lines.json
 msgid "How DARE you!"
+msgstr ""
+
+#: ui/hush_gauge.gd
+msgid "Hush!"
 msgstr ""
 
 #: data/lines.json
@@ -2547,6 +2583,10 @@ msgstr ""
 msgid "King Grumbold"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "King loses head, takes it well"
+msgstr ""
+
 #: data/levels/greenmantle/greenmantle-07.json
 msgid "King of the Hill"
 msgstr ""
@@ -3128,6 +3168,10 @@ msgstr ""
 msgid "Off my cushions!"
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "Off with my head"
+msgstr ""
+
 #: data/lines.json
 msgid "Oh good, I still have elbows!"
 msgstr ""
@@ -3262,6 +3306,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Other room! Other room!"
+msgstr ""
+
+#: siege/verdict.gd
+msgid "Outlived, outlasted and outthrown: Grandmother"
 msgstr ""
 
 #: data/levels/cinderreach/cinderreach-04.json
@@ -3509,6 +3557,10 @@ msgstr ""
 
 #: data/levels/skyreach/skyreach-05.json
 msgid "Queen Trellis grows roses on shelves up a cliff. She threw one at me. Thorns first."
+msgstr ""
+
+#: ui/hush_gauge.gd
+msgid "Quiet, please"
 msgstr ""
 
 #: classic/menu/main_menu.gd
@@ -3932,8 +3984,20 @@ msgstr ""
 msgid "Snow"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Snow follows raised voices"
+msgstr ""
+
 #: data/looks/frost.json
 msgid "Snow, crows and no food. Somebody has to surrender first."
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Snowed in. Click to dig"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Snowed in. Tap to dig"
 msgstr ""
 
 #: data/workshop.json
@@ -4003,6 +4067,10 @@ msgstr ""
 
 #: siege/war_table.gd
 msgid "Spoils of war"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Spoke up"
 msgstr ""
 
 #: classic/menu/settings_menu.gd
@@ -4144,6 +4212,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Ten yards a second, each second. I counted."
+msgstr ""
+
+#: siege/verdict.gd
+msgid "Tenant complains of noise"
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -4789,12 +4861,20 @@ msgstr ""
 msgid "The house is packed. The house is on runners."
 msgstr ""
 
+#: siege/verdict.gd
+msgid "The ice has been broken. Conversation has not improved"
+msgstr ""
+
 #: data/lines.json
 msgid "The ink! It runs!"
 msgstr ""
 
 #: data/levels/frostfang/frostfang-12.json
 msgid "The last of my rivals sits in the coldest castle of all. Warm him up. Then down."
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "The last word"
 msgstr ""
 
 #: data/castles/the-likeness.json
@@ -5071,6 +5151,10 @@ msgstr ""
 
 #: ui/orders_card.gd
 msgid "To the yard"
+msgstr ""
+
+#: ui/hush_gauge.gd
+msgid "Too late"
 msgstr ""
 
 #: core/editor_model.gd
@@ -5427,6 +5511,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Wipe that boulder!"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Woke the lodger"
 msgstr ""
 
 #: data/materials.json

@@ -5,14 +5,21 @@ extends Node
 ## (docs/ART_REVIEW.md). Runs a siege, then shows chosen moments and saves
 ## them:
 ##   scripts/film.sh CASTLE [--shots=…] [--at=tick,tick,…] [--out=dir]
+##                   [--code=SR1.…] [--list=ticks]
 ##                   [--cam=x,y,width[,yaw,pitch]/…] [--tier=0..2]
+## --list only says what happens in the first so many ticks, and when.
 ## Several cameras are separated by "/": each takes every moment.
+
+const MOMENTS: Array[StringName] = [
+	&"fired", &"impact", &"blast", &"won", &"adrift", &"reply", &"thud", &"loose", &"beast"
+]
 
 var out_dir: String = ""
 var at: PackedInt32Array = PackedInt32Array()
 var shots: Array[Dictionary] = []
 var castle_id: String = "greenmantle-keep"
 var tier: int = 2
+var listing: int = 0
 var cams: Array[PackedFloat32Array] = []
 var angle: PackedFloat32Array = PackedFloat32Array([-7.0, -5.5])
 
@@ -29,6 +36,18 @@ func _ready() -> void:
 			"shots":
 				for s: String in v.split(",", false):
 					shots.append(ShotText.parse(s))
+			"code":
+				var siege: Dictionary = ReplayCode.decode(v)
+				castle_id = str(siege["castle"])
+				for j: Dictionary in siege["journal"]:
+					if j["what"] == "trick":
+						shots[-1]["trick"] = int(j["t"]) - int(shots[-1]["t"]) - 1
+						continue
+					var s: Dictionary = j.duplicate()
+					s["t"] = int(j["t"]) - 1
+					shots.append(s)
+			"list":
+				listing = int(v)
 			"cam":
 				for s: String in v.split("/"):
 					cams.append(_floats(s))
@@ -52,18 +71,18 @@ func _floats(s: String) -> PackedFloat32Array:
 
 func _run() -> void:
 	var data: CastleData = CastleData.load_file("res://data/castles/%s.json" % castle_id)
-	var last: int = 0
+	var last: int = listing
 	for t: int in at:
 		last = maxi(last, t)
 	var t0: int = Time.get_ticks_msec()
 	var line: Timeline = await SiegeRecorder.record(self, data, shots, last + 2)
 	print("[film] simulated %d ticks in %d ms" % [line.tick, Time.get_ticks_msec() - t0])
 	for e: Dictionary in line.events:
-		if (
-			e["k"] in [&"fired", &"impact", &"blast", &"won"]
-			or (e["k"] == &"actor" and e["s"] == &"out")
-		):
+		if e["k"] in MOMENTS or (e["k"] == &"actor" and e["s"] == &"out"):
 			print("[film] tick %d %s" % [e["t"], e["k"]])
+	if listing > 0:
+		OS.kill(OS.get_process_id())
+		return
 	t0 = Time.get_ticks_msec()
 	var stage := Stage.new()
 	add_child(stage)

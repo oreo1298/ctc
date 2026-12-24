@@ -28,6 +28,7 @@ var actors: Dictionary[int, ActorView] = {}
 var cursor: float = 0.0
 var things: Dictionary[int, Node3D] = {}
 var ropes: Dictionary[int, RopeView] = {}
+var bear: BearView
 
 var _next_event: int = 0
 var _frame: int = -1
@@ -42,6 +43,9 @@ var _hits: int = 0
 var _quiet: bool = false
 var _meshes: Dictionary[int, Mesh] = {}
 var _sand: SandHeap
+var _snow: SandHeap
+## The arm of the engine on the other side.
+var _arm: ArmView
 var _beams: Dictionary[int, BeamView] = {}
 
 
@@ -127,6 +131,10 @@ func rewind(to_tick: int) -> void:
 	add_child(_castle_root)
 	backing = null
 	_sand = null
+	_snow = null
+	_arm = null
+	bear = null
+	camp.dig_out()
 	for d: Dictionary in [things, ropes, actors, _pos, _to, _holding, _cast, _beams]:
 		d.clear()
 	effects.clear()
@@ -164,6 +172,14 @@ func advance(to_cursor: float, dt: float) -> void:
 			_sand = SandHeap.over(castle, things)
 			if _sand != null:
 				_castle_root.add_child(_sand)
+			_snow = SandHeap.over(castle, things, "snow")
+			if _snow != null:
+				_castle_root.add_child(_snow)
+				_snow.stirred_up.connect(
+					func(at: Vector3, fast: float) -> void:
+						if not _quiet:
+							effects.powder(at, fast)
+				)
 			if float(Data.look.get("snow", 0.0)) > 0.0:
 				_find_shelter()
 			for id: int in actors:
@@ -175,7 +191,7 @@ func advance(to_cursor: float, dt: float) -> void:
 	for id: int in things:
 		var v: PartView = things[id] as PartView
 		if v != null:
-			if v.burning:
+			if v.burning or v.melting():
 				v.age(dt)
 			v.show_twang(dt)
 			if v.generation == 0 and not v.let_go and backing.strayed(v):
@@ -185,6 +201,12 @@ func advance(to_cursor: float, dt: float) -> void:
 		ropes[id].show_frame(dt)
 	if _sand != null:
 		_sand.show_frame()
+	if _snow != null:
+		_snow.show_frame()
+	if _arm != null and is_instance_valid(_arm):
+		_arm.show_frame(dt)
+	if bear != null:
+		bear.show_frame(dt)
 	for id: int in _beams:
 		effects.scorch(_beams[id].show_frame(dt), dt)
 	var threat: Vector3 = threat_point()
@@ -279,6 +301,8 @@ func _apply(e: Dictionary) -> void:
 		&"actor":
 			actors[int(e["id"])].on_state(e)
 			if e["s"] == &"out":
+				if _arm != null and is_instance_valid(_arm) and _engineer(int(e["id"])):
+					_arm.stop()
 				things.erase(int(e["id"]))
 				_pos.erase(int(e["id"]))
 		&"ouch":
@@ -337,6 +361,42 @@ func _apply(e: Dictionary) -> void:
 			var v: PartView = things.get(int(e["id"])) as PartView
 			if v != null:
 				v.set_frozen()
+		&"melt":
+			var v: PartView = things.get(int(e["id"])) as PartView
+			if v != null:
+				v.set_melting(float(e["t"]) if bool(e["on"]) else 0.0)
+		&"grow":
+			var n: Node3D = things.get(int(e["id"]))
+			if n is PartView:
+				(n as PartView).grow(float(e["r"]))
+			elif n is ShotView:
+				(n as ShotView).grow(float(e["r"]))
+		&"bear":
+			bear = BearView.new()
+			_castle_root.add_child(bear)
+			bear.setup(e)
+			things[int(e["id"])] = bear
+			_pos[int(e["id"])] = Vector3(bear.position.x, bear.position.y, 0.0)
+		&"beast":
+			if bear != null:
+				bear.on_event(e)
+		&"thud":
+			if bool(e["hit"]) and not _quiet:
+				camp.bury()
+		&"winding":
+			if _arm != null and is_instance_valid(_arm):
+				_arm.wind(float(e["t"]) / Units.TICKS_PER_SECOND)
+		&"reply":
+			if _arm != null and is_instance_valid(_arm):
+				_arm.let_go()
+			var hers := Node3D.new()
+			var ball: MeshInstance3D = PartView.snowball(int(e["id"]))
+			ball.scale = Vector3.ONE * float(e["r"])
+			hers.add_child(ball)
+			hers.position = Vector3(e["p"].x, e["p"].y, 0.6)
+			_castle_root.add_child(hers)
+			things[int(e["id"])] = hers
+			_pos[int(e["id"])] = Vector3(e["p"].x, e["p"].y, 0.0)
 		&"link":
 			var r := RopeView.new()
 			_castle_root.add_child(r)
@@ -348,6 +408,12 @@ func _apply(e: Dictionary) -> void:
 				r.cut_at(e["p"])
 
 
+## Is this the one who works the engine over there?
+func _engineer(id: int) -> bool:
+	var who: Dictionary = castle.winter.get("reply", {})
+	return str(_cast.get(id, {}).get("name", "")) == str(who.get("by", "?"))
+
+
 func _add_part(e: Dictionary) -> void:
 	var v := PartView.new()
 	v.setup(e)
@@ -357,6 +423,10 @@ func _add_part(e: Dictionary) -> void:
 	_castle_root.add_child(v)
 	things[v.eid] = v
 	_pos[v.eid] = Vector3(v.position.x, v.position.y, v.rotation.z)
+	if v.style == "her_engine" and v.generation == 0 and castle.winter.has("reply"):
+		_arm = ArmView.new()
+		v.add_child(_arm)
+		_arm.setup(v.spec["size"])
 	if v.from >= 0 and _holding.has(v.from):
 		_holding.erase(v.from)
 		_drop(v.from)

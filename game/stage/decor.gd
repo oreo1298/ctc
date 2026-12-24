@@ -186,7 +186,7 @@ static func _lantern(to: Backing, top: Vector2, drop: float, parts: Dictionary) 
 	var p: Backing.Patch = to._patch(b, Vector3(top.x, top.y, Backing.Z + 0.42), parts)
 	var l := OmniLight3D.new()
 	l.position = Vector3(0, -drop - 0.2, 0.25)
-	l.light_color = Color(1.0, 0.7, 0.38)
+	l.light_color = Color(1.0, 0.8, 0.56) if Data.look_id == "frost" else Color(1.0, 0.7, 0.38)
 	l.light_energy = 0.45 * float(Data.look.get("lamps", 1.0))
 	l.omni_range = 2.6
 	l.omni_attenuation = 1.3

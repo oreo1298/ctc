@@ -44,6 +44,14 @@ const STYLE_NAMES: Dictionary = {
 	&"fireworks": "Fireworks",
 	&"sunburn": "Sunburn",
 	&"down_to_earth": "Down to earth",
+	&"defrosted": "Defrosted",
+	&"pointed_remark": "A pointed remark",
+	&"broke_the_ice": "Broke the ice",
+	&"all_downhill": "All downhill from here",
+	&"spoke_up": "Spoke up",
+	&"woke_the_lodger": "Woke the lodger",
+	&"off_with_my_head": "Off with my head",
+	&"last_word": "The last word",
 }
 
 var bubble: SpeechBubble
@@ -81,6 +89,7 @@ var _rack: float = 0.0
 var _rack_goal: float = 0.0
 var _supply_sim: Simulation
 var _sock: Windsock
+var _hush: HushGauge
 
 
 func _init() -> void:
@@ -225,6 +234,16 @@ func setup(castle: CastleData, sim: Simulation) -> void:
 		_sock.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 		_sock.offset_left = -196
 		_sock.offset_top = 80
+	if castle.winter.has("quiet") or castle.winter.has("bear"):
+		_hush = HushGauge.new()
+		_top.add_child(_hush)
+		if castle.winter.has("bear"):
+			_hush.setup(HushGauge.Kind.BEAR, int(castle.winter["bear"].get("patience", 2)))
+		else:
+			_hush.setup(HushGauge.Kind.SNOW)
+		_hush.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		_hush.offset_left = -196
+		_hush.offset_top = 80
 	_par = castle.par
 	var i: int = 0
 	for id: String in castle.supply:
@@ -279,6 +298,8 @@ func hint(what: String) -> void:
 			_hint.text = tr("Let go before the arm comes over")
 		"dazzled":
 			_hint.text = tr("The sun is in his eyes")
+		"buried":
+			_hint.text = tr("Snowed in. Tap to dig") if touch else tr("Snowed in. Click to dig")
 		_:
 			_hint.text = ""
 
@@ -328,6 +349,15 @@ func on_event(e: Dictionary, replay: bool) -> void:
 					_faces[int(e["id"])].get_meta(&"frame").set_free()
 				else:
 					_strike(int(e["id"]))
+		&"hush":
+			if not replay and _hush != null:
+				_hush.heard(float(e["n"]))
+		&"beast":
+			if not replay and _hush != null:
+				if e["s"] == &"grumble":
+					_hush.stirred(int(e["left"]))
+				elif e["s"] != &"sitting":
+					_hush.woke()
 		&"style":
 			if not replay and STYLE_NAMES.has(e["what"]):
 				_calls.append({"text": tr(str(STYLE_NAMES[e["what"]])), "points": int(e["points"])})
@@ -475,6 +505,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # ------------------------------------------------------------------- frame ---
 func show_frame(dt: float) -> void:
+	if _hush != null:
+		_hush.show_frame(dt)
 	if _sock != null:
 		_sock.show_frame(dt, float(_supply_sim.timeline.tick))
 	if _shown_goal > 0.0:
@@ -486,7 +518,7 @@ func show_frame(dt: float) -> void:
 	_bottom_box.offset_bottom = lerpf(150.0, 6.0, q)
 	_bottom_box.offset_top = _bottom_box.offset_bottom - _bottom_box.get_combined_minimum_size().y
 	# The wind gauge hangs lower than the rest.
-	_top.position.y = lerpf(-120.0 if _sock == null else -170.0, 0.0, k)
+	_top.position.y = lerpf(-120.0 if _sock == null and _hush == null else -170.0, 0.0, k)
 	_hint.modulate.a = k * (0.9 + 0.1 * sin(Time.get_ticks_msec() * 0.005))
 	_dark = lerpf(_dark, _dark_goal, 1.0 - exp(-dt * 7.0))
 	(_vignette.material as ShaderMaterial).set_shader_parameter("dark", 0.2 + 0.5 * _dark)

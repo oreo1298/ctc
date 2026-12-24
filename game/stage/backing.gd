@@ -14,7 +14,7 @@ const THICK: float = 0.32
 const PATCH: float = 0.8
 const G: float = 9.8
 ## Rooms with timber on the wall instead of stone.
-const BOARDED: Array[String] = ["granary", "outhouse"]
+const BOARDED: Array[String] = ["granary", "outhouse", "cabin", "stand"]
 ## look: [plaster from this far up, its colour]
 const PLASTER: Dictionary = {
 	"hall": [0.24, Color(0.93, 0.83, 0.66)],
@@ -26,6 +26,7 @@ const PLASTER: Dictionary = {
 	"throne": [0.0, Color(0.9, 0.74, 0.62)],
 	"study": [0.0, Color(0.9, 0.9, 0.84)],
 	"bazaar": [0.3, Color(1.0, 0.9, 0.76)],
+	"gallery": [0.3, Color(0.66, 0.74, 0.76)],
 }
 ## Nothing leans on these.
 const LOOSE: Array[String] = [
@@ -71,6 +72,8 @@ class Patch:
 var patches: Array[Patch] = []
 var doors: Dictionary[int, Node3D] = {}
 
+var tier: StageLight.Tier
+
 var _castle: CastleData
 var _by_host: Dictionary[int, Array] = {}
 var _rng := RandomNumberGenerator.new()
@@ -86,22 +89,25 @@ var _rafts: Dictionary[int, PartView] = {}
 var _ridden: Dictionary[int, Transform3D] = {}
 
 
-func setup(data: CastleData, parts: Dictionary[int, Node3D], tier: StageLight.Tier) -> void:
+func setup(data: CastleData, parts: Dictionary[int, Node3D], on: StageLight.Tier) -> void:
 	_castle = data
+	tier = on
 	_rng.seed = hash(data.id + "rooms")
 	for r: Dictionary in data.rooms:
-		_room(r, parts, tier)
+		_room(r, parts)
 	for p: Patch in patches:
 		_by_host.get_or_add(p.host, []).append(p)
 
 
 # ----------------------------------------------------------------- walls ---
-func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier) -> void:
+func _room(r: Dictionary, parts: Dictionary[int, Node3D]) -> void:
 	var q: Array = r["rect"]
 	var box := Rect2(float(q[0]), float(q[1]), float(q[2]) - float(q[0]), float(q[3]) - float(q[1]))
 	# Tuck in behind the walls and floors around it.
 	box = box.grow_individual(0.25, 0.1, 0.25, 0.12)
 	var look: String = str(r.get("look", "hall"))
+	if look == "bedroom":
+		look = "bedchamber"
 	_tilt = Transform3D.IDENTITY
 	_raft = null
 	if r.has("on"):
@@ -127,10 +133,14 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier)
 	var door_x: float = float(r.get("door", INF))
 	if is_finite(door_x):
 		holes.append(Rect2(door_x - 0.48, box.position.y + 0.1, 0.96, 1.95))
+	var framed: int = holes.size()
+	if look == "stand":
+		# Open to the view, down to where people lean.
+		holes.append(Rect2(box.position.x - 1.0, box.position.y + 1.05, box.size.x + 2.0, 99.0))
 	var nx: int = maxi(1, roundi(box.size.x / PATCH))
 	var ny: int = maxi(1, roundi(box.size.y / PATCH))
 	var stones: Array[Dictionary] = (
-		_planks(box.size, look == "outhouse")
+		_planks(box.size, look in ["outhouse", "stand"])
 		if look in BOARDED
 		else Forge._stones(
 			box.size.x,
@@ -155,7 +165,7 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier)
 		)
 		var b := Bundle.new()
 		b.rng.seed = hash(key)
-		if look not in BOARDED:
+		if look not in BOARDED or look == "cabin":
 			# Mortar, so that daylight stays outside.
 			var cell := Vector2(box.size.x / nx, box.size.y / ny) * 0.5
 			for piece: PackedVector2Array in _minus(
@@ -164,9 +174,17 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier)
 				var here := PackedVector2Array()
 				for p: Vector2 in piece:
 					here.append(p - at)
-				b.on("plaster", Color(0.36, 0.34, 0.31), 0.0).slab(
-					here, -THICK * 0.8, -0.05, 0.0, false
-				)
+				if look == "cabin":
+					# Moss, stuffed in with a stick.
+					b.on("thatch", Color(0.24, 0.25, 0.2), 0.0).slab(here, -0.15, -0.04, 0.0, false)
+				elif look == "ice":
+					b.on("packed", Color(0.8, 0.86, 0.9), 0.0).slab(
+						here, -THICK * 0.8, -0.03, 0.0, false
+					)
+				else:
+					b.on("plaster", Color(0.36, 0.34, 0.31), 0.0).slab(
+						here, -THICK * 0.8, -0.05, 0.0, false
+					)
 		for st: Dictionary in bins[key]:
 			for piece: PackedVector2Array in _minus(st["poly"], c, holes):
 				var here := PackedVector2Array()
@@ -175,14 +193,14 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D], tier: StageLight.Tier)
 				_wall_piece(b, st, here, look, (at.y - box.position.y) / box.size.y)
 		if not b.kits.is_empty():
 			_patch(b, Vector3(at.x, at.y, Z), parts)
-	for h: Rect2 in holes:
+	for h: Rect2 in holes.slice(0, framed):
 		var is_door: bool = is_finite(door_x) and absf(h.get_center().x - door_x) < 0.01
-		_surround(h, is_door, parts)
+		_surround(h, is_door, parts, {"ice": "glacier", "cabin": "oak"}.get(look, "stone"))
 		if is_door:
 			_door(h)
 		elif look == "nave":
 			_stained_glass(h, parts)
-	_fittings(r, box, look, holes, parts, tier)
+	_fittings(r, box, look, holes, parts)
 
 
 func _wall_piece(
@@ -191,10 +209,16 @@ func _wall_piece(
 	var surface: String = "stone"
 	var tint: Color = st["tint"]
 	var out: float = float(st["out"]) * 0.5
+	if look == "cabin":
+		# Whole trunks, as they came, with the bark off.
+		var trunk: MeshKit = b.on("wood", tint * Color(0.74, 0.8, 0.88), 0.03)
+		trunk.uv_shift = st["uv"]
+		trunk.slab(poly, -0.16, 0.06 + out, 0.085, false)
+		return
 	if look in BOARDED:
 		var w: MeshKit = b.on("oak", tint * 0.94, 0.02)
 		w.uv_shift = st["uv"]
-		w.turn_uv = look == "outhouse"
+		w.turn_uv = look in ["outhouse", "stand"]
 		w.slab(poly, -0.1, out, 0.01, false)
 		return
 	match look:
@@ -205,6 +229,9 @@ func _wall_piece(
 			# Damp up to here.
 			surface = "rubble"
 			tint = tint * (Color(0.5, 0.58, 0.55) if up < 0.45 else Color(0.8, 0.8, 0.76))
+		"ice":
+			surface = "glacier"
+			tint = tint * 0.96
 		"rough":
 			# Not pointed yet. Nor will it be this year.
 			surface = "rubble"
@@ -299,7 +326,9 @@ func _minus(
 
 
 ## Round-arched dressed stone around an opening.
-func _surround(h: Rect2, is_door: bool, parts: Dictionary[int, Node3D]) -> void:
+func _surround(
+	h: Rect2, is_door: bool, parts: Dictionary[int, Node3D], of: String = "stone"
+) -> void:
 	var b := Bundle.new()
 	b.rng.seed = hash(str(h))
 	var c: Vector2 = h.get_center()
@@ -321,21 +350,21 @@ func _surround(h: Rect2, is_door: bool, parts: Dictionary[int, Node3D]) -> void:
 				Vector2(cos(a1), sin(a1)) * (r - 0.02) + Vector2(0, spring),
 			]
 		)
-		b.on("stone", Color(1.06, 1.04, 1.0), 0.1).slab(poly, -THICK, 0.09, 0.03)
+		b.on(of, Color(1.06, 1.04, 1.0), 0.1).slab(poly, -THICK, 0.09, 0.03)
 	for sx: float in [-1.0, 1.0]:
 		var y: float = -h.size.y * 0.5
 		while y < spring - 0.05:
 			var hh: float = minf(0.36, spring - y)
 			var x0: float = sx * (r - 0.02)
 			var x1: float = sx * (r + frame + (0.06 if int(y * 10.0) % 2 == 0 else 0.0))
-			b.on("stone", Color(1.06, 1.04, 1.0), 0.1).box(
+			b.on(of, Color(1.06, 1.04, 1.0), 0.1).box(
 				Vector3(minf(x0, x1), y + 0.008, -THICK),
 				Vector3(maxf(x0, x1), y + hh - 0.008, 0.08),
 				0.025
 			)
 			y += hh
 	if not is_door:
-		b.on("stone").box(
+		b.on(of).box(
 			Vector3(-r - 0.2, -h.size.y * 0.5 - 0.1, -THICK),
 			Vector3(r + 0.2, -h.size.y * 0.5 + 0.02, 0.16),
 			0.03
@@ -453,12 +482,7 @@ func door_near(x: float, y: float) -> Node3D:
 
 # -------------------------------------------------------------- fittings ---
 func _fittings(
-	r: Dictionary,
-	box: Rect2,
-	look: String,
-	holes: Array[Rect2],
-	parts: Dictionary[int, Node3D],
-	tier: StageLight.Tier
+	r: Dictionary, box: Rect2, look: String, holes: Array[Rect2], parts: Dictionary[int, Node3D]
 ) -> void:
 	for x: Variant in r.get("torch", []):
 		var at := Vector3(float(x), box.position.y + minf(2.0, box.size.y * 0.66), Z)
@@ -482,9 +506,9 @@ func _fittings(
 		)
 		Props.flame(b, Vector3(0, 0.12, 0.2), 2.6)
 		var p: Patch = _patch(b, at, parts)
-		_glow(p.node, Vector3(0, 0.3, 0.45), 1.6, 3.6, tier)
+		_glow(p.node, Vector3(0, 0.3, 0.45), 1.6, 3.6)
 	if r.has("hearth"):
-		_hearth(float(r["hearth"]), box, parts, tier)
+		_hearth(float(r["hearth"]), box, parts)
 	for x: Variant in r.get("banners", []):
 		_banner(Vector3(float(x), box.end.y - 0.5, Z + 0.06), minf(2.6, box.size.y * 0.55), parts)
 	if look in TIMBERED:
@@ -499,7 +523,9 @@ func _fittings(
 			x = way + (1.15 if box.end.x - way > way - box.position.x else -1.15)
 		if x > box.position.x + 0.45 and x < box.end.x - 0.45:
 			_shelf(Vector3(x, box.position.y + 1.55, Z), look == "ledger", parts)
-	if look in Decor.ROOMS:
+	if Data.look_id == "frost":
+		Lodge.furnish(self, r, box, look, holes, parts)
+	elif look in Decor.ROOMS:
 		Decor.furnish(self, r, box, look, holes, parts)
 	if look == "cottage" or look == "brewhouse":
 		_hang(box, look == "brewhouse", parts)
@@ -541,7 +567,7 @@ func _half_timber(box: Rect2, r: Dictionary, parts: Dictionary[int, Node3D]) -> 
 				_patch(p, Vector3(x0, y + h * 0.5, Z), parts)
 
 
-func _hearth(x: float, box: Rect2, parts: Dictionary[int, Node3D], tier: StageLight.Tier) -> void:
+func _hearth(x: float, box: Rect2, parts: Dictionary[int, Node3D]) -> void:
 	var b := Bundle.new()
 	b.rng.seed = 9
 	for sx: float in [-1.0, 1.0]:
@@ -624,7 +650,7 @@ func _hearth(x: float, box: Rect2, parts: Dictionary[int, Node3D], tier: StageLi
 	)
 	var p: Patch = _patch(b, Vector3(x, box.position.y + 0.1, Z), parts)
 	# No shadows: the table stands right in front of it.
-	_glow(p.node, Vector3(0, 0.6, 0.8), 4.2, 6.0, tier, false)
+	_glow(p.node, Vector3(0, 0.6, 0.8), 4.2, 6.0, false)
 
 
 func _banner(at: Vector3, h: float, parts: Dictionary[int, Node3D]) -> void:
@@ -844,14 +870,7 @@ func _stained_glass(h: Rect2, parts: Dictionary[int, Node3D]) -> void:
 		_patch(b, Vector3(h.get_center().x, h.get_center().y + mid, Z), parts)
 
 
-func _glow(
-	on: Node3D,
-	at: Vector3,
-	energy: float,
-	reach: float,
-	tier: StageLight.Tier,
-	shadows: bool = true
-) -> void:
+func _glow(on: Node3D, at: Vector3, energy: float, reach: float, shadows: bool = true) -> void:
 	if tier == StageLight.Tier.LOW and _lights.size() >= 2:
 		return
 	var l := OmniLight3D.new()

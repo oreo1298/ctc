@@ -116,6 +116,11 @@ func winding(k: float) -> void:
 
 
 ## Everything stops, because something is about to happen to somebody.
+## Another shovelful.
+func dig() -> void:
+	foley.play("dig", _engine())
+
+
 func breath() -> void:
 	_held = 1.0
 	foley.hush(-16.0)

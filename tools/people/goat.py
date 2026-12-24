@@ -324,9 +324,9 @@ def rug(part):
         part.add("gold", b, t, m, u, (.62, .52, .38), .4)
 
 
-def save(parts, path):
+def save(parts, path, name="Goat"):
     g = Glb()
-    g.j["nodes"] = [{"name": "Goat", "children": []}]
+    g.j["nodes"] = [{"name": name, "children": []}]
     at = {}
     for p in parts:
         prims = []
@@ -353,4 +353,5 @@ def save(parts, path):
     print("SAVED", path, sum(len(b[1]) for p in parts for x in p.bits.values() for b in x), "triangles")
 
 
-save(make(), sys.argv[sys.argv.index("--") + 1])
+if __name__ == "__main__":
+    save(make(), sys.argv[sys.argv.index("--") + 1])

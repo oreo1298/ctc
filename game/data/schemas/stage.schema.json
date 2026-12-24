@@ -48,6 +48,16 @@
 					"weather": {
 						"type": "number"
 					},
+					"shader": {
+						"enum": ["ice"],
+						"description": "Its own shader instead of the common one"
+					},
+					"cloudy": {
+						"type": "number",
+						"minimum": 0,
+						"maximum": 1,
+						"description": "How little can be seen into it (ice)"
+					},
 					"translucent": {
 						"type": "number"
 					},

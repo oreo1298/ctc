@@ -25,6 +25,11 @@ var _twang: float = 0.0
 var _since: float = 0.0
 var _char: float = 0.0
 var _frost: float = 0.0
+var _melt: float = 0.0
+## Seconds it takes to go; 0 while nothing is melting it.
+var _melts_in: float = 0.0
+## What a rolling ball has picked up since.
+var _coat: MeshInstance3D
 
 
 func setup(e: Dictionary) -> void:
@@ -74,6 +79,31 @@ func set_burning(on: bool) -> void:
 	burning = on
 
 
+func melting() -> bool:
+	return _melts_in > 0.0
+
+
+func set_melting(seconds: float) -> void:
+	_melts_in = seconds
+
+
+## It has been rolling, and this is its radius now. Whatever stuck out of it
+## is snowed under.
+func grow(r: float) -> void:
+	if _coat == null:
+		_coat = snowball(eid)
+		add_child(_coat)
+	_coat.scale = Vector3.ONE * r
+
+
+## A plain ball of snow one metre in radius.
+static func snowball(seed_value: int) -> MeshInstance3D:
+	var b := Bundle.new()
+	b.rng.seed = seed_value
+	Frostwork._lump(b, Vector3.ZERO, Vector3.ONE, 2.0, 0.07, 14)
+	return b.instance()
+
+
 func set_frozen() -> void:
 	_frost = 1.0
 	burning = false
@@ -82,6 +112,9 @@ func set_frozen() -> void:
 
 ## Slow changes; called once per shown frame while something is going on.
 func age(dt: float) -> void:
+	if _melts_in > 0.0 and _melt < 1.0:
+		_melt = minf(1.0, _melt + dt / _melts_in)
+		set_instance_shader_parameter(&"melt", _melt)
 	if burning and _char < 1.0:
 		_char = minf(1.0, _char + dt / 5.0)
 		_push()

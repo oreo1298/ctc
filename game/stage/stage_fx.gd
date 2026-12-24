@@ -8,6 +8,10 @@ const STONE_DUST := Color(0.93, 0.85, 0.7, 0.75)
 const EARTH_DUST := Color(0.6, 0.47, 0.34, 0.8)
 const SMOKE := Color(0.26, 0.24, 0.25, 0.72)
 const FLOUR := Color(1.0, 0.97, 0.9, 0.8)
+const SNOW_DUST := Color(0.95, 0.98, 1.05, 0.78)
+const STEAM := Color(1.0, 1.02, 1.05, 0.5)
+const SNOW_CHIP := Color(1.35, 1.4, 1.5)
+const ICE_CHIP := Color(1.05, 1.25, 1.35)
 const FALL: float = 9.8
 
 var castle: CastleData
@@ -28,6 +32,10 @@ var _burn_debt: float = 0.0
 var _scorch_debt: float = 0.0
 ## Rockets on their way: part id -> seconds of fire left.
 var _rockets: Dictionary[int, float] = {}
+## Snowballs from the other side, in the air.
+var _hers: Array[int] = []
+var _snore: float = 0.0
+var _drip_debt: float = 0.0
 
 
 func setup(data: CastleData, light: StageLight, tier: StageLight.Tier) -> void:
@@ -98,6 +106,15 @@ func show_frame(dt: float, things: Dictionary[int, Node3D], breeze: float) -> vo
 			_trails[id].queue_free()
 			_trails.erase(id)
 	_burn(dt, things, breeze)
+	_drip(dt, things)
+	_breath(dt, things)
+	for id: int in _hers.duplicate():
+		var n: Node3D = things.get(id)
+		if n == null:
+			_hers.erase(id)
+			continue
+		n.rotation.z += dt * 4.0
+		dust(n.position, 1, SNOW_DUST, Vector3.ZERO, 0.35, 0.34, 1.1)
 	for id: int in _rockets.keys():
 		_jet(id, things.get(id), dt)
 	for id: int in _voids:
@@ -127,6 +144,74 @@ func scorch(at: Vector3, dt: float) -> void:
 		if _rng.randf() < 0.45:
 			sparks(at, 1, Vector3(0, 2.0, 0.6), 0.9)
 		dust(at, 1, SMOKE, Vector3(0.2, 1.7, 0.2), 0.15, 0.24, 1.3)
+
+
+## Water off whatever the fire has got to, and steam.
+func _drip(dt: float, things: Dictionary[int, Node3D]) -> void:
+	_drip_debt += dt
+	if _drip_debt < 0.09:
+		return
+	_drip_debt = 0.0
+	for id: int in things:
+		var v := things[id] as PartView
+		if v == null or not v.melting() or not v.spec.has("size"):
+			continue
+		var half: Vector2 = (v.spec["size"] as Vector2) * 0.5
+		var p: Vector3 = v.position + Vector3(_rng.randf_range(-1, 1) * half.x, -half.y * 0.7, 1.1)
+		_chips.add(
+			p,
+			Vector3(0, -0.3, 0),
+			1.6,
+			Vector2(0.022, 0.07),
+			Color(0.42, 0.52, 0.58, 1.0),
+			Vector3(0.3, FALL, floor_at(p.x, p.z)),
+			Vector3(0.0, _rng.randf(), 1.0)
+		)
+		dust(p + Vector3(0, half.y, -0.4), 1, STEAM, Vector3(0.1, 1.5, 0.2), 0.3, 0.42, 1.8)
+
+
+## Breath in cold air: slow while it sleeps. And what a bear kicks up.
+func _breath(dt: float, things: Dictionary[int, Node3D]) -> void:
+	_snore += dt
+	for id: int in things:
+		var b := things[id] as BearView
+		if b == null:
+			continue
+		var each: float = 4.6 if b.state == &"asleep" else 1.3
+		if _snore > each:
+			_snore = 0.0
+			dust(b.snout(), 4, STEAM, Vector3(-0.7, 0.25, 0.5), 0.14, 0.2, 1.7)
+		if b.state == &"up" and _rng.randf() < dt * 14.0:
+			var white: bool = float(Data.look.get("snow", 0.0)) > 0.5
+			dust(
+				b.position + Vector3(0, -0.6, 0.6),
+				2,
+				SNOW_DUST if white else STONE_DUST,
+				Vector3(0, 1.1, 0.5),
+				0.8,
+				0.4,
+				1.1
+			)
+
+
+## Snow that has got up and is going somewhere.
+func powder(at: Vector3, fast: float) -> void:
+	if _rng.randf() > clampf(fast / 11.0, 0.06, 0.8):
+		return
+	var z: float = _rng.randf_range(-3.2, 1.3)
+	dust(
+		at + Vector3(0, 0.4, z),
+		1,
+		SNOW_DUST,
+		Vector3(-fast * 0.35, 1.2 + fast * 0.14, 0.7),
+		0.8,
+		0.55 + fast * 0.055,
+		2.3
+	)
+	if fast > 4.0 and _rng.randf() < 0.5:
+		chips(
+			at + Vector3(0, 0.3, 0.8), 2, SNOW_CHIP, Vector3(-fast * 0.4, 2.5, 0.8), 1.4, 0.09, 1.0
+		)
 
 
 # ------------------------------------------------------------ ingredients ---
@@ -231,7 +316,10 @@ func fire_ball(at: Vector3, n: int, r: float) -> void:
 		)
 
 
-func water(at: Vector3, n: int, up: float, color: Color) -> void:
+## `lands`: how high the water stands there; it falls no further.
+func water(at: Vector3, n: int, up: float, color: Color, lands: float = NAN) -> void:
+	if is_nan(lands):
+		lands = at.y - 0.1
 	for i: int in ceili(n * amount):
 		_chips.add(
 			at + Vector3(_rng.randf_range(-0.4, 0.4), 0, _rng.randf_range(-0.6, 0.6)),
@@ -243,7 +331,7 @@ func water(at: Vector3, n: int, up: float, color: Color) -> void:
 			_rng.randf_range(1.0, 1.8),
 			Vector2(0.09, 0.05),
 			Color(color.r, color.g, color.b, 1.0),
-			Vector3(0.3, FALL, at.y - 0.1),
+			Vector3(0.3, FALL, lands),
 			Vector3(4.0, _rng.randf(), 1.0)
 		)
 	dust(
@@ -293,6 +381,36 @@ func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
 			_blast(e)
 		&"burst":
 			_burst(e)
+		&"loose":
+			# A tick from the root, and a little of what held it.
+			var p: Vector3 = _at(e["p"])
+			var n: Node3D = things.get(int(e["id"]))
+			var v := n as PartView
+			if v != null and v.spec.has("size"):
+				p.y += (v.spec["size"] as Vector2).y * 0.5
+			dust(p, 5, SNOW_DUST, Vector3(0, -0.2, 0.3), 0.5, 0.26, 1.2)
+			chips(p, 12, ICE_CHIP, Vector3(0, 0.4, 0.4), 0.9, 0.035, 1.6)
+		&"adrift":
+			var p: Vector3 = _at(e["p"])
+			for k: int in 5:
+				water(p + Vector3((k - 2) * 1.6, 0.1, 1.0), 26, 3.2, Color(0.78, 0.92, 0.96))
+		&"hush":
+			if float(e["n"]) >= 1.0:
+				var p: Vector3 = _at(e["p"])
+				dust(p, 30, SNOW_DUST, Vector3(-3.0, 1.2, 0.8), 1.8, 1.2, 2.6)
+				chips(p, 60, SNOW_CHIP, Vector3(-3.0, 2.0, 1.0), 2.4, 0.12, 1.0)
+		&"reply":
+			var p: Vector3 = _at(e["p"], 0.6)
+			_hers.append(int(e["id"]))
+			dust(p, 10, SNOW_DUST, Vector3(-2.0, 2.0, 0.4), 1.2, 0.5, 1.2)
+		&"beast":
+			if e["s"] == &"up":
+				var p: Vector3 = _at(e["p"], 0.8)
+				dust(p, 18, STONE_DUST, Vector3(0, 1.0, 0.7), 1.8, 0.6, 1.5)
+		&"thud":
+			var p: Vector3 = _at(e["p"], 0.6)
+			dust(p, 46, SNOW_DUST, Vector3(-1.0, 3.2, 0.8), 2.6, 1.3, 2.6)
+			chips(p, 120, SNOW_CHIP, Vector3(-1.0, 5.0, 1.0), 3.2, 0.13, 1.0)
 		&"rocket":
 			_rockets[int(e["id"])] = float(e["n"]) / Units.TICKS_PER_SECOND
 			dust(_at(e["p"]), 12, SMOKE, Vector3(0, 0.6, 0.5), 1.6, 0.7, 1.7)
@@ -340,9 +458,20 @@ func _impact(e: Dictionary) -> void:
 	var v: float = float(e["v"])
 	var k: float = clampf(v / 20.0, 0.2, 1.4)
 	p += dir * float(e["r"])
+	var white: bool = float(Data.look.get("snow", 0.0)) > 0.5
 	match e["on"]:
+		&"snow", &"packed":
+			dust(p, int(26 * k), SNOW_DUST, -dir * 2.0 + Vector3(0, 1.4, 0.8), 1.7, 0.8, 1.8)
+			chips(p, int(46 * k), SNOW_CHIP, -dir * 3.0 + Vector3(0, 1.6, 0.5), 2.2, 0.09, 1.1)
+		&"ice", &"glacier":
+			dust(p, int(9 * k), SNOW_DUST, -dir * 2.0, 1.4, 0.45, 1.0)
+			chips(p, int(64 * k), ICE_CHIP, -dir * 4.4, 2.8, 0.06, 1.9)
 		&"ground":
-			dust(p, int(16 * k), EARTH_DUST, Vector3(dir.x * 1.5, 3.6 * k, 0.6), 1.5, 0.8, 1.5)
+			if white:
+				dust(p, int(30 * k), SNOW_DUST, Vector3(dir.x * 1.5, 4.2 * k, 0.6), 1.7, 0.85, 2.0)
+				chips(p, int(50 * k), SNOW_CHIP, Vector3(dir.x * 2.2, 5.0 * k, 0.6), 1.9, 0.08, 1.0)
+			else:
+				dust(p, int(16 * k), EARTH_DUST, Vector3(dir.x * 1.5, 3.6 * k, 0.6), 1.5, 0.8, 1.5)
 			chips(
 				p,
 				int(34 * k),
@@ -403,7 +532,17 @@ func _broken(e: Dictionary) -> void:
 	var s: float = sqrt(area)
 	var n: float = clampf(area * 14.0, 2.0, 24.0)
 	var box := Vector2(s, s)
+	if str(e["style"]) == "melt":
+		water(p, 26, 1.6, Color(0.5, 0.62, 0.68), floor_at(p.x, p.z))
+		dust(p, 7, STEAM, Vector3(0, 1.6, 0.4), 0.6, 0.6, 2.2)
+		return
 	match e["m"]:
+		"packed", "snow":
+			dust(p, int(n * 1.6), SNOW_DUST, push * 0.7 + Vector3(0, 0.8, 0.6), 1.4, 0.8, 2.3)
+			chips(p, int(n * 3.0), SNOW_CHIP, push + Vector3(0, 0.8, 0.3), 2.0, 0.1, 1.1, box)
+		"ice", "glacier":
+			chips(p, int(n * 4.0) + 14, ICE_CHIP, push, 2.3, 0.06, 1.9, box)
+			dust(p, int(n * 0.5) + 2, SNOW_DUST, push * 0.5 + Vector3(0, 0.3, 0.4), 1.0, 0.5, 1.4)
 		&"wood", "wood":
 			chips(p, int(n * 1.6), Color(0.58, 0.4, 0.23), push, 2.0, 0.055, 6.0, box)
 			dust(p, int(n * 0.35), STONE_DUST, push * 0.5, 0.8, 0.45 + s * 0.2, 1.0)

@@ -118,5 +118,5 @@
     {"part": "beam"},
     {"link": 0, "ammo": ["chain", "iron"]}
   ],
-  "winter": {"reply": {"frame": "frame", "by": "Grandmother Thyra", "from": [30.6, 11.100000000000001], "after": 150, "aim": [13.0, -8.0, 5.0, 0.6], "radius": 0.75}}
+  "winter": {"reply": {"frame": "frame", "by": "Grandmother Thyra", "from": [30.6, 11.100000000000001], "after": 150, "aim": [13.0, -7.0, 0.6], "radius": 0.75}}
 }

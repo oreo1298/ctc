@@ -86,7 +86,7 @@ c.actor("Cousin Linnea", "royal", 24.0, 3.34, look="linnea", role="stand", heigh
 c.actor("Sir Halvard", "knight", 20.9, 0, look="knight", role="guard", height=1.6)
 d["tells"] = [{"part": "frame"}, {"part": "beam"}, {"link": 0, "ammo": ["chain", "iron"]}]
 d["winter"] = {"reply": {"frame": "frame", "by": "Grandmother Thyra", "from": [30.6, DECK + 6.2], "after": 150,
-                         "aim": [13.0, -8.0, 5.0, 0.6], "radius": 0.75}}
+                         "aim": [13.0, -7.0, 0.6], "radius": 0.75}}
 c.room(A0 + 0.45, 0, A1 - 0.45, 3.0, "store", "gate_1")
 c.room(A0 + 0.4, 3.34, A1 - 0.4, 6.14, "study", "gate_2", windows=[24.0])
 c.room(B0 + 0.5, 0, 30.7, HALL, "hall", "deck_w")

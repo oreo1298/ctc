@@ -36,6 +36,9 @@ static func material(id: String) -> ShaderMaterial:
 	var look: Dictionary = looks.get(id, looks["stone"])
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/surface.gdshader")
+	if look.has("shader"):
+		m.shader = load("res://stage/shaders/%s.gdshader" % look["shader"])
+		m.set_shader_parameter("cloudy", float(look.get("cloudy", 0.5)))
 	# A scan keeps its own colours; a texture only lends its light and dark.
 	var from: String = "res://art/scans/" + str(look.get("scan", look.get("texture", "")))
 	if look.has("scan"):
@@ -99,6 +102,11 @@ static func part_mesh(
 	if spec.has("whole"):
 		_piece(kit, spec, whole, style, material_id, uv, rng)
 	else:
+		if Frostwork.knows(style, material_id):
+			var ice := Bundle.new()
+			ice.rng.seed = hash(eid * 31 + 7)
+			Frostwork.build(ice, spec, material_id, _outline(spec), depth_of(spec))
+			return ice.commit()
 		if Props.knows(style):
 			return Props.build(style, spec, eid)
 		if _has_shape(style):
@@ -197,6 +205,14 @@ static func depth_of(whole: Dictionary) -> Vector2:
 				"sarcophagus": 1.0,
 				"dome": 2.8,
 				"finial": 0.5,
+				"firewood": 1.5,
+				"stove": 0.9,
+				"cabinet": 0.6,
+				"scaffold": 1.8,
+				"her_beam": 1.8,
+				"snow_crown": 1.4,
+				"bollard": 0.7,
+				"gong": 0.2,
 			}
 			. get(style, DEPTH * 2.0)
 		)
@@ -301,6 +317,9 @@ static func _piece(
 	if mat == "thatch":
 		_bale(kit, cell, z, size, rng)
 		return
+	if mat in ["packed", "snow"]:
+		_clods(kit, cell, z, size, rng)
+		return
 	# A chunk is not as deep as the wall it came from: show it as a few
 	# lumps, one behind the other.
 	var n: int = clampi(roundi(full / maxf(0.35, size * 1.5)), 1, 3)
@@ -356,6 +375,29 @@ static func _bale(
 			Vector3(tip.x - w.x * 0.3, tip.y - w.y * 0.3, zz + 0.07),
 			Vector3(tip.x + w.x * 0.3, tip.y + w.y * 0.3, zz + 0.07),
 			Vector3(root.x + w.x, root.y + w.y, zz)
+		)
+
+
+## Snow does not splinter. It comes apart in lumps.
+static func _clods(
+	kit: MeshKit, cell: PackedVector2Array, z: Vector2, size: float, rng: RandomNumberGenerator
+) -> void:
+	var c := Vector2.ZERO
+	for p: Vector2 in cell:
+		c += p / cell.size()
+	var n: int = clampi(roundi((z.y - z.x) / maxf(0.4, size * 1.3)), 1, 4)
+	for k: int in n:
+		var at: float = lerpf(z.x, z.y, (k + 0.5) / n) + rng.randf_range(-0.1, 0.1)
+		_vary(kit, rng, 0.05)
+		kit.tint *= Color(1.3, 1.34, 1.42)
+		var r: float = size * rng.randf_range(0.5, 0.62)
+		kit.blob(
+			Vector3(c.x, c.y, at),
+			Vector3(r, r * rng.randf_range(0.8, 1.0), r),
+			2.6,
+			r * 0.5,
+			rng.randi() % 1000,
+			4
 		)
 
 
