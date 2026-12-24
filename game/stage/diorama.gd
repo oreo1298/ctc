@@ -522,6 +522,8 @@ func _scatter() -> void:
 		Monuments.raise(self)
 	if _fen:
 		Fenland.raise(self)
+	if str(Data.look.get("terrain", "")) == "works":
+		Slagland.raise(self)
 	Battlefield.dress(self)
 
 

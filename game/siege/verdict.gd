@@ -70,6 +70,24 @@ static func _headline(sim: Simulation, medal: Scoring.Medal) -> String:
 		return I18n.tr_noop("The ice has been broken. Conversation has not improved")
 	if &"all_downhill" in st:
 		return I18n.tr_noop("House moves, with contents")
+	if &"own_medicine" in st:
+		return I18n.tr_noop("Dragon returns stone, warmer")
+	if &"let_him_who" in st:
+		return I18n.tr_noop("Stone thrown in glass house. By the owner")
+	if &"cast_in_bronze" in st:
+		return I18n.tr_noop("Bell poured early, and in the wrong room")
+	if &"under_the_hammer" in st:
+		return I18n.tr_noop("House goes under the hammer")
+	if &"well_risen" in st:
+		return I18n.tr_noop("Bakery outgrown by its bread")
+	if &"nobody_on_the_pump" in st:
+		return I18n.tr_noop("Fire, at last, given a free hand")
+	if &"magnetic_personality" in st:
+		return I18n.tr_noop("Family irons out its differences")
+	if &"wrong_way_round" in st:
+		return I18n.tr_noop("Thin wall found to be facing the house")
+	if &"out_of_puff" in st:
+		return I18n.tr_noop("Dragon stops for breath, and stops")
 	if &"shaken_off" in st:
 		return I18n.tr_noop("Tenants leave as island departs")
 	if &"burial_at_sea" in st:

@@ -70,11 +70,11 @@
     {"name": "Sir Ieuan", "kind": "knight", "pos": [37.9, 0.0], "look": "knight", "role": "guard", "height": 1.6}
   ],
   "rooms": [
-    {"rect": [31.95, 4.0, 35.45, 6.9], "look": "bellows_room", "on": "b0"},
-    {"rect": [36.15, 4.0, 39.65, 6.9], "look": "kitchen", "on": "b1"},
-    {"rect": [40.35, 4.0, 43.85, 6.9], "look": "store", "on": "b2"},
-    {"rect": [36.1, 7.2, 39.7, 9.8], "look": "hall", "on": "s1"},
-    {"rect": [40.3, 7.2, 43.9, 9.8], "look": "store", "on": "s2"}
+    {"rect": [31.95, 4.0, 35.45, 6.9], "look": "bellows_room", "on": "b0", "wall": "tin"},
+    {"rect": [36.15, 4.0, 39.65, 6.9], "look": "kitchen", "on": "b1", "wall": "tin"},
+    {"rect": [40.35, 4.0, 43.85, 6.9], "look": "store", "on": "b2", "wall": "tin"},
+    {"rect": [36.1, 7.2, 39.7, 9.8], "look": "hall", "on": "s1", "wall": "tin"},
+    {"rect": [40.3, 7.2, 43.9, 9.8], "look": "store", "on": "s2", "wall": "tin"}
   ],
   "dressing": [],
   "water": [],

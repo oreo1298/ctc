@@ -62,7 +62,7 @@ void fragment() {
 	EMISSION = tint.rgb * 0.1;
 	if (tint.a > 1.0) {
 		ALBEDO = vec3(0.0);
-		EMISSION = mix(vec3(1.0, 0.75, 0.35), vec3(1.0, 0.25, 0.04), age) * 7.0;
+		EMISSION = mix(vec3(1.0, 0.55, 0.16), vec3(1.0, 0.2, 0.03), age) * 4.0;
 	}
 	if (tint.a < 0.0) {
 		BACKLIGHT = tint.rgb * 0.5;

@@ -34,6 +34,8 @@ var _scorch_debt: float = 0.0
 var _rockets: Dictionary[int, float] = {}
 ## Snowballs from the other side, in the air.
 var _hers: Array[int] = []
+## Pebbles from the other side, which are only pebbles.
+var _stones: Array[int] = []
 var _snore: float = 0.0
 var _drip_debt: float = 0.0
 
@@ -90,6 +92,8 @@ func clear() -> void:
 		_voids[id].queue_free()
 	_voids.clear()
 	_rockets.clear()
+	_hers.clear()
+	_stones.clear()
 
 
 func show_frame(dt: float, things: Dictionary[int, Node3D], breeze: float) -> void:
@@ -155,6 +159,8 @@ func _drip(dt: float, things: Dictionary[int, Node3D]) -> void:
 	for id: int in things:
 		var v := things[id] as PartView
 		if v == null or not v.melting() or not v.spec.has("size"):
+			continue
+		if v.material_id in ["molten", "dough"]:
 			continue
 		var half: Vector2 = (v.spec["size"] as Vector2) * 0.5
 		var p: Vector3 = v.position + Vector3(_rng.randf_range(-1, 1) * half.x, -half.y * 0.7, 1.1)
@@ -316,6 +322,47 @@ func fire_ball(at: Vector3, n: int, r: float) -> void:
 		)
 
 
+## A tongue of it, blown: thin at the lips, fat and slow at the far end.
+func flame(at: Vector3, dir: Vector3, reach: float) -> void:
+	var v: Vector3 = dir * reach * _rng.randf_range(1.9, 3.1) + _spread(reach * 0.13)
+	_puffs.add(
+		at + dir * _rng.randf() * 0.5,
+		v,
+		_rng.randf_range(0.45, 0.95),
+		Vector2(0.14, _rng.randf_range(0.7, 1.5)),
+		Color(SMOKE.r, SMOKE.g, SMOKE.b, 1.9),
+		Vector3(2.7, -0.8, -99.0),
+		Vector3(_rng.randf_range(-1.6, 1.6), _rng.randf(), 1.0)
+	)
+
+
+## Water under somebody's thumb. `step` is how long the frame was, s.
+func spray(at: Vector3, v: Vector3, spread: float, lands: float, step: float) -> void:
+	var off: Vector3 = v + _spread(spread)
+	_chips.add(
+		at + off * _rng.randf() * step,
+		off,
+		_rng.randf_range(1.2, 1.7),
+		Vector2(0.02, 0.05) * _rng.randf_range(0.6, 1.4),
+		Color(0.5, 0.56, 0.6, 1.0),
+		Vector3(0.25, FALL, lands),
+		Vector3(3.0, _rng.randf(), 2.2)
+	)
+
+
+## A nail that has somewhere to be.
+func filing(from: Vector3, to: Vector3) -> void:
+	_chips.add(
+		from,
+		(to - from) * 1.9,
+		0.55,
+		Vector2(0.016, 0.06),
+		Color(0.34, 0.33, 0.36, 1.0),
+		Vector3(0.0, 0.0, -99.0),
+		Vector3(3.0, _rng.randf(), 2.6)
+	)
+
+
 ## One drop of a great deal, going where the rest is going.
 func gush(at: Vector3, v: Vector3, spread: float, lands: float) -> void:
 	_chips.add(
@@ -422,6 +469,8 @@ func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
 				var p: Vector3 = _at(e["p"])
 				dust(p, 30, SNOW_DUST, Vector3(-3.0, 1.2, 0.8), 1.8, 1.2, 2.6)
 				chips(p, 60, SNOW_CHIP, Vector3(-3.0, 2.0, 1.0), 2.4, 0.12, 1.0)
+		&"reply" when e["what"] == &"pebble":
+			_stones.append(int(e["id"]))
 		&"reply":
 			var p: Vector3 = _at(e["p"], 0.6)
 			_hers.append(int(e["id"]))
@@ -430,6 +479,10 @@ func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
 			if e["s"] == &"up":
 				var p: Vector3 = _at(e["p"], 0.8)
 				dust(p, 18, STONE_DUST, Vector3(0, 1.0, 0.7), 1.8, 0.6, 1.5)
+		&"thud" when int(e["id"]) in _stones:
+			_stones.erase(int(e["id"]))
+			dust(_at(e["p"], 0.6), 7, EARTH_DUST, Vector3(-0.8, 1.6, 0.5), 0.6, 0.4, 1.2)
+			chips(_at(e["p"], 0.6), 10, EARTH_DUST, Vector3(-1.0, 2.6, 0.6), 1.2, 0.05, 1.0)
 		&"thud":
 			var p: Vector3 = _at(e["p"], 0.6)
 			dust(p, 46, SNOW_DUST, Vector3(-1.0, 3.2, 0.8), 2.6, 1.3, 2.6)

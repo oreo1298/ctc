@@ -429,6 +429,56 @@
 			"flicker": 0.0,
 			"weather": 0.0
 		},
+		"pane": {
+			"shader": "pane",
+			"texture": "plaster",
+			"dark": "#0c120f",
+			"base": "#5a7a6c",
+			"light": "#ffb070",
+			"scale": 0.5,
+			"rough": 0.06
+		},
+		"dough": {
+			"shader": "dough",
+			"texture": "plaster",
+			"dark": "#7a5c3c",
+			"base": "#c9ae84",
+			"light": "#ecdcbc",
+			"scale": 0.5,
+			"rough": 0.7
+		},
+		"molten": {
+			"shader": "molten",
+			"texture": "plaster",
+			"dark": "#b81a04",
+			"base": "#ff6410",
+			"light": "#ffd070",
+			"scale": 0.5,
+			"rough": 0.6,
+			"emit": 3.2
+		},
+		"tin": {
+			"texture": "iron",
+			"dark": "#20231d",
+			"base": "#5d6754",
+			"light": "#a9ab95",
+			"scale": 0.7,
+			"rough": 0.42,
+			"metal": 0.8,
+			"relief": 0.5,
+			"wear": 0.6
+		},
+		"crust": {
+			"texture": "plaster",
+			"dark": "#3b1c0a",
+			"base": "#93572a",
+			"light": "#d9a566",
+			"scale": 1.4,
+			"rough": 0.8,
+			"relief": 0.8,
+			"wear": 0.2,
+			"weather": 0.0
+		},
 		"sky": {
 			"texture": "plaster",
 			"dark": "#9fb0c4",

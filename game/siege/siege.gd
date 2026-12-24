@@ -507,6 +507,10 @@ func _whiff() -> void:
 func _on_thud(e: Dictionary) -> void:
 	if not bool(e["hit"]) or phase == Phase.WON:
 		return
+	if stage.castle.cinder.has("throws"):
+		# Only a pebble. It costs him his dignity, and a moment.
+		camera.shake(0.3)
+		return
 	camera.shake(0.9)
 	if _haunted:
 		return
@@ -630,6 +634,10 @@ func _on_shown(e: Dictionary) -> void:
 			camera.punch(-5.0)
 			pace.slow(0.34, 0.3)
 			Haptics.thump(1.0)
+		&"stroke":
+			camera.shake(0.3)
+		&"breath":
+			camera.shake(0.35)
 		&"broken":
 			if float(e.get("area", 0.0)) > 0.6:
 				_hits += 1

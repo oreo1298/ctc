@@ -121,6 +121,13 @@ func bury() -> void:
 	says.emit(&"king", &"buried")
 
 
+## A pebble, on the crown, from a hundred yards. One has to admire it.
+func bean() -> void:
+	_do_king("dizzy", &"panic", 2.4)
+	squire.set_mood(&"alert")
+	says.emit(&"king", &"beaned")
+
+
 ## `left`: how much of it is still there, 1 to 0.
 func dig(left: float) -> void:
 	_snowed = left

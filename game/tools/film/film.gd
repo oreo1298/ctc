@@ -29,6 +29,8 @@ const MOMENTS: Array[StringName] = [
 	&"ablaze",
 	&"pour",
 	&"breath",
+	&"stroke",
+	&"magnet",
 	&"hot",
 	&"sneeze",
 	&"out_of_puff"

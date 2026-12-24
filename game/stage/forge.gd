@@ -80,6 +80,12 @@ static func surface_for(material_id: String, style: String) -> String:
 		return "stone"
 	if material_id == "powder":
 		return "cask"
+	if material_id == "glass":
+		return "pane"
+	if style in Tinwork.PLATED:
+		return "tin"
+	if style == "lodestone":
+		return "cinder"
 	if (
 		style
 		in ["drawbridge", "beam", "planks", "floor", "post", "timber", "planking", "crane", "prop"]
@@ -112,6 +118,11 @@ static func part_mesh(
 			ice.rng.seed = hash(eid * 31 + 7)
 			Frostwork.build(ice, spec, material_id, _outline(spec), depth_of(spec))
 			return ice.commit()
+		if Cinderwork.knows(style):
+			var made := Bundle.new()
+			made.rng.seed = hash(eid * 31 + 7)
+			Cinderwork.build(made, spec, _outline(spec), depth_of(spec))
+			return made.commit()
 		if Fenwork.knows(style):
 			var fen := Bundle.new()
 			fen.rng.seed = hash(eid * 31 + 7)
@@ -346,6 +357,7 @@ static func _piece(
 			and whole.has("size")
 			and str(whole["shape"]) == "rect"
 			and not Fenwork.knows(style)
+			and not Cinderwork.knows(style)
 		):
 			var to_whole: Transform2D = (spec["whole_uv"] as Transform2D).affine_inverse() * uv
 			_masonry_cut(kit, whole, int(spec["seed"]), shape, to_whole, a, b, rng)

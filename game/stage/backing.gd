@@ -87,6 +87,8 @@ var _tilt: Transform3D = Transform3D.IDENTITY
 var _raft: PartView
 ## Part a piece of wall leans on -> the raft both of them ride on.
 var _raft_of: Dictionary[int, int] = {}
+## The wall of this room is the inside of a dragon.
+var _tin: bool = false
 var _rafts: Dictionary[int, PartView] = {}
 var _ridden: Dictionary[int, Transform3D] = {}
 
@@ -98,6 +100,8 @@ func setup(data: CastleData, parts: Dictionary[int, Node3D], on: StageLight.Tier
 	_rng.seed = hash(data.id + "rooms")
 	for r: Dictionary in data.rooms:
 		_room(r, parts)
+	if data.cinder.has("dragon"):
+		Workrooms.wings(self, parts)
 	for p: Patch in patches:
 		_by_host.get_or_add(p.host, []).append(p)
 
@@ -115,6 +119,7 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D]) -> void:
 	var look: String = str(r.get("look", "hall"))
 	if look == "bedroom":
 		look = "bedchamber"
+	_tin = str(r.get("wall", "")) == "tin"
 	_tilt = Transform3D.IDENTITY
 	_raft = null
 	if r.has("on"):
@@ -141,6 +146,10 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D]) -> void:
 	if is_finite(door_x):
 		holes.append(Rect2(door_x - 0.48, box.position.y + 0.1, 0.96, 1.95))
 	var framed: int = holes.size()
+	if look == "conservatory":
+		Workrooms.glazing(self, box, parts)
+		Workrooms.furnish(self, box, look, holes, parts)
+		return
 	if look == "stand":
 		# Open to the view, down to where people lean.
 		holes.append(Rect2(box.position.x - 1.0, box.position.y + 1.05, box.size.x + 2.0, 99.0))
@@ -216,6 +225,9 @@ func _wall_piece(
 	var surface: String = "stone"
 	var tint: Color = st["tint"]
 	var out: float = float(st["out"]) * 0.5
+	if _tin:
+		Workrooms.tin_piece(b, st, poly)
+		return
 	if look == "cabin":
 		# Whole trunks, as they came, with the bark off.
 		var trunk: MeshKit = b.on("wood", tint * Color(0.74, 0.8, 0.88), 0.03)
@@ -250,6 +262,12 @@ func _wall_piece(
 			tint = tint * 1.04
 		_:
 			tint = tint * 0.92
+	if Data.look_id == "embers" and look in Workrooms.BRICK:
+		surface = "brick"
+		# Soot gathers under a ceiling, and so does everything else.
+		var black: float = 0.32 if look == "burnt" else 0.8
+		tint = Color(0.95, 0.88, 0.82) * lerpf(1.0, 0.62, up) * black
+		out *= 0.3
 	if PLASTER.has(look) and up > float(PLASTER[look][0]):
 		surface = "plaster"
 		tint = PLASTER[look][1]
@@ -538,6 +556,8 @@ func _fittings(
 		Lodge.furnish(self, r, box, look, holes, parts)
 	elif Data.look_id == "fog":
 		Parlour.furnish(self, r, box, look, holes, parts)
+	elif Data.look_id == "embers":
+		Workrooms.furnish(self, box, look, holes, parts)
 	elif look in Decor.ROOMS:
 		Decor.furnish(self, r, box, look, holes, parts)
 	if look == "cottage" or look == "brewhouse":

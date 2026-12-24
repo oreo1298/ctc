@@ -39,6 +39,9 @@
 		"wood": {
 			"tint": "#e0cdb8"
 		},
+		"brick": {
+			"tint": "#9c948e"
+		},
 		"thatch": {
 			"tint": "#ffe0b0"
 		},
@@ -52,6 +55,8 @@
 	"grime": 0.85,
 	"lamps": 2.0,
 	"weather": "embers",
-	"tree_share": 0.6,
-	"smoke": 5
+	"terrain": "works",
+	"tree_share": 0.32,
+	"grass_share": 0.6,
+	"smoke": 2
 }

@@ -104,6 +104,16 @@ static func snowball(seed_value: int) -> MeshInstance3D:
 	return b.instance()
 
 
+## One of Emlyn's. A metre across, for the caller to shrink.
+static func pebble(seed_value: int) -> MeshInstance3D:
+	var b := Bundle.new()
+	b.rng.seed = seed_value
+	b.on("stone", Color(0.8, 0.78, 0.76)).blob(
+		Vector3.ZERO, Vector3(1.1, 0.85, 0.9), 2.4, 0.1, 5, 9
+	)
+	return b.instance()
+
+
 func set_frozen() -> void:
 	_frost = 1.0
 	burning = false

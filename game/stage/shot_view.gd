@@ -29,6 +29,19 @@ func grow(r: float) -> void:
 	(get_node(^"Coat") as Node3D).scale = Vector3.ONE * r
 
 
+## Red hot, and still coming this way.
+func heat() -> void:
+	for n: Node in find_children("*", "MeshInstance3D", true, false):
+		var m := n as MeshInstance3D
+		m.set_instance_shader_parameter(&"charred", 0.62)
+		m.set_instance_shader_parameter(&"glow", 1.7)
+	var l := OmniLight3D.new()
+	l.light_color = CinderView.FLAME
+	l.light_energy = 2.4
+	l.omni_range = 7.0
+	add_child(l)
+
+
 static func model(kind: String, r: float) -> Node3D:
 	var b := Bundle.new()
 	b.rng.seed = hash(kind)

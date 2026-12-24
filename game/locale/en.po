@@ -506,6 +506,10 @@ msgstr "Back to the tent"
 msgid "Bad Air"
 msgstr "Bad Air"
 
+#: siege/verdict.gd
+msgid "Bakery outgrown by its bread"
+msgstr "Bakery outgrown by its bread"
+
 #: data/editor.json
 msgid "Ball"
 msgstr "Ball"
@@ -549,6 +553,10 @@ msgstr "Beam"
 #: classic/editor/editor.gd
 msgid "Beat it in Test to set its medals."
 msgstr "Beat it in Test to set its medals."
+
+#: siege/verdict.gd
+msgid "Bell poured early, and in the wrong room"
+msgstr "Bell poured early, and in the wrong room"
 
 #: data/castles/low-house.json
 msgid "Below the Lake"
@@ -735,6 +743,10 @@ msgstr "Casimir! A little to the left! He is getting AWAY!"
 #: data/editor.json
 msgid "Cask"
 msgstr "Cask"
+
+#: ui/siege_hud.gd
+msgid "Cast in bronze"
+msgstr "Cast in bronze"
 
 #: classic/editor/editor.gd
 msgid "Castle"
@@ -1322,6 +1334,14 @@ msgstr "Drag empty space to move around; pinch to zoom."
 msgid "Drag the ground's points; click the ground to add one (G)"
 msgstr "Drag the ground's points; click the ground to add one (G)"
 
+#: siege/verdict.gd
+msgid "Dragon returns stone, warmer"
+msgstr "Dragon returns stone, warmer"
+
+#: siege/verdict.gd
+msgid "Dragon stops for breath, and stops"
+msgstr "Dragon stops for breath, and stops"
+
 #: data/workshop.json
 msgid "Driftwood grey"
 msgstr "Driftwood grey"
@@ -1458,6 +1478,10 @@ msgstr "Eyrie"
 msgid "Face the other way (F)"
 msgstr "Face the other way (F)"
 
+#: siege/verdict.gd
+msgid "Family irons out its differences"
+msgstr "Family irons out its differences"
+
 #: ui/siege_hud.gd
 msgid "Family tree"
 msgstr "Family tree"
@@ -1493,6 +1517,10 @@ msgstr "Finished at last. The masons have sent a bill."
 #: data/levels/saffron/saffron-05.json
 msgid "Fire Sale"
 msgstr "Fire Sale"
+
+#: siege/verdict.gd
+msgid "Fire, at last, given a free hand"
+msgstr "Fire, at last, given a free hand"
 
 #: data/ammo.json
 msgid "Firepot"
@@ -2125,6 +2153,10 @@ msgstr "Hostage"
 #: data/levels/cinderreach/cinderreach-01.json
 msgid "Hot Welcome"
 msgstr "Hot Welcome"
+
+#: siege/verdict.gd
+msgid "House goes under the hammer"
+msgstr "House goes under the hammer"
 
 #: siege/verdict.gd
 msgid "House leans towards surrender"
@@ -3557,6 +3589,10 @@ msgid "Let go before the arm comes over"
 msgstr "Let go before the arm comes over"
 
 #: ui/siege_hud.gd
+msgid "Let him who is without glass"
+msgstr "Let him who is without glass"
+
+#: ui/siege_hud.gd
 msgid "Let there be light"
 msgstr "Let there be light"
 
@@ -3686,6 +3722,10 @@ msgstr "MY CROWN!"
 #: data/levels/cinderreach/cinderreach-05.json
 msgid "Magazine Row"
 msgstr "Magazine Row"
+
+#: ui/siege_hud.gd
+msgid "Magnetic personality"
+msgstr "Magnetic personality"
 
 #: tests/unit/test_level_flow.gd
 #: ui/hud.gd
@@ -4042,6 +4082,10 @@ msgstr "Nobody may cough in there. Nobody may close a door."
 msgid "Nobody move. Nobody hum. Nobody even look up."
 msgstr "Nobody move. Nobody hum. Nobody even look up."
 
+#: ui/siege_hud.gd
+msgid "Nobody on the pump"
+msgstr "Nobody on the pump"
+
 #: data/lines.json
 msgid "Nobody said ANYTHING about a bear."
 msgstr "Nobody said ANYTHING about a bear."
@@ -4337,6 +4381,10 @@ msgstr "One cousin, delivered. Slightly dented."
 msgid "One down. Strike it off, Pip. No, harder."
 msgstr "One down. Strike it off, Pip. No, harder."
 
+#: ui/siege_hud.gd
+msgid "One for the glazier"
+msgstr "One for the glazier"
+
 #: data/castles/avenue-of-ancestors.json
 msgid "One hand to steady the first of them would have done it."
 msgstr "One hand to steady the first of them would have done it."
@@ -4409,6 +4457,10 @@ msgstr "Ostrich. It had not expected to be asked either."
 msgid "Other room! Other room!"
 msgstr "Other room! Other room!"
 
+#: ui/siege_hud.gd
+msgid "Out of puff"
+msgstr "Out of puff"
+
 #: siege/verdict.gd
 msgid "Outlived, outlasted and outthrown: Grandmother"
 msgstr "Outlived, outlasted and outthrown: Grandmother"
@@ -4448,6 +4500,10 @@ msgstr "Ow! Surcharge!"
 #: data/lines.json
 msgid "Ow. Sorry. Ow."
 msgstr "Ow. Sorry. Ow."
+
+#: ui/siege_hud.gd
+msgid "Own medicine"
+msgstr "Own medicine"
 
 #: data/lines.json
 msgid "P.S. Ow."
@@ -5402,6 +5458,10 @@ msgstr "Still standing"
 msgid "Stone"
 msgstr "Stone"
 
+#: siege/verdict.gd
+msgid "Stone thrown in glass house. By the owner"
+msgstr "Stone thrown in glass house. By the owner"
+
 #: data/looks/tempest.json
 msgid "Storm Night"
 msgstr "Storm Night"
@@ -5417,6 +5477,10 @@ msgstr "Subtract! Subtract!"
 #: ui/siege_hud.gd
 msgid "Sunburn"
 msgstr "Sunburn"
+
+#: ui/siege_hud.gd
+msgid "Sunk in the middle"
+msgstr "Sunk in the middle"
 
 #: data/levels/mirefen/mirefen-08.json
 msgid "Sunken Chapel"
@@ -6720,6 +6784,10 @@ msgstr "Thin Air"
 msgid "Thin Ice"
 msgstr "Thin Ice"
 
+#: siege/verdict.gd
+msgid "Thin wall found to be facing the house"
+msgstr "Thin wall found to be facing the house"
+
 #: data/lines.json
 msgid "Thirty years I have asked for that to come down."
 msgstr "Thirty years I have asked for that to come down."
@@ -7054,6 +7122,10 @@ msgstr "Uncle Torsten has moved. He wishes it to be known that he arrived."
 msgid "Uncle Torsten is moving south. He has been moving for eleven years."
 msgstr "Uncle Torsten is moving south. He has been moving for eleven years."
 
+#: ui/siege_hud.gd
+msgid "Under the hammer"
+msgstr "Under the hammer"
+
 #: classic/editor/editor.gd
 msgid "Undo"
 msgstr "Undo"
@@ -7231,6 +7303,10 @@ msgstr "Wedge"
 msgid "Well done on the outside. We shall need more butter."
 msgstr "Well done on the outside. We shall need more butter."
 
+#: ui/siege_hud.gd
+msgid "Well risen"
+msgstr "Well risen"
+
 #: data/lines.json
 msgid "Well, I never!"
 msgstr "Well, I never!"
@@ -7370,6 +7446,10 @@ msgstr "Would you mind being further away? About a county?"
 #: data/lines.json
 msgid "Write that down, Pip!"
 msgstr "Write that down, Pip!"
+
+#: ui/siege_hud.gd
+msgid "Wrong way round"
+msgstr "Wrong way round"
 
 #: data/workshop.json
 msgid "Yet."

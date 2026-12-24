@@ -60,6 +60,17 @@ const STYLE_NAMES: Dictionary = {
 	&"on_the_hour": "On the hour",
 	&"burial_at_sea": "Burial at sea",
 	&"shaken_off": "Shaken off",
+	&"one_for_the_glazier": "One for the glazier",
+	&"let_him_who": "Let him who is without glass",
+	&"sunk_in_the_middle": "Sunk in the middle",
+	&"well_risen": "Well risen",
+	&"magnetic_personality": "Magnetic personality",
+	&"nobody_on_the_pump": "Nobody on the pump",
+	&"under_the_hammer": "Under the hammer",
+	&"cast_in_bronze": "Cast in bronze",
+	&"wrong_way_round": "Wrong way round",
+	&"own_medicine": "Own medicine",
+	&"out_of_puff": "Out of puff",
 }
 
 var bubble: SpeechBubble

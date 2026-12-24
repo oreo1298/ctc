@@ -28,6 +28,8 @@ static func of(what: String) -> Bundle:
 			_astrolabe(b)
 		"mallet":
 			_mallet(b)
+		"hammer":
+			_hammer(b)
 		"hourglass":
 			_hourglass(b)
 		"bouquet":
@@ -328,3 +330,12 @@ static func _bouquet(b: Bundle) -> void:
 		b.on("linen", c).lump(
 			Vector3(cos(a) * r, 0.13 - r * 0.6, sin(a) * r), Vector3(0.024, 0.02, 0.024), 7
 		)
+
+
+static func _hammer(b: Bundle) -> void:
+	b.on("wood", Color(0.8, 0.62, 0.46)).tube(
+		PackedVector3Array([Vector3(0, -0.1, 0), Vector3(0, 0.36, 0)]), 0.016, 7
+	)
+	b.on("steel", Color(0.8, 0.76, 0.74)).box(
+		Vector3(-0.08, 0.31, -0.035), Vector3(0.07, 0.39, 0.035), 0.012, true
+	)

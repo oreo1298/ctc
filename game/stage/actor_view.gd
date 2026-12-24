@@ -76,6 +76,16 @@ const STATURE: Dictionary = {
 	"saskia": 1.66,
 	"huib": 1.68,
 	"wilhelmina": 1.7,
+	"dilys": 1.66,
+	"emlyn": 1.72,
+	"blodwen": 1.58,
+	"idris": 1.84,
+	"gethin": 1.8,
+	"angharad": 1.68,
+	"emrys": 1.76,
+	"myfanwy": 1.64,
+	"ifor": 1.6,
+	"bronwen": 1.62,
 }
 ## role: [clip, speed, mood, which way they face if not at us].
 const ROLES: Dictionary = {
@@ -109,6 +119,10 @@ const ROLES: Dictionary = {
 	"knit": ["idle-rail", 0.6, "smug"],
 	"sob": ["tired-hunched", 0.8, "beaten"],
 	"keep": ["idle-torch", 0.5, "calm"],
+	# Up, and down, and up. For the good of the parish.
+	"pump": ["mining", 0.75, "alert", -1.15],
+	"forge": ["hammering", 0.75, "calm", -1.1],
+	"knead": ["drumming", 0.55, "calm", -0.7],
 }
 ## What is in which hand (see Handful).
 const HANDS: Dictionary = {
@@ -129,6 +143,7 @@ const HANDS: Dictionary = {
 	"polish": {"r": "rag"},
 	"sob": {"l": "handkerchief"},
 	"keep": {"l": "candle"},
+	"forge": {"r": "hammer"},
 }
 
 var eid: int = -1
@@ -242,7 +257,7 @@ func _props() -> void:
 				figure.hold(
 					side,
 					Handful.of(what),
-					what not in ["polearm", "mallet", "broom", "rag", "chisel"]
+					what not in ["polearm", "mallet", "broom", "rag", "chisel", "hammer"]
 				)
 			)
 
@@ -315,6 +330,11 @@ func on_flinch() -> void:
 func on_jolt() -> void:
 	if figure != null and not out and (_state == &"calm" or _state == &""):
 		_perform("dizzy", &"panic", 1.3)
+
+
+## Overarm, with feeling.
+func on_throw() -> void:
+	_perform("overhandthrow", &"angry", 1.1)
 
 
 func on_fired() -> void:

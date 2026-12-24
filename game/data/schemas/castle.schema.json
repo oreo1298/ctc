@@ -662,6 +662,10 @@
 						],
 						"additionalProperties": false
 					},
+					"wall": {
+						"enum": ["tin"],
+						"description": "What the far wall is made of, if not the usual."
+					},
 					"seat": {
 						"type": "number",
 						"description": "Where the throne of a throne room stands."

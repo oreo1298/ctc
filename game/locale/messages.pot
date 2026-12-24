@@ -505,6 +505,10 @@ msgstr ""
 msgid "Bad Air"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Bakery outgrown by its bread"
+msgstr ""
+
 #: data/editor.json
 msgid "Ball"
 msgstr ""
@@ -547,6 +551,10 @@ msgstr ""
 
 #: classic/editor/editor.gd
 msgid "Beat it in Test to set its medals."
+msgstr ""
+
+#: siege/verdict.gd
+msgid "Bell poured early, and in the wrong room"
 msgstr ""
 
 #: data/castles/low-house.json
@@ -733,6 +741,10 @@ msgstr ""
 
 #: data/editor.json
 msgid "Cask"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Cast in bronze"
 msgstr ""
 
 #: classic/editor/editor.gd
@@ -1321,6 +1333,14 @@ msgstr ""
 msgid "Drag the ground's points; click the ground to add one (G)"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Dragon returns stone, warmer"
+msgstr ""
+
+#: siege/verdict.gd
+msgid "Dragon stops for breath, and stops"
+msgstr ""
+
 #: data/workshop.json
 msgid "Driftwood grey"
 msgstr ""
@@ -1457,6 +1477,10 @@ msgstr ""
 msgid "Face the other way (F)"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Family irons out its differences"
+msgstr ""
+
 #: ui/siege_hud.gd
 msgid "Family tree"
 msgstr ""
@@ -1491,6 +1515,10 @@ msgstr ""
 
 #: data/levels/saffron/saffron-05.json
 msgid "Fire Sale"
+msgstr ""
+
+#: siege/verdict.gd
+msgid "Fire, at last, given a free hand"
 msgstr ""
 
 #: data/ammo.json
@@ -2123,6 +2151,10 @@ msgstr ""
 
 #: data/levels/cinderreach/cinderreach-01.json
 msgid "Hot Welcome"
+msgstr ""
+
+#: siege/verdict.gd
+msgid "House goes under the hammer"
 msgstr ""
 
 #: siege/verdict.gd
@@ -3556,6 +3588,10 @@ msgid "Let go before the arm comes over"
 msgstr ""
 
 #: ui/siege_hud.gd
+msgid "Let him who is without glass"
+msgstr ""
+
+#: ui/siege_hud.gd
 msgid "Let there be light"
 msgstr ""
 
@@ -3684,6 +3720,10 @@ msgstr ""
 
 #: data/levels/cinderreach/cinderreach-05.json
 msgid "Magazine Row"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Magnetic personality"
 msgstr ""
 
 #: tests/unit/test_level_flow.gd
@@ -4041,6 +4081,10 @@ msgstr ""
 msgid "Nobody move. Nobody hum. Nobody even look up."
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "Nobody on the pump"
+msgstr ""
+
 #: data/lines.json
 msgid "Nobody said ANYTHING about a bear."
 msgstr ""
@@ -4336,6 +4380,10 @@ msgstr ""
 msgid "One down. Strike it off, Pip. No, harder."
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "One for the glazier"
+msgstr ""
+
 #: data/castles/avenue-of-ancestors.json
 msgid "One hand to steady the first of them would have done it."
 msgstr ""
@@ -4408,6 +4456,10 @@ msgstr ""
 msgid "Other room! Other room!"
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "Out of puff"
+msgstr ""
+
 #: siege/verdict.gd
 msgid "Outlived, outlasted and outthrown: Grandmother"
 msgstr ""
@@ -4446,6 +4498,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Ow. Sorry. Ow."
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Own medicine"
 msgstr ""
 
 #: data/lines.json
@@ -5401,6 +5457,10 @@ msgstr ""
 msgid "Stone"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Stone thrown in glass house. By the owner"
+msgstr ""
+
 #: data/looks/tempest.json
 msgid "Storm Night"
 msgstr ""
@@ -5415,6 +5475,10 @@ msgstr ""
 
 #: ui/siege_hud.gd
 msgid "Sunburn"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Sunk in the middle"
 msgstr ""
 
 #: data/levels/mirefen/mirefen-08.json
@@ -6719,6 +6783,10 @@ msgstr ""
 msgid "Thin Ice"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Thin wall found to be facing the house"
+msgstr ""
+
 #: data/lines.json
 msgid "Thirty years I have asked for that to come down."
 msgstr ""
@@ -7053,6 +7121,10 @@ msgstr ""
 msgid "Uncle Torsten is moving south. He has been moving for eleven years."
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "Under the hammer"
+msgstr ""
+
 #: classic/editor/editor.gd
 msgid "Undo"
 msgstr ""
@@ -7230,6 +7302,10 @@ msgstr ""
 msgid "Well done on the outside. We shall need more butter."
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "Well risen"
+msgstr ""
+
 #: data/lines.json
 msgid "Well, I never!"
 msgstr ""
@@ -7368,6 +7444,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Write that down, Pip!"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Wrong way round"
 msgstr ""
 
 #: data/workshop.json

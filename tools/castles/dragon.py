@@ -91,9 +91,9 @@ d["tells"] = [{"part": "bellows"}, {"part": "head"}, {"part": "neck_0"}]
 d["cinder"] = {"dragon": {"head": "head", "bellows": "bellows", "mouth": [24.7, 10.1], "by": ["Uncle Idris", "Uncle Gethin"],
                           "reach": 10.0, "breath": 5.0}}
 for k, look in enumerate(("bellows_room", "kitchen", "store")):
-    c.room(L[k] + 0.35, F0, L[k + 1] - 0.35, F0 + 2.9, look, f"b{k}")
-c.room(L[1] + 0.3, F1, L[2] - 0.3, F1 + 2.6, "hall", "s1")
-c.room(L[2] + 0.3, F1, L[3] - 0.3, F1 + 2.6, "store", "s2")
+    c.room(L[k] + 0.35, F0, L[k + 1] - 0.35, F0 + 2.9, look, f"b{k}", wall="tin")
+c.room(L[1] + 0.3, F1, L[2] - 0.3, F1 + 2.6, "hall", "s1", wall="tin")
+c.room(L[2] + 0.3, F1, L[3] - 0.3, F1 + 2.6, "store", "s2", wall="tin")
 
 if __name__ == "__main__":
     c.write()

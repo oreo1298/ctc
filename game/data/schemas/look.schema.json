@@ -218,7 +218,8 @@
 			"enum": [
 				"hills",
 				"dunes",
-				"fen"
+				"fen",
+				"works"
 			],
 			"description": "dunes also bring palms, tombs on the horizon and the storm wall; a fen brings pools, reeds, pollard willows, mist and lanterns"
 		},

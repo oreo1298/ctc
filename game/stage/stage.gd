@@ -49,6 +49,7 @@ var _snow: SandHeap
 var _arm: ArmView
 var _beams: Dictionary[int, BeamView] = {}
 var _fen: FenView
+var _works: CinderView
 
 
 func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
@@ -138,6 +139,7 @@ func rewind(to_tick: int) -> void:
 	bear = null
 	turtle = null
 	_fen = null
+	_works = null
 	camp.dig_out()
 	for d: Dictionary in [things, ropes, actors, _pos, _to, _holding, _cast, _beams]:
 		d.clear()
@@ -171,6 +173,7 @@ func advance(to_cursor: float, dt: float) -> void:
 		if _frame == 0:
 			if not castle.marsh.is_empty():
 				_open_fen()
+			_open_works()
 			backing = Backing.new()
 			_castle_root.add_child(backing)
 			backing.setup(castle, things, tier)
@@ -218,6 +221,9 @@ func advance(to_cursor: float, dt: float) -> void:
 	if _fen != null:
 		_fen.cursor = cursor
 		_fen.show_frame(dt)
+	if _works != null:
+		_works.cursor = cursor
+		_works.show_frame(dt, things)
 	for id: int in _beams:
 		effects.scorch(_beams[id].show_frame(dt), dt)
 	var threat: Vector3 = threat_point()
@@ -416,10 +422,21 @@ func _apply(e: Dictionary) -> void:
 				_remark(&"flooded", e["p"])
 			elif e["k"] == &"vent" and e["s"] == &"open":
 				_remark(&"unplugged", e["p"])
+		&"magnet", &"spoiled", &"bent", &"stroke", &"pour", &"cooled", &"dough", &"baking":
+			_open_works()
+			_works.on_event(e, things, _quiet)
+			_trade(e)
+		&"baked", &"pump", &"ablaze", &"breath", &"sneeze", &"out_of_puff", &"hot":
+			_open_works()
+			_works.on_event(e, things, _quiet)
+			_trade(e)
 		&"thud":
 			_hers(&"replied" if bool(e["hit"]) else &"shied")
 			if bool(e["hit"]) and not _quiet:
-				camp.bury()
+				if castle.cinder.has("throws"):
+					camp.bean()
+				else:
+					camp.bury()
 		&"winding":
 			if _arm != null and is_instance_valid(_arm):
 				_arm.wind(float(e["ticks"]) / Units.TICKS_PER_SECOND)
@@ -428,7 +445,13 @@ func _apply(e: Dictionary) -> void:
 			if _arm != null and is_instance_valid(_arm):
 				_arm.let_go()
 			var hers := Node3D.new()
-			var ball: MeshInstance3D = PartView.snowball(int(e["id"]))
+			var ball: MeshInstance3D
+			if e["what"] == &"pebble":
+				ball = PartView.pebble(int(e["id"]))
+				if actors.has(int(e["by"])):
+					actors[int(e["by"])].on_throw()
+			else:
+				ball = PartView.snowball(int(e["id"]))
 			ball.scale = Vector3.ONE * float(e["r"])
 			hers.add_child(ball)
 			hers.position = Vector3(e["p"].x, e["p"].y, 0.6)
@@ -448,7 +471,7 @@ func _apply(e: Dictionary) -> void:
 
 ## Is this the one who works the engine over there?
 func _engineer(id: int) -> bool:
-	var who: Dictionary = castle.winter.get("reply", {})
+	var who: Dictionary = castle.winter.get("reply", castle.cinder.get("throws", {}))
 	return str(_cast.get(id, {}).get("name", "")) == str(who.get("by", "?"))
 
 
@@ -480,6 +503,38 @@ func _open_fen() -> void:
 	_fen.setup(castle, land, effects)
 
 
+func _open_works() -> void:
+	if _works != null or castle.cinder.is_empty():
+		return
+	_works = CinderView.new()
+	_castle_root.add_child(_works)
+	_works.setup(castle, effects)
+
+
+## What the family has to say about its own machinery.
+func _trade(e: Dictionary) -> void:
+	var at: Vector2 = e.get("p", middle())
+	match e["k"]:
+		&"magnet":
+			if not bool(e["on"]):
+				_remark(&"let_go", at)
+		&"stroke":
+			if int(e["n"]) % 3 == 0:
+				_remark(&"banging", at)
+		&"pour":
+			_remark(&"poured", at)
+		&"baked":
+			_remark(&"baked", at)
+		&"pump":
+			_remark(&"dry", at)
+		&"breath":
+			_remark(&"roaring", at)
+		&"sneeze":
+			_remark(&"sneezed", at)
+		&"out_of_puff":
+			_remark(&"puffed", at)
+
+
 func middle() -> Vector2:
 	return castle.bounds.get_center()
 
@@ -496,6 +551,8 @@ func _add_part(e: Dictionary) -> void:
 	v.mesh = _meshes[v.eid]
 	_castle_root.add_child(v)
 	things[v.eid] = v
+	if v.material_id == "molten" and _works != null:
+		_works.add_drop(v.eid)
 	_pos[v.eid] = Vector3(v.position.x, v.position.y, v.rotation.z)
 	if v.style == "her_engine" and v.generation == 0 and castle.winter.has("reply"):
 		_arm = ArmView.new()
