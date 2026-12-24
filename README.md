@@ -5,7 +5,13 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Siegefall
 
-*Working title, see [docs/classic/DESIGN.md §10](docs/DESIGN.md#10-naming).*
+*Working title, see [docs/classic/DESIGN.md §10](docs/classic/DESIGN.md#10-naming).*
+
+> **This is the 2.0 rebuild (branch `siegefall-2.0`).** One castle is ready:
+> *Greenmantle Keep*, drawn in 3D, with a real cast, a band and replays. The
+> title screen starts it, and the classic game (below) is still in the menu.
+> Run it with `make dev && make run`. See
+> [docs/DESIGN.md](docs/DESIGN.md) and [docs/ART_REVIEW.md](docs/ART_REVIEW.md).
 
 A free and open-source 2D physics game. A petty king wants his rivals'
 castles flattened, and you have a trebuchet. Tap once to start the swing and
@@ -19,7 +25,7 @@ tap again to let go. The moment of release is your aim.
 * Made for Linux first, also on Windows and iOS
 * No ads, no in-app purchases, no tracking, no network. Ever.
 
-> **Status: release candidate 1.0.0-rc.1.** Milestones 0–7 are done: the
+> **The classic game: release candidate 1.0.0-rc.1.** Milestones 0–7 are done: the
 > full campaign (6 realms × 12 levels, each proven beatable by a bot that
 > also sets par), wind, powder stores that chain-react,
 > eight ammo types, seven materials that crack and break into real pieces,

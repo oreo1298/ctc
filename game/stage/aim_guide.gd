@@ -115,7 +115,8 @@ func hide_track() -> void:
 	_past_show = 0.0
 
 
-func show_frame(dt: float) -> void:
+## `aiming`: nobody needs chalk marks over the wreckage they are watching.
+func show_frame(dt: float, aiming: bool = true) -> void:
 	_hold -= dt
 	if _hold < 0.0:
 		_want = 0.0
@@ -125,6 +126,6 @@ func show_frame(dt: float) -> void:
 		"strength", _show
 	)
 	var m := _past_node.multimesh.mesh.surface_get_material(0) as ShaderMaterial
-	_past_now = move_toward(_past_now, _past_show, dt * 2.5)
+	_past_now = move_toward(_past_now, _past_show if aiming else 0.0, dt * 2.5)
 	m.set_shader_parameter("strength", _past_now)
 	_past_node.visible = _past_now > 0.01

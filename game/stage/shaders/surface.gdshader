@@ -19,6 +19,9 @@ uniform float wear = 0.35;
 uniform float translucent = 0.0;
 uniform float emit = 0.0;
 uniform float weather = 1.0;
+// How damage runs: (1, 1) cracks like stone, anything else splits along the
+// grain, in cells this many times narrower along u and v.
+uniform vec2 grain = vec2(1.0);
 
 // 0 = fresh, 1 = about to go.
 instance uniform float damage = 0.0;
@@ -84,7 +87,15 @@ void fragment() {
 	vec3 n = texture(relief, UV * scale).rgb;
 	float depth = relief_depth;
 
-	if (damage > 0.02) {
+	if (damage > 0.02 && grain != vec2(1.0)) {
+		// Straw and timber do not crack, they part: long dark gaps along the
+		// grain, in patches, with bruised fibres around them.
+		float near = cracks(UV * 2.4 * grain + p.rg * 0.25);
+		float patchy = smoothstep(0.75 - damage * 0.7, 1.0 - damage * 0.35, hash(floor(UV * grain * 0.9)) * 0.45 + p.a * 0.75);
+		float gap = (1.0 - smoothstep(damage * 0.05, damage * 0.16, near)) * patchy;
+		c = mix(c, c * vec3(0.7, 0.62, 0.52), damage * 0.45 * patchy);
+		c = mix(c, dark * 0.3, gap * 0.9);
+	} else if (damage > 0.02) {
 		vec2 q = local.xy * 2.1 + local.z * 0.7 + UV2.y * 5.0 * 0.0;
 		float near = cracks(q + p.rg * 0.35);
 		float wide = damage * 0.11;

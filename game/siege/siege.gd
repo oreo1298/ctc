@@ -692,7 +692,7 @@ func _process(delta: float) -> void:
 	elif phase == Phase.RESULT:
 		stage.advance(stage.cursor + real * 60.0, real)
 	camera.show_frame(real)
-	guide.show_frame(real)
+	guide.show_frame(real, phase == Phase.READY and camera.mode <= StageCamera.Mode.FREE)
 	talk.show_frame(real)
 	sound.show_frame(real)
 	hud.show_frame(real)

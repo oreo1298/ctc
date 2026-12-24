@@ -107,8 +107,8 @@ func _shoot() -> void:
 	var goat := GoatView.new()
 	goat.setup(Vector2(1.25, 1.3))
 	goat.free_from_cage()
-	goat.rotation_degrees.y = -28.0
-	_look(Vector3(-0.38, 0.97, 0.0), 0.78, 0.0, -3.0)
+	goat.rotation_degrees.y = 52.0
+	_look(Vector3(-0.12, 1.02, 0.3), 0.9, 0.0, -3.0)
 	await _snap(goat, "goat")
 	for tone: Array in [
 		["gold", Color(0.5, 0.29, 0.012)],

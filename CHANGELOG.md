@@ -11,6 +11,26 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### 2.0, the rebuild (branch `siegefall-2.0`, one castle so far)
+- **A new look.** The physics stays flat, the picture is real 3D: a model
+  theatre with jointed wooden puppets, stone-by-stone masonry, soft shadows,
+  depth of field and paper-and-wax menus.
+- **Greenmantle Keep**, a castle of 128 pieces with rooms, furniture, a powder
+  cellar, a drawbridge, a chandelier, a bell and seven characters.
+- **Aiming is a skill.** The whole castle is in view. Choose the counterweight,
+  tap to swing, and a short chalk arc shows where a release now would land.
+  At least 50 ms to hit within a metre at 30 m, checked by a test.
+- **Special ammo is a supply** per castle. Boulders stay unlimited.
+- **King Grumbold is on screen**, with a squire, and everybody has something
+  to say: gibberish voices with speech bubbles.
+- **The last blow is replayed** from a better angle, and any siege can be
+  shared as a replay code (`SR1…`).
+- **Music in layers** that follow the shot, and layered, recorded effects.
+- Medals from 1.0 saves are kept as a "classic" record; unlocks carry over.
+- Tools: `make strip`, `make human`, `make benchmark`, `make icons`,
+  `scripts/record.sh`.
+- Godot 4.8 and godot-rapier v0.36.2.
+
 ### Added (content)
 - Three new realms with 12 levels each, harder than the first three: the
   campaign is now 6 realms × 12 levels. **Mirefen Marsh** (stilt houses,

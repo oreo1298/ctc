@@ -39,6 +39,8 @@ static func material(id: String) -> ShaderMaterial:
 	m.set_shader_parameter("wear", float(look.get("wear", 0.35)))
 	m.set_shader_parameter("translucent", float(look.get("translucent", 0.0)))
 	m.set_shader_parameter("weather", float(look.get("weather", 1.0)))
+	var grain: Array = look.get("grain", [1.0, 1.0])
+	m.set_shader_parameter("grain", Vector2(float(grain[0]), float(grain[1])))
 	m.set_shader_parameter("emit", float(look.get("emit", 0.0)))
 	_materials[id] = m
 	return m
@@ -204,6 +206,9 @@ static func _piece(
 		_vary(kit, rng, 0.04)
 		kit.slab(cell, z.x, z.y, 0.01)
 		return
+	if mat == "thatch":
+		_bale(kit, cell, z, size, rng)
+		return
 	# A chunk is not as deep as the wall it came from: show it as a few
 	# lumps, one behind the other.
 	var n: int = clampi(roundi(full / maxf(0.35, size * 1.5)), 1, 3)
@@ -223,6 +228,43 @@ static func _piece(
 				whole.has("size") and (whole["size"] as Vector2).y > (whole["size"] as Vector2).x
 			)
 			kit.slab(shape, a, b, minf(0.05, size * 0.12), true, 0.0)
+
+
+## A torn-off lump of roof: a soft core with straw sticking out all round.
+static func _bale(
+	kit: MeshKit, cell: PackedVector2Array, z: Vector2, size: float, rng: RandomNumberGenerator
+) -> void:
+	var c := Vector2.ZERO
+	for p: Vector2 in cell:
+		c += p / cell.size()
+	var layers: int = clampi(roundi((z.y - z.x) / maxf(0.5, size * 1.2)), 1, 4)
+	for l: int in layers:
+		var a: float = lerpf(z.x, z.y, l / float(layers)) + rng.randf_range(0.0, 0.1)
+		var b: float = lerpf(z.x, z.y, (l + 1) / float(layers)) - rng.randf_range(0.0, 0.1)
+		_vary(kit, rng, 0.14)
+		kit.slab(_roughen(cell, rng, size * 0.3), a, b, minf(0.14, size * 0.24), true, 0.0)
+	var around: float = 0.0
+	for i: int in cell.size():
+		around += cell[i].distance_to(cell[(i + 1) % cell.size()])
+	for k: int in clampi(int(around * size / 0.012), 24, 240):
+		var i: int = rng.randi() % cell.size()
+		var rim: Vector2 = cell[i].lerp(cell[(i + 1) % cell.size()], rng.randf())
+		# Rooted anywhere between the middle and the rim, combed outwards.
+		var root: Vector2 = c.lerp(rim, sqrt(rng.randf()) * 0.95)
+		var out: Vector2 = ((rim - c).normalized() + Vector2(0.0, -0.45)).rotated(
+			rng.randfn() * 0.35
+		)
+		var length_m: float = rng.randf_range(0.14, 0.34)
+		var w: Vector2 = -out.orthogonal().normalized() * rng.randf_range(0.014, 0.032)
+		var zz: float = z.y + rng.randf_range(-0.06, 0.03)
+		var tip: Vector2 = root + out.normalized() * length_m
+		_vary(kit, rng, 0.24)
+		kit.quad(
+			Vector3(root.x - w.x, root.y - w.y, zz),
+			Vector3(tip.x - w.x * 0.3, tip.y - w.y * 0.3, zz + 0.07),
+			Vector3(tip.x + w.x * 0.3, tip.y + w.y * 0.3, zz + 0.07),
+			Vector3(root.x + w.x, root.y + w.y, zz)
+		)
 
 
 static func _roughen(

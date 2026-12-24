@@ -166,7 +166,7 @@ Water puts it out. Frozen things slip and shatter. Powder chains.
 
 | Castle | Hook |
 |---|---|
-| **Greenmantle Keep** (boss) | *Cousin Wendel will not stay put: after every shot he bolts through a door and pops up in another room, so you have to run him out of rooms.* |
+| **Greenmantle Keep** (boss) | *Cousin Wendel will not stay put: whenever a shot lands too close he bolts through a door and pops up in another room, so you have to run him out of rooms.* |
 
 The other seven are *(planned)* and get their hooks before their walls.
 
@@ -174,22 +174,31 @@ The other seven are *(planned)* and get their hooks before their walls.
 
 > "Cousin Wendel is wearing my crown. He also has my goat."
 
-* **Cousin Wendel** starts at his feast. After each shot he runs for the next
-  door that still stands, and shouts where he is going. Knock rooms down and
-  he has fewer places to be.
-* **Great-Aunt Hortensia** is in the bath at the top of the west tower and
+* **Cousin Wendel** starts at his feast. When a shot lands within about three
+  metres to the side of him, or six above or below, he shouts, runs for the
+  next door that still stands and turns up in another room: the hall, the
+  bell tower, the gatehouse, the cellar. A shot that misses by more than that
+  leaves him where he is, so you can correct your aim. He never goes back to
+  a room he fled.
+* **Great-Aunt Hortensia** is in the bath on the roof of the keep and
   sees no reason to leave it.
-* **Lord Pumble** is asleep in the keep. He sleeps through nearly everything.
-* **Bernard**, a goat, hangs in a cage. He is Grumbold's. Mind the goat.
+* **Lord Pumble** is asleep in the keep, in a four-poster whose canopy catches
+  the first load of rubble. He sleeps through nearly everything.
+* **Bernard**, a goat, hangs in a cage from a crane. He is Grumbold's. If his
+  cage falls it opens and he trots off, which earns a ribbon. If you hit him
+  yourself, that costs one.
 * **Weak points:** the great bell hangs over everything in its tower; the
   chandelier hangs on one rope over the feast; the powder cellar has a grate;
-  one pillar in the hall is visibly cracked.
+  one pillar in the hall is visibly cracked. The bell falls through the plank
+  floors of its tower, and the tower is where Wendel runs to first.
 
 ## 5. After the shot
 
 * The camera always comes home, and a tap brings it home at once.
 * The last blow gets a replay from a better angle, in slow motion where it
   matters. Any tap skips it.
+* **Nobody is besieged for ever.** After ten shots, a royal who is rattled by a
+  near miss gives up and walks out.
 * Style is called out as it happens: chain reactions, several royals with one
   shot, things dropped on people, a goat unharmed.
 * Every win unlocks the next castle. Medals and style are for pride and for
@@ -234,26 +243,33 @@ looking at: masonry is built stone by stone, timber plank by plank, and roofs
 become real cones. When a block fractures, its pieces are cut from the same
 pattern, so a broken wall is made of the stones it was built from.
 
-Characters, furniture, the trebuchet and vegetation are modelled in Blender by
-scripts in `tools/models/`, so every asset can be rebuilt and nothing is a
-mystery binary.
+Characters, furniture, the trebuchet and vegetation are built by code when a
+siege loads (`puppet_looks.gd`, `props.gd`, `engine_view.gd`, `greenery.gd`),
+out of the same small kit of lathes, slabs and lumps, so everything shares one
+hand. Only the puppets' skeleton and movements are a file (`moves.glb`, from
+KayKit). Surfaces are CC0 photographs repainted by `tools/textures/paint.py`.
 
 ### 6.4 Quality tiers
 
 | Tier | For | What it has |
 |---|---|---|
-| Ultra | the 4K desktop | Forward+, everything |
-| High | mid-range desktop | no volumetric fog, smaller shadow maps |
-| Medium | laptops | no indirect light, simpler depth of field |
-| Low | integrated graphics, iOS | Mobile renderer features only, thinner grass |
+| High | a graphics card | everything: volumetric light, indirect light, soft shadows, depth of field, 4× MSAA |
+| Medium | laptops, small cards | cheaper light and shadows, 2× MSAA, 70 % of the grass |
+| Low | integrated graphics, iOS | one shadow map, two lamps, FXAA, a third of the grass |
 
-`make benchmark` measures them on the machine it runs on.
+The game picks one from the kind of graphics chip, and Settings overrides it.
+**The goals are 4K at 120 fps on an RTX 4090 for High and 1080p at 60 fps on
+integrated graphics or an M1 for Low. Neither has been measured yet:** the
+build environment has no graphics card. `make benchmark` measures them on the
+machine it runs on and writes `build/benchmark.md`.
 
 ### 6.5 Looking at our own work
 
-`make filmstrip` plays one shot in Forward+ on a software Vulkan driver and
-saves selected frames: aim, swing, flight, impact, collapse and win. No visual
-change is finished until someone has looked at that strip.
+`make strip CODE=SR1…` plays a siege in Forward+ (on a software Vulkan driver
+where there is no graphics card) and puts its key moments side by side: swing,
+flight, impact, collapse, win, replay and dispatch. No visual change is
+finished until someone has looked at that strip. What they said is in
+[ART_REVIEW.md](ART_REVIEW.md). `scripts/record.sh` records a clip with sound.
 
 ### 6.6 While the rebuild is going on
 
@@ -261,14 +277,37 @@ The classic scenes live in `game/classic/` so that the old campaign and the
 editor keep working until their replacements land. Nothing new depends on
 them. They are deleted when the last realm and the editor have moved.
 
+### 6.7 Sound
+
+Everything is sampled or recorded, rendered to files by Python scripts in
+`tools/audio/`, and mixed live.
+
+* **The band** (`band.py`, `game/sound/band.gd`): a village band of strings,
+  recorder, bassoon, harp, hammered bells and hand drums at 112 bpm in D. One
+  piece in five layers that always run in step, and a mood picks which are
+  heard: *stroll* while looking, *swing* while the arm turns, *hush* in the
+  held breath, *mayhem* while things fall, *parade* after a win. Six short
+  stings answer a trick, a miss, a royal going out and so on.
+* **Foley** (`foley.py`, `game/sound/foley.gd`): about 130 effects, each
+  layered from real recordings: a crack, a body, a low thump and a tail of
+  debris. They are panned and dulled by distance, and share an outdoor reverb.
+* **Voices** (`voices.py`): gibberish spoken by open speech models, one voice
+  per character, with the real words in a speech bubble.
+
 ## 7. Fairness, measured
 
 The validator's **human mode** plays each castle many times with a 20 ms
 standard deviation of timing error and without knowing the solution: it looks
 at the castle, picks a target, aims as a person would and corrects from what
-it saw. It reports the median number of shots to win and how often gold is
+it saw (`make human CASTLE=greenmantle-keep`). It reports the median number of shots to win and how often gold is
 reached. Par comes from that. A castle that falls to a lucky first shot, or
-drags on, goes back to the drawing board.
+drags on, goes back to the drawing board. `game/tools/bot/sweep.tscn` fires
+every sensible first shot instead, to see that the designed routes exist and
+that no single one wins too easily.
+
+| Castle | Games | Won | Median shots | Best / worst | Won with the first shot | Gold / silver / bronze at par |
+|---|---|---|---|---|---|---|
+| Greenmantle Keep (par 3 / 5 / 8) | 52 | 52 | 4 | 2 / 13 | 0 | 25 % / 65 % / 87 % |
 
 ## 8. Promises that outrank everything above
 
@@ -309,3 +348,10 @@ drags on, goes back to the drawing board.
 | 2026-12-24 | **The stage reads a timeline**, not live bodies. Live play, the final-blow replay and replay codes are then the same code path. |
 | 2026-12-24 | **Models are scripts.** Blender 4.5 LTS builds every mesh from Python, so assets are original, reviewable and rebuildable. Character *motion* comes from KayKit's CC0 animation set, played by our own puppets. |
 | 2026-12-24 | The tag `classic-1.0-rc1` exists only in the working clone: the build environment may push branches but not tags. Pushing it is a one-line job for a maintainer. |
+| 2026-12-24 | **Damage was tuned for masonry.** When a piece breaks, its neighbours lose part of their strength a tick later (stone 38 %, thatch 20 %, wood 18 %), so walls come down in cascades instead of leaving single stones hanging. |
+| 2026-12-24 | **One physics world per siege.** A Rapier world that has been used hands out its internal slots in another order, and the same orders then ended differently in the second siege of a session. Each `Simulation` now owns a `World2D`. Found by the replay test. |
+| 2026-12-24 | **Wendel runs from near misses only.** Running after every shot made aiming at him pointless: you were always correcting for a room he had left. |
+| 2026-12-24 | **Par comes from the human bot.** An earlier batch of its games turned out to be the same eight games played four times, because a seed option reached every worker. The seeds no longer overlap, the report refuses duplicates, and the numbers in §7 are from 52 different games. |
+| 2026-12-24 | **The first castle, rebalanced after sweeping 168 first shots:** six of them won outright, all with iron or powder. Lord Pumble got a canopy, the goat is freed by a fall rather than hurt by it, Wendel's second refuge became the bell tower, and a rattled royal surrenders after ten shots. Four of the 168 still win outright, all iron or powder, each a narrow window; the default boulder never does. |
+| 2026-12-24 | **Puppets and furniture are built in code**, not in Blender as first planned: the same kit that builds the masonry builds them, they load as fast, and there is nothing to export. |
+| 2026-12-24 | **Licences:** adapted CC0 photographs stay CC0. Hortensia's voice comes from a model trained on CC BY recordings, so her lines are CC BY 4.0. Everything is in `CREDITS.md` and `REUSE.toml`. |

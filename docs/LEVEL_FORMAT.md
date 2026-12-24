@@ -3,7 +3,19 @@ SPDX-FileCopyrightText: 2026 Siegefall contributors
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
-# Level format (v1)
+# Level formats
+
+There are two. **Levels** (v1, below) are the classic game's, and what the
+castle editor and `SF1` share codes use. **Castles** are the 2.0 campaign's:
+`game/data/castles/*.json`, written by the scripts in `tools/castles/` and
+described by `game/data/schemas/castle.schema.json`, which `make lint-data`
+checks. They share the units and axes in §1. What castles add: named parts
+with a drawing style and a strength relative to their size, links (ropes,
+chains, hinges), rooms with doors and furniture, actors with roles and
+refuges, water, a supply per ammo, and the light of the day. The editor moves
+to this format in step 5 of the [roadmap](ROADMAP.md).
+
+# Levels (v1)
 
 > The machine-readable source of truth is
 > `game/data/schemas/level.schema.json`, and CI validates every level against it.
