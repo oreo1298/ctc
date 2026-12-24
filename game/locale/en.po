@@ -152,6 +152,14 @@ msgstr "A replay code. Paste it on the title screen to watch this siege."
 msgid "A sack of five stones. Tap in flight to fan them out; they burst on impact anyway."
 msgstr "A sack of five stones. Tap in flight to fan them out; they burst on impact anyway."
 
+#: ui/siege_hud.gd
+msgid "A sinking feeling"
+msgstr "A sinking feeling"
+
+#: ui/siege_hud.gd
+msgid "A slight list"
+msgstr "A slight list"
+
 #: data/workshop.json
 msgid "A spare crown"
 msgstr "A spare crown"
@@ -473,6 +481,10 @@ msgstr "Baron Mudge hired knights. Real ones. With hats."
 msgid "Baroness Steelbrow wears iron underwear. Allegedly. Find out."
 msgstr "Baroness Steelbrow wears iron underwear. Allegedly. Find out."
 
+#: siege/verdict.gd
+msgid "Bath taken. It has not been brought back"
+msgstr "Bath taken. It has not been brought back"
+
 #: data/editor.json
 msgid "Beam"
 msgstr "Beam"
@@ -610,6 +622,10 @@ msgstr "Built it myself! With a SAW!"
 #: data/castles/built-on-sand.json
 msgid "Built on Sand"
 msgstr "Built on Sand"
+
+#: ui/siege_hud.gd
+msgid "Burial at sea"
+msgstr "Burial at sea"
 
 #: classic/editor/editor.gd
 msgid "Calm"
@@ -1304,6 +1320,10 @@ msgstr "Everything"
 msgid "Everything must GO!"
 msgstr "Everything must GO!"
 
+#: ui/siege_hud.gd
+msgid "Excuse me"
+msgstr "Excuse me"
+
 #: data/levels/skyreach/skyreach-04.json
 msgid "Eyrie"
 msgstr "Eyrie"
@@ -1477,6 +1497,10 @@ msgstr "Full weight, for once."
 #: ui/settings_card.gd
 msgid "Fullscreen"
 msgstr "Fullscreen"
+
+#: siege/verdict.gd
+msgid "Funeral goes ahead, then down"
+msgstr "Funeral goes ahead, then down"
 
 #: data/levels/skyreach/skyreach-03.json
 msgid "Gale Force"
@@ -1864,6 +1888,10 @@ msgstr "Heron's Nest"
 msgid "High"
 msgstr "High"
 
+#: ui/siege_hud.gd
+msgid "High water"
+msgstr "High water"
+
 #: data/lines.json
 msgid "Hm."
 msgstr "Hm."
@@ -1895,6 +1923,10 @@ msgstr "Hostage"
 #: data/levels/cinderreach/cinderreach-01.json
 msgid "Hot Welcome"
 msgstr "Hot Welcome"
+
+#: siege/verdict.gd
+msgid "House leans towards surrender"
+msgstr "House leans towards surrender"
 
 #: siege/verdict.gd
 msgid "House moves, with contents"
@@ -2916,6 +2948,10 @@ msgstr "It was my own carpet."
 msgid "It was soup weather anyway."
 msgstr "It was soup weather anyway."
 
+#: siege/verdict.gd
+msgid "It was the cellar"
+msgstr "It was the cellar"
+
 #: data/lines.json
 msgid "It was the scales! It was always the scales!"
 msgstr "It was the scales! It was always the scales!"
@@ -2991,6 +3027,10 @@ msgstr "King loses head, takes it well"
 #: data/levels/greenmantle/greenmantle-07.json
 msgid "King of the Hill"
 msgstr "King of the Hill"
+
+#: siege/verdict.gd
+msgid "King sees through several relatives"
+msgstr "King sees through several relatives"
 
 #: data/levels/skyreach/skyreach-08.json
 msgid "Kite Fort"
@@ -3547,6 +3587,10 @@ msgstr "Not DOWN! It was meant to be UP!"
 msgid "Not INGRID!"
 msgstr "Not INGRID!"
 
+#: ui/siege_hud.gd
+msgid "Not fooled"
+msgstr "Not fooled"
+
 #: data/lines.json
 msgid "Not in front of the mountain."
 msgstr "Not in front of the mountain."
@@ -3716,6 +3760,10 @@ msgstr "Old ice"
 #: data/levels/mirefen/mirefen-02.json
 msgid "On Stilts"
 msgstr "On Stilts"
+
+#: ui/siege_hud.gd
+msgid "On the hour"
+msgstr "On the hour"
 
 #: data/workshop.json
 msgid "On top"
@@ -4043,6 +4091,10 @@ msgstr "Prince Zephyr built his fort of glass and silk because it 'catches the l
 msgid "Princess Glimm's hall of mirrors reflects my face. Repeatedly. Stop it."
 msgstr "Princess Glimm's hall of mirrors reflects my face. Repeatedly. Stop it."
 
+#: siege/verdict.gd
+msgid "Property goes down again"
+msgstr "Property goes down again"
+
 #: data/lines.json
 msgid "Put a hat on, dear."
 msgstr "Put a hat on, dear."
@@ -4323,6 +4375,10 @@ msgstr "Send this code to a friend. They open it with Castles, then Open code. N
 #: ui/pause_card.gd
 msgid "Settings"
 msgstr "Settings"
+
+#: ui/siege_hud.gd
+msgid "Shaken off"
+msgstr "Shaken off"
 
 #: classic/editor/editor.gd
 msgid "Share"
@@ -4821,6 +4877,10 @@ msgstr "Ten yards a second, each second. I counted."
 #: siege/verdict.gd
 msgid "Tenant complains of noise"
 msgstr "Tenant complains of noise"
+
+#: siege/verdict.gd
+msgid "Tenants leave as island departs"
+msgstr "Tenants leave as island departs"
 
 #: classic/editor/editor.gd
 msgid "Test"
@@ -5596,6 +5656,10 @@ msgstr "The ink! It runs!"
 #: data/castles/low-house.json
 msgid "The lake has moved back in. Uncle Joost is asking who is laughing now."
 msgstr "The lake has moved back in. Uncle Joost is asking who is laughing now."
+
+#: siege/verdict.gd
+msgid "The lake is back, and is staying"
+msgstr "The lake is back, and is staying"
 
 #: data/workshop.json
 msgid "The last of last winter"

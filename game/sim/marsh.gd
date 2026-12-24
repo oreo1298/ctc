@@ -168,12 +168,6 @@ func _upstairs(c: Carrier) -> void:
 
 
 # --------------------------------------------------------------- the lake ---
-## Height of the water a pool holds, `k` of the way through a flood.
-static func level(from: float, to: float, k: float) -> float:
-	var t: float = clampf(k, 0.0, 1.0)
-	return lerpf(from, to, 1.0 - (1.0 - t) * (1.0 - t))
-
-
 func _tick_flood() -> void:
 	if not _rules.has("flood"):
 		return
@@ -192,7 +186,7 @@ func _tick_flood() -> void:
 							"pool": int(rule["pool"]),
 							"from": pool["y"],
 							"to": rule["to"],
-							"t": ticks,
+							"ticks": ticks,
 							"p": _sim.part_place(str(rule["gate"][0])),
 						}
 					)
@@ -200,7 +194,7 @@ func _tick_flood() -> void:
 				_sim.score.award(&"high_water", _sim.part_place(str(rule["gate"][0])))
 				break
 		return
-	pool["y"] = level(
+	pool["y"] = CastleData.flood_level(
 		float(_sim.castle.water[int(rule["pool"])]["y"]),
 		float(rule["to"]),
 		(_sim.tick - _flood_at) / ticks

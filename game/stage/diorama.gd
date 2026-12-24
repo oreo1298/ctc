@@ -32,6 +32,9 @@ var _xs := PackedFloat32Array()
 var _sandy: bool = false
 ## As flat as it can be got, and most of it under water.
 var _fen: bool = false
+## What moves when a pool fills up: its surface, and the slice through it.
+var _tops: Array[MeshInstance3D] = []
+var _sides: Array[ShaderMaterial] = []
 
 
 func setup(data: CastleData, t: StageLight.Tier) -> void:
@@ -431,14 +434,16 @@ func _water() -> void:
 			var o0: float = s0 * s0 * 0.011
 			var o1: float = s1 * s1 * 0.011
 			kit.quad(
-				Vector3(x0 - 0.4 - o0, y, zs[k]),
-				Vector3(x1 + 0.4 - o0, y, zs[k]),
-				Vector3(x1 + 0.4 - o1, y, zs[k + 1]),
-				Vector3(x0 - 0.4 - o1, y, zs[k + 1])
+				Vector3(x0 - 0.4 - o0, 0.0, zs[k]),
+				Vector3(x1 + 0.4 - o0, 0.0, zs[k]),
+				Vector3(x1 + 0.4 - o1, 0.0, zs[k + 1]),
+				Vector3(x0 - 0.4 - o1, 0.0, zs[k + 1])
 			)
+		var bog: bool = str(w.get("kind", "water")) == "bog"
 		var mi := MeshInstance3D.new()
-		mi.mesh = kit.commit(water_material())
+		mi.mesh = kit.commit(_bog("bog") if bog else water_material())
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.position.y = y
 		add_child(mi)
 		if _frozen():
 			_ice_sheet(x0, x1)
@@ -446,14 +451,15 @@ func _water() -> void:
 		var side := MeshKit.new()
 		var bottom: float = w["bottom"]
 		var cols: int = 14
+		var brim: float = _brim(w)
 		for k: int in cols:
 			var a: float = lerpf(x0, x1, k / float(cols))
 			var b: float = lerpf(x0, x1, (k + 1) / float(cols))
 			side.quad(
 				Vector3(a, maxf(bottom, castle.ground_y(a)), FACE + 0.03),
 				Vector3(b, maxf(bottom, castle.ground_y(b)), FACE + 0.03),
-				Vector3(b, y, FACE + 0.03),
-				Vector3(a, y, FACE + 0.03),
+				Vector3(b, brim, FACE + 0.03),
+				Vector3(a, brim, FACE + 0.03),
 				0.0,
 				1.0
 			)
@@ -463,10 +469,37 @@ func _water() -> void:
 		sm.set_shader_parameter("shallow", Units.color(_look["water_light"]))
 		sm.set_shader_parameter("surface_y", y)
 		sm.set_shader_parameter("foam", 0.12)
+		if bog:
+			sm = _bog("bog_side")
+			sm.set_shader_parameter("surface_y", y)
 		var si := MeshInstance3D.new()
 		si.mesh = side.commit(sm)
 		si.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(si)
+		_tops.append(mi)
+		_sides.append(sm)
+
+
+## As high as this pool will ever stand.
+func _brim(w: Dictionary) -> float:
+	var y: float = w["y"]
+	if castle.marsh.has("flood") and castle.water[int(castle.marsh["flood"]["pool"])] == w:
+		y = maxf(y, float(castle.marsh["flood"]["to"]))
+	return y
+
+
+func _bog(shader: String) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://stage/shaders/%s.gdshader" % shader)
+	return m
+
+
+## The water in pool `i` now stands at `y`.
+func set_level(i: int, y: float) -> void:
+	if _tops[i].position.y == y:
+		return
+	_tops[i].position.y = y
+	_sides[i].set_shader_parameter("surface_y", y)
 
 
 # ------------------------------------------------------------- vegetation ---

@@ -23,7 +23,9 @@ var events: Array[Dictionary] = []
 var _open: PackedFloat32Array = PackedFloat32Array()
 
 
+## `data` must not have a "t" or a "k" of its own: those are the event's.
 func add_event(at_tick: int, kind: StringName, data: Dictionary = {}) -> void:
+	assert(not data.has("t") and not data.has("k"), "an event's own words would be lost")
 	data["t"] = at_tick
 	data["k"] = kind
 	events.append(data)

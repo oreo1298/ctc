@@ -240,3 +240,9 @@ func ground_y(x: float) -> float:
 		if x >= p.x and x <= q.x and q.x > p.x:
 			return lerpf(p.y, q.y, (x - p.x) / (q.x - p.x))
 	return ground[-1].y if x > ground[-1].x else ground[0].y
+
+
+## Height of the water a pool holds, `k` of the way through a flood.
+static func flood_level(from: float, to: float, k: float) -> float:
+	var t: float = clampf(k, 0.0, 1.0)
+	return lerpf(from, to, 1.0 - (1.0 - t) * (1.0 - t))

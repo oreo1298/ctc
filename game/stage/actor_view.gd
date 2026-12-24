@@ -66,6 +66,16 @@ const STATURE: Dictionary = {
 	"solveig": 1.64,
 	"bjarne": 1.74,
 	"thyra": 1.5,
+	"joost": 1.74,
+	"griet": 1.62,
+	"maarten": 1.76,
+	"fenna": 1.66,
+	"pieter": 1.8,
+	"cornelis": 1.9,
+	"lotte": 1.64,
+	"saskia": 1.66,
+	"huib": 1.68,
+	"wilhelmina": 1.7,
 }
 ## role: [clip, speed, mood, which way they face if not at us].
 const ROLES: Dictionary = {
@@ -97,6 +107,8 @@ const ROLES: Dictionary = {
 	# As quietly as it can be done.
 	"tiptoe": ["idle-listening", 0.5, "alert"],
 	"knit": ["idle-rail", 0.6, "smug"],
+	"sob": ["tired-hunched", 0.8, "beaten"],
+	"keep": ["idle-torch", 0.5, "calm"],
 }
 ## What is in which hand (see Handful).
 const HANDS: Dictionary = {
@@ -115,6 +127,8 @@ const HANDS: Dictionary = {
 	"carve": {"r": "mallet", "l": "chisel"},
 	"sweep": {"r": "broom"},
 	"polish": {"r": "rag"},
+	"sob": {"l": "handkerchief"},
+	"keep": {"l": "candle"},
 }
 
 var eid: int = -1
@@ -289,6 +303,18 @@ func on_hurt() -> void:
 		return
 	_perform("hit-chest", &"hurt", 0.7)
 	says.emit(self, &"ouch")
+
+
+## A loud noise, close by. Wood does not do this.
+func on_flinch() -> void:
+	if figure != null and not out and (_state == &"calm" or _state == &""):
+		_perform("defend", &"panic", 0.9)
+
+
+## The floor has been put down rather suddenly.
+func on_jolt() -> void:
+	if figure != null and not out and (_state == &"calm" or _state == &""):
+		_perform("dizzy", &"panic", 1.3)
 
 
 func on_fired() -> void:

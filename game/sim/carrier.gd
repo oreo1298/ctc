@@ -156,7 +156,8 @@ func shot_over() -> void:
 	var by: float = float(_rule.get("by", 1.0))
 	_step_to = shift + (Vector2(0.0, -by) if kind == "sink" else Vector2(by, 0.0))
 	_sim.emit(
-		&"step", {"id": part.eid, "what": kind, "n": steps, "left": most - steps, "t": _step_ticks}
+		&"step",
+		{"id": part.eid, "what": kind, "n": steps, "left": most - steps, "ticks": _step_ticks}
 	)
 
 

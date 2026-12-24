@@ -29,6 +29,7 @@ var cursor: float = 0.0
 var things: Dictionary[int, Node3D] = {}
 var ropes: Dictionary[int, RopeView] = {}
 var bear: BearView
+var turtle: TurtleView
 
 var _next_event: int = 0
 var _frame: int = -1
@@ -47,6 +48,7 @@ var _snow: SandHeap
 ## The arm of the engine on the other side.
 var _arm: ArmView
 var _beams: Dictionary[int, BeamView] = {}
+var _fen: FenView
 
 
 func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
@@ -134,6 +136,8 @@ func rewind(to_tick: int) -> void:
 	_snow = null
 	_arm = null
 	bear = null
+	turtle = null
+	_fen = null
 	camp.dig_out()
 	for d: Dictionary in [things, ropes, actors, _pos, _to, _holding, _cast, _beams]:
 		d.clear()
@@ -165,6 +169,8 @@ func advance(to_cursor: float, dt: float) -> void:
 		_play_events(_frame)
 		_read_frame(_frame, _pos)
 		if _frame == 0:
+			if not castle.marsh.is_empty():
+				_open_fen()
 			backing = Backing.new()
 			_castle_root.add_child(backing)
 			backing.setup(castle, things, tier)
@@ -207,6 +213,11 @@ func advance(to_cursor: float, dt: float) -> void:
 		_arm.show_frame(dt)
 	if bear != null:
 		bear.show_frame(dt)
+	if turtle != null and is_instance_valid(turtle):
+		turtle.show_frame(dt)
+	if _fen != null:
+		_fen.cursor = cursor
+		_fen.show_frame(dt)
 	for id: int in _beams:
 		effects.scorch(_beams[id].show_frame(dt), dt)
 	var threat: Vector3 = threat_point()
@@ -364,7 +375,7 @@ func _apply(e: Dictionary) -> void:
 		&"melt":
 			var v: PartView = things.get(int(e["id"])) as PartView
 			if v != null:
-				v.set_melting(float(e["t"]) if bool(e["on"]) else 0.0)
+				v.set_melting(float(e["secs"]) if bool(e["on"]) else 0.0)
 		&"grow":
 			var n: Node3D = things.get(int(e["id"]))
 			if n is PartView:
@@ -382,13 +393,33 @@ func _apply(e: Dictionary) -> void:
 				bear.on_event(e)
 			if e["s"] == &"up":
 				_remark(&"woken", e["p"])
+		&"duck":
+			if turtle != null and is_instance_valid(turtle):
+				turtle.duck()
+			for id: int in actors:
+				actors[id].on_jolt()
+		&"step":
+			if e["what"] == "walk" and turtle != null and is_instance_valid(turtle):
+				turtle.walk(float(e["ticks"]) / Units.TICKS_PER_SECOND)
+			if e["what"] != "done":
+				_remark(&"moving", _middle())
+		&"flinch":
+			actors[int(e["id"])].on_flinch()
+		&"flood", &"gas", &"vent":
+			if _fen == null:
+				_open_fen()
+			_fen.on_event(e, _quiet)
+			if e["k"] == &"flood":
+				_remark(&"flooded", e["p"])
+			elif e["k"] == &"vent" and e["s"] == &"open":
+				_remark(&"unplugged", e["p"])
 		&"thud":
 			_hers(&"replied" if bool(e["hit"]) else &"shied")
 			if bool(e["hit"]) and not _quiet:
 				camp.bury()
 		&"winding":
 			if _arm != null and is_instance_valid(_arm):
-				_arm.wind(float(e["t"]) / Units.TICKS_PER_SECOND)
+				_arm.wind(float(e["ticks"]) / Units.TICKS_PER_SECOND)
 			_hers(&"wind_up")
 		&"reply":
 			if _arm != null and is_instance_valid(_arm):
@@ -438,6 +469,18 @@ func _remark(what: StringName, at: Vector2) -> void:
 		_speak(StringName(near.look), what, near)
 
 
+func _open_fen() -> void:
+	if _fen != null:
+		return
+	_fen = FenView.new()
+	_castle_root.add_child(_fen)
+	_fen.setup(castle, land, effects)
+
+
+func _middle() -> Vector2:
+	return castle.bounds.get_center()
+
+
 static func _far(a: ActorView, at: Vector2) -> float:
 	return Vector2(a.position.x, a.position.y).distance_to(at)
 
@@ -455,9 +498,25 @@ func _add_part(e: Dictionary) -> void:
 		_arm = ArmView.new()
 		v.add_child(_arm)
 		_arm.setup(v.spec["size"])
+	if v.generation == 0 and v.style == "shell":
+		turtle = TurtleView.new()
+		v.add_child(turtle)
+		turtle.setup(v.spec["size"])
+	elif v.generation == 0 and v.style == "lantern":
+		v.add_child(_lamplight())
 	if v.from >= 0 and _holding.has(v.from):
 		_holding.erase(v.from)
 		_drop(v.from)
+
+
+## A lantern that is part of the castle, and lit.
+func _lamplight() -> OmniLight3D:
+	var l := OmniLight3D.new()
+	l.light_color = Color(1.0, 0.74, 0.42)
+	l.light_energy = 1.1 * float(Data.look.get("lamps", 1.0))
+	l.omni_range = 6.5
+	l.position = Vector3(0.0, 0.0, 0.7)
+	return l
 
 
 func _drop(id: int) -> void:

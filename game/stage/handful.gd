@@ -43,6 +43,43 @@ static func of(what: String) -> Bundle:
 			b.on("wood").tube(
 				PackedVector3Array([Vector3(0, -0.04, 0), Vector3(0, 0.07, 0)]), 0.017, 7
 			)
+		"candle":
+			b.on("bronze").lathe(
+				PackedVector2Array(
+					[
+						Vector2(0.0, 0.0),
+						Vector2(0.06, 0.005),
+						Vector2(0.065, 0.02),
+						Vector2(0.014, 0.022)
+					]
+				),
+				Vector3(0, -0.02, 0.03),
+				14
+			)
+			# He has never lit it, and he never will.
+			b.on("wax", Color(0.95, 0.92, 0.82), 0.0).tube(
+				PackedVector3Array([Vector3(0, 0, 0.03), Vector3(0, 0.2, 0.03)]), 0.013, 8
+			)
+			b.on("cinder").tube(
+				PackedVector3Array([Vector3(0, 0.2, 0.03), Vector3(0.004, 0.222, 0.03)]), 0.002, 4
+			)
+		"handkerchief":
+			b.on("linen", Color(1.0, 0.99, 0.95), 0.0).lump(
+				Vector3(0, -0.02, 0.05), Vector3(0.05, 0.045, 0.06), 9, 0.5
+			)
+			for k: int in 4:
+				b.on("linen", Color(1.0, 0.99, 0.95), 0.05).tube(
+					PackedVector3Array(
+						[
+							Vector3(0.0, -0.03, 0.05),
+							Vector3(-0.04 + 0.03 * k, -0.12, 0.06 + 0.01 * (k % 2)),
+							Vector3(-0.05 + 0.035 * k, -0.2 - 0.02 * (k % 2), 0.05)
+						]
+					),
+					0.018,
+					6,
+					0.8
+				)
 		"rag":
 			b.on("linen", Bazaar.MADDER).lump(
 				Vector3(0, -0.03, 0.05), Vector3(0.07, 0.05, 0.1), 9, 0.6

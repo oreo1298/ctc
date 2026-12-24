@@ -16,17 +16,23 @@ static func dress(land: Diorama) -> void:
 	var r: RandomNumberGenerator = b.rng
 	_stakes(land, b, Vector2(6.4, -2.6), Vector2(15.2, -4.4), 11)
 	_stakes(land, b, Vector2(4.0, -6.2), Vector2(13.4, -8.8), 10)
-	_stakes(land, b, Vector2(45.6, -1.8), Vector2(51.0, -3.6), 7)
+	var far: bool = _dry(land, 45.0) and _dry(land, 48.5) and _dry(land, 52.0)
+	if far:
+		_stakes(land, b, Vector2(45.6, -1.8), Vector2(51.0, -3.6), 7)
 	for i: int in 22:
 		var x: float = r.randf_range(3.6, 16.0) if i < 15 else r.randf_range(44.5, 52.0)
 		var z: float = r.randf_range(-7.5, -1.6)
+		if not _dry(land, x):
+			continue
 		if i % 3 == 0:
 			_spear(b, Vector3(x, land.height(x, z), z), r)
 		else:
 			_arrow(b, Vector3(x, land.height(x, z), z), r)
 	for g: Vector2 in GRAVES:
-		_grave(b, Vector3(g.x, land.height(g.x, g.y), g.y), r)
-	_wheel(b, Vector3(9.3, land.height(9.3, -3.3), -3.3))
+		if _dry(land, g.x):
+			_grave(b, Vector3(g.x, land.height(g.x, g.y), g.y), r)
+	if _dry(land, 9.3):
+		_wheel(b, Vector3(9.3, land.height(9.3, -3.3), -3.3))
 	var mi: MeshInstance3D = b.instance()
 	land.add_child(mi)
 	var c := Bundle.new()
@@ -34,8 +40,18 @@ static func dress(land: Diorama) -> void:
 	for i: int in 13:
 		var x: float = r.randf_range(2.0, 15.5) if i < 9 else r.randf_range(44.5, 50.0)
 		var z: float = r.randf_range(-6.0, -1.6)
+		if not _dry(land, x):
+			continue
 		_crow(c, Vector3(x, land.height(x, z), z), r.randf() * TAU, r.randf_range(0.8, 1.1))
 	land.add_child(c.instance())
+
+
+## Nobody has ever stormed a lake, or not for long.
+static func _dry(land: Diorama, x: float) -> bool:
+	for w: Dictionary in land.castle.water:
+		if x > float(w["x0"]) - 0.8 and x < float(w["x1"]) + 0.8:
+			return false
+	return true
 
 
 static func _stakes(land: Diorama, b: Bundle, from: Vector2, to: Vector2, n: int) -> void:

@@ -482,7 +482,7 @@ func _melt() -> void:
 func ignite() -> void:
 	if can_melt():
 		melting = true
-		sim.emit(&"melt", {"id": eid, "on": true, "t": float(mat["melts"]) * hp / max_hp})
+		sim.emit(&"melt", {"id": eid, "on": true, "secs": float(mat["melts"]) * hp / max_hp})
 		return
 	if not can_burn() or gone:
 		return
@@ -506,7 +506,7 @@ func freeze_solid() -> void:
 		return
 	if melting:
 		melting = false
-		sim.emit(&"melt", {"id": eid, "on": false, "t": 0.0})
+		sim.emit(&"melt", {"id": eid, "on": false, "secs": 0.0})
 	if burning:
 		burning = false
 		sim.emit(&"fire", {"id": eid, "on": false})

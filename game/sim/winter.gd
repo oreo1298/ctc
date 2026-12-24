@@ -218,7 +218,7 @@ func _pick_up(b: SimBody, from: float, to: float) -> void:
 func shot_over() -> void:
 	if _rules.has("reply") and _reply_at < 0 and _thrown == null and answers():
 		_reply_at = _sim.tick + int(_rules["reply"].get("after", 150))
-		_sim.emit(&"winding", {"n": replies + 1, "t": _reply_at - _sim.tick})
+		_sim.emit(&"winding", {"n": replies + 1, "ticks": _reply_at - _sim.tick})
 
 
 func new_shot() -> void:

@@ -585,7 +585,7 @@ func add_thrown(b: SimThrown, n: int) -> void:
 			"r": b.radius_m,
 			"p": b.pos_m(),
 			"v": b.start_speed(),
-			"t": b.seconds()
+			"secs": b.seconds()
 		}
 	)
 

@@ -1047,12 +1047,20 @@ static func _shell(b: Bundle, o: PackedVector2Array, s: Vector2) -> void:
 
 
 static func _plate(b: Bundle, at: Callable, u: Vector2, v: Vector2) -> void:
-	const N: int = 6
+	const N: int = 8
 	var gap: float = 0.006
 	var mid: Vector3 = at.call((u.x + u.y) * 0.5, (v.x + v.y) * 0.5)
 	var rings: Array[PackedVector3Array] = []
 	for ring: Array in [
-		[1.0, -0.02], [0.97, 0.06], [0.72, 0.1], [0.66, 0.085], [0.42, 0.13], [0.04, 0.15]
+		[1.0, -0.02],
+		[0.97, 0.055],
+		[0.8, 0.09],
+		[0.76, 0.075],
+		[0.58, 0.1],
+		[0.54, 0.088],
+		[0.36, 0.112],
+		[0.18, 0.12],
+		[0.02, 0.122]
 	]:
 		var pts := PackedVector3Array()
 		for side: int in 4:
@@ -1063,6 +1071,9 @@ static func _plate(b: Bundle, at: Callable, u: Vector2, v: Vector2) -> void:
 				][side]
 				# Corners knocked off.
 				q *= 1.0 - 0.07 * smoothstep(0.7, 1.0, absf(t)) * 1.4
+				# Square at the rim, and rounder with every year further in.
+				var years: float = 1.0 - float(ring[0])
+				q = q.lerp(q.normalized() * 0.92, smoothstep(0.05, 0.55, years))
 				q *= float(ring[0])
 				var p: Vector3 = at.call(
 					lerpf(u.x + gap, u.y - gap, q.x * 0.5 + 0.5),

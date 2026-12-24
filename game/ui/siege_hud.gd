@@ -52,6 +52,14 @@ const STYLE_NAMES: Dictionary = {
 	&"woke_the_lodger": "Woke the lodger",
 	&"off_with_my_head": "Off with my head",
 	&"last_word": "The last word",
+	&"slight_list": "A slight list",
+	&"not_fooled": "Not fooled",
+	&"high_water": "High water",
+	&"excuse_me": "Excuse me",
+	&"sinking_feeling": "A sinking feeling",
+	&"on_the_hour": "On the hour",
+	&"burial_at_sea": "Burial at sea",
+	&"shaken_off": "Shaken off",
 }
 
 var bubble: SpeechBubble

@@ -316,6 +316,19 @@ func fire_ball(at: Vector3, n: int, r: float) -> void:
 		)
 
 
+## One drop of a great deal, going where the rest is going.
+func gush(at: Vector3, v: Vector3, spread: float, lands: float) -> void:
+	_chips.add(
+		at,
+		v * _rng.randf_range(0.8, 1.1) + _spread(spread),
+		_rng.randf_range(0.8, 2.6),
+		Vector2(0.03, 0.09) * _rng.randf_range(0.7, 1.9),
+		Color(0.62, 0.76, 0.8, 1.0),
+		Vector3(0.25, FALL, lands),
+		Vector3(4.0, _rng.randf(), 1.0)
+	)
+
+
 ## `lands`: how high the water stands there; it falls no further.
 func water(at: Vector3, n: int, up: float, color: Color, lands: float = NAN) -> void:
 	if is_nan(lands):
@@ -381,6 +394,16 @@ func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
 			_blast(e)
 		&"burst":
 			_burst(e)
+		&"whoomp":
+			_whoomp(e)
+		&"foundered":
+			var p: Vector3 = _at(e["p"])
+			for k: int in 5:
+				water(p + Vector3((k - 2) * 1.5, 0.1, 0.8), 40, 5.0, Color(0.6, 0.72, 0.76))
+			dust(p, 16, STEAM, Vector3(0, 1.4, 0.5), 1.6, 0.8, 2.0)
+		&"duck":
+			var p: Vector3 = _at(e["p"], 1.6)
+			dust(p, 12, EARTH_DUST, Vector3(0, 0.9, 0.6), 1.6, 0.5, 1.4)
 		&"loose":
 			# A tick from the root, and a little of what held it.
 			var p: Vector3 = _at(e["p"])
@@ -613,6 +636,25 @@ func _splash(e: Dictionary) -> void:
 			p.y = float(w["y"])
 	var k: float = clampf(float(e["v"]) * sqrt(float(e["mass"])) / 90.0, 0.25, 1.6)
 	water(p, int(80 * k), 3.0 + 5.0 * k, Color(0.78, 0.92, 0.96))
+
+
+## Blue first, then green, then a great deal of regret.
+func _whoomp(e: Dictionary) -> void:
+	var p: Vector3 = _at(e["p"], 0.8)
+	var r: float = float(e["r"])
+	flash(p, Color(0.5, 0.75, 1.0), 14.0, r * 6.0)
+	for i: int in int(40 * amount):
+		var a: float = _rng.randf() * TAU
+		var way := Vector3(cos(a), absf(sin(a)) * 0.8, _rng.randf_range(-0.2, 0.7))
+		_puffs.add(
+			p + way * r * 0.3,
+			way * r * _rng.randf_range(2.0, 3.6),
+			_rng.randf_range(0.3, 0.75),
+			Vector2(r * 0.12, r * 0.4),
+			Color(0.35, 0.5, 0.55, 1.7),
+			Vector3(3.0, -0.8, -99.0),
+			Vector3(_rng.randf_range(-1.5, 1.5), _rng.randf(), 1.0)
+		)
 
 
 func _blast(e: Dictionary) -> void:

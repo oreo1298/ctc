@@ -263,6 +263,8 @@ if __name__ == "__main__":
     CAST |= saffron.CAST
     import frost  # noqa: E402
     CAST |= frost.CAST
+    import fen  # noqa: E402
+    CAST |= fen.CAST
     src, skel, out, *names = sys.argv[sys.argv.index("--") + 1:]
     base = dict(np.load(src)); rest = json.load(open(skel))
     for name in names or CAST:

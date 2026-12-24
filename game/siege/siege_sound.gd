@@ -271,7 +271,7 @@ func _winter(e: Dictionary) -> void:
 				_:
 					foley.play("bear_grumble", _at(e), -3.0)
 		&"winding":
-			_machines.wind_hers(float(e["t"]) / Units.TICKS_PER_SECOND)
+			_machines.wind_hers(float(e["ticks"]) / Units.TICKS_PER_SECOND)
 		&"reply":
 			foley.play("loose", _at(e), -2.0, 0.82)
 			foley.play("swing", _at(e), -5.0, 0.85)
