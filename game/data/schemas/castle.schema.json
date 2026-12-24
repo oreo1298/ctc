@@ -184,7 +184,9 @@
 							"ice",
 							"glacier",
 							"snow",
-							"packed"
+							"packed",
+							"molten",
+							"dough"
 						]
 					},
 					"style": {
@@ -271,6 +273,16 @@
 						"exclusiveMinimum": 0,
 						"description": "Mass as a multiple of the normal."
 					},
+					"damp": {
+						"type": "number",
+						"minimum": 0,
+						"description": "How soon it stops swinging, for things on chains."
+					},
+					"stiff": {
+						"type": "number",
+						"minimum": 0,
+						"description": "How soon it stops turning, for things on chains."
+					},
 					"radius": {
 						"type": "number",
 						"exclusiveMinimum": 0
@@ -318,6 +330,34 @@
 					"beam": {
 						"type": "boolean",
 						"description": "A mirror: throws the sun to its left."
+					},
+					"charge": {
+						"type": "object",
+						"description": "Goes off like this instead of like its material.",
+						"properties": {
+							"radius": {
+								"type": "number",
+								"exclusiveMinimum": 0
+							},
+							"impulse": {
+								"type": "number",
+								"exclusiveMinimum": 0
+							},
+							"damage": {
+								"type": "number",
+								"exclusiveMinimum": 0
+							},
+							"show": {
+								"type": "number",
+								"exclusiveMinimum": 0
+							}
+						},
+						"required": [
+							"radius",
+							"impulse",
+							"damage"
+						],
+						"additionalProperties": false
 					},
 					"comes_off": {
 						"type": "boolean",
@@ -465,6 +505,9 @@
 							"sunbathe",
 							"skate",
 							"polish",
+							"knead",
+							"pump",
+							"forge",
 							"sob",
 							"keep"
 						]
@@ -494,6 +537,10 @@
 					},
 					"impact_speed": {
 						"type": "number"
+					},
+					"iron": {
+						"type": "boolean",
+						"description": "Wears enough of it for a magnet to notice."
 					},
 					"hideouts": {
 						"type": "array",
@@ -782,6 +829,238 @@
 						"by",
 						"from",
 						"aim"
+					],
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		},
+		"cinder": {
+			"type": "object",
+			"description": "What people with a trade do here (game/sim/cinder.gd).",
+			"properties": {
+				"throws": {
+					"type": "object",
+					"description": "Somebody who throws a stone back after every shot, through whatever pane is in front of him.",
+					"properties": {
+						"by": {
+							"type": "string",
+							"minLength": 1
+						},
+						"aim": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 1,
+							"description": "How far each stone lands from our engine; the last one repeats."
+						},
+						"after": {
+							"type": "integer",
+							"minimum": 1
+						}
+					},
+					"required": [
+						"by",
+						"aim"
+					],
+					"additionalProperties": false
+				},
+				"dough": {
+					"type": "object",
+					"description": "What rises `by` metres after every shot.",
+					"properties": {
+						"part": {
+							"type": "string",
+							"minLength": 1
+						},
+						"by": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"steps": {
+							"type": "integer",
+							"minimum": 1
+						},
+						"low": {
+							"type": "number",
+							"description": "How far it can sink below where it began, m."
+						}
+					},
+					"required": [
+						"part",
+						"by",
+						"steps"
+					],
+					"additionalProperties": false
+				},
+				"magnet": {
+					"type": "object",
+					"description": "A lodestone. Parts it holds from the start have it in `held`.",
+					"properties": {
+						"part": {
+							"type": "string",
+							"minLength": 1
+						},
+						"reach": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"pull": {
+							"type": "number",
+							"exclusiveMinimum": 0,
+							"description": "m/s² close by."
+						}
+					},
+					"required": [
+						"part",
+						"reach",
+						"pull"
+					],
+					"additionalProperties": false
+				},
+				"pump": {
+					"type": "object",
+					"description": "Parts that burn and are kept from doing worse as long as the pump and one of its crew are in order.",
+					"properties": {
+						"parts": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"minItems": 1
+						},
+						"by": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"minItems": 1
+						},
+						"burning": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"minItems": 1
+						},
+						"lag": {
+							"type": "number",
+							"minimum": 0,
+							"description": "Seconds until everything is dry."
+						}
+					},
+					"required": [
+						"parts",
+						"by",
+						"burning",
+						"lag"
+					],
+					"additionalProperties": false
+				},
+				"hammer": {
+					"type": "object",
+					"description": "A trip hammer.",
+					"properties": {
+						"part": {
+							"type": "string",
+							"minLength": 1
+						},
+						"every": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"beds": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"minItems": 1,
+							"description": "What stops it, from the top down."
+						},
+						"bottom": {
+							"type": "number"
+						}
+					},
+					"required": [
+						"part",
+						"every",
+						"beds"
+					],
+					"additionalProperties": false
+				},
+				"crucible": {
+					"type": "object",
+					"description": "Molten bronze that comes out when it is tipped.",
+					"properties": {
+						"part": {
+							"type": "string",
+							"minLength": 1
+						},
+						"drops": {
+							"type": "integer",
+							"minimum": 1
+						}
+					},
+					"required": [
+						"part",
+						"drops"
+					],
+					"additionalProperties": false
+				},
+				"sheds": {
+					"const": true,
+					"description": "Parts tagged \"thick\" keep a bang to themselves."
+				},
+				"dragon": {
+					"type": "object",
+					"description": "Breathes on what flies at it.",
+					"properties": {
+						"head": {
+							"type": "string",
+							"minLength": 1
+						},
+						"bellows": {
+							"type": "string",
+							"minLength": 1
+						},
+						"mouth": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"by": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"minItems": 1
+						},
+						"reach": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"breath": {
+							"type": "number",
+							"exclusiveMinimum": 0,
+							"description": "Seconds it takes to breathe in."
+						}
+					},
+					"required": [
+						"head",
+						"bellows",
+						"mouth",
+						"by",
+						"reach",
+						"breath"
 					],
 					"additionalProperties": false
 				}

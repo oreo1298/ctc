@@ -11,7 +11,27 @@ extends Node
 ## Several cameras are separated by "/": each takes every moment.
 
 const MOMENTS: Array[StringName] = [
-	&"fired", &"impact", &"blast", &"won", &"adrift", &"reply", &"thud", &"loose", &"beast"
+	&"fired",
+	&"impact",
+	&"blast",
+	&"won",
+	&"adrift",
+	&"reply",
+	&"thud",
+	&"loose",
+	&"beast",
+	&"spoiled",
+	&"bent",
+	&"dough",
+	&"baking",
+	&"baked",
+	&"pump",
+	&"ablaze",
+	&"pour",
+	&"breath",
+	&"hot",
+	&"sneeze",
+	&"out_of_puff"
 ]
 
 var out_dir: String = ""

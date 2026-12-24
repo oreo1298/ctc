@@ -14,6 +14,9 @@ const SNOW: float = 700.0
 const STILL_TICKS: int = 24
 const AFTER_IMPACT_TICKS: int = 170
 const MAX_TICKS: int = 720
+## What a red-hot stone sets alight round where it lands, m.
+const HOT_REACH: float = 1.3
+const HOT_BITE: float = 14.0
 
 var ammo: Dictionary = {}
 var shape: String = "circle"
@@ -30,6 +33,8 @@ var volley: int = 0
 var prev_pos: Vector2 = Vector2.ZERO
 ## Awnings it has come off so far.
 var bounces: int = 0
+## It has been through a dragon.
+var hot: bool = false
 
 var _fx: Dictionary = {}
 var _since_impact: int = 0
@@ -230,6 +235,18 @@ func _finish(remove: bool) -> void:
 		sim.remove_body(self, &"gone")
 
 
+## Breathed on by something that means it.
+func heat() -> void:
+	hot = true
+	if shape == "keg":
+		_explode()
+	elif shape == "flask":
+		sim.emit(&"trick", {"id": eid, "what": "pop", "p": pos_m()})
+		_spill()
+	else:
+		sim.emit(&"hot", {"id": eid, "p": pos_m()})
+
+
 func _do_trick() -> void:
 	if _spent:
 		return
@@ -266,6 +283,8 @@ func _first_impact() -> void:
 			}
 		)
 	)
+	if hot:
+		sim.ignite_area(position, HOT_REACH, HOT_BITE)
 	if _spent:
 		return
 	match shape:

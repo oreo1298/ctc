@@ -40,6 +40,8 @@ var generation: int = 0
 var burning: bool = false
 var frozen: bool = false
 var wet: bool = false
+## On fire, and somebody sees to it that it stays at that.
+var kept: bool = false
 var fuse: int = -1
 ## Local px -> pattern metres; pieces continue their parent's pattern.
 var uv: Transform2D = Transform2D.IDENTITY
@@ -309,6 +311,9 @@ func feel(by: SimBody, ns: float, at: Vector2) -> void:
 	var mult: float = CRASH_FORCE
 	if by is SimShot:
 		mult = (by as SimShot).damage_multiplier(material_id) * SHOT_FORCE
+		if material_id == "glass":
+			# A window does not stop a stone, however well it is puttied in.
+			_striker = by
 	if ns > _pending_impulse:
 		_pending_impulse = ns
 		_pending_point = at
@@ -405,7 +410,8 @@ func _explode() -> void:
 
 func _burst() -> void:
 	sim.part_broken(self, [] as Array[PackedVector2Array], _hit_local, "powder")
-	sim.blast(position, mat["explosive"], self, 0.75, blame())
+	var charge: Dictionary = spec.get("charge", mat["explosive"])
+	sim.blast(position, charge, self, float(charge.get("show", 0.75)), blame())
 
 
 ## Convex cells in local px.
@@ -516,6 +522,8 @@ func freeze_solid() -> void:
 
 
 func _burn() -> void:
+	if kept:
+		return
 	hp -= max_hp * float(mat.get("burn_rate", 0.12)) / Units.TICKS_PER_SECOND
 	_burn_ticks += 1
 	if _burn_ticks % 24 == 0:

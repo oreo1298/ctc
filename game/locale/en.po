@@ -96,6 +96,10 @@ msgstr "A great-great-uncle"
 msgid "A judgement! And about time!"
 msgstr "A judgement! And about time!"
 
+#: data/castles/powder-works.json
+msgid "A king does not take off his boots."
+msgstr "A king does not take off his boots."
+
 #: data/lines.json
 msgid "A knight"
 msgstr "A knight"
@@ -341,6 +345,24 @@ msgstr "At night. In my nightshirt."
 msgid "Audience! I am AUDIENCE!"
 msgstr "Audience! I am AUDIENCE!"
 
+#: data/castles/bakehouse.json
+#: data/castles/hammer-mill.json
+#: data/castles/house-on-fire.json
+#: data/castles/lodestone.json
+msgid "Aunt Angharad"
+msgstr "Aunt Angharad"
+
+#: data/castles/bakehouse.json
+#: data/castles/bell-foundry.json
+#: data/castles/glass-house.json
+#: data/castles/house-on-fire.json
+msgid "Aunt Blodwen"
+msgstr "Aunt Blodwen"
+
+#: data/castles/bakehouse.json
+msgid "Aunt Blodwen bakes the royal bread. She has always baked the royal bread."
+msgstr "Aunt Blodwen bakes the royal bread. She has always baked the royal bread."
+
 #: data/castles/windcatcher.json
 #: data/lines.json
 msgid "Aunt Cordelia"
@@ -349,6 +371,17 @@ msgstr "Aunt Cordelia"
 #: data/castles/windcatcher.json
 msgid "Aunt Cordelia has a tower that catches the breeze."
 msgstr "Aunt Cordelia has a tower that catches the breeze."
+
+#: data/castles/bell-foundry.json
+#: data/castles/glass-house.json
+#: data/castles/hammer-mill.json
+#: data/castles/house-on-fire.json
+msgid "Aunt Dilys"
+msgstr "Aunt Dilys"
+
+#: data/castles/glass-house.json
+msgid "Aunt Dilys makes windows for a living. A LIVING, Pip."
+msgstr "Aunt Dilys makes windows for a living. A LIVING, Pip."
 
 #: data/castles/bad-air.json
 #: data/castles/houseboat.json
@@ -954,6 +987,13 @@ msgstr "Cousin Fenna"
 msgid "Cousin Florian"
 msgstr "Cousin Florian"
 
+#: data/castles/bakehouse.json
+#: data/castles/glass-house.json
+#: data/castles/hammer-mill.json
+#: data/castles/lodestone.json
+msgid "Cousin Ifor"
+msgstr "Cousin Ifor"
+
 #: data/castles/windcatcher.json
 #: data/lines.json
 msgid "Cousin Isidore"
@@ -992,6 +1032,17 @@ msgstr "Cousin Maarten"
 #: data/castles/painted-house.json
 msgid "Cousin Maarten paints. He has painted the whole family, life size, and cut them out."
 msgstr "Cousin Maarten paints. He has painted the whole family, life size, and cut them out."
+
+#: data/castles/bakehouse.json
+#: data/castles/bell-foundry.json
+#: data/castles/house-on-fire.json
+#: data/castles/powder-works.json
+msgid "Cousin Myfanwy"
+msgstr "Cousin Myfanwy"
+
+#: data/castles/powder-works.json
+msgid "Cousin Myfanwy makes my powder. She has not got eyebrows, so one cannot tell what she thinks."
+msgstr "Cousin Myfanwy makes my powder. She has not got eyebrows, so one cannot tell what she thinks."
 
 #: data/castles/the-wedding.json
 #: data/castles/toll-bridge.json
@@ -1233,6 +1284,10 @@ msgstr "Does this mean I have the evening off?"
 #: ui/settings_card.gd
 msgid "Done"
 msgstr "Done"
+
+#: data/materials.json
+msgid "Dough"
+msgstr "Dough"
 
 #: data/lines.json
 msgid "Down she goes. I do like a good pace."
@@ -1741,6 +1796,14 @@ msgstr "Grandmother's scarf"
 msgid "Grass"
 msgstr "Grass"
 
+#: data/castles/the-dragon.json
+msgid "Great-Aunt Bronwen"
+msgstr "Great-Aunt Bronwen"
+
+#: data/castles/the-dragon.json
+msgid "Great-Aunt Bronwen made my crown. It has never fitted."
+msgstr "Great-Aunt Bronwen made my crown. It has never fitted."
+
 #: data/castles/weigh-house.json
 #: data/lines.json
 msgid "Great-Aunt Constance"
@@ -1908,6 +1971,10 @@ msgstr "He has stones in his pockets!"
 msgid "He is heavier! Aim at him!"
 msgstr "He is heavier! Aim at him!"
 
+#: data/castles/bell-foundry.json
+msgid "He is pouring another one tomorrow. I should like to be in time for it."
+msgstr "He is pouring another one tomorrow. I should like to be in time for it."
+
 #: data/lines.json
 msgid "He pushed!"
 msgstr "He pushed!"
@@ -1923,6 +1990,14 @@ msgstr "He says it is no trouble until about March."
 #: data/castles/the-icehouse.json
 msgid "He says it keeps. So does fish."
 msgstr "He says it keeps. So does fish."
+
+#: data/castles/bell-foundry.json
+msgid "He says that it is a perfect likeness."
+msgstr "He says that it is a perfect likeness."
+
+#: data/castles/house-on-fire.json
+msgid "He sends me a bill for the water, because it is the King's river."
+msgstr "He sends me a bill for the water, because it is the King's river."
 
 #: data/castles/built-on-sand.json
 msgid "He used it to stop a draught."
@@ -2091,6 +2166,10 @@ msgstr "I am NOT carrying that down the stairs!"
 msgid "I am bringing both."
 msgstr "I am bringing both."
 
+#: data/castles/bakehouse.json
+msgid "I am coming. I have brought something to see it with."
+msgstr "I am coming. I have brought something to see it with."
+
 #: data/lines.json
 msgid "I am doooone!"
 msgstr "I am doooone!"
@@ -2146,6 +2225,10 @@ msgstr "I am so very sorry for your loss. Which one is it?"
 #: data/lines.json
 msgid "I am up! I am up."
 msgstr "I am up! I am up."
+
+#: data/castles/powder-works.json
+msgid "I asked for a tour. She said to take my boots off and not to rustle."
+msgstr "I asked for a tour. She said to take my boots off and not to rustle."
 
 #: data/lines.json
 msgid "I asked for the top. I was told it was much the same."
@@ -2394,6 +2477,10 @@ msgstr "I have left something in the oven!"
 #: data/lines.json
 msgid "I have lost my other horn."
 msgstr "I have lost my other horn."
+
+#: data/castles/lodestone.json
+msgid "I have my sword back. Also a great many horseshoes."
+msgstr "I have my sword back. Also a great many horseshoes."
 
 #: data/lines.json
 msgid "I have nearly finished."
@@ -2767,6 +2854,14 @@ msgstr "I would like to go home now."
 msgid "I would like to see this one fly!"
 msgstr "I would like to see this one fly!"
 
+#: data/castles/hammer-mill.json
+msgid "I wrote again. I shall now tell her in person, from here."
+msgstr "I wrote again. I shall now tell her in person, from here."
+
+#: data/castles/hammer-mill.json
+msgid "I wrote to Aunt Angharad to complain about the noise."
+msgstr "I wrote to Aunt Angharad to complain about the noise."
+
 #: data/lines.json
 msgid "I yield, I yield."
 msgstr "I yield, I yield."
@@ -2782,6 +2877,10 @@ msgstr "I'm not insured for this!"
 #: data/materials.json
 msgid "Ice"
 msgstr "Ice"
+
+#: data/castles/lodestone.json
+msgid "Idris says that they are welcome to leave whenever they like."
+msgstr "Idris says that they are welcome to leave whenever they like."
 
 #: data/lines.json
 msgid "If anyone objects, a letter would do."
@@ -2823,6 +2922,10 @@ msgstr "In which Cousin Wendel refuses to stay put"
 msgid "In which Uncle Torsten goes south"
 msgstr "In which Uncle Torsten goes south"
 
+#: data/castles/bell-foundry.json
+msgid "In which a bell is cast, widely"
+msgstr "In which a bell is cast, widely"
+
 #: data/castles/weigh-house.json
 msgid "In which a fair balance is struck"
 msgstr "In which a fair balance is struck"
@@ -2843,6 +2946,10 @@ msgstr "In which completion is expected shortly"
 msgid "In which everybody is asked to stay where they are"
 msgstr "In which everybody is asked to stay where they are"
 
+#: data/castles/lodestone.json
+msgid "In which everybody is drawn together"
+msgstr "In which everybody is drawn together"
+
 #: data/castles/rocket-festival.json
 msgid "In which everything goes up"
 msgstr "In which everything goes up"
@@ -2851,6 +2958,10 @@ msgstr "In which everything goes up"
 msgid "In which everything must go"
 msgstr "In which everything must go"
 
+#: data/castles/powder-works.json
+msgid "In which felt slippers are worn"
+msgstr "In which felt slippers are worn"
+
 #: data/castles/tumbledown-tower.json
 msgid "In which gravity is owed thirty years"
 msgstr "In which gravity is owed thirty years"
@@ -2858,6 +2969,14 @@ msgstr "In which gravity is owed thirty years"
 #: data/castles/the-baths.json
 msgid "In which it is nearly eight o'clock"
 msgstr "In which it is nearly eight o'clock"
+
+#: data/castles/hammer-mill.json
+msgid "In which nobody can hear a word"
+msgstr "In which nobody can hear a word"
+
+#: data/castles/house-on-fire.json
+msgid "In which nobody is alarmed"
+msgstr "In which nobody is alarmed"
 
 #: data/castles/bad-air.json
 msgid "In which nobody is to light anything"
@@ -2879,6 +2998,14 @@ msgstr "In which somebody speaks up"
 msgid "In which someone gets up on the wrong side"
 msgstr "In which someone gets up on the wrong side"
 
+#: data/castles/bakehouse.json
+msgid "In which something is rising"
+msgstr "In which something is rising"
+
+#: data/castles/glass-house.json
+msgid "In which stones are thrown"
+msgstr "In which stones are thrown"
+
 #: data/castles/the-funeral.json
 msgid "In which the King attends"
 msgstr "In which the King attends"
@@ -2898,6 +3025,10 @@ msgstr "In which the King meets his widow"
 #: data/castles/painted-house.json
 msgid "In which the King shoots a very good likeness"
 msgstr "In which the King shoots a very good likeness"
+
+#: data/castles/the-dragon.json
+msgid "In which the bill is presented"
+msgstr "In which the bill is presented"
 
 #: data/castles/icicle-gallery.json
 msgid "In which the ceiling has a point"
@@ -3055,6 +3186,10 @@ msgstr "Is this the overture?"
 msgid "It always does that."
 msgstr "It always does that."
 
+#: data/castles/the-dragon.json
+msgid "It fits. Look, Pip, it FITS. Do not breathe."
+msgstr "It fits. Look, Pip, it FITS. Do not breathe."
+
 #: data/lines.json
 msgid "It floats. I have tested it in a bucket."
 msgstr "It floats. I have tested it in a bucket."
@@ -3143,9 +3278,21 @@ msgstr "It is one minute past eight. The bath has not come down yet."
 msgid "It is only sand. So was the house."
 msgstr "It is only sand. So was the house."
 
+#: data/castles/house-on-fire.json
+msgid "It is only the one room, he says, and they have stopped using it."
+msgstr "It is only the one room, he says, and they have stopped using it."
+
+#: data/castles/house-on-fire.json
+msgid "It is out. So is everybody else."
+msgstr "It is out. So is everybody else."
+
 #: data/castles/rocket-festival.json
 msgid "It is the family fireworks tonight."
 msgstr "It is the family fireworks tonight."
+
+#: data/castles/bell-foundry.json
+msgid "It is the largest bell I own, and quite the lowest."
+msgstr "It is the largest bell I own, and quite the lowest."
 
 #: data/lines.json
 msgid "It is the only room where a letter stays put!"
@@ -3158,6 +3305,10 @@ msgstr "It is waiting in the yard."
 #: data/workshop.json
 msgid "It knows which way. It has never said why."
 msgstr "It knows which way. It has never said why."
+
+#: data/castles/glass-house.json
+msgid "It lets in a good deal more air."
+msgstr "It lets in a good deal more air."
 
 #: data/lines.json
 msgid "It looked bigger on the old map. I drew the old map."
@@ -3713,6 +3864,10 @@ msgstr "Mm? Is it breakfast?"
 msgid "Mmmf! MMMF!"
 msgstr "Mmmf! MMMF!"
 
+#: data/materials.json
+msgid "Molten bronze"
+msgstr "Molten bronze"
+
 #: data/looks/tempest.json
 msgid "Moon, rain and lightning. The rooms are the only warm thing for miles."
 msgstr "Moon, rain and lightning. The rooms are the only warm thing for miles."
@@ -3744,6 +3899,10 @@ msgstr "Music"
 #: classic/menu/settings_menu.gd
 msgid "Music volume"
 msgstr "Music volume"
+
+#: data/castles/lodestone.json
+msgid "My best sword flew out of its scabbard and went to live with Uncle Idris."
+msgstr "My best sword flew out of its scabbard and went to live with Uncle Idris."
 
 #: data/levels/greenmantle/greenmantle-12.json
 msgid "My cousin Wendel claims the Greenmantle crown. My crown. Flatten his keep."
@@ -4049,6 +4208,10 @@ msgstr "Now THAT is a bath."
 #: data/lines.json
 msgid "Now it is getting going!"
 msgstr "Now it is getting going!"
+
+#: data/castles/the-dragon.json
+msgid "Now she has come to collect, Pip. In a dragon."
+msgstr "Now she has come to collect, Pip. In a dragon."
 
 #: data/workshop.json
 msgid "Now they can watch it coming."
@@ -4817,6 +4980,10 @@ msgstr "She has not flinched yet."
 msgid "She has seen the error of her ways, brightly lit and from very close by."
 msgstr "She has seen the error of her ways, brightly lit and from very close by."
 
+#: data/castles/glass-house.json
+msgid "She has sent me a bill for one. It was open at the time, and I was leaving through it."
+msgstr "She has sent me a bill for one. It was open at the time, and I was leaving through it."
+
 #: data/castles/icicle-gallery.json
 msgid "She hung one over my chair. She said it was an honour."
 msgstr "She hung one over my chair. She said it was an honour."
@@ -4829,6 +4996,10 @@ msgstr "She is awaaay!"
 msgid "She is supposed to do that!"
 msgstr "She is supposed to do that!"
 
+#: data/castles/glass-house.json
+msgid "She may add these."
+msgstr "She may add these."
+
 #: data/lines.json
 msgid "She rolls, that one. You get used to it on the floor."
 msgstr "She rolls, that one. You get used to it on the floor."
@@ -4836,6 +5007,10 @@ msgstr "She rolls, that one. You get used to it on the floor."
 #: data/lines.json
 msgid "She says left! I say left of WHAT!"
 msgstr "She says left! I say left of WHAT!"
+
+#: data/castles/the-dragon.json
+msgid "She says that is because I have never paid for it, and she has let it out a little every year."
+msgstr "She says that is because I have never paid for it, and she has let it out a little every year."
 
 #: data/castles/burning-glass.json
 msgid "She uses it to hold up a mirror."
@@ -4848,6 +5023,10 @@ msgstr "She was drying."
 #: data/lines.json
 msgid "She will have seen us by now. She will be warming up her elbow."
 msgstr "She will have seen us by now. She will be warming up her elbow."
+
+#: data/castles/hammer-mill.json
+msgid "She wrote back: WHAT?"
+msgstr "She wrote back: WHAT?"
 
 #: data/lines.json
 msgid "She'll not like that."
@@ -4938,6 +5117,13 @@ msgstr "Sir Godfrey"
 #: data/castles/quiet-house.json
 msgid "Sir Halvard"
 msgstr "Sir Halvard"
+
+#: data/castles/bakehouse.json
+#: data/castles/bell-foundry.json
+#: data/castles/glass-house.json
+#: data/castles/hammer-mill.json
+msgid "Sir Ieuan"
+msgstr "Sir Ieuan"
 
 #: data/castles/star-shaft.json
 msgid "Sir Lambert"
@@ -5701,9 +5887,17 @@ msgstr "The Avenue of Ancestors"
 msgid "The Awning Market"
 msgstr "The Awning Market"
 
+#: data/castles/bakehouse.json
+msgid "The Bakehouse"
+msgstr "The Bakehouse"
+
 #: data/castles/the-baths.json
 msgid "The Baths"
 msgstr "The Baths"
+
+#: data/castles/bell-foundry.json
+msgid "The Bell Foundry"
+msgstr "The Bell Foundry"
 
 #: data/levels/mirefen/mirefen-12.json
 msgid "The Bog King says Mirefen Hall is unsinkable. It is built on a swamp. Test that."
@@ -5744,6 +5938,10 @@ msgstr "The Crucible"
 #: data/lines.json
 msgid "The DRESS!"
 msgstr "The DRESS!"
+
+#: data/castles/the-dragon.json
+msgid "The Dragon"
+msgstr "The Dragon"
 
 #: data/levels/greenmantle/greenmantle-03.json
 msgid "The Duke and Duchess of Fennick sit on matching thrones. Matching!"
@@ -5789,9 +5987,17 @@ msgstr "The Gatehouse"
 msgid "The Gatekeeper of Qal'at put iron on his gate. I put iron on my lunch."
 msgstr "The Gatekeeper of Qal'at put iron on his gate. I put iron on my lunch."
 
+#: data/castles/glass-house.json
+msgid "The Glass House"
+msgstr "The Glass House"
+
 #: data/levels/cinderreach/cinderreach-05.json
 msgid "The Gunner General keeps his powder in a tidy row. Tidiness should be rewarded."
 msgstr "The Gunner General keeps his powder in a tidy row. Tidiness should be rewarded."
+
+#: data/castles/hammer-mill.json
+msgid "The Hammer Mill"
+msgstr "The Hammer Mill"
 
 #: data/castles/hanging-house.json
 msgid "The Hanging House"
@@ -5804,6 +6010,10 @@ msgstr "The Hermit King lives atop an icy crag and refuses to come down. Assist.
 #: data/levels/skyreach/skyreach-12.json
 msgid "The High King of Skyreach sits on the roof of the world and says everything is beneath him. Correct him."
 msgstr "The High King of Skyreach sits on the roof of the world and says everything is beneath him. Correct him."
+
+#: data/castles/house-on-fire.json
+msgid "The House on Fire"
+msgstr "The House on Fire"
 
 #: data/castles/house-on-runners.json
 msgid "The House on Runners"
@@ -5853,6 +6063,10 @@ msgstr "The Last Light"
 msgid "The Likeness"
 msgstr "The Likeness"
 
+#: data/castles/lodestone.json
+msgid "The Lodestone"
+msgstr "The Lodestone"
+
 #: data/castles/the-lodger.json
 msgid "The Lodger"
 msgstr "The Lodger"
@@ -5885,6 +6099,10 @@ msgstr "The Painted House"
 #: data/levels/skyreach/skyreach-06.json
 msgid "The Pass Warden strung a bridge between two peaks and charges a toll both ways. Both!"
 msgstr "The Pass Warden strung a bridge between two peaks and charges a toll both ways. Both!"
+
+#: data/castles/powder-works.json
+msgid "The Powder Works"
+msgstr "The Powder Works"
 
 #: data/castles/quiet-house.json
 msgid "The Quiet House"
@@ -6358,6 +6576,10 @@ msgstr "The yard"
 msgid "The yellow part is my father's side. They went for the climate. They got it."
 msgstr "The yellow part is my father's side. They went for the climate. They got it."
 
+#: data/castles/lodestone.json
+msgid "Then the spoons. Then Sir Ieuan, who was wearing his."
+msgstr "Then the spoons. Then Sir Ieuan, who was wearing his."
+
 #: data/lines.json
 msgid "There are people in there with nothing on but a hat!"
 msgstr "There are people in there with nothing on but a hat!"
@@ -6405,6 +6627,10 @@ msgstr "There used to be two horns. Ask me about the other horn!"
 #: data/lines.json
 msgid "There! THERE! Who is laughing now?"
 msgstr "There! THERE! Who is laughing now?"
+
+#: data/castles/hammer-mill.json
+msgid "There. Now we can all hear ourselves think. I wish I had not."
+msgstr "There. Now we can all hear ourselves think. I wish I had not."
 
 #: data/lines.json
 msgid "There. THAT is how you let go."
@@ -6478,6 +6704,10 @@ msgstr "They pumped out the bottom of a lake and moved in."
 msgid "They said Michaelmas."
 msgstr "They said Michaelmas."
 
+#: data/castles/powder-works.json
+msgid "They will have heard that at home. They will have SEEN it at home."
+msgstr "They will have heard that at home. They will have SEEN it at home."
+
 #: data/castles/rocket-festival.json
 msgid "They wrote that it would be unsafe for me to attend."
 msgstr "They wrote that it would be unsafe for me to attend."
@@ -6549,6 +6779,10 @@ msgstr "This side is a penny!"
 #: data/lines.json
 msgid "This was supposed to be the happy day!"
 msgstr "This was supposed to be the happy day!"
+
+#: data/castles/bakehouse.json
+msgid "This week there was none, and she says I should come and see why."
+msgstr "This week there was none, and she says I should come and see why."
 
 #: data/looks/dust.json
 msgid "Three days of sand in everything, with the sun somewhere behind it."
@@ -6726,6 +6960,24 @@ msgstr "Uncle Cornelis"
 msgid "Uncle Cosmo"
 msgstr "Uncle Cosmo"
 
+#: data/castles/bell-foundry.json
+#: data/castles/glass-house.json
+#: data/castles/hammer-mill.json
+#: data/castles/house-on-fire.json
+msgid "Uncle Emlyn"
+msgstr "Uncle Emlyn"
+
+#: data/castles/bakehouse.json
+#: data/castles/bell-foundry.json
+#: data/castles/hammer-mill.json
+#: data/castles/house-on-fire.json
+msgid "Uncle Emrys"
+msgstr "Uncle Emrys"
+
+#: data/castles/bell-foundry.json
+msgid "Uncle Emrys has cast a bell in my honour. It is flat."
+msgstr "Uncle Emrys has cast a bell in my honour. It is flat."
+
 #: data/castles/grandmothers-keep.json
 #: data/castles/the-icehouse.json
 #: data/castles/thin-ice.json
@@ -6736,6 +6988,17 @@ msgstr "Uncle Frode"
 #: data/castles/the-icehouse.json
 msgid "Uncle Frode built this himself, with a saw."
 msgstr "Uncle Frode built this himself, with a saw."
+
+#: data/castles/bell-foundry.json
+#: data/castles/glass-house.json
+#: data/castles/house-on-fire.json
+#: data/castles/the-dragon.json
+msgid "Uncle Gethin"
+msgstr "Uncle Gethin"
+
+#: data/castles/house-on-fire.json
+msgid "Uncle Gethin keeps the fire brigade. He also keeps the fire."
+msgstr "Uncle Gethin keeps the fire brigade. He also keeps the fire."
 
 #: data/castles/short-weight-mill.json
 #: data/lines.json
@@ -6748,6 +7011,13 @@ msgstr "Uncle Hob"
 #: data/castles/the-baths.json
 msgid "Uncle Huib"
 msgstr "Uncle Huib"
+
+#: data/castles/bakehouse.json
+#: data/castles/hammer-mill.json
+#: data/castles/lodestone.json
+#: data/castles/powder-works.json
+msgid "Uncle Idris"
+msgstr "Uncle Idris"
 
 #: data/castles/houseboat.json
 #: data/castles/low-house.json
@@ -6956,6 +7226,10 @@ msgstr "We'll have to come back Tuesday."
 #: data/editor.json
 msgid "Wedge"
 msgstr "Wedge"
+
+#: data/castles/bakehouse.json
+msgid "Well done on the outside. We shall need more butter."
+msgstr "Well done on the outside. We shall need more butter."
 
 #: data/lines.json
 msgid "Well, I never!"

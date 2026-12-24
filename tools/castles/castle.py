@@ -110,6 +110,21 @@ class Castle:
             self.on((a + b) / 2, y + h, b - a, thick, floor, **({"id": ids} if ids else {}), **slab)
         return y + h + thick
 
+    def ledged(self, xs, y, h, t=0.7, lip=0.3, corbel=0.35, course=0.9, mat="stone", thick=0.24, floor="wood",
+               ids=None, wall=None, ledge=None, slab=None):
+        """Walls that go on up, with a ledge at `y + h` for the floors to lie
+        on, so that a floor can go and leave the walls standing. Returns the
+        foot of the next storey's walls; one stands `thick` above that."""
+        wall = wall or {}
+        for x in xs:
+            self.wall(x, y, t, h - corbel, course, mat, **wall)
+            self.on(x, y + h - corbel, t + 2 * lip, corbel, mat, **{**wall, "style": "corbel", **(ledge or {})})
+        slab = {"style": "floor" if floor == "wood" else "cornice", **(slab or {})}
+        for i in range(len(xs) - 1):
+            w = xs[i + 1] - xs[i] - t - 0.03
+            self.on((xs[i] + xs[i + 1]) / 2, y + h, w, thick, floor, **({"id": ids[i]} if ids else {}), **slab)
+        return y + h
+
     def merlons(self, x0, x1, y, w=0.55, h=0.75, gap=0.5, mat="stone", **kw):
         n = max(2, int((x1 - x0 + gap) // (w + gap)))
         step = (x1 - x0 - w) / (n - 1)

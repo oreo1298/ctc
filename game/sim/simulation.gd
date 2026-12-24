@@ -22,6 +22,9 @@ extends SubViewport
 ##   shot, impact, trick, shot_done, shot_over          projectiles
 ##   blast, burst, void, splash                         area effects
 ##   boing, rocket, beam, scorch                        awnings, fireworks, mirrors
+##   magnet, bent, spoiled, stroke, hoist, pour,
+##   cooled, dough, baking, baked, pump, ablaze,
+##   breath, sneeze, out_of_puff, hot                   people who work
 ##   style, won                                         score
 
 const MAX_BODIES: int = 330
@@ -70,6 +73,8 @@ var journal: Array[Dictionary] = []
 var winter: Winter = null
 ## Only where it is wet.
 var marsh: Marsh = null
+## Only where somebody has a trade.
+var cinder: Cinder = null
 ## Pools as they are now: the castle's own, and a flood moves one of them.
 var waters: Array[Dictionary] = []
 
@@ -147,6 +152,9 @@ func build(data: CastleData) -> void:
 	if not data.marsh.is_empty():
 		marsh = Marsh.new(self)
 		marsh.built()
+	if not data.cinder.is_empty():
+		cinder = Cinder.new(self)
+		cinder.built()
 	for a: Dictionary in data.actors:
 		var actor := SimActor.new()
 		actor.sim = self
@@ -262,6 +270,11 @@ func _add_part(
 		}
 	)
 	return p
+
+
+## Something new, made on the spot.
+func add_piece(spec: Dictionary) -> SimPart:
+	return _add_part(spec, Data.material(str(spec["material"])), null, 1)
 
 
 func _add_link(l: Dictionary) -> void:
@@ -431,6 +444,8 @@ func _carry_out(o: Dictionary) -> void:
 		winter.new_shot()
 	if marsh != null:
 		marsh.new_shot()
+	if cinder != null:
+		cinder.new_shot()
 	_shot_open = true
 	_since_done = 0
 	_since_impact = -1
@@ -493,6 +508,8 @@ func _physics_process(_delta: float) -> void:
 		score.watch()
 	if marsh != null:
 		marsh.tick()
+	if cinder != null:
+		cinder.tick()
 	_tick_water()
 	_tick_debris()
 	_tick_flow()
@@ -510,6 +527,8 @@ func _settle_in() -> void:
 			p.home = p.position
 	if marsh != null:
 		marsh.trim()
+	if cinder != null:
+		cinder.trim()
 	emit(&"ready")
 
 
@@ -550,6 +569,8 @@ func _close_shot() -> void:
 		winter.shot_over()
 	if marsh != null:
 		marsh.shot_over()
+	if cinder != null:
+		cinder.shot_over()
 	for a: SimActor in actors:
 		if not a.is_out():
 			a.consider_leaving(_scares)
@@ -566,13 +587,15 @@ func struck(at_m: Vector2, momentum: float, on: StringName, tag: StringName) -> 
 		winter.struck(at_m, momentum, on, tag)
 	if marsh != null:
 		marsh.struck(at_m, momentum)
+	if cinder != null:
+		cinder.struck(at_m, momentum, tag)
 
 
 func live_shots() -> Array[SimShot]:
 	return _live
 
 
-func add_thrown(b: SimThrown, n: int) -> void:
+func add_thrown(b: SimThrown, n: int, what: StringName = &"snow", by: int = -1) -> void:
 	b.sim = self
 	b.eid = _take_id()
 	bodies[b.eid] = b
@@ -582,6 +605,8 @@ func add_thrown(b: SimThrown, n: int) -> void:
 		{
 			"id": b.eid,
 			"n": n,
+			"what": what,
+			"by": by,
 			"r": b.radius_m,
 			"p": b.pos_m(),
 			"v": b.start_speed(),
@@ -736,6 +761,8 @@ func part_broken(
 			winter.broke(p)
 		if marsh != null:
 			marsh.broke(p)
+		if cinder != null:
+			cinder.broke(p)
 	if not cells.is_empty():
 		_jobs.append(_piece_job(p, cells, impact_local))
 	_shake_neighbours(p)
@@ -1052,6 +1079,8 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 	if marsh != null:
 		marsh.startle(Units.to_m(center))
 		marsh.flame(center, radius / Units.PX_PER_M * 0.5)
+	if cinder != null:
+		cinder.bang(Units.to_m(center), radius / Units.PX_PER_M)
 	scare(Units.to_m(center))
 	for b: SimBody in _near(center, radius, skip):
 		var off: Vector2 = b.position - center
@@ -1060,6 +1089,8 @@ func blast(center: Vector2, fx: Dictionary, skip: SimBody, show: float, by: Stri
 		if b is SimPart:
 			far = minf(far, _box_distance(b as SimPart, center) + 0.25 * far)
 		var f: float = 1.0 - far / radius
+		if cinder != null:
+			f *= cinder.shelter(center, b)
 		var dir: Vector2 = off.normalized() if off.length() > 1.0 else Vector2.UP
 		b.sleeping = false
 		b.apply_central_impulse(dir * impulse * f)
@@ -1085,6 +1116,8 @@ func ignite_area(center: Vector2, radius_m: float, dmg: float) -> void:
 	emit(&"burst", {"p": Units.to_m(center), "r": radius_m, "what": "fire"})
 	if marsh != null:
 		marsh.flame(center, radius_m)
+	if cinder != null:
+		cinder.flame(center, radius_m)
 	var r: float = radius_m * Units.PX_PER_M
 	for b: SimBody in _near(center, r * 2.5):
 		if b is SimPart:

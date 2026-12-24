@@ -28,6 +28,8 @@ var gusts: Dictionary = {}
 var winter: Dictionary = {}
 ## What the fen does here (sim/marsh.gd); empty everywhere else.
 var marsh: Dictionary = {}
+## What people with a trade do here (sim/cinder.gd); empty everywhere else.
+var cinder: Dictionary = {}
 var trebuchet: Vector2 = Vector2.ZERO
 var ground: PackedVector2Array = PackedVector2Array()
 var water: Array[Dictionary] = []
@@ -85,6 +87,8 @@ static func parse(d: Dictionary) -> CastleData:
 	c.winter = w if w is Dictionary else {}
 	var m: Variant = d.get("marsh", {})
 	c.marsh = m if m is Dictionary else {}
+	var trade: Variant = d.get("cinder", {})
+	c.cinder = trade if trade is Dictionary else {}
 	c.firm = int(d.get("firm", 0))
 	c.masons_lay = int(d.get("masons_lay", 0))
 	c.trebuchet = Units.vec2(d.get("trebuchet"), Vector2.ZERO)

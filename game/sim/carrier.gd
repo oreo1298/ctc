@@ -72,7 +72,7 @@ func _init(sim: Simulation, rule: Dictionary) -> void:
 	part.freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
 	part.freeze = true
 	# What stands in water does not burn. A boat on dry land does.
-	part.wet = kind in ["raft", "sink"]
+	part.wet = kind in ["raft", "sink", "rise"]
 
 
 ## Everything has settled: this is what level feels like.
@@ -221,6 +221,7 @@ func _plan() -> void:
 				turn = 0.022 * sin(k * PI) * (1.0 if steps % 2 == 0 else -1.0)
 		"walk":
 			_walk(now)
+		# "rise" goes where the dough tells it to.
 	if _step >= 0:
 		_step += 1
 		if _step > _step_ticks:

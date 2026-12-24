@@ -305,6 +305,50 @@
       "points": 40,
       "sounds": {"hit": "thatch_hit", "break": "thatch_break"}
     },
+    "molten": {
+      "name": "Molten bronze",
+      "density": 5200,
+      "hp_per_m2": 100000,
+      "impact_speed": 50,
+      "damage_scale": 0.0,
+      "friction": 0.04,
+      "bounce": 0.0,
+      "fracture": "chunks",
+      "pattern": "iron",
+      "colors": {
+        "base": "#ff9a2e",
+        "dark": "#a63d0c",
+        "light": "#ffe08a"
+      },
+      "points": 0,
+      "sounds": {
+        "hit": "iron_hit",
+        "break": "iron_break"
+      },
+      "grains": true
+    },
+    "dough": {
+      "name": "Dough",
+      "density": 520,
+      "hp_per_m2": 100000,
+      "impact_speed": 50,
+      "damage_scale": 0.0,
+      "friction": 0.9,
+      "bounce": 0.0,
+      "fracture": "tear",
+      "pattern": "cloth",
+      "colors": {
+        "base": "#e6d3a8",
+        "dark": "#b79a63",
+        "light": "#f7ebcc"
+      },
+      "points": 0,
+      "sounds": {
+        "hit": "thatch_hit",
+        "break": "thatch_break"
+      },
+      "grains": true
+    },
     "sand": {
       "name": "Sand",
       "density": 1500,
