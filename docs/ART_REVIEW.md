@@ -30,6 +30,19 @@ final blow, dispatch. The chandelier had dinner plans.*
 
 *The Likeness. The King calls it his best side.*
 
+![The eight castles of Skyreach](screenshots/2.0/realm-skyreach.webp)
+
+*Skyreach, one after the other. The balloons are up for sale.*
+
+<details>
+<summary>How it ends (spoilers)</summary>
+
+![Supper](screenshots/2.0/supper.webp)
+
+*Supper is at six.*
+
+</details>
+
 These were drawn in Forward+ at the High tier by a software renderer. A real
 graphics card draws the same picture; how *fast* is not known yet.
 
