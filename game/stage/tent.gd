@@ -377,9 +377,10 @@ func act(clip: String, mood: StringName, seconds: float) -> void:
 	_act = seconds
 
 
-func crowned(on: bool) -> void:
+## The saucepan is for as long as somebody else has the crown. Afterwards he
+## goes without: he has it back, and the goat has it.
+func at_peace(on: bool) -> void:
 	king.wear("Hat", not on)
-	king.wear("Crown", on)
 
 
 func dust(at: Vector3, n: int, wide: float, color: Color = Color(0.72, 0.66, 0.58, 0.5)) -> void:

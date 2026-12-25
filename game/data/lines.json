@@ -731,7 +731,21 @@
 		"gone": 7
 	},
 	"lines": {
+		"squire": {
+			"supper": [
+				"Sire. Bernard has the crown.",
+				"Perfectly, sire."
+			]
+		},
 		"king": {
+			"supper": [
+				"I should like it known that I have WON.",
+				"Bronwen is wearing a HAT.",
+				"I knocked down forty-eight castles for this.",
+				"Does it fit him?",
+				"Typical.",
+				"Is there any more soup?"
+			],
 			"loose": [
 				"Have some of that!",
 				"Special delivery!",
@@ -908,6 +922,9 @@
 			]
 		},
 		"wendel": {
+			"supper": [
+				"Is there any more bread?"
+			],
 			"taunt": [
 				"Missed! It looks better on me!",
 				"Is that ALL, cousin?",
@@ -2086,6 +2103,9 @@
 			]
 		},
 		"zenobia": {
+			"supper": [
+				"It is raining in my soup."
+			],
 			"taunt": [
 				"Look at me when I am BURNING you!",
 				"I was told I light up a room! Which room would you like?",
@@ -2367,6 +2387,9 @@
 			]
 		},
 		"thyra": {
+			"supper": [
+				"There was a pantry."
+			],
 			"taunt": [
 				"Elbow, dear. You are all elbow.",
 				"I had one of those before you had teeth.",
@@ -3066,6 +3089,9 @@
 			]
 		},
 		"bronwen": {
+			"supper": [
+				"It wanted something."
+			],
 			"taunt": [
 				"Eleven pounds, four shillings and sixpence. And the tin.",
 				"I sent it at Michaelmas. I sent it again at Easter. Now I have sent for a dragon.",
@@ -3104,6 +3130,14 @@
 			]
 		},
 		"mother": {
+			"supper": [
+				"Yes, dear. Elbows.",
+				"And no crowns at the table.",
+				"That is a hat, dear.",
+				"Forty-seven. And your own.",
+				"On the bench, with the others.",
+				"There is always more soup."
+			],
 			"up": [
 				"Up you get.",
 				"You are not hurt. You are lying down.",
@@ -3375,6 +3409,9 @@
 			]
 		},
 		"leberecht": {
+			"supper": [
+				"This is nice. We ought to do it every year."
+			],
 			"taunt": [
 				"Who is that? Is it the baby? He has got a beard.",
 				"I was on this branch when it was a stick.",

@@ -683,7 +683,11 @@ func _keep_ruin() -> void:
 
 func _leave() -> void:
 	if Game.replay.is_empty():
-		Game.goto_table()
+		# The last of them, for the first time: nobody goes back to the tent hungry.
+		if Game.first_win == castle.id and Campaign.finished(Game.save):
+			Game.goto_supper()
+		else:
+			Game.goto_table()
 	else:
 		Game.goto_menu()
 

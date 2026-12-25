@@ -350,8 +350,7 @@ related to. Everyone he is related to then had nowhere to live, and Home is the
 one castle that was left standing. He knocks that down as well. So the last
 picture of the campaign is the King, his squire, the goat, Mother and the
 entire family round one table in the ruin, in the rain, which is what she had
-been asking for since the invitation in the first castle. Then somebody says
-something about the soup.
+been asking for since the invitation in the first castle (§5.3).
 
 ## 5. After the shot
 
@@ -409,6 +408,28 @@ Everything it can wear is listed in `game/data/workshop.json`.
   faster and the chalk arc a little longer. The simulation does not know the
   yard exists, so replay codes work whatever the engine is wearing.
 - Anything can be tried on before it is paid for.
+
+### 5.3 Supper
+
+What comes after the forty-eighth castle, once, instead of the war table; after
+that it has a label of its own beside the maps. `game/siege/supper.gd`.
+
+Everybody sits along the far side of one long table, facing the audience, in
+the hall that used to be his. There is no roof, so the rain is in the soup.
+Mother has the middle, and his throne. In front of the family stand nine bowls;
+at the end of the table is a bench with nine places for crowns, and they are the
+crowns the relatives were wearing when he knocked their houses down.
+
+- **It takes a minute and a half, and nobody learns anything.** He says that he
+  has won. Mother says elbows. She does not allow crowns at the table. He points
+  out how many castles he knocked down for this one, and she corrects the number.
+- **The joke is on the player too.** The crown is what the whole campaign was
+  about. It goes on the bench with the others, and then the goat has it. It fits
+  him.
+- A tap finishes a sentence, another goes on to the next, and pause goes to
+  the end. The last picture stays up as long as anybody likes.
+- Nothing in it is simulated. It is the stage of the last castle with a hall and
+  a table set up on it (`game/stage/supper_hall.gd`).
 
 ## 6. How it is built
 
@@ -508,7 +529,10 @@ Everything is sampled or recorded, rendered to files by Python scripts in
   think he is dead. Cinderreach (`score_cinderreach.py`) puts it to work: a
   work song at 108 bpm in which the anvil has the off-beats, and a hymn in four
   parts, because everybody there can sing and none of them will be asked twice.
-* **Foley** (`foley.py`, `game/sound/foley.gd`): about 200 effects, each
+  Skyreach (`score_skyreach.py`) is the King's strut for the last time, in D
+  minor with a storm in it, until the held breath, where it is a music box
+  playing the lullaby it was made from, in the major. Supper is played to that.
+* **Foley** (`foley.py`, `game/sound/foley.gd`): about 320 effects, each
   layered from real recordings: a crack, a body, a low thump and a tail of
   debris. They are panned and dulled by distance, and share an outdoor reverb.
 * **Voices** (`voices.py`): gibberish spoken by open speech models, one voice
@@ -610,3 +634,7 @@ that no single one wins too easily.
 | 2026-12-25 | **The last castle is his own.** Every ending with a bigger villain in it made the King right. In this one everybody he has made homeless is living in his house, and the only way to win it back is to knock it down. No line explains it. |
 | 2026-12-25 | **The storm shoots after you do, not on a clock** (§4.7). Lightning every ten seconds would have made waiting the best move in the first castle of the realm. Struck once after each shot, it is a second shot you have to earn. |
 | 2026-12-25 | **Mother is not a boss with a health bar.** Grandmother was silenced and the dragon ran out of breath. A third boss to be hit would have been the same castle again, so this one cannot be: she stands people back up, and the answer is the house. |
+| 2026-12-25 | **The realm of heights is one block again** (`heights`, §4.7), and the post, the lightning and the stork are rules on top of the solver, like the trades in Cinderreach. A stone in a pipe is not in the physics at all: it is taken out at the funnel and put back at the desk. |
+| 2026-12-25 | **Ten relatives with one nose.** They are his own side, so they all have his. It is the only thing the ten models share, and it does more for the realm than a banner would. |
+| 2026-12-25 | **No crowns at the table** (§5.3). The first version of the supper said "no hats", and then half the family turned out to be wearing one. The King noticing that is better than what was there before. |
+| 2026-12-25 | **The last scene is not a cut-scene engine.** It is one list of lines, looks and camera positions in one file. There is one ending, and it did not need a tool. |

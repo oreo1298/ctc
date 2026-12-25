@@ -23,6 +23,11 @@ msgstr "%d characters"
 msgid "%d gr."
 msgstr "%d gr."
 
+#: siege/supper.gd
+#, c-format
+msgid "%d houses, %d stones, and nobody hurt who will admit to it."
+msgstr "%d houses, %d stones, and nobody hurt who will admit to it."
+
 #: classic/editor/editor.gd
 #, c-format
 msgid "%d m"
@@ -330,6 +335,10 @@ msgid "And for my final aaaact!"
 msgstr "And for my final aaaact!"
 
 #: data/lines.json
+msgid "And no crowns at the table."
+msgstr "And no crowns at the table."
+
+#: data/lines.json
 msgid "And stay out of it!"
 msgstr "And stay out of it!"
 
@@ -592,6 +601,7 @@ msgstr "Back to the map"
 msgid "Back to the new game"
 msgstr "Back to the new game"
 
+#: siege/supper.gd
 #: ui/yard_card.gd
 msgid "Back to the tent"
 msgstr "Back to the tent"
@@ -784,6 +794,10 @@ msgstr "Brittle Bones"
 #: ui/siege_hud.gd
 msgid "Broke the ice"
 msgstr "Broke the ice"
+
+#: data/lines.json
+msgid "Bronwen is wearing a HAT."
+msgstr "Bronwen is wearing a HAT."
 
 #: ui/hud.gd
 msgid "Bronze"
@@ -1494,6 +1508,10 @@ msgid "Do you want an apprentice? Do you want one TODAY?"
 msgstr "Do you want an apprentice? Do you want one TODAY?"
 
 #: data/lines.json
+msgid "Does it fit him?"
+msgstr "Does it fit him?"
+
+#: data/lines.json
 msgid "Does it have to look so much like a trebuchet?"
 msgstr "Does it have to look so much like a trebuchet?"
 
@@ -1898,6 +1916,10 @@ msgstr "Forty leagues of it, and not one of my cushions in the shade."
 #: data/lines.json
 msgid "Forty years. Forty years!"
 msgstr "Forty years. Forty years!"
+
+#: data/lines.json
+msgid "Forty-seven. And your own."
+msgstr "Forty-seven. And your own."
 
 #: ui/siege_hud.gd
 msgid "Found wanting"
@@ -3142,6 +3164,10 @@ msgid "I knew this would end badly. I said so at the wedding. The first one."
 msgstr "I knew this would end badly. I said so at the wedding. The first one."
 
 #: data/lines.json
+msgid "I knocked down forty-eight castles for this."
+msgstr "I knocked down forty-eight castles for this."
+
+#: data/lines.json
 msgid "I know the saying. I have never cared for it."
 msgstr "I know the saying. I have never cared for it."
 
@@ -3372,6 +3398,10 @@ msgstr "I should like a refund."
 #: data/castles/burning-glass.json
 msgid "I should like her to take a long look at herself."
 msgstr "I should like her to take a long look at herself."
+
+#: data/lines.json
+msgid "I should like it known that I have WON."
+msgstr "I should like it known that I have WON."
 
 #: data/lines.json
 msgid "I should like it written down that nobody ran."
@@ -3970,6 +4000,14 @@ msgid "Is there any butter?"
 msgstr "Is there any butter?"
 
 #: data/lines.json
+msgid "Is there any more bread?"
+msgstr "Is there any more bread?"
+
+#: data/lines.json
+msgid "Is there any more soup?"
+msgstr "Is there any more soup?"
+
+#: data/lines.json
 msgid "Is there more house? Can you do the other house?"
 msgstr "Is there more house? Can you do the other house?"
 
@@ -4169,6 +4207,10 @@ msgstr "It is only the one room, he says, and they have stopped using it."
 msgid "It is out. So is everybody else."
 msgstr "It is out. So is everybody else."
 
+#: data/lines.json
+msgid "It is raining in my soup."
+msgstr "It is raining in my soup."
+
 #: data/castles/cuckoo-clock.json
 msgid "It is right twice a day now. That is a great improvement."
 msgstr "It is right twice a day now. That is a great improvement."
@@ -4272,6 +4314,10 @@ msgstr "It still slips, then. The crown. Good."
 #: data/castles/cuckoo-clock.json
 msgid "It strikes every quarter of a minute. He says that is more often than other clocks."
 msgstr "It strikes every quarter of a minute. He says that is more often than other clocks."
+
+#: data/lines.json
+msgid "It wanted something."
+msgstr "It wanted something."
 
 #: data/castles/the-baths.json
 msgid "It wants to come up a great deal further. They have put weights on it."
@@ -5438,6 +5484,10 @@ msgstr "On Stilts"
 msgid "On a washing day!"
 msgstr "On a washing day!"
 
+#: data/lines.json
+msgid "On the bench, with the others."
+msgstr "On the bench, with the others."
+
 #: ui/siege_hud.gd
 msgid "On the hour"
 msgstr "On the hour"
@@ -5697,6 +5747,10 @@ msgstr "Peep."
 #: classic/editor/editor_palette.gd
 msgid "People"
 msgstr "People"
+
+#: data/lines.json
+msgid "Perfectly, sire."
+msgstr "Perfectly, sire."
 
 #: data/levels/saffron/saffron-06.json
 msgid "Pharaoh-ish Pteran built a pyramid. I didn't even know we had pyramids."
@@ -6470,6 +6524,10 @@ msgid "Sir Wilfred"
 msgstr "Sir Wilfred"
 
 #: data/lines.json
+msgid "Sire. Bernard has the crown."
+msgstr "Sire. Bernard has the crown."
+
+#: data/lines.json
 msgid "Sit up straight when you are attacking people."
 msgstr "Sit up straight when you are attacking people."
 
@@ -6795,6 +6853,14 @@ msgstr "Sunken Chapel"
 msgid "Sunset behind the keep, the fields already burning."
 msgstr "Sunset behind the keep, the fields already burning."
 
+#: ui/map_tabs.gd
+msgid "Supper"
+msgstr "Supper"
+
+#: siege/supper.gd
+msgid "Supper is at six. Do not be late."
+msgstr "Supper is at six. Do not be late."
+
 #: data/lines.json
 msgid "Sweep it back under the desert."
 msgstr "Sweep it back under the desert."
@@ -6999,6 +7065,10 @@ msgstr "That is NOT level!"
 #: data/lines.json
 msgid "That is NOT one of my taps!"
 msgstr "That is NOT one of my taps!"
+
+#: data/lines.json
+msgid "That is a hat, dear."
+msgstr "That is a hat, dear."
 
 #: data/lines.json
 msgid "That is a lake, Pip. That is also a lake. That was a road."
@@ -7471,6 +7541,10 @@ msgstr "The Ember Emperor's citadel has iron walls, stone towers and a magazine 
 #: data/levels/cinderreach/cinderreach-01.json
 msgid "The Ember Margrave sent me a housewarming present. It was on fire. So was my house."
 msgstr "The Ember Margrave sent me a housewarming present. It was on fire. So was my house."
+
+#: siege/supper.gd
+msgid "The End"
+msgstr "The End"
 
 #: data/castles/family-tree.json
 msgid "The Family Tree"
@@ -8230,6 +8304,10 @@ msgid "There is always more of it."
 msgstr "There is always more of it."
 
 #: data/lines.json
+msgid "There is always more soup."
+msgstr "There is always more soup."
+
+#: data/lines.json
 msgid "There is no hurry. There never is."
 msgstr "There is no hurry. There never is."
 
@@ -8252,6 +8330,10 @@ msgstr "There used to be a castle here"
 #: data/lines.json
 msgid "There used to be two horns. Ask me about the other horn!"
 msgstr "There used to be two horns. Ask me about the other horn!"
+
+#: data/lines.json
+msgid "There was a pantry."
+msgstr "There was a pantry."
 
 #: data/lines.json
 msgid "There! THERE! Who is laughing now?"
@@ -8440,6 +8522,10 @@ msgstr "This is my fifth trade. I liked the third."
 #: data/lines.json
 msgid "This is my third day of not scratching!"
 msgstr "This is my third day of not scratching!"
+
+#: data/lines.json
+msgid "This is nice. We ought to do it every year."
+msgstr "This is nice. We ought to do it every year."
 
 #: core/replay_code.gd
 msgid "This is not a replay code."
@@ -8679,6 +8765,10 @@ msgstr "Two point one seconds. I should have said two point three."
 #: data/workshop.json
 msgid "Two sieges for the price of one. No returns."
 msgstr "Two sieges for the price of one. No returns."
+
+#: data/lines.json
+msgid "Typical."
+msgstr "Typical."
 
 #: data/castles/barnabys-brewery.json
 #: data/castles/the-wedding.json
@@ -9274,6 +9364,10 @@ msgstr "Write that down, Pip!"
 #: ui/siege_hud.gd
 msgid "Wrong way round"
 msgstr "Wrong way round"
+
+#: data/lines.json
+msgid "Yes, dear. Elbows."
+msgstr "Yes, dear. Elbows."
 
 #: data/workshop.json
 msgid "Yet."

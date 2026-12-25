@@ -7,10 +7,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 *Working title, see [docs/classic/DESIGN.md §10](docs/classic/DESIGN.md#10-naming).*
 
-> **This is the 2.0 rebuild (branch `siegefall-2.0`).** Five of six realms are
-> ready, *Greenmantle*, *Saffron Reach*, *Frostfang*, *Mirefen* and *Cinderreach*:
-> forty castles in 3D, more than seventy relatives, a war table, trophies, a band
-> and replays. The title screen starts it, and the classic game (below) is still in the menu.
+> **This is the 2.0 rebuild (branch `siegefall-2.0`).** The whole campaign is
+> there, *Greenmantle*, *Saffron Reach*, *Frostfang*, *Mirefen*, *Cinderreach* and
+> *Skyreach*: forty-eight castles in 3D, more than eighty relatives, a war table,
+> trophies, a band, replays and an ending. The castle editor, packages and iOS
+> still have to catch up with it. The title screen starts it, and the classic game (below) is still in the menu.
 > It is not on the repository's default branch yet, so name the branch when
 > you clone:
 >

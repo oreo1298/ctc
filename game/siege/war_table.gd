@@ -53,7 +53,7 @@ func _ready() -> void:
 	_tent = Tent.new()
 	add_child(_tent)
 	_tent.setup(_sheet(), Quality.tier())
-	_tent.crowned(Campaign.finished(Game.save))
+	_tent.at_peace(Campaign.finished(Game.save))
 	_camera = Camera3D.new()
 	_camera.near = 0.05
 	_camera.far = 30.0
@@ -115,6 +115,7 @@ func _interface() -> void:
 	_tabs.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_tabs.show_realms(str(realm["id"]))
 	_tabs.picked.connect(open_map)
+	_tabs.supper.connect(leave.bind(Game.goto_supper))
 	_curtain = Curtain.new()
 	layer.add_child(_curtain)
 	_curtain.set_shut(true, true)
@@ -341,7 +342,7 @@ func _fall(id: String) -> void:
 	_oversee(id, 0.0)
 	_ease = 1.6
 	if Campaign.finished(Game.save):
-		_tent.crowned(true)
+		_tent.at_peace(true)
 	flag.visible = true
 	flag.position.y = 14.0
 	create_tween().tween_property(flag, "position:y", 0.0, 0.16).set_ease(Tween.EASE_IN)

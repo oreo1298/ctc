@@ -50,7 +50,21 @@ func setup(light: StageLight, tier: StageLight.Tier, roofs: Rect2) -> void:
 		_blow(int(46 * share), Color(0.86, 0.69, 0.46, 0.3), Vector2(9.0, 0.75), true)
 
 
-func _fall(k: Dictionary, share: float) -> void:
+## More of it over one place, for a close look: `area` is x and z, `top` where
+## it starts.
+func shower(area: Rect2, n: int, top: float) -> void:
+	var k: Dictionary = KINDS["rain"].duplicate()
+	k["n"] = n
+	k["size"] = Vector2(0.0055, 0.3)
+	k["fall"] = -10.0
+	var m: ShaderMaterial = _fall(k, 1.0, area, top)
+	m.set_shader_parameter("clear", Vector2(1.2, 3.0))
+	m.set_shader_parameter("tall", 11.0)
+
+
+func _fall(
+	k: Dictionary, share: float, area: Rect2 = Rect2(-24, -22, 98, 38), top: float = 28.0
+) -> ShaderMaterial:
 	var streak: bool = (k["size"] as Vector2).y > 0.1
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/fall.gdshader")
@@ -69,9 +83,13 @@ func _fall(k: Dictionary, share: float) -> void:
 	mm.use_custom_data = true
 	mm.mesh = quad
 	mm.instance_count = int(k["n"] * share)
-	var from: float = -6.0 if float(k["fall"]) > 0.0 else 28.0
+	var from: float = -6.0 if float(k["fall"]) > 0.0 else top
 	for i: int in mm.instance_count:
-		var at := Vector3(_rng.randf_range(-24.0, 74.0), from, _rng.randf_range(-22.0, 16.0))
+		var at := Vector3(
+			_rng.randf_range(area.position.x, area.end.x),
+			from,
+			_rng.randf_range(area.position.y, area.end.y)
+		)
 		if at.z > -2.4 and at.z < 2.4 and at.x > _roofs.position.x - 2.0 and at.x < _roofs.end.x:
 			at.z += 5.0
 		mm.set_instance_transform(i, Transform3D(Basis(), at))
@@ -86,6 +104,7 @@ func _fall(k: Dictionary, share: float) -> void:
 	mi.custom_aabb = AABB(Vector3(-60, -20, -60), Vector3(180, 90, 100))
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+	return m
 
 
 ## Sand along the ground and grains in the air.

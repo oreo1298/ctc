@@ -13,6 +13,8 @@ uniform float sway = 0.0;
 uniform vec2 size = vec2(0.01, 0.4);
 uniform float emit = 1.0;
 uniform bool streak = false;
+// How far from the lens it begins to show, and shows fully.
+uniform vec2 clear = vec2(12.0, 26.0);
 global uniform vec2 breeze;
 
 varying float seen;
@@ -33,7 +35,7 @@ void vertex() {
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(p, 1.0);
 	seen = smoothstep(0.0, 2.0, gone) * smoothstep(tall, tall - 3.0, gone);
 	// Not right in front of the lens.
-	seen *= smoothstep(12.0, 26.0, distance(at, CAMERA_POSITION_WORLD));
+	seen *= smoothstep(clear.x, clear.y, distance(at, CAMERA_POSITION_WORLD));
 	hot = 0.6 + 0.4 * sin(TIME * 9.0 + INSTANCE_CUSTOM.x * 300.0);
 }
 

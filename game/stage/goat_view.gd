@@ -7,6 +7,9 @@ extends Node3D
 
 const MODEL: String = "res://art/people/goat.glb"
 
+## The top of its head, as the head sees it.
+const CROWN_AT := Vector3(0.0, 0.16, 0.0)
+
 var mood: StringName = &"calm"
 var gaze: Vector3 = Vector3.INF
 var caged: bool = true
@@ -77,6 +80,20 @@ static func _build_cage(s: Vector2) -> MeshInstance3D:
 func free_from_cage() -> void:
 	caged = false
 	_cage.visible = false
+
+
+## Somebody else's. It fits.
+func crown(worn: MeshInstance3D) -> void:
+	var hat := MeshInstance3D.new()
+	hat.mesh = worn.mesh
+	for s: int in worn.mesh.get_surface_count():
+		hat.set_surface_override_material(s, worn.get_surface_override_material(s))
+	var box: AABB = worn.mesh.get_aabb()
+	var size: float = worn.global_basis.get_scale().x / _head.global_basis.get_scale().x * 0.95
+	var foot := Vector3(box.get_center().x, box.position.y, box.get_center().z)
+	var tip := Basis(Vector3(0, 0, 1), 0.12)
+	hat.transform = Transform3D(tip.scaled(Vector3.ONE * size), CROWN_AT - tip * (foot * size))
+	_head.add_child(hat)
 
 
 func bleat() -> void:

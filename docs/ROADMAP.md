@@ -17,8 +17,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | 4c | Frostfang (castles 17 to 24) | **done** |
 | 4d | Mirefen (castles 25 to 32) | **done** |
 | 4e | Cinderreach (castles 33 to 40) | **done** |
-| 4f | Skyreach (castles 41 to 48) | next |
-| 5 | Castle editor on the new look and parts; performance tiers; packages; iOS | |
+| 4f | Skyreach (castles 41 to 48) and the end of the campaign | **done** |
+| 5 | Castle editor on the new look and parts; performance tiers; packages; iOS | next |
 
 ## 1.0 (classic)
 

@@ -9,6 +9,7 @@ const SAVE_PATH: String = "user://save.json"
 const TITLE_SCENE: String = "res://siege/title.tscn"
 const TABLE_SCENE: String = "res://siege/war_table.tscn"
 const YARD_SCENE: String = "res://siege/yard.tscn"
+const SUPPER_SCENE: String = "res://siege/supper.tscn"
 const SIEGE_SCENE: String = "res://siege/siege.tscn"
 const CLASSIC_MENU_SCENE: String = "res://classic/menu/main_menu.tscn"
 const LEVEL_SCENE: String = "res://classic/level/level.tscn"
@@ -159,6 +160,10 @@ func _hang_trophy(castle: String) -> void:
 
 func goto_yard() -> void:
 	_change_scene(YARD_SCENE)
+
+
+func goto_supper() -> void:
+	_change_scene(SUPPER_SCENE)
 
 
 func goto_classic() -> void:

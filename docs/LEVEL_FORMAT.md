@@ -24,6 +24,7 @@ blocks, and a castle without the block never runs their code:
 | `winter` | the cold: ice that melts, icicles, thin ice, `quiet` (how much noise the slope puts up with), `snow` (where rolling things grow), `slick` ground, the `bear`, and `reply` (an engine that throws back) | `game/sim/winter.gd` |
 | `marsh` | the fen, see below | `game/sim/marsh.gd`, `carrier.gd` |
 | `cinder` | what people with a trade do, see below | `game/sim/cinder.gd` |
+| `heights` | what living at the top does, see below | `game/sim/heights.gd` |
 | `tells` | which parts, links and ammo the hook is about; the bot that measures par tries these every other shot | `game/tools/bot/` |
 
 `water` is a list of `{x: [left, right], y, bottom, kind}`. `kind` is `water`
@@ -62,6 +63,29 @@ relative is a part tagged `decoy`, and `of` says whose likeness it is.
 * `dragon`: its `head`, its `bellows` and who works them (`by`), where its
   `mouth` is, how far it `reach`es and how many seconds a `breath` takes to
   come back.
+
+`heights` can hold:
+
+* `lightning`: strikes the highest thing standing after every shot. It does no
+  harm while that is the `rod` and the chain that earths it holds (`earth`, an
+  index into `links`).
+* `cards`: true when parts tagged `card` are counted as they come down.
+* `pruning`: true when parts tagged `limb` are branches of a family.
+* `ceiling`: how many metres up somebody counts as having left.
+* `post`: pipes. `in` lists funnels (`mouth`), the `pipe` from each to the
+  sorting `drum` as a list of points, and the `parts` that are its legs. `out`
+  lists the addresses in the same way, with the speed things come out at
+  (`spit`); `ours: true` is the one that sends them back. `speed` is how fast
+  they travel.
+* `roost`: something large that catches what flies within `reach` metres of
+  where it sits (`at`) and higher than `above`, and puts it on the `nest`. The
+  `beams` under it hold so many kilograms (`bears`).
+* `clock`: strikes `every` so many seconds, for the `first` time after so many,
+  and stays `open` for so many. The `pendulum` swings from `pivot`; stop it and
+  everything stays as it is. Every one of the `trays` is a `part` that comes out
+  `by` metres, and its `door`.
+* `mother`: who stands people up again (`by`), and which part is whose floor
+  (`floors`). Whoever is down gets up as long as that part is there.
 
 # Levels (v1)
 
