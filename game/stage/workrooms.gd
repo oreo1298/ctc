@@ -31,7 +31,7 @@ static func furnish(
 ) -> void:
 	var foot: float = box.position.y + 0.1
 	var top: float = box.end.y - 0.28
-	var turn: int = absi(hash(str(box))) % 89
+	var turn: int = to.turn % 89
 	var things: Array = WALLS.get(look, ["diploma"])
 	if look == "conservatory":
 		_ferns(to, box, parts)
@@ -45,6 +45,7 @@ static func furnish(
 			_hang(to, what, Vector2(spots[i], foot), top, turn + i, parts)
 	if look == "burnt":
 		_embers(to, box, parts)
+	if look == "burnt" or to.unlit:
 		return
 	for x: float in Lodge._lit(box):
 		if look == "magazine":

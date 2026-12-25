@@ -98,6 +98,8 @@ func _ready() -> void:
 	_button(row, tr("Onwards"), "RedButton", func() -> void: leave.emit())
 	_button(row, tr("Again"), "", func() -> void: again.emit())
 	_button(row, tr("Replay"), "", func() -> void: replay.emit())
+	if not _r.has("code"):
+		return
 	var copy: Button = _button(row, tr("Copy code"), "", Callable())
 	copy.tooltip_text = tr("A replay code. Paste it on the title screen to watch this siege.")
 	copy.pressed.connect(

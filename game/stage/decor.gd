@@ -179,6 +179,8 @@ static func _tile(b: Bundle, p: Vector2, even: bool, last: bool) -> void:
 
 
 static func _lantern(to: Backing, top: Vector2, drop: float, parts: Dictionary) -> void:
+	if to.unlit:
+		return
 	var b := Bundle.new()
 	b.rng.seed = hash(str(top))
 	b.on("iron").tube(PackedVector3Array([Vector3.ZERO, Vector3(0, -drop, 0)]), 0.01, 5)

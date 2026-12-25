@@ -28,7 +28,7 @@ static func furnish(
 ) -> void:
 	var foot: float = box.position.y + 0.1
 	var top: float = box.end.y - 0.28
-	var turn: int = absi(hash(str(box))) % 89
+	var turn: int = to.turn % 89
 	var things: Array = WALLS.get(look, ["shades"])
 	var where: String = to.castle_id()
 	if where == "post-house" and look in ["study", "store", "bedroom"]:
@@ -47,7 +47,7 @@ static func furnish(
 		)
 	if box.size.x > 2.2 and look in ["bedroom", "store", "hall"] and box.size.y > 2.3:
 		_washing(to, box, turn, parts)
-	if not r.has("torch") and not r.has("hearth"):
+	if not r.has("torch") and not r.has("hearth") and not to.unlit:
 		for x: float in Lodge._lit(box):
 			_lamp(to, Vector2(x, top + 0.12), 0.45 if box.size.y > 2.2 else 0.24, parts)
 

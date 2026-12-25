@@ -74,7 +74,7 @@ static func furnish(
 	var foot: float = box.position.y + 0.1
 	var top: float = box.end.y - 0.28
 	var tall: float = box.size.y
-	var turn: int = absi(hash(str(box))) % 97
+	var turn: int = to.turn % 97
 	match look:
 		"ice":
 			var spots: Array[float] = Decor._free(box, holes, 0.5, 0.55)
@@ -114,7 +114,7 @@ static func furnish(
 					_antlers(to, Vector2(at, foot + tall * 0.62), parts)
 				else:
 					_hanging(to, Vector2(at, top - 0.1), minf(1.5, tall * 0.6), turn, parts)
-			if not r.has("torch") and not r.has("hearth"):
+			if not r.has("torch") and not r.has("hearth") and not to.unlit:
 				for x: float in _lit(box):
 					Decor._lantern(to, Vector2(x, top + 0.1), 0.45, parts)
 		"store":

@@ -110,7 +110,9 @@
 				"additionalProperties": false,
 				"required": [
 					"id",
-					"name"
+					"name",
+					"look",
+					"dress"
 				],
 				"properties": {
 					"id": {
@@ -120,6 +122,20 @@
 					"name": {
 						"type": "string",
 						"minLength": 1
+					},
+					"look": {
+						"type": "string",
+						"minLength": 1
+					},
+					"dress": {
+						"enum": [
+							"none",
+							"decor",
+							"lodge",
+							"parlour",
+							"garret",
+							"works"
+						]
 					},
 					"window": {
 						"type": "boolean"

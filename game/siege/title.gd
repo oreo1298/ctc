@@ -105,7 +105,8 @@ func _build() -> void:
 		"RedButton",
 		func() -> void: _go(Game.goto_table)
 	)
-	_button(tr("Watch a replay code"), "", _replay_sheet)
+	_button(tr("Draw a castle"), "", func() -> void: _go(Game.goto_drawing))
+	_button(tr("Open a code"), "", _replay_sheet)
 	_button(tr("The classic campaign"), "", func() -> void: _go(Game.goto_classic))
 	_button(tr("Settings"), "", _settings)
 	if not OS.has_feature("mobile") and not OS.has_feature("web"):
@@ -148,16 +149,16 @@ func _replay_sheet() -> void:
 	v.custom_minimum_size.x = 560
 	v.add_theme_constant_override("separation", 14)
 	box.add_child(v)
-	v.add_child(Paper.label(tr("Paste a replay code"), 34, Paper.INK, true))
+	v.add_child(Paper.label(tr("Paste a code"), 34, Paper.INK, true))
 	var edit := LineEdit.new()
-	edit.placeholder_text = ReplayCode.TAG + "…"
-	edit.max_length = 8000
+	edit.placeholder_text = tr("A siege to watch, or a castle to besiege")
+	edit.max_length = ShareCode.MAX_CODE_CHARS
 	var clip: String = (
 		DisplayServer.clipboard_get()
 		if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD)
 		else ""
 	)
-	if clip.begins_with(ReplayCode.TAG):
+	if clip.strip_edges().left(3) in [ReplayCode.TAG, PlanCode.TAG, ShareCode.TAG]:
 		edit.text = clip.strip_edges()
 	v.add_child(edit)
 	var err: Label = Paper.label("", 19, Paper.CRIMSON)
@@ -167,9 +168,17 @@ func _replay_sheet() -> void:
 	row.add_theme_constant_override("separation", 14)
 	v.add_child(row)
 	var go := Button.new()
-	go.text = tr("Watch")
+	go.text = tr("Open it")
 	go.theme_type_variation = "RedButton"
 	var play := func() -> void:
+		if not edit.text.strip_edges().begins_with(ReplayCode.TAG):
+			var c: Dictionary = PlanCode.decode(edit.text)
+			if str(c["error"]) != "":
+				err.text = tr(str(c["error"]))
+				return
+			var p: Dictionary = Shelf.adopt(c["plan"])
+			_go(func() -> void: Game.besiege_plan(p, "title"))
+			return
 		var d: Dictionary = ReplayCode.decode(edit.text)
 		if str(d["error"]) != "":
 			err.text = tr(str(d["error"]))

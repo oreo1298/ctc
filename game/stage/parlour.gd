@@ -28,7 +28,7 @@ static func furnish(
 ) -> void:
 	var foot: float = box.position.y + 0.1
 	var top: float = box.end.y - 0.28
-	var turn: int = absi(hash(str(box))) % 89
+	var turn: int = to.turn % 89
 	var taken: Array[Rect2] = holes.duplicate()
 	if look in ["kitchen", "tiled", "hall"]:
 		_delft(to, box, holes, 1.55 if look == "tiled" else 0.86, parts)
@@ -49,7 +49,7 @@ static func furnish(
 		for h: Rect2 in holes:
 			if h.position.y > foot + 0.3:
 				_curtains(to, h, parts)
-	if not r.has("torch") and not r.has("hearth"):
+	if not r.has("torch") and not r.has("hearth") and not to.unlit:
 		for x: float in Lodge._lit(box):
 			_lamp(to, Vector2(x, top + 0.12), 0.42 if box.size.y > 2.2 else 0.2, parts)
 

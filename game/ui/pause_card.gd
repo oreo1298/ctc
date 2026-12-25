@@ -40,7 +40,10 @@ func _ready() -> void:
 	_button(v, tr("Carry on"), "RedButton", func() -> void: resume.emit())
 	_button(v, tr("Start again"), "", func() -> void: restart.emit())
 	_button(v, tr("Settings"), "", open_settings)
-	_button(v, tr("Back to the map"), "", func() -> void: leave.emit())
+	var where: String = tr("Back to the map")
+	if not Game.plan.is_empty():
+		where = tr("Back to the drawing") if Game.plan_from == "board" else tr("Leave it be")
+	_button(v, where, "", func() -> void: leave.emit())
 	_button(v, tr("Main menu"), "", func() -> void: menu.emit())
 
 

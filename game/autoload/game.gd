@@ -11,6 +11,7 @@ const TABLE_SCENE: String = "res://siege/war_table.tscn"
 const YARD_SCENE: String = "res://siege/yard.tscn"
 const SUPPER_SCENE: String = "res://siege/supper.tscn"
 const SIEGE_SCENE: String = "res://siege/siege.tscn"
+const DRAWING_SCENE: String = "res://drawing/drawing.tscn"
 const CLASSIC_MENU_SCENE: String = "res://classic/menu/main_menu.tscn"
 const LEVEL_SCENE: String = "res://classic/level/level.tscn"
 const LEVEL_SELECT_SCENE: String = "res://classic/menu/level_select.tscn"
@@ -23,6 +24,10 @@ var current_level_id: String = ""
 ## The castle under siege, and the one whose grievance we have heard.
 var castle_id: String = ""
 var seen_intro: String = ""
+## A castle of the player's own (CastlePlan), being drawn or besieged.
+var plan: Dictionary = {}
+## Where one goes when done with it: "board" or "title".
+var plan_from: String = "board"
 ## A castle that has just fallen for the first time; the war table makes a fuss.
 var first_win: String = ""
 ## A replay code waiting to be watched.
@@ -172,12 +177,37 @@ func goto_classic() -> void:
 
 func besiege(id: String) -> void:
 	castle_id = id
+	plan = {}
 	replay = {}
 	_change_scene(SIEGE_SCENE)
 
 
+## One of the player's own, or of somebody who sent it.
+func besiege_plan(what: Dictionary, from: String) -> void:
+	plan = what
+	plan_from = from
+	castle_id = str(what["id"])
+	replay = {}
+	_change_scene(SIEGE_SCENE)
+
+
+## Whoever drew it has shown that it can be done, in so many shots.
+func record_plan(shots: int) -> void:
+	var had: int = int((plan.get("par", {}) as Dictionary).get("gold", 999))
+	if plan_from != "board" or shots >= had:
+		return
+	plan["par"] = CastlePlan.par_from(shots)
+	if not cli.has("no-save"):
+		Shelf.save(plan)
+
+
+func goto_drawing() -> void:
+	_change_scene(DRAWING_SCENE)
+
+
 func watch_replay(decoded: Dictionary) -> void:
 	castle_id = str(decoded["castle"])
+	plan = {}
 	replay = decoded
 	_change_scene(SIEGE_SCENE)
 

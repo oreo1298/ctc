@@ -100,7 +100,33 @@ func _lid(x: float) -> float:
 			left = maxf(left, p.y) if absf(p.x - x) < 12.0 else left
 		else:
 			right = maxf(right, p.y) if absf(p.x - x) < 12.0 else right
-	return maxf(y, minf(left, right))
+	var full: float = minf(left, right)
+	if full > y + 1.0 and _is_valley(x):
+		return y
+	return maxf(y, full)
+
+
+## The level of the land on both sides of a narrow piece of water.
+func _bank(x: float) -> float:
+	for w: Dictionary in castle.water:
+		var a: float = float(w["x0"])
+		var b: float = float(w["x1"])
+		if b - a < 12.0 and x > a - 0.3 and x < b + 0.3:
+			return minf(castle.ground_y(a - 0.4), castle.ground_y(b + 0.4))
+	return -INF
+
+
+## Low ground that one can walk down into goes on behind the castle; only
+## what has been dug is covered up.
+func _is_valley(x: float) -> bool:
+	for i: int in castle.ground.size() - 1:
+		var a: Vector2 = castle.ground[i]
+		var b: Vector2 = castle.ground[i + 1]
+		if b.x < x - 12.0 or a.x > x + 12.0:
+			continue
+		if absf(b.y - a.y) > 1.0 and absf(b.y - a.y) > 1.6 * (b.x - a.x):
+			return false
+	return true
 
 
 ## Metres past the part that matters.
@@ -131,7 +157,8 @@ func height(x: float, z: float) -> float:
 		return sim_y + _beyond(x)
 	# The moat swings away behind the castle instead of running straight.
 	var bend: float = maxf(0.0, -z - 3.0)
-	var y: float = _lid(x + bend * bend * 0.011 * lerpf(1.0, 0.6, smoothstep(18.0, 42.0, x)))
+	var swung: float = x + bend * bend * 0.011 * lerpf(1.0, 0.6, smoothstep(18.0, 42.0, x))
+	var y: float = _lid(swung)
 	var far: float = smoothstep(4.0, 34.0, -z)
 	y += _beyond(x) * (1.0 - far * 0.6)
 	if _sandy:
@@ -144,6 +171,8 @@ func height(x: float, z: float) -> float:
 	hills += (
 		smoothstep(38.0, 130.0, -z) * (9.0 + 13.0 * _noise.get_noise_2d(x * 0.5 + 300.0, z * 0.4))
 	)
+	# A moat was dug by people, and they stopped at the first hill.
+	y = lerpf(y, maxf(y, _bank(swung)), smoothstep(0.3, 1.3, far * hills))
 	y += far * hills
 	y += _fine.get_noise_2d(x, z) * 0.16 * smoothstep(1.4, 4.0, -z)
 	# Churned and gullied.

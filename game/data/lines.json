@@ -842,6 +842,17 @@
 				"Does it have to look so much like a trebuchet?",
 				"Splendid. Now make it bigger."
 			],
+			"own": [
+				"They know what they did.",
+				"I do not need a reason. I have a trebuchet.",
+				"Somebody built that on purpose. Imagine.",
+				"I have never seen it before in my life, and I am furious."
+			],
+			"own_won": [
+				"Much better.",
+				"I shall miss it. No, I shall not.",
+				"Send my regards to the architect."
+			],
 			"spoils": [
 				"And I will have that, thank you.",
 				"Put it on the wagon. No, with the good chairs.",

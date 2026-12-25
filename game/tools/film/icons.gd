@@ -123,7 +123,107 @@ func _shoot() -> void:
 	]:
 		_look(Vector3.ZERO, 2.5, 0.0, 0.0)
 		await _snap(Carving.seal(tone[1]), "seal_" + str(tone[0]))
+	await _building_things()
 	OS.kill(OS.get_process_id())
+
+
+## What the castle editor has in its drawers.
+func _building_things() -> void:
+	DirAccess.make_dir_recursive_absolute(_out.path_join("build"))
+	for e: Dictionary in Catalogue.list("pieces"):
+		var file: String = "build/piece-" + str(e["id"])
+		if not _wanted(file):
+			continue
+		var n := Node3D.new()
+		var s: Vector2 = Catalogue.piece_size(e)
+		n.add_child(_piece(e, s))
+		var deep: Vector2 = Forge.depth_of({"style": e["style"], "size": s})
+		var far: float = deep.y - deep.x
+		var wide: float = s.x * 0.92 + far * 0.41
+		var tall: float = maxf(s.y * 0.98 + far * 0.21, wide) * 1.12 + 0.12
+		_look(Vector3.ZERO, tall, -24.0, -13.0)
+		await _snap(n, file)
+	for e: Dictionary in Catalogue.list("walls"):
+		await _corner("wall", str(e["id"]), "flat")
+	for e: Dictionary in Catalogue.list("tops"):
+		await _corner("top", "stone", str(e["id"]))
+	for e: Dictionary in Catalogue.list("rooms"):
+		await _room(str(e["id"]))
+	for e: Dictionary in Catalogue.list("sites"):
+		await _outdoors("site-" + str(e["id"]), "gloom", str(e["id"]))
+	for e: Dictionary in Catalogue.list("skies"):
+		await _outdoors("sky-" + str(e["id"]), str(e["id"]), "flat")
+
+
+func _piece(e: Dictionary, s: Vector2) -> PartView:
+	var spec: Dictionary = {
+		"shape": e.get("shape", "rect"),
+		"size": s,
+		"radius": s.x * 0.5,
+		"style": e["style"],
+		"material": e["material"]
+	}
+	return _made(spec, 7)
+
+
+func _made(spec: Dictionary, n: int) -> PartView:
+	var v := PartView.new()
+	v.setup(
+		{
+			"id": n,
+			"spec": spec,
+			"material": spec["material"],
+			"gen": 0,
+			"p": spec.get("pos", Vector2.ZERO),
+			"rot": 0.0
+		}
+	)
+	v.mesh = Forge.part_mesh(
+		spec, v.material_id, ShapeGeometry.default_uv_xform(spec, Vector2(3.1, 1.5) * n), n
+	)
+	return v
+
+
+func _plan(wall: String, look: String, top: String) -> CastleData:
+	var p: Dictionary = CastlePlan.fresh("icon")
+	p["rooms"] = [
+		{"box": [30.0, 0.0, 3.4, 2.7], "thick": 0.8, "wall": wall, "look": look, "top": top}
+	]
+	return CastleData.parse(PlanBuilder.build(p))
+
+
+## A wall, or what goes on top of it.
+func _corner(what: String, wall: String, top: String) -> void:
+	var file: String = "build/%s-%s" % [what, wall if what == "wall" else top]
+	if not _wanted(file):
+		return
+	var c: CastleData = _plan(wall, "rough", top)
+	var n := Node3D.new()
+	var k: int = 0
+	for p: Dictionary in c.parts:
+		k += 1
+		if what == "top" or p["pos"].x < 31.0 and p["pos"].y < 2.7:
+			n.add_child(_made(p, k))
+	if what == "wall":
+		_look(Vector3(30.0, 1.35, 0.0), 3.3, -28.0, -8.0)
+	else:
+		var y: float = {"spire": 4.6, "flat": 2.7, "battlements": 2.9}.get(top, 3.7)
+		_look(Vector3(31.7, y, 0.0), 5.6, -20.0, -9.0)
+	await _snap(n, file)
+
+
+func _room(look: String) -> void:
+	var file: String = "build/room-" + look
+	if not _wanted(file):
+		return
+	var c: CastleData = _plan("stone", look, "flat")
+	(c.rooms[0] as Dictionary).erase("on")
+	var b := Backing.new()
+	_view.add_child(b)
+	b.setup(c, {} as Dictionary[int, Node3D], StageLight.Tier.HIGH)
+	_view.remove_child(b)
+	_look(Vector3(31.7, 1.3, 0.0), 2.75, 0.0, -2.0)
+	await _snap(b, file)
 
 
 func _portrait(look: String, mood: String, file: String) -> void:
@@ -177,3 +277,38 @@ func _sitting(look: String) -> void:
 	img.save_webp(_out.path_join("board_" + look + ".webp"), true, 0.92)
 	_view.size = Vector2i(SIZE, SIZE)
 	p.free()
+
+
+## A piece of country, with its weather.
+func _outdoors(what: String, look: String, site: String) -> void:
+	if not _wanted("build/" + what):
+		return
+	var plan: Dictionary = CastlePlan.fresh("icon")
+	plan["look"] = look
+	plan["ground"] = CastlePlan.site(site, 30.0, 34.0)
+	plan["water"] = site == "moat"
+	var data := CastleData.parse(PlanBuilder.build(plan))
+	var view := SubViewport.new()
+	view.size = Vector2i(SIZE, SIZE)
+	view.own_world_3d = true
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(view)
+	var stage := Stage.new()
+	view.add_child(stage)
+	stage.setup(data, Timeline.new(), StageLight.Tier.HIGH)
+	var cam := StageCamera.new()
+	view.add_child(cam)
+	cam.setup(stage)
+	cam.make_current()
+	var tall: float = 15.0 if what.begins_with("site") else 19.0
+	cam.shoot(Vector3(31.0, 2.0 if tall < 16.0 else 5.5, 0.0), tall, 0.0, -5.0, 26.0, 0.1)
+	cam.cut()
+	for i: int in 40:
+		stage.weather.show_frame(0.05, false)
+	for i: int in 6:
+		await RenderingServer.frame_post_draw
+	var img: Image = view.get_texture().get_image()
+	img.resize(KEEP, KEEP, Image.INTERPOLATE_LANCZOS)
+	img.save_webp(_out.path_join("build/" + what + ".webp"), true, 0.9)
+	view.queue_free()
+	Data.set_look("gloom")

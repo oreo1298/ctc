@@ -84,6 +84,7 @@ static func theme(scale: float) -> Theme:
 		t.set_font("font", type, heading(640))
 		t.set_font_size("font_size", type, roundi(24 * scale))
 	t.set_stylebox("panel", "PanelContainer", sheet())
+	_writing(t)
 	var on: Texture2D = _small("toggle_on", 64)
 	var off_pic: Texture2D = _small("toggle_off", 64)
 	for state: String in [
@@ -93,6 +94,26 @@ static func theme(scale: float) -> Theme:
 		t.set_icon(state.replace("checked", "unchecked"), "CheckButton", off_pic)
 	t.set_icon("arrow", "OptionButton", _small("arrow", 24))
 	return t
+
+
+## Something to write on: a paler strip, ruled underneath.
+static func _writing(t: Theme) -> void:
+	for kind: String in ["LineEdit", "TextEdit"]:
+		for state: String in ["normal", "focus", "read_only"]:
+			var b := StyleBoxFlat.new()
+			b.bg_color = Color(1.0, 0.98, 0.9, 0.55)
+			b.border_color = CRIMSON if state == "focus" else Color(INK_SOFT, 0.8)
+			b.border_width_bottom = 3
+			b.set_corner_radius_all(4)
+			b.set_content_margin_all(8)
+			b.content_margin_left = 12
+			t.set_stylebox(state, kind, b)
+		t.set_color("font_color", kind, INK)
+		t.set_color("font_readonly_color", kind, INK)
+		t.set_color("font_uneditable_color", kind, INK)
+		t.set_color("font_placeholder_color", kind, Color(INK_SOFT, 0.75))
+		t.set_color("caret_color", kind, CRIMSON)
+		t.set_color("selection_color", kind, Color(GOLD, 0.5))
 
 
 ## A picture from art/ui, to be drawn `width` wide.

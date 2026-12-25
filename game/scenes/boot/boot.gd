@@ -59,6 +59,21 @@ func _route() -> void:
 		Game.watch_replay(ReplayCode.decode(str(Game.cli["replay"])))
 	elif Game.cli.has("castle") or Game.cli.has("demo"):
 		Game.besiege(str(Game.cli.get("castle", "greenmantle-keep")))
+	elif Game.cli.has("plan"):
+		# A castle of one's own, a code or a file: --plan=SF2… [--screen=draw]
+		var given: String = str(Game.cli["plan"])
+		var plan: Dictionary = (
+			Shelf.read(given)["plan"]
+			if given.ends_with(".json")
+			else PlanCode.decode(given)["plan"]
+		)
+		Game.plan = plan
+		if Game.cli.get("screen", "") == "draw":
+			Game.goto_drawing()
+		else:
+			Game.besiege_plan(plan, "board")
+	elif Game.cli.get("screen", "") == "draw":
+		Game.goto_drawing()
 	elif Game.cli.get("screen", "") == "classic":
 		Game.goto_classic()
 	elif Game.cli.get("screen", "") == "levels":

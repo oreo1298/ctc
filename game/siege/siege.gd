@@ -67,7 +67,10 @@ var _haunted: bool = false
 
 func _ready() -> void:
 	var id: String = Game.castle_id if Game.castle_id != "" else "greenmantle-keep"
-	castle = CastleData.load_file("res://data/castles/%s.json" % id)
+	if Game.plan.is_empty():
+		castle = CastleData.load_file("res://data/castles/%s.json" % id)
+	else:
+		castle = _own_castle()
 	if not castle.is_valid():
 		push_error("castle %s: %s" % [id, castle.errors])
 		Game.goto_menu()
@@ -135,6 +138,19 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	pace.reset()
+
+
+## Somebody drew this one. If they gave the King nothing to say, he will
+## think of something.
+func _own_castle() -> CastleData:
+	var c := CastleData.parse(PlanBuilder.build(Game.plan))
+	var lines: Dictionary = Data.lines["lines"]["king"]
+	var n: int = absi(hash(c.name))
+	if c.grievance.is_empty():
+		c.grievance.append(str(lines["own"][n % (lines["own"] as Array).size()]))
+	if c.verdict == "":
+		c.verdict = str(lines["own_won"][n % (lines["own_won"] as Array).size()])
+	return c
 
 
 # ---------------------------------------------------------------- arrival ---
@@ -669,8 +685,12 @@ func _win() -> void:
 	_result = Verdict.sum_up(castle, sim)
 	if Game.cli.has("verbose"):
 		print("[siege] won: ", JSON.stringify(_result))
+	if not Game.plan.is_empty():
+		# No replay code: whoever got it would not have the castle.
+		_result.erase("code")
+		Game.record_plan(int(_result["shots"]))
 	# Watching somebody else win is not winning.
-	if Game.replay.is_empty():
+	elif Game.replay.is_empty():
 		Game.record_castle(castle.id, _result)
 		_keep_ruin()
 
@@ -682,7 +702,12 @@ func _keep_ruin() -> void:
 
 
 func _leave() -> void:
-	if Game.replay.is_empty():
+	if not Game.plan.is_empty():
+		if Game.plan_from == "board":
+			Game.goto_drawing()
+		else:
+			Game.goto_menu()
+	elif Game.replay.is_empty():
 		# The last of them, for the first time: nobody goes back to the tent hungry.
 		if Game.first_win == castle.id and Campaign.finished(Game.save):
 			Game.goto_supper()

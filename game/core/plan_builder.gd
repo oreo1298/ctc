@@ -17,6 +17,8 @@ const OVER: float = 0.3
 ## Neighbours share a roof no longer than this.
 const ROOF_MOST: float = 11.0
 const WINDOWED: float = 2.7
+## Rooms that nobody has put a lamp in.
+const TORCHLIT: Array[String] = ["throne", "brewhouse", "workshop", "crypt", "rough"]
 const MERLON := Vector2(0.55, 0.75)
 const FOOT: float = 0.22
 
@@ -305,19 +307,29 @@ func _overhang(r: Room, side: float) -> float:
 func _back(r: Room) -> void:
 	var x0: float = r.box.position.x + _half(r, r.left)
 	var x1: float = r.box.end.x - _half(r, r.right)
+	var of: Dictionary = Catalogue.find("rooms", r.look)
 	var m: Dictionary = {
 		"rect": [_r(x0), _r(r.box.position.y), _r(x1), _r(r.box.end.y - 0.1)],
-		"look": r.look,
+		"look": of["look"],
+		"dress": of["dress"],
 		"on": "s%d" % r.i,
+		"el": "room:%d" % r.i,
+		# The same things on the wall wherever it is dragged to.
+		"turn": r.i * 131 + absi(hash(r.look)) % 997 + roundi(r.box.size.x * 20.0),
 	}
 	var wide: float = x1 - x0
 	var mid: float = (x0 + x1) * 0.5
-	if bool(Catalogue.find("rooms", r.look).get("window", false)) and not r.dark:
+	if r.dark:
+		m["dark"] = true
+	elif bool(of.get("window", false)):
 		if wide > WINDOWED * 1.7:
 			m["windows"] = [_r(x0 + wide * 0.28), _r(x0 + wide * 0.72)]
+		elif wide > 2.0:
+			# To one side, so that something else can hang on the other.
+			m["windows"] = [_r(x0 + wide * (0.3 if int(m["turn"]) % 2 == 0 else 0.7))]
 		elif wide > 1.3:
 			m["windows"] = [_r(mid)]
-	elif r.look == "throne":
+	if r.look in TORCHLIT and not r.dark:
 		m["torch"] = [_r(x0 + wide * 0.2), _r(x1 - wide * 0.2)]
 	_rooms.append(m)
 
@@ -353,9 +365,10 @@ func _roof(under: Array[Room]) -> void:
 	var y: float = a.top_y()
 	var x0: float = a.box.position.x
 	var x1: float = z.box.end.x
-	if a.left == null or a.left.top != a.top or a.left.covered or a.top == "spire":
+	# Out over the wall, unless the neighbour has something up there as well.
+	if a.left == null or a.left.covered or a.left.top == "flat":
 		x0 -= _half(a, a.left) + (OVER if a.left == null else 0.0)
-	if z.right == null or z.right.top != z.top or z.right.covered or z.top == "spire":
+	if z.right == null or z.right.covered or z.right.top == "flat":
 		x1 += _half(z, z.right) + (OVER if z.right == null else 0.0)
 	var guess: float = (x1 - x0) * 0.4
 	var clear: Vector2 = _reach(x0, x1, y, y + maxf(1.2, guess), under)

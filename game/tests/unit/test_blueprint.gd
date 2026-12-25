@@ -251,6 +251,10 @@ func test_nothing_strange_gets_through() -> void:
 func test_everything_in_the_catalogue_exists() -> void:
 	for e: Dictionary in Catalogue.list("pieces") + Catalogue.list("walls"):
 		assert_true(Data.materials.has(e["material"]), str(e["id"]))
+	for what: Array in [["pieces", "piece"], ["rooms", "room"], ["walls", "wall"], ["tops", "top"]]:
+		for e: Dictionary in Catalogue.list(what[0]):
+			var pic: String = "res://art/icons/build/%s-%s.webp" % [what[1], e["id"]]
+			assert_true(ResourceLoader.exists(pic), pic)
 	for e: Dictionary in Catalogue.list("people"):
 		assert_true(ResourceLoader.exists("res://art/icons/%s.webp" % e["id"]), str(e["id"]))
 	for e: Dictionary in Catalogue.list("roles"):
@@ -293,3 +297,16 @@ func test_the_shelf_keeps_castles() -> void:
 	DirAccess.remove_absolute(Shelf.old_folder())
 	DirAccess.remove_absolute(Shelf.folder())
 	Shelf.root = ""
+
+
+## Different tops side by side meet over the wall between them.
+func test_roofs_keep_to_their_own_side() -> void:
+	_put("person", "odo", 25.0, 1.0)
+	for x: float in [30.0, 34.4, 38.8]:
+		_put("room", "hall", x, 1.0)
+	for tops: Array in [
+		["spire", "battlements", "slate"], ["thatch", "slate", "spire"], ["flat", "spire", "flat"]
+	]:
+		for i: int in 3:
+			b.doc["rooms"][i]["top"] = tops[i]
+		assert_eq(b.faults(), [] as Array[Dictionary], str(tops))

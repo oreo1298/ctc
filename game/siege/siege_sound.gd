@@ -47,6 +47,8 @@ func setup(stage: Stage, camera: StageCamera, tune_book: String = "") -> void:
 	band = Band.new()
 	add_child(band)
 	var realm: Dictionary = Campaign.realm_of(stage.castle.id)
+	if realm.is_empty():
+		realm = Campaign.realm(stage.castle.realm)
 	band.setup(tune_book if tune_book != "" else str(realm.get("tunes", "greenmantle")))
 	_air = foley.bed(str(Data.look.get("air", "meadow")), &"Air")
 	_strain = foley.bed("strain")

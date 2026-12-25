@@ -62,6 +62,10 @@ const LOOSE: Array[String] = [
 const GLASS: Array[Color] = [
 	Color(0.4, 0.03, 0.03), Color(0.03, 0.08, 0.38), Color(0.56, 0.33, 0.05), Color(0.04, 0.22, 0.1)
 ]
+## Who furnishes the houses of a realm, unless a room says otherwise.
+const DRESSED: Dictionary = {
+	"frost": "lodge", "fog": "parlour", "tempest": "garret", "embers": "works"
+}
 const TIMBERED: Array[String] = ["hall", "bedchamber", "cottage", "counting", "ledger"]
 
 
@@ -83,6 +87,10 @@ var patches: Array[Patch] = []
 var doors: Dictionary[int, Node3D] = {}
 
 var tier: StageLight.Tier
+## Room being built: what decides which of the possible things hang there,
+## and whether anybody has lit a lamp.
+var turn: int = 0
+var unlit: bool = false
 ## Height of the field that people are thrown into.
 var field_y: float = Diorama.MEADOW
 
@@ -130,6 +138,8 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D]) -> void:
 	if look == "bedroom":
 		look = "bedchamber"
 	_tin = str(r.get("wall", "")) == "tin"
+	turn = absi(int(r["turn"]) if r.has("turn") else hash(str(box)))
+	unlit = bool(r.get("dark", false))
 	_tilt = Transform3D.IDENTITY
 	_raft = null
 	if r.has("on"):
@@ -172,7 +182,7 @@ func _room(r: Dictionary, parts: Dictionary[int, Node3D]) -> void:
 			box.size.x,
 			box.size.y,
 			"rubble" if look in ["cellar", "brewhouse", "rough", "cistern", "powder_works"] else "",
-			hash(str(q))
+			int(r["turn"]) if r.has("turn") else hash(str(q))
 		)
 	)
 	var bins: Dictionary[int, Array] = {}
@@ -562,16 +572,20 @@ func _fittings(
 		var hung: Rect2 = Lodge.sitter(self, r["portrait"], box, parts)
 		holes = holes.duplicate()
 		holes.append(hung)
-	if Data.look_id == "frost":
-		Lodge.furnish(self, r, box, look, holes, parts)
-	elif Data.look_id == "fog":
-		Parlour.furnish(self, r, box, look, holes, parts)
-	elif Data.look_id == "tempest":
-		Garret.furnish(self, r, box, look, holes, parts)
-	elif Data.look_id == "embers":
-		Workrooms.furnish(self, box, look, holes, parts)
-	elif look in Decor.ROOMS:
-		Decor.furnish(self, r, box, look, holes, parts)
+	match str(r.get("dress", DRESSED.get(Data.look_id, "decor"))):
+		"lodge":
+			Lodge.furnish(self, r, box, look, holes, parts)
+		"parlour":
+			Parlour.furnish(self, r, box, look, holes, parts)
+		"garret":
+			# Up there they have quilts.
+			var room: String = "bedroom" if look == "bedchamber" else look
+			Garret.furnish(self, r, box, room, holes, parts)
+		"works":
+			Workrooms.furnish(self, box, look, holes, parts)
+		"decor":
+			if look in Decor.ROOMS:
+				Decor.furnish(self, r, box, look, holes, parts)
 	if look == "cottage" or look == "brewhouse":
 		_hang(box, look == "brewhouse", parts)
 	if look == "outhouse":

@@ -34,6 +34,13 @@ static func realm_of(castle: String) -> Dictionary:
 	return {}
 
 
+static func realm(id: String) -> Dictionary:
+	for r: Dictionary in realms():
+		if str(r["id"]) == id:
+			return r
+	return {}
+
+
 static func after(castle: String) -> String:
 	var all: PackedStringArray = order()
 	var i: int = all.find(castle)
