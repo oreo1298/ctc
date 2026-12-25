@@ -55,6 +55,7 @@
 	"grime": 0.85,
 	"lamps": 2.0,
 	"weather": "embers",
+	"air": "forges",
 	"terrain": "works",
 	"tree_share": 0.32,
 	"grass_share": 0.6,
