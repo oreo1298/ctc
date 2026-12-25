@@ -74,6 +74,8 @@ All notable changes are documented here. The format follows
   to say, in gibberish of their own, with speech bubbles.
 - **The last blow is replayed** from a better angle, and any siege can be
   shared as a replay code (`SR1…`).
+- **A shot tears the air behind it**: a faint wisp after a stone, flame that
+  turns to smoke after a firepot, cold vapour after a frost flask.
 - **It keeps up.** Three quality tiers picked by the graphics chip, and when a
   siege gets too much, the 3D picture gets a little coarser instead of
   stuttering. The interface stays sharp. Machines without Vulkan draw it all in

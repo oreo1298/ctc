@@ -427,6 +427,9 @@ static func _sea(land: Diorama, r: RandomNumberGenerator) -> void:
 		m.set_shader_parameter("shift", r.randf())
 		m.set_shader_parameter("drift", r.randf_range(0.2, 0.6))
 		m.set_shader_parameter("soft", clampf(-z * 0.05, 1.2, 5.0))
+		# On Low there are gaps right through to the horizon.
+		if land.tier == StageLight.Tier.LOW and z < -70.0:
+			m.set_shader_parameter("mist", 1.0)
 		m.render_priority = zs.size() - i - 10
 		var quad := QuadMesh.new()
 		quad.size = size

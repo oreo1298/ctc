@@ -2,10 +2,22 @@
 # SPDX-License-Identifier: MIT
 class_name Trail
 extends MeshInstance3D
-## A painted speed line behind a shot.
+## What a shot drags through the air: a torn wisp behind a stone, flame that
+## turns to smoke behind a firepot. Enough to follow it by, and no more.
 
-const KEEP: float = 0.34
+const WAKE: Shader = preload("res://stage/shaders/wake.gdshader")
+## Colour and amount. Anything that is not here stirs up only air.
+const AIR: Dictionary[String, Color] = {
+	"boulder": Color(0.8, 0.77, 0.7, 0.3),
+	"scatter": Color(0.8, 0.77, 0.7, 0.3),
+	"frost": Color(0.78, 0.92, 1.0, 0.62),
+	"void": Color(0.34, 0.2, 0.5, 0.6),
+}
+const ONLY_AIR := Color(0.8, 0.8, 0.8, 0.2)
 
+## Seconds until the air has forgotten it.
+var _keep: float = 0.4
+var _burns: bool = false
 var _pts: PackedVector3Array = PackedVector3Array()
 var _when: PackedFloat32Array = PackedFloat32Array()
 var _t: float = 0.0
@@ -16,13 +28,13 @@ var _im := ImmediateMesh.new()
 
 func setup(radius: float, ammo: String) -> void:
 	_r = radius
+	_burns = ammo == "firepot"
+	_keep = 0.8 if _burns else 0.62 if ammo in ["frost", "void"] else 0.4
 	mesh = _im
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.vertex_color_use_as_albedo = true
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.albedo_color = Color(1.0, 0.62, 0.25) if ammo == "firepot" else Color(1.0, 0.97, 0.88)
+	var m := ShaderMaterial.new()
+	m.shader = WAKE
+	m.set_shader_parameter("air", AIR.get(ammo, ONLY_AIR))
+	m.set_shader_parameter("burning", 1.0 if _burns else 0.0)
 	material_override = m
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	custom_aabb = AABB(Vector3(-100, -50, -5), Vector3(300, 200, 10))
@@ -37,7 +49,7 @@ func follow(n: Node3D, dt: float) -> bool:
 			_when.append(_t)
 	else:
 		_lost += dt
-	while not _when.is_empty() and _t - _when[0] > KEEP:
+	while not _when.is_empty() and _t - _when[0] > _keep:
 		_when.remove_at(0)
 		_pts.remove_at(0)
 	_im.clear_surfaces()
@@ -47,10 +59,14 @@ func follow(n: Node3D, dt: float) -> bool:
 		for i: int in c:
 			var d: Vector3 = (_pts[mini(i + 1, c - 1)] - _pts[maxi(i - 1, 0)]).normalized()
 			var side := Vector3(-d.y, d.x, 0.0)
-			var k: float = 1.0 - (_t - _when[i]) / KEEP
-			_im.surface_set_color(Color(1, 1, 1, 0.42 * k * k))
-			_im.surface_add_vertex(_pts[i] + side * _r * 0.82 * k)
-			_im.surface_set_color(Color(1, 1, 1, 0.42 * k * k))
-			_im.surface_add_vertex(_pts[i] - side * _r * 0.82 * k)
+			var age: float = clampf((_t - _when[i]) / _keep, 0.0, 1.0)
+			var wide: float = _r * (1.25 + 0.9 * age if _burns else 0.95 - 0.35 * age)
+			# Smoke goes up.
+			var at: Vector3 = _pts[i] + Vector3(0.0, 0.9 * age * age if _burns else 0.0, 0.0)
+			for k: float in [1.0, -1.0]:
+				var p: Vector3 = at + side * wide * k
+				_im.surface_set_uv(Vector2(age, 0.5 + 0.5 * k))
+				_im.surface_set_uv2(Vector2(p.x, p.y))
+				_im.surface_add_vertex(p)
 		_im.surface_end()
-	return n != null or _lost < KEEP
+	return n != null or _lost < _keep

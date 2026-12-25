@@ -18,6 +18,9 @@ uniform vec2 size = vec2(100.0, 20.0);
 uniform float shift = 0.0;
 uniform float drift = 0.2;
 uniform float soft = 1.6;
+// How much mist lies in the gaps. Where few banks stand behind each other there
+// is nothing else to see through them.
+uniform float mist = 0.0;
 global uniform float flash;
 
 varying float way;
@@ -41,6 +44,9 @@ void fragment() {
 	float down = max(v - 0.985, 0.0) * tall;
 	vec3 c = shade + lit * b.r * 0.95 + sky * b.g * 0.7;
 	c *= 1.0 / (1.0 + down * 0.35);
+	float fill = mist * smoothstep(0.26, 0.5, v) * (1.0 - b.a);
+	c = mix(c, shade + lit * 0.2 + sky * 0.42, fill);
+	b.a += fill;
 	c += vec3(0.55, 0.66, 1.0) * flash * (b.g * 0.8 + b.b * 0.9) * (0.4 + 0.6 * b.r);
 	float d = texture(depth, SCREEN_UV).r;
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY

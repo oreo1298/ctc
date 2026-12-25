@@ -268,7 +268,8 @@ func _laid(places: PackedFloat32Array) -> Bundle:
 			Props.goblet(b, at + Vector3(0.27, 0.0, 0.14))
 		else:
 			_mug(b, at + Vector3(0.26, 0.0, 0.1))
-	_tureen(b, Vector3(places[places.size() / 2] + 0.02, TOP, 0.16))
+	# Beside her, not in front of her: she has the last word.
+	_tureen(b, Vector3(places[places.size() / 2] + 0.52, TOP, 0.16))
 	for x: float in [-3.25, -1.35, 0.95, 2.72, 4.4]:
 		var tall: float = b.rng.randf_range(0.14, 0.3)
 		Furniture.candle(b, Vector3(x, TOP, 0.24), tall)
@@ -365,8 +366,8 @@ func _tureen(b: Bundle, at: Vector3) -> void:
 		PackedVector3Array(
 			[
 				at + Vector3(0.05, 0.2, 0.0),
-				at + Vector3(0.21, 0.36, 0.03),
-				at + Vector3(0.36, 0.5, 0.05)
+				at + Vector3(0.15, 0.32, 0.08),
+				at + Vector3(0.24, 0.4, 0.15)
 			]
 		),
 		0.012,
