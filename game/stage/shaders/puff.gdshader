@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 //
 // Dust, smoke, steam and fire: gouache blobs lit from the sun's side.
-// COLOR.a > 1 means it glows (fire), cooling to smoke.
+// COLOR.a > 1 means it glows (fire), cooling to smoke. Above 2 it is a billow
+// of burning powder: a solid lump of it, white inside, black in the creases.
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, unshaded, cull_disabled, shadows_disabled;
 
@@ -16,6 +17,8 @@ varying flat vec4 tint;
 varying flat float age;
 varying flat float seed;
 varying flat float angle;
+varying flat float ground;
+varying float high;
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -40,8 +43,33 @@ void vertex() {
 	vec3 right = INV_VIEW_MATRIX[0].xyz;
 	vec3 up = INV_VIEW_MATRIX[1].xyz;
 	vec3 w = f.pos + (right * VERTEX.x + up * VERTEX.y) * f.size;
+	ground = MODEL_MATRIX[1].z;
+	high = w.y;
 	MODELVIEW_MATRIX = VIEW_MATRIX;
 	VERTEX = w;
+}
+
+// Its colour, and how much of it there is.
+vec4 billow(vec2 p, vec2 q, float r) {
+	// It turns itself inside out as it goes up.
+	vec2 fold = vec2(noise(q * 2.2 + seed * 31.0 - age * 1.4), noise(q * 2.2 + seed * 57.0 + age * 1.1)) - 0.5;
+	vec2 w = q + fold * 0.34;
+	// Round lumps with sharp creases between them: noise folded at its middle.
+	float big = 1.0 - abs(noise(w * 2.8 + seed * 13.0) * 2.0 - 1.0);
+	float small = 1.0 - abs(noise(w * 6.6 + seed * 71.0) * 2.0 - 1.0);
+	float tiny = 1.0 - abs(noise(w * 15.0 + seed * 5.0) * 2.0 - 1.0);
+	float lumps = 0.12 + 0.9 * (big * 0.42 + small * 0.36 + tiny * 0.22);
+	float body = 1.0 - r + (lumps - 0.5) * 0.75;
+	float bulge = sqrt(max(1.0 - r * r, 0.0));
+	float crease = 1.0 - smoothstep(0.24, 0.5, lumps);
+	float heat = 1.12 - age * 1.75 + (bulge - 0.7) * 0.5 + (lumps - 0.5) * 1.1 - crease * (0.3 + age * 0.7);
+	vec3 soot = tint.rgb * mix(0.13, 0.34, clamp(0.4 + p.y * 0.5 + (lumps - 0.5), 0.0, 1.0)) * sun_color;
+	vec3 c = mix(soot, vec3(0.42, 0.035, 0.006), smoothstep(0.02, 0.22, heat));
+	c = mix(c, vec3(0.95, 0.2, 0.018), smoothstep(0.2, 0.48, heat));
+	c = mix(c, vec3(1.25, 0.52, 0.09), smoothstep(0.46, 0.78, heat));
+	c = mix(c, vec3(1.6, 1.15, 0.55), smoothstep(0.85, 1.25, heat));
+	float edge = mix(0.16, 0.6, age * age);
+	return vec4(c, smoothstep(edge, edge + 0.13, body) * smoothstep(1.0, 0.9, r));
 }
 
 void fragment() {
@@ -74,6 +102,16 @@ void fragment() {
 		fire = mix(fire, vec3(1.0, 0.5, 0.06), smoothstep(0.6, 1.0, heat));
 		col = mix(col, fire * (0.95 + heat * 0.75), smoothstep(0.0, 0.25, heat));
 		strength = tint.a - 1.0;
+	}
+	if (tint.a > 2.0) {
+		vec4 b = billow(p, q, length(p));
+		col = b.rgb;
+		a = b.a;
+		strength = tint.a - 2.0;
+	}
+	if (ground > -90.0) {
+		// The ground keeps it on its own side.
+		a *= smoothstep(ground - 0.35, ground + 0.15, high);
 	}
 	ALBEDO = col;
 	ALPHA = a * strength * (1.0 - smoothstep(0.72, 1.0, age));

@@ -22,6 +22,8 @@ var gentle: bool = false
 var amount: float = 1.0
 
 var _puffs: Motes
+## Fire has its own, so that a falling castle cannot use it all up on dust.
+var _fires: Motes
 var _chips: Motes
 var _rng := RandomNumberGenerator.new()
 var _flashes: Array[OmniLight3D] = []
@@ -38,6 +40,9 @@ var _hers: Array[int] = []
 var _stones: Array[int] = []
 var _snore: float = 0.0
 var _drip_debt: float = 0.0
+## How many blasts there have been lately, near enough, and when the last was.
+var _din: float = 0.0
+var _last_blast: float = -INF
 
 
 func setup(data: CastleData, light: StageLight, tier: StageLight.Tier) -> void:
@@ -46,13 +51,19 @@ func setup(data: CastleData, light: StageLight, tier: StageLight.Tier) -> void:
 	amount = [0.45, 0.75, 1.0][tier]
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2, 2)
-	_puffs = Motes.new()
-	add_child(_puffs)
-	_puffs.setup(quad, preload("res://stage/shaders/puff.gdshader"), int(1400 * amount))
-	_puffs.sorting_offset = 20.0
 	var bright: float = float(Data.look.get("dust", 1.0))
-	_puffs.set_param(&"sun_color", light.sun.light_color * 1.05 * bright)
-	_puffs.set_param(&"shade_color", light.env.ambient_light_color * 0.62 * bright)
+	_puffs = Motes.new()
+	_fires = Motes.new()
+	for m: Motes in [_fires, _puffs]:
+		add_child(m)
+		m.setup(
+			quad,
+			preload("res://stage/shaders/puff.gdshader"),
+			int((1400 if m == _puffs else 900) * amount)
+		)
+		m.sorting_offset = 20.0 if m == _puffs else 21.0
+		m.set_param(&"sun_color", light.sun.light_color * 1.05 * bright)
+		m.set_param(&"shade_color", light.env.ambient_light_color * 0.62 * bright)
 	var kit := MeshKit.new()
 	kit.slab(
 		PackedVector2Array(
@@ -84,6 +95,9 @@ func setup(data: CastleData, light: StageLight, tier: StageLight.Tier) -> void:
 
 func clear() -> void:
 	_puffs.clear()
+	_fires.clear()
+	_din = 0.0
+	_last_blast = -INF
 	_chips.clear()
 	for id: int in _trails:
 		_trails[id].queue_free()
@@ -99,6 +113,7 @@ func clear() -> void:
 func show_frame(dt: float, things: Dictionary[int, Node3D], breeze: float) -> void:
 	clock += dt
 	_puffs.tick(clock)
+	_fires.tick(clock)
 	_chips.tick(clock)
 	for l: OmniLight3D in _flashes:
 		if l.visible:
@@ -305,19 +320,22 @@ func feathers(at: Vector3, n: int, color: Color) -> void:
 
 
 func fire_ball(at: Vector3, n: int, r: float) -> void:
-	var low: bool = at.y - r < floor_at(at.x, at.z)
+	var lands: float = floor_at(at.x, at.z)
+	var low: bool = at.y - r < lands
 	for i: int in ceili(n * amount):
 		var d: Vector3 = _spread(1.0).normalized()
 		if low:
 			# The ground gives none of it back.
 			d.y = absf(d.y) * 0.8
-		_puffs.add(
+		# Not into the audience: they would like to see what it did.
+		d.z = d.z * 0.4 - 0.15
+		_fires.add(
 			at + d * r * 0.12,
 			d * r * _rng.randf_range(1.2, 4.2) + Vector3(0, r * 0.7, 0),
-			_rng.randf_range(0.7, 1.7),
-			Vector2(r * 0.22, r * _rng.randf_range(0.45, 0.8)),
-			Color(SMOKE.r, SMOKE.g, SMOKE.b, 1.9),
-			Vector3(3.8, -1.3, -99.0),
+			_rng.randf_range(0.5, 1.35),
+			Vector2(r * 0.2, r * _rng.randf_range(0.34, 0.68)),
+			Color(SMOKE.r, SMOKE.g, SMOKE.b, 2.97),
+			Vector3(3.8, -1.3, lands),
 			Vector3(_rng.randf_range(-1.3, 1.3), _rng.randf(), 1.0)
 		)
 
@@ -717,18 +735,21 @@ func _blast(e: Dictionary) -> void:
 		# First the cloud, then the cloud catches.
 		dust(p, 60, FLOUR, Vector3(0, 1.4, 0.8), r * 1.5, r * 0.4, 3.2)
 	flash(p, Color(1.0, 0.72, 0.36), 26.0, r * 5.0)
-	fire_ball(p, 46, r * 0.62)
+	# One of many in the same breath needs less of everything.
+	_din = _din * exp(-(clock - _last_blast) * 1.6) + 1.0
+	_last_blast = clock
+	fire_ball(p, ceili(46.0 / sqrt(_din)), r * 0.62)
 	sparks(p, 90, Vector3(0, 2.0, 0.5), r * 2.4)
 	chips(p, 60, Color(0.16, 0.13, 0.12), Vector3(0, 3.0, 0.6), r * 1.5, 0.07, 2.0)
-	# Smoke that hangs about afterwards.
-	for i: int in int(26 * amount):
+	# Smoke that hangs about afterwards, behind the castle.
+	for i: int in int(26 * amount / _din):
 		_puffs.add(
-			p + _spread(r * 0.22),
-			_spread(r * 0.28) + Vector3(0, r * _rng.randf_range(0.3, 1.0), 0),
-			_rng.randf_range(2.6, 5.0),
-			Vector2(r * 0.22, r * 0.75),
-			Color(0.42, 0.39, 0.39, 0.6),
-			Vector3(1.3, -0.3, -99.0),
+			p + _spread(r * 0.22) + Vector3(0, 0, -3.4),
+			_spread(r * 0.28) + Vector3(0, r * _rng.randf_range(0.3, 1.0), -0.8),
+			_rng.randf_range(2.2, 4.4),
+			Vector2(r * 0.22, r * 0.7),
+			Color(0.3, 0.27, 0.27, 0.62),
+			Vector3(1.3, -0.3, floor_at(p.x, p.z)),
 			Vector3(_rng.randf_range(-0.4, 0.4), _rng.randf(), 1.0),
 			_rng.randf_range(0.1, 0.45)
 		)
