@@ -39,6 +39,9 @@ func _ready() -> void:
 			"--out":
 				_out = v
 	process_priority = 1000
+	# Every machine draws the same number of pixels here.
+	Game.sharpness.idle = true
+	Game.sharpness.refresh()
 	_stay.call_deferred()
 
 
@@ -104,9 +107,10 @@ func _siege(tier: String, what: String) -> Dictionary:
 		siege = get_tree().current_scene as Siege
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
-	if _want != Vector2i.ZERO:
-		root.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-		root.scaling_3d_scale = clampf(float(_want.y) / float(root.size.y), 0.25, 2.0)
+	root.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	root.scaling_3d_scale = (
+		clampf(float(_want.y) / float(root.size.y), 0.25, 2.0) if _want.y > 0 else 1.0
+	)
 	_frames.clear()
 	_gpu.clear()
 	_cpu.clear()

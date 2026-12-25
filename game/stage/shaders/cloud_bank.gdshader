@@ -43,6 +43,9 @@ void fragment() {
 	c *= 1.0 / (1.0 + down * 0.35);
 	c += vec3(0.55, 0.66, 1.0) * flash * (b.g * 0.8 + b.b * 0.9) * (0.4 + 0.6 * b.r);
 	float d = texture(depth, SCREEN_UV).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	d = d * 2.0 - 1.0;
+#endif
 	vec4 at = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, d, 1.0);
 	float behind = -at.z / at.w - way;
 	ALBEDO = c;

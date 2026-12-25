@@ -170,6 +170,16 @@ func _count() -> void:
 			]
 		)
 	)
+	print(
+		(
+			"[film] %.0f MB of pictures, %.0f MB of shapes, %d lamps"
+			% [
+				Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0,
+				Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED) / 1048576.0,
+				get_tree().root.find_children("*", "OmniLight3D", true, false).size()
+			]
+		)
+	)
 	var most: Array[Dictionary] = []
 	for n: Node in get_tree().root.find_children("*", "GeometryInstance3D", true, false):
 		var m: Mesh = null

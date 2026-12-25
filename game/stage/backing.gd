@@ -930,7 +930,8 @@ func _stained_glass(h: Rect2, parts: Dictionary[int, Node3D]) -> void:
 
 
 func _glow(on: Node3D, at: Vector3, energy: float, reach: float, shadows: bool = true) -> void:
-	if tier == StageLight.Tier.LOW and _lights.size() >= 2:
+	# A small lamp without a shadow costs little, and a dark room hides a target.
+	if tier == StageLight.Tier.LOW and _lights.size() >= 6:
 		return
 	var l := OmniLight3D.new()
 	l.position = at

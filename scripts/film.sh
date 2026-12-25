@@ -30,6 +30,8 @@ if [[ -z ${DISPLAY:-} && -z ${WAYLAND_DISPLAY:-} ]]; then
 fi
 method="${METHOD:-forward_plus}"
 driver=()
+# Mesa's software Vulkan optimises the lights out of some Mobile shaders.
+[[ ${method} == mobile ]] && export GALLIVM_PERF="${GALLIVM_PERF:-nopt}"
 [[ ${method} == gl_compatibility ]] && driver=(--rendering-driver opengl3)
 scripts/godot.sh --display-driver x11 --audio-driver Dummy --rendering-method "${method}" \
 	"${driver[@]}" --resolution "${size}" --fixed-fps 60 --path game \

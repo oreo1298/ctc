@@ -17,11 +17,14 @@ void fragment() {
 	float rain = wet * (1.0 - sheltered);
 	ALBEDO = mix(tint * (0.35 + 1.5 * s.r * s.r), vec3(0.8, 0.83, 0.88), snow * (1.0 - sheltered) * 0.25 * s.r) * (1.0 - 0.3 * rain);
 	// Mipmaps thin the strands out; hold their weight at a distance.
-	float level = textureQueryLod(strands, UV).x;
+	// (textureQueryLod would say the same, but not in OpenGL.)
+	vec2 texel = UV * vec2(textureSize(strands, 0));
+	vec2 wide = max(abs(dFdx(texel)), abs(dFdy(texel)));
+	float level = max(log2(max(max(wide.x, wide.y), 0.001)), 0.0);
 	ALPHA = clamp(s.a * (1.1 + level * 0.3), 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.4;
 	ALPHA_ANTIALIASING_EDGE = 0.25;
-	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(strands, 0));
+	ALPHA_TEXTURE_COORDINATE = texel;
 	ROUGHNESS = mix(0.68, 0.45, rain);
 	SPECULAR = 0.22;
 	if (!FRONT_FACING) {

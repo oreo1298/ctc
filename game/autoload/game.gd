@@ -34,6 +34,8 @@ var replay: Dictionary = {}
 ## Classic level built from data outside the campaign (the validator, tests).
 var custom_level: Dictionary = {}
 var selected_ammo: String = "boulder"
+## Keeps the frame rate up (Sharpness).
+var sharpness := Sharpness.new()
 ## Parsed command-line options (after `--`), e.g. --level=greenmantle-01.
 var cli: Dictionary = {}
 
@@ -58,6 +60,7 @@ func _ready() -> void:
 		Data.set_look(Data.only_look)
 	_build_fade()
 	load_save()
+	add_child(sharpness)
 	_setup_dev_options()
 
 

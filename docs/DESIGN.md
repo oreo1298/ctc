@@ -511,9 +511,23 @@ skies are CC0 scans packed by `tools/textures/scan.py`.
 |---|---|---|
 | High | a graphics card | everything: volumetric light, indirect light, soft shadows, depth of field, 4× MSAA |
 | Medium | laptops, small cards | cheaper light and shadows, 2× MSAA, 70 % of the grass |
-| Low | integrated graphics, iOS | one shadow map, two lamps, FXAA, a third of the grass |
+| Low | integrated graphics, iOS | one shadow map, six lamps a building, FXAA (2× MSAA on phones), a third of the grass |
 
 The game picks one from the kind of graphics chip, and Settings overrides it.
+**The picture gives way before the frame rate does.** On top of the tier, the 3D
+picture is drawn at 100 to 50 % of the screen's resolution, whichever keeps up
+with the screen (up to 120 fps on High, 60 on the others), and the interface
+always at full size. `core/governor.gd` decides that from what the graphics
+card reports, and only when the graphics card is what is late: a slow processor
+gains nothing from a coarser picture. If half the resolution is still too much, the
+next siege starts one tier lower, and the game remembers that for this graphics
+card. Settings has a fixed sharpness for whoever wants one. The benchmark
+always draws everything.
+
+Forward+ is for desktops, Mobile for iOS, and OpenGL is the way out for
+machines without Vulkan. All three were looked at in all six realms on
+software drivers. That shows whether a picture is right and says nothing about speed.
+
 **The goals are 4K at 120 fps on an RTX 4090 for High and 1080p at 60 fps on
 integrated graphics or an M1 for Low. Neither has been measured yet:** the
 build environment has no graphics card. `make benchmark` measures them on the
@@ -673,3 +687,5 @@ that no single one wins too easily.
 | 2026-12-25 | **The editor draws rooms** (§5.4), in the real stage. Everything the campaign's castles are made of was already there to be used, and a builder that works out stones from rooms is a page of rules; an editor of single stones would have needed snapping, groups and patience. |
 | 2026-12-25 | **A plan is its own small format**, and is turned into a castle when it is needed. Castles have links, trades and lightning in them, which no stranger's file should be able to ask for, and a plan can be built better later without breaking a single code. |
 | 2026-12-25 | **The classic game stays, its editor goes.** Two editors would be one too many. The 72 levels are finished, cost little space and keep the shared code honest. This changes what §6.6 used to say. |
+| 2026-12-25 | **The picture gives way before the frame rate** (§6.4). Nobody here can measure a laptop, so the game measures it where it runs. A coarser picture for a moment is hard to see; a stutter at the moment of release costs a shot. |
+| 2026-12-25 | **Six lamps on Low instead of two.** Two left half of the rooms dark, and the promise that every target can be seen holds on every tier. |

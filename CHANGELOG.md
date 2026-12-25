@@ -74,6 +74,10 @@ All notable changes are documented here. The format follows
   to say: gibberish voices with speech bubbles.
 - **The last blow is replayed** from a better angle, and any siege can be
   shared as a replay code (`SR1…`).
+- **It keeps up.** Three quality tiers picked by the graphics chip, and when a
+  siege gets too much, the 3D picture gets a little coarser instead of
+  stuttering. The interface stays sharp. Machines without Vulkan draw it all in
+  OpenGL.
 - **Music in layers** that follow the shot, and layered, recorded effects.
 - Medals from 1.0 saves are kept as a "classic" record; unlocks carry over.
 - Tools: `make strip`, `make human`, `make benchmark`, `make icons`,

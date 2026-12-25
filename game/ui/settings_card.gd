@@ -171,6 +171,14 @@ func _picture(v: VBoxContainer) -> void:
 		[tr("Automatic"), tr("Low"), tr("Medium"), tr("High")],
 		tr("Takes effect at the next siege.")
 	)
+	_choice(
+		v,
+		tr("Sharpness"),
+		"sharpness",
+		["auto", "full", "high", "medium", "low"],
+		[tr("Automatic"), tr("Full"), tr("High"), tr("Medium"), tr("Low")],
+		tr("Automatic draws a coarser picture when a siege gets too much for the machine.")
+	)
 	if not OS.has_feature("mobile"):
 		var fs := CheckButton.new()
 		fs.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN

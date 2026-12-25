@@ -25,6 +25,8 @@ const KEYS: Array[String] = [
 	"music_volume",
 	"haptics",
 	"quality",
+	"sharpness",
+	"learned",
 	"locale",
 	"bindings",
 ]
@@ -48,6 +50,10 @@ var music_volume: float = 0.6
 var voice_volume: float = 0.9
 var haptics: bool = true
 var quality: String = "auto"
+## How large the 3D picture is drawn: "auto", "full", "high", "medium", "low".
+var sharpness: String = "auto"
+## What turned out to be too much for which graphics card (Quality).
+var learned: String = ""
 var locale: String = ""
 ## action -> Array of [kind, code] (see Controls); empty = defaults.
 var bindings: Dictionary = {}

@@ -608,6 +608,10 @@ msgstr ""
 msgid "Automatic"
 msgstr ""
 
+#: ui/settings_card.gd
+msgid "Automatic draws a coarser picture when a siege gets too much for the machine."
+msgstr ""
+
 #: data/levels/frostfang/frostfang-08.json
 msgid "Avalanche"
 msgstr ""
@@ -2202,6 +2206,10 @@ msgstr ""
 
 #: data/catalogue.json
 msgid "Frostfang frost"
+msgstr ""
+
+#: ui/settings_card.gd
+msgid "Full"
 msgstr ""
 
 #: ui/siege_hud.gd
@@ -6660,6 +6668,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Shall we say best of three?"
+msgstr ""
+
+#: ui/settings_card.gd
+msgid "Sharpness"
 msgstr ""
 
 #: data/ammo.json

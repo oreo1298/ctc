@@ -609,6 +609,10 @@ msgstr "Aunt Zenobia's other mirror"
 msgid "Automatic"
 msgstr "Automatic"
 
+#: ui/settings_card.gd
+msgid "Automatic draws a coarser picture when a siege gets too much for the machine."
+msgstr "Automatic draws a coarser picture when a siege gets too much for the machine."
+
 #: data/levels/frostfang/frostfang-08.json
 msgid "Avalanche"
 msgstr "Avalanche"
@@ -2204,6 +2208,10 @@ msgstr "Frostfang Peaks"
 #: data/catalogue.json
 msgid "Frostfang frost"
 msgstr "Frostfang frost"
+
+#: ui/settings_card.gd
+msgid "Full"
+msgstr "Full"
 
 #: ui/siege_hud.gd
 msgid "Full house"
@@ -6662,6 +6670,10 @@ msgstr "Shall I move? I can move. I have not unpacked."
 #: data/lines.json
 msgid "Shall we say best of three?"
 msgstr "Shall we say best of three?"
+
+#: ui/settings_card.gd
+msgid "Sharpness"
+msgstr "Sharpness"
 
 #: data/ammo.json
 msgid "Shatters into flames. Wood, thatch and cloth keep burning."
