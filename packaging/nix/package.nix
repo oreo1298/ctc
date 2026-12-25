@@ -49,21 +49,7 @@ let
     url = lock.RAPIER_URL;
     sha256 = lock.RAPIER_SHA256;
   };
-in
-stdenv.mkDerivation {
-  pname = app.APP_SLUG;
-  version = app.APP_VERSION;
-  inherit src;
-
-  nativeBuildInputs = [
-    unzip
-    python3
-    autoPatchelfHook
-  ];
-
-  # Godot opens these with dlopen() at run time; autoPatchelfHook adds them
-  # to the game's RUNPATH.
-  runtimeDependencies = [
+  runtimeLibs = [
     libGL
     vulkan-loader
     xorg.libX11
@@ -82,6 +68,22 @@ stdenv.mkDerivation {
     dbus
     udev
   ];
+in
+stdenv.mkDerivation {
+  pname = app.APP_SLUG;
+  version = app.APP_VERSION;
+  inherit src;
+
+  nativeBuildInputs = [
+    unzip
+    python3
+    autoPatchelfHook
+  ];
+
+  # Godot opens these with dlopen() at run time. The hook looks for them among
+  # the build inputs and adds them to the game's RUNPATH.
+  buildInputs = runtimeLibs;
+  runtimeDependencies = map lib.getLib runtimeLibs;
 
   # The metainfo release date comes from the commit, not from 1980.
   SOURCE_DATE_EPOCH = toString (if srcDate > 0 then srcDate else 315532800);
