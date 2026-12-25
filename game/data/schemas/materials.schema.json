@@ -84,7 +84,8 @@
             "shards",
             "dent",
             "tufts",
-            "tear"
+            "tear",
+            "pop"
           ],
           "default": "chunks"
         },

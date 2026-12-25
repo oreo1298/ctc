@@ -9,6 +9,8 @@ extends SimBody
 ## Sideways m/s² per m/s of wind, before the ammo's `wind_factor`.
 const WIND_ACCEL: float = 0.35
 const PUNCH: float = 0.8
+## What a balloon leaves of its speed.
+const SILK: float = 0.3
 ## Snow that has been rolled on, kg/m².
 const SNOW: float = 700.0
 const STILL_TICKS: int = 24
@@ -35,6 +37,8 @@ var prev_pos: Vector2 = Vector2.ZERO
 var bounces: int = 0
 ## It has been through a dragon.
 var hot: bool = false
+## On its way through the post.
+var in_pipe: bool = false
 
 var _fx: Dictionary = {}
 var _since_impact: int = 0
@@ -136,7 +140,7 @@ func set_wind_accel(mps2: float) -> void:
 
 
 func can_trick() -> bool:
-	return not (trick_used or done or _spent) and str(ammo.get("tap_action", "none")) != "none"
+	return not (trick_used or done or _spent or in_pipe) and str(ammo.get("tap_action", "none")) != "none"
 
 
 func use_trick() -> void:
@@ -156,6 +160,12 @@ func touched(part: SimPart) -> void:
 func punch_through(easing: float) -> void:
 	if not done:
 		linear_velocity = linear_velocity.lerp(pre_velocity, easing * PUNCH)
+
+
+## Twelve square metres of silk round it. Iron and chains mind less.
+func smothered() -> void:
+	if not done:
+		linear_velocity = pre_velocity * (0.7 if cutting() >= 2.0 else SILK)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -197,6 +207,9 @@ func tick_rules() -> void:
 	if _void >= 0:
 		_void_tick()
 		return
+	if in_pipe:
+		prev_pos = position
+		return
 	if _sprung_by != null:
 		_bounce()
 	if _trick_now:
@@ -233,6 +246,32 @@ func _finish(remove: bool) -> void:
 		sim.emit(&"shot_done", {"id": eid})
 	if remove:
 		sim.remove_body(self, &"gone")
+
+
+## Into a funnel. Somebody else moves it from here (TubePost).
+func go_in_pipe() -> void:
+	in_pipe = true
+	freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
+	freeze = true
+	collision_layer = 0
+	collision_mask = 0
+
+
+func out_of_pipe(v: Vector2) -> void:
+	in_pipe = false
+	freeze = false
+	collision_layer = Layer.SHOTS
+	collision_mask = Layer.WORLD | Layer.PARTS | Layer.ACTORS | Layer.LOOSE | Layer.ALOOF
+	constant_force = Vector2.ZERO
+	linear_velocity = v
+	pre_velocity = v
+	prev_pos = position
+
+
+## Somebody has it now.
+func taken() -> void:
+	_spent = true
+	_finish(true)
 
 
 ## Breathed on by something that means it.

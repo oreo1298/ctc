@@ -62,6 +62,16 @@ const STYLES: Dictionary[StringName, int] = {
 	&"wrong_way_round": 1200,
 	&"own_medicine": 1500,
 	&"out_of_puff": 1000,
+	&"thunderstruck": 1200,
+	&"fifty_two_pickup": 1500,
+	&"up_in_the_world": 1200,
+	&"down_in_the_world": 800,
+	&"first_class_post": 1200,
+	&"return_to_sender": 800,
+	&"last_straw": 1200,
+	&"time_stood_still": 1200,
+	&"pruned": 1200,
+	&"standing_room_only": 1000,
 }
 ## What everything else rests on.
 const LOAD_BEARING: Array[StringName] = [&"keystone", &"flyer", &"prop", &"chock"]
@@ -286,6 +296,9 @@ func actor_out(actor: SimActor, by: StringName) -> void:
 		_wet_feet(actor, at)
 	if _sim.cinder != null:
 		for s: StringName in _sim.cinder.credit(by):
+			award(s, at)
+	if _sim.heights != null:
+		for s: StringName in _sim.heights.credit(actor, by):
 			award(s, at)
 	if _royals == 2:
 		award(&"two_birds", at)

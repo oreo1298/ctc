@@ -327,6 +327,38 @@
       },
       "grains": true
     },
+    "card": {
+      "name": "Playing card",
+      "density": 900,
+      "hp_per_m2": 260,
+      "impact_speed": 2.2,
+      "damage_scale": 1.0,
+      "friction": 0.95,
+      "bounce": 0.0,
+      "flammable": true,
+      "fracture": "tear",
+      "pattern": "cloth",
+      "colors": {"base": "#d9cfb8", "dark": "#8f846b", "light": "#f4eedd"},
+      "points": 60,
+      "sounds": {"hit": "wood_hit", "break": "cloth_break"},
+      "burn_rate": 0.25
+    },
+    "balloon": {
+      "name": "Balloon",
+      "density": 12,
+      "hp_per_m2": 6,
+      "impact_speed": 1.0,
+      "damage_scale": 1.0,
+      "friction": 0.4,
+      "bounce": 0.3,
+      "flammable": true,
+      "fracture": "pop",
+      "pattern": "cloth",
+      "colors": {"base": "#8d7a5a", "dark": "#54462f", "light": "#c4ac80"},
+      "points": 120,
+      "sounds": {"hit": "cloth_hit", "break": "cloth_break"},
+      "burn_rate": 0.6
+    },
     "dough": {
       "name": "Dough",
       "density": 520,

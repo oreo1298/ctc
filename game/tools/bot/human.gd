@@ -69,6 +69,7 @@ func _play(data: CastleData, seed_value: int) -> Dictionary:
 		await get_tree().physics_frame
 	var used: Dictionary = {}
 	var misses: Dictionary = {}
+	var at_a_loss: int = 0
 	while not sim.won and sim.shots_fired < most:
 		# Wait for the dust to settle and for anyone running to arrive.
 		var patience: int = 0
@@ -79,7 +80,14 @@ func _play(data: CastleData, seed_value: int) -> Dictionary:
 			break
 		var plan: Dictionary = _choose(sim, rng, misses)
 		if plan.is_empty():
-			break
+			# Out of reach. Some things come down again, some go away.
+			at_a_loss += 1
+			if at_a_loss > 12:
+				break
+			for i: int in 60:
+				await get_tree().physics_frame
+			continue
+		at_a_loss = 0
 		# In a storm, wait for the weather the plan was made for.
 		var gust: float = float(plan.get("gust", 0.0))
 		while not data.gusts.is_empty() and absf(data.gust_at(sim.tick + 1) - gust) > 0.06:

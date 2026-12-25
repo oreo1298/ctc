@@ -51,6 +51,8 @@ const WET_MORTAR: float = 0.55
 const BEAM_EVERY: int = 6
 const BEAM_LIGHTS: int = 42
 const BEAM_REACH_PX: float = 9000.0
+## Metres into the cloud at which something is no longer there.
+const CLOUD_DEEP: float = 1.6
 const LAUNCH_SNAP: float = 1.0 / 1024.0
 
 var castle: CastleData
@@ -75,6 +77,8 @@ var winter: Winter = null
 var marsh: Marsh = null
 ## Only where somebody has a trade.
 var cinder: Cinder = null
+## Only where it is a long way down.
+var heights: Heights = null
 ## Pools as they are now: the castle's own, and a flood moves one of them.
 var waters: Array[Dictionary] = []
 
@@ -155,6 +159,9 @@ func build(data: CastleData) -> void:
 	if not data.cinder.is_empty():
 		cinder = Cinder.new(self)
 		cinder.built()
+	if not data.heights.is_empty():
+		heights = Heights.new(self)
+		heights.built()
 	for a: Dictionary in data.actors:
 		var actor := SimActor.new()
 		actor.sim = self
@@ -446,6 +453,8 @@ func _carry_out(o: Dictionary) -> void:
 		marsh.new_shot()
 	if cinder != null:
 		cinder.new_shot()
+	if heights != null:
+		heights.new_shot()
 	_shot_open = true
 	_since_done = 0
 	_since_impact = -1
@@ -510,6 +519,8 @@ func _physics_process(_delta: float) -> void:
 		marsh.tick()
 	if cinder != null:
 		cinder.tick()
+	if heights != null:
+		heights.tick()
 	_tick_water()
 	_tick_debris()
 	_tick_flow()
@@ -529,6 +540,8 @@ func _settle_in() -> void:
 		marsh.trim()
 	if cinder != null:
 		cinder.trim()
+	if heights != null:
+		heights.trim()
 	emit(&"ready")
 
 
@@ -571,6 +584,8 @@ func _close_shot() -> void:
 		marsh.shot_over()
 	if cinder != null:
 		cinder.shot_over()
+	if heights != null:
+		heights.shot_over()
 	for a: SimActor in actors:
 		if not a.is_out():
 			a.consider_leaving(_scares)
@@ -633,12 +648,17 @@ func _tick_water() -> void:
 		var m: Vector2 = b.pos_m()
 		var depth: float = 0.0
 		var bog: bool = false
+		var cloud: bool = false
 		for w: Dictionary in waters:
 			if m.x > float(w["x0"]) and m.x < float(w["x1"]):
 				depth = float(w["y"]) - m.y
 				bog = w["kind"] == "bog"
+				cloud = w["kind"] == "cloud"
 		if depth <= 0.0:
 			_in_water.erase(id)
+			continue
+		if cloud:
+			_into_the_cloud(b, depth)
 			continue
 		if not _in_water.has(id):
 			_in_water[id] = true
@@ -658,6 +678,21 @@ func _tick_water() -> void:
 			var density: float = float((b as SimPart).mat.get("density", 600.0))
 			var lift: float = clampf(1000.0 / density, 0.0, 1.6) * clampf(depth * 2.0, 0.0, 1.0)
 			b.apply_central_impulse(Vector2(0.0, -lift * b.mass * 980.0 / Units.TICKS_PER_SECOND))
+
+
+## Nobody has ever seen the bottom of it.
+func _into_the_cloud(b: SimBody, depth: float) -> void:
+	if not _in_water.has(b.eid):
+		_in_water[b.eid] = true
+		var speed: float = b.linear_velocity.length() / Units.PX_PER_M
+		var at: Vector2 = b.pos_m()
+		emit(&"splash", {"id": b.eid, "p": at, "v": speed, "mass": b.mass, "cloud": true})
+	if depth < CLOUD_DEEP:
+		return
+	if b is SimActor:
+		(b as SimActor).go_out(&"clouds")
+	elif b is SimPart:
+		remove_body(b, &"cloud")
 
 
 ## A bog holds nothing up and lets nothing go. What is still where it was
@@ -763,6 +798,8 @@ func part_broken(
 			marsh.broke(p)
 		if cinder != null:
 			cinder.broke(p)
+		if heights != null:
+			heights.broke(p)
 	if not cells.is_empty():
 		_jobs.append(_piece_job(p, cells, impact_local))
 	_shake_neighbours(p)
@@ -1043,6 +1080,8 @@ func actor_out(a: SimActor, by: StringName) -> void:
 	a.gone = true
 	# Off the field but not freed: the cast list still refers to it.
 	remove_child(a)
+	if heights != null:
+		heights.actor_out(a)
 	if a.is_target and royals_left <= 0 and not won:
 		won = true
 		won_tick = tick

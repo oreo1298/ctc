@@ -319,6 +319,40 @@ A soft front light falls on people and nothing else (`limelight` in a look).
 **Great-Aunt Bronwen** rides in the dragon's head with the bill: eleven pounds,
 four shillings and sixpence, and the tin.
 
+### 4.7 Skyreach
+
+The King's own side. They live at the top, on crags with cloud underneath, and
+look down on everybody because there is nowhere else to look. Storm Night: a
+moon, rain that comes sideways, and lightning. A realm about *height*: what is
+highest, what floats, what sits on top of what, and how far down it is.
+
+| | Castle | Hook | What it teaches |
+|---|---|---|---|
+| 1 | **The Highest House** | *After every shot the lightning strikes the highest thing standing, and so far that is an iron rod.* | You get a second shot for nothing, if you choose where it goes. Lose the rod, or cut the chain that earths it. |
+| 2 | **The House of Cards** | *Aunt Walburga built it out of cards, in a gale, on a bet, and nobody has breathed out since.* | Which card. A void-stone has never had so much to pull on. |
+| 3 | **Castle in the Air** | *It hangs from five balloons, and the ropes are there to hold it down.* | Prick one and it leans, prick three and it lands, cut the ropes and it leaves. |
+| 4 | **The Post House** | *Everything goes by pipe: what you get in at a funnel comes out on somebody's desk.* | A powder keg, first class. The sorting drum turns after every delivery, and one address is yours. |
+| 5 | **The Nest** | *Something very large is sitting on the roof, catches whatever flies too high, and adds it to the nest.* | Go under her, or feed her until the roof gives. |
+| 6 | **The Cuckoo Clock** | *When the clock strikes, everybody comes out, and then they all go in again and shut the doors.* | Wait for it. Or stop the clock while they are out: it freezes well. |
+| 7 | **The Family Tree** (spectacle) | *Everybody sits on their own branch of the family tree, the oldest nearest the trunk, and a branch takes its descendants with it.* | Prune the grandfather. |
+| 8 | **Home** (boss) | *Everybody whose castle you knocked down has moved into yours, and Mother will not have anybody lying about.* | Whoever you knock down gets up again, for as long as there is a floor to stand on. So: the floors. |
+
+**The cloud is the ground.** What falls between the crags goes into the cloud
+and is not seen again. It is drawn as weather and counted as water.
+
+**Nobody puts Mother out.** She is not a target and nothing you own will make
+her one. If her own floor goes she comes down under her umbrella and carries on
+from there. That is the whole of the last boss: she cannot be beaten, only run
+out of floors.
+
+**How it ends.** The King started a war over nothing with everyone he is
+related to. Everyone he is related to then had nowhere to live, and Home is the
+one castle that was left standing. He knocks that down as well. So the last
+picture of the campaign is the King, his squire, the goat, Mother and the
+entire family round one table in the ruin, in the rain, which is what she had
+been asking for since the invitation in the first castle. Then somebody says
+something about the soup.
+
 ## 5. After the shot
 
 * The camera always comes home, and a tap brings it home at once.
@@ -573,3 +607,6 @@ that no single one wins too easily.
 | 2026-12-25 | **The Bell Foundry lost its powder keg.** With one in the rack half the bot's games were over in two shots, and nobody ever saw the cauldron pour. Taking an easy answer away did more for the hook than anything done to the cauldron. |
 | 2026-12-25 | **A light for people only** (§4.6). Brighter rooms would have cost the sunset; brighter clothes would have looked painted. |
 | 2026-12-25 | **Fire has creases.** The old fireball was forty soft blobs on top of each other, and forty soft blobs are one flat one. Each is now a solid lump, white inside and black in the folds, and the smoke goes up behind the castle, where it hides nothing. Fire also has particles of its own, because a falling castle used to use them all up on dust. |
+| 2026-12-25 | **The last castle is his own.** Every ending with a bigger villain in it made the King right. In this one everybody he has made homeless is living in his house, and the only way to win it back is to knock it down. No line explains it. |
+| 2026-12-25 | **The storm shoots after you do, not on a clock** (§4.7). Lightning every ten seconds would have made waiting the best move in the first castle of the realm. Struck once after each shot, it is a second shot you have to earn. |
+| 2026-12-25 | **Mother is not a boss with a health bar.** Grandmother was silenced and the dragon ran out of breath. A third boss to be hit would have been the same castle again, so this one cannot be: she stands people back up, and the answer is the house. |

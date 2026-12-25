@@ -101,6 +101,9 @@ func setup(p_spec: Dictionary, material_def: Dictionary, id: int, p_uv: Variant 
 		aloof = true
 		collision_layer = Layer.ALOOF
 		collision_mask = Layer.WORLD | Layer.SHOTS
+	if spec.has("lift"):
+		# Tonnes of house it can hold up, on top of itself.
+		gravity_scale = -float(spec["lift"]) * 1000.0 / mass
 	contact_monitor = true
 	max_contacts_reported = 6
 	can_sleep = true
@@ -225,7 +228,10 @@ func tick_rules() -> void:
 		damage(dmg, imp, _pending_point)
 		if gone:
 			if _striker != null and not _striker.gone:
-				_striker.punch_through(clampf(1.0 - had / dmg, 0.0, 1.0))
+				if str(mat.get("fracture", "")) == "pop":
+					_striker.smothered()
+				else:
+					_striker.punch_through(clampf(1.0 - had / dmg, 0.0, 1.0))
 			_striker = null
 			return
 		_striker = null
@@ -442,6 +448,8 @@ func _cells(style: String) -> Array[PackedVector2Array]:
 			bias = 0.0
 		"tufts":
 			n = 3
+		"pop":
+			return []
 		"tear":
 			return Fracture.tear(poly, impact, _rng)
 	return Fracture.voronoi_cells(

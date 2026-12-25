@@ -16,6 +16,8 @@ const SHOUT_TICKS: int = 42
 const DASH_TICKS: int = 22
 const HIDDEN_TICKS: int = 36
 const DOOR_REACH_PX: float = 130.0
+## How fast (px/s) somebody comes down who has brought an umbrella.
+const PARASOL: float = 190.0
 ## How near is too near, across and up (metres).
 const NERVES_M := Vector2(3.1, 6.5)
 ## What a goat minds. Anything else only opens the cage.
@@ -65,6 +67,8 @@ var _height_px: float = 160.0
 var _foot_probe: RectangleShape2D
 var _sprung_by: SimPart = null
 var _sprung_n: Vector2 = Vector2.UP
+## Nothing that happens to other people happens to her.
+var _untouchable: bool = false
 
 
 func setup(p_def: Dictionary, id: int) -> void:
@@ -74,6 +78,8 @@ func setup(p_def: Dictionary, id: int) -> void:
 	actor_name = str(def.get("name", ""))
 	is_target = kind == "royal"
 	is_friend = kind == "goat"
+	_untouchable = kind == "mother"
+	lock_rotation = _untouchable
 	max_hp = float(def.get("hp", 20.0 if kind == "knight" else 8.0))
 	hp = max_hp
 	mass = float(def.get("mass", 90.0))
@@ -169,6 +175,8 @@ func tick_rules() -> void:
 	pre_velocity = linear_velocity
 	var moving: bool = (linear_velocity - carry).length() > 140.0
 	_air = _air + 1 if moving else 0
+	if _untouchable:
+		_come_down()
 	match state:
 		State.CALM:
 			if _air > 8:
@@ -193,6 +201,12 @@ func tick_rules() -> void:
 				_set_state(State.FALLING)
 			elif _timer >= DASH_TICKS:
 				_hide()
+
+
+## Under an umbrella, at a speed of her own choosing.
+func _come_down() -> void:
+	linear_velocity.y = minf(linear_velocity.y, PARASOL)
+	linear_velocity.x = clampf(linear_velocity.x, -60.0, 60.0)
 
 
 # ---------------------------------------------------------------- damage ---
@@ -239,7 +253,7 @@ func _integrate_forces(st: PhysicsDirectBodyState2D) -> void:
 
 
 func hurt(amount: float, by: StringName) -> void:
-	if state == State.OUT or state == State.HIDDEN or sim.warming_up():
+	if state == State.OUT or state == State.HIDDEN or sim.warming_up() or _untouchable:
 		return
 	hp -= amount
 	if hp <= 0.0:
@@ -249,7 +263,7 @@ func hurt(amount: float, by: StringName) -> void:
 
 
 func go_out(by: StringName) -> void:
-	if state == State.OUT:
+	if state == State.OUT or _untouchable:
 		return
 	hp = 0.0
 	out_by = by
@@ -259,6 +273,31 @@ func go_out(by: StringName) -> void:
 	var p: Vector2 = pos_m()
 	_set_state(State.OUT, {"by": by, "p": p, "v": Vector2(v.x, -v.y), "kind": kind, "freed": freed})
 	sim.actor_out(self, by)
+
+
+## Told to.
+func get_up() -> void:
+	out_by = &""
+	frozen = false
+	gone = false
+	_pending = 0.0
+	_worst = 0.0
+	hp = max_hp
+	sim.bodies[eid] = self
+	sim.add_child(self)
+	stand_at(def.get("pos", Vector2.ZERO))
+	reset_physics_interpolation()
+	_set_state(State.CALM, {"up": true})
+
+
+## Nobody's masonry is standing where this one stood.
+func has_room() -> bool:
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = _foot_probe
+	q.collision_mask = Layer.PARTS
+	var feet: Vector2 = Units.to_px(def.get("pos", Vector2.ZERO))
+	q.transform = Transform2D(0.0, feet - Vector2(0.0, _height_px * 0.55))
+	return sim.world_2d.direct_space_state.intersect_shape(q, 1).is_empty()
 
 
 func freeze_solid() -> void:

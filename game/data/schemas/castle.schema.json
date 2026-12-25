@@ -95,9 +95,10 @@
 					"kind": {
 						"enum": [
 							"water",
-							"bog"
+							"bog",
+							"cloud"
 						],
-						"description": "A bog holds nothing up and lets nothing go."
+						"description": "A bog holds nothing up and lets nothing go; a cloud gives nothing back."
 					}
 				},
 				"required": [
@@ -186,7 +187,9 @@
 							"snow",
 							"packed",
 							"molten",
-							"dough"
+							"dough",
+							"card",
+							"balloon"
 						]
 					},
 					"style": {
@@ -318,6 +321,11 @@
 						"minimum": 0,
 						"maximum": 1,
 						"description": "An awning: gives back this share of what lands on it while it is stretched."
+					},
+					"lift": {
+						"type": "number",
+						"exclusiveMinimum": 0,
+						"description": "A balloon: tonnes it holds up on top of itself."
 					},
 					"held": {
 						"type": "array",
@@ -462,6 +470,7 @@
 							"royal",
 							"knight",
 							"goat",
+							"mother",
 							"mason"
 						]
 					},
@@ -1065,6 +1074,283 @@
 						"by",
 						"reach",
 						"breath"
+					],
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		},
+		"heights": {
+			"type": "object",
+			"description": "What the top of the world does here (game/sim/heights.gd).",
+			"properties": {
+				"lightning": {
+					"type": "object",
+					"description": "Strikes the highest thing standing after every shot.",
+					"properties": {
+						"rod": {
+							"type": "string",
+							"minLength": 1,
+							"description": "Harmless while this is the highest thing and its chain holds."
+						},
+						"earth": {
+							"type": "integer",
+							"minimum": 0,
+							"description": "Index of that chain in `links`."
+						}
+					},
+					"required": [
+						"rod",
+						"earth"
+					],
+					"additionalProperties": false
+				},
+				"cards": {
+					"const": true,
+					"description": "Parts tagged \"card\" are counted when they come down."
+				},
+				"ceiling": {
+					"type": "number",
+					"description": "Metres up at which somebody has left."
+				},
+				"post": {
+					"type": "object",
+					"description": "Pipes that deliver whatever gets into a funnel. Every leg of a pipe names the part that is that leg.",
+					"properties": {
+						"in": {
+							"type": "array",
+							"minItems": 1,
+							"items": {
+								"type": "object",
+								"description": "A funnel; its pipe ends at the drum.",
+								"properties": {
+									"mouth": {
+										"type": "string",
+										"minLength": 1
+									},
+									"pipe": {
+										"type": "array",
+										"items": {
+											"type": "array",
+											"items": {
+												"type": "number"
+											},
+											"minItems": 2,
+											"maxItems": 2
+										},
+										"minItems": 2
+									},
+									"parts": {
+										"type": "array",
+										"items": {
+											"type": "string",
+											"minLength": 1
+										},
+										"minItems": 1
+									}
+								},
+								"required": [
+									"mouth",
+									"pipe",
+									"parts"
+								],
+								"additionalProperties": false
+							}
+						},
+						"out": {
+							"type": "array",
+							"minItems": 1,
+							"items": {
+								"type": "object",
+								"description": "An address; its pipe begins at the drum.",
+								"properties": {
+									"pipe": {
+										"type": "array",
+										"items": {
+											"type": "array",
+											"items": {
+												"type": "number"
+											},
+											"minItems": 2,
+											"maxItems": 2
+										},
+										"minItems": 2
+									},
+									"parts": {
+										"type": "array",
+										"items": {
+											"type": "string",
+											"minLength": 1
+										},
+										"minItems": 1
+									},
+									"spit": {
+										"type": "number",
+										"exclusiveMinimum": 0,
+										"description": "m/s on arrival."
+									},
+									"ours": {
+										"const": true,
+										"description": "Return to sender."
+									}
+								},
+								"required": [
+									"pipe",
+									"parts"
+								],
+								"additionalProperties": false
+							}
+						},
+						"drum": {
+							"type": "string",
+							"minLength": 1
+						},
+						"speed": {
+							"type": "number",
+							"exclusiveMinimum": 0,
+							"description": "m/s inside."
+						}
+					},
+					"required": [
+						"in",
+						"out",
+						"drum",
+						"speed"
+					],
+					"additionalProperties": false
+				},
+				"roost": {
+					"type": "object",
+					"description": "Something large that takes what flies past above it.",
+					"properties": {
+						"at": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"reach": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"above": {
+							"type": "number"
+						},
+						"nest": {
+							"type": "string",
+							"minLength": 1
+						},
+						"beams": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"minItems": 1
+						},
+						"bears": {
+							"type": "number",
+							"exclusiveMinimum": 0,
+							"description": "Kilograms of ours the roof can take."
+						}
+					},
+					"required": [
+						"at",
+						"reach",
+						"above",
+						"nest",
+						"beams",
+						"bears"
+					],
+					"additionalProperties": false
+				},
+				"clock": {
+					"type": "object",
+					"description": "A clock with people in it.",
+					"properties": {
+						"every": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"open": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"first": {
+							"type": "number",
+							"exclusiveMinimum": 0,
+							"description": "Seconds until it strikes for the first time."
+						},
+						"pendulum": {
+							"type": "string",
+							"minLength": 1
+						},
+						"pivot": {
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"trays": {
+							"type": "array",
+							"minItems": 1,
+							"items": {
+								"type": "object",
+								"description": "Somebody's tray, how far it comes out, and the door.",
+								"properties": {
+									"part": {
+										"type": "string",
+										"minLength": 1
+									},
+									"by": {
+										"type": "number"
+									},
+									"door": {
+										"type": "string",
+										"minLength": 1
+									}
+								},
+								"required": [
+									"part",
+									"by",
+									"door"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"every",
+						"open",
+						"pendulum",
+						"pivot",
+						"trays"
+					],
+					"additionalProperties": false
+				},
+				"mother": {
+					"type": "object",
+					"description": "Whoever is down gets up again if his floor is there.",
+					"properties": {
+						"by": {
+							"type": "string",
+							"minLength": 1
+						},
+						"floors": {
+							"type": "object",
+							"additionalProperties": {
+								"type": "string",
+								"minLength": 1
+							}
+						}
+					},
+					"required": [
+						"by",
+						"floors"
 					],
 					"additionalProperties": false
 				}
