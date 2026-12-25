@@ -12,6 +12,7 @@ const BROWNS: float = 1.6
 const SETS: float = 1.8
 ## Seconds a drop of water spends in the air on its way to the fire.
 const FLIGHT: float = 1.25
+const DRAG: float = 0.25
 ## How wide a beam of light the back of its throat makes, m.
 const THROAT: float = 5.0
 
@@ -36,6 +37,7 @@ var _pulling: bool = false
 var _hot: Array[int] = []
 var _drops: Array[int] = []
 var _lights: Array[OmniLight3D] = []
+var _jets: Array[MeshInstance3D] = []
 var _lever: MeshInstance3D
 var _strokes: float = 0.0
 var _debt: float = 0.0
@@ -222,6 +224,9 @@ func _burning(things: Dictionary[int, Node3D]) -> Array[PartView]:
 ## Two people on a lever, and eleven barrels a day through the window.
 func _hoses(dt: float, n: int, things: Dictionary[int, Node3D]) -> void:
 	if not _pumping:
+		for j: MeshInstance3D in _jets:
+			j.queue_free()
+		_jets.clear()
 		if _lever != null and is_instance_valid(_lever):
 			_lever.rotation.z = lerpf(_lever.rotation.z, 0.42, 1.0 - exp(-dt * 6.0))
 		return
@@ -242,17 +247,40 @@ func _hoses(dt: float, n: int, things: Dictionary[int, Node3D]) -> void:
 		var goal: Vector3 = aims[i].position + Vector3(0.2, 0.5, 0.7)
 		goal = nozzle.lerp(goal, 0.35 + 0.65 * left)
 		var v: Vector3 = _lob(nozzle, goal)
-		for k: int in n * 5:
+		_jet(i, nozzle, v, left)
+		for k: int in n * 2:
 			if _rng.randf() < left:
 				fx.spray(nozzle, v, 0.16, fx.floor_at(goal.x, 0.7) + 0.05, dt)
 		if n > 0 and left > 0.5 and _rng.randf() < 0.5:
 			fx.dust(goal, 1, StageFx.STEAM, Vector3(0, 1.4, 0.3), 0.5, 0.5, 1.8)
 
 
+func _jet(i: int, from: Vector3, v: Vector3, left: float) -> void:
+	while _jets.size() <= i:
+		var strip := PlaneMesh.new()
+		strip.subdivide_width = 47
+		var mi := MeshInstance3D.new()
+		mi.mesh = strip
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# The shader puts it somewhere else entirely.
+		mi.custom_aabb = AABB(Vector3(-200, -50, -50), Vector3(400, 150, 100))
+		var stuff := ShaderMaterial.new()
+		stuff.shader = preload("res://stage/shaders/jet.gdshader")
+		stuff.set_shader_parameter("flight", FLIGHT)
+		stuff.set_shader_parameter("fall", StageFx.FALL)
+		stuff.set_shader_parameter("drag", DRAG)
+		mi.material_override = stuff
+		add_child(mi)
+		_jets.append(mi)
+	var m: ShaderMaterial = _jets[i].material_override
+	m.set_shader_parameter("from", from)
+	m.set_shader_parameter("going", v)
+	m.set_shader_parameter("strength", left)
+
+
 ## The start that gets a drop from here to there, allowing for the air (see
 ## StageFx.gush).
 static func _lob(from: Vector3, to: Vector3) -> Vector3:
-	const DRAG: float = 0.25
 	var k: float = (1.0 - exp(-DRAG * FLIGHT)) / DRAG
 	var off: Vector3 = to - from
 	var g: float = StageFx.FALL

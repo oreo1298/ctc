@@ -45,6 +45,8 @@ func setup(tier: Tier) -> void:
 	rim.light_volumetric_fog_energy = 0.0
 	rim.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(rim)
+	if m.has("limelight"):
+		_limelight(m)
 	world = WorldEnvironment.new()
 	env = Environment.new()
 	world.environment = env
@@ -53,6 +55,20 @@ func setup(tier: Tier) -> void:
 	_sky(m)
 	_air(m, tier)
 	_lens(m, tier)
+
+
+## Where the sun is behind everything, the people would be holes in the picture.
+## This falls on nobody else, from over the audience's left shoulder.
+func _limelight(m: Dictionary) -> void:
+	var lamp := DirectionalLight3D.new()
+	lamp.rotation_degrees = Vector3(-28.0, -34.0, 0.0)
+	lamp.light_color = Units.color(m["limelight"])
+	lamp.light_energy = float(m.get("limelight_energy", 0.8))
+	lamp.light_specular = 0.25
+	lamp.light_cull_mask = Person.LIMELIT
+	lamp.light_volumetric_fog_energy = 0.0
+	lamp.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	add_child(lamp)
 
 
 func _sky(m: Dictionary) -> void:

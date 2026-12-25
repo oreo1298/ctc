@@ -343,8 +343,8 @@ func spray(at: Vector3, v: Vector3, spread: float, lands: float, step: float) ->
 		at + off * _rng.randf() * step,
 		off,
 		_rng.randf_range(1.2, 1.7),
-		Vector2(0.02, 0.05) * _rng.randf_range(0.6, 1.4),
-		Color(0.5, 0.56, 0.6, 1.0),
+		Vector2(0.012, 0.024) * _rng.randf_range(0.6, 1.4),
+		Color(0.66, 0.6, 0.58, 1.0),
 		Vector3(0.25, FALL, lands),
 		Vector3(3.0, _rng.randf(), 2.2)
 	)

@@ -21,6 +21,8 @@ const MOODS: Dictionary = {
 }
 
 const FOLDER: String = "res://art/people/"
+## Everybody is also on this layer, so that a light can be for them alone.
+const LIMELIT: int = 2
 const FINGERS: PackedStringArray = ["index", "middle", "ring", "pinky"]
 ## [picture, repeats per metre, roughness, metal, relief, sheen, contrast]
 const STUFF: Dictionary = {
@@ -87,6 +89,7 @@ func setup(which: String, seed_value: int) -> void:
 			skeleton.motion_scale = float(extra["motion_scale"])
 			tall = float(extra.get("tall", tall))
 	for mi: MeshInstance3D in rig.find_children("*", "MeshInstance3D", true, false):
+		mi.layers |= LIMELIT
 		for s: int in mi.mesh.get_surface_count():
 			var id: String = mi.mesh.surface_get_material(s).resource_name
 			mi.set_surface_override_material(s, stuff(id, file))
@@ -189,6 +192,7 @@ static func _weave(m: ShaderMaterial, picture: String, s: Array) -> void:
 ## and +z ahead while its owner stands or sits still.
 func hold(side: String, b: Bundle, steady: bool = false) -> MeshInstance3D:
 	var mi: MeshInstance3D = b.instance()
+	mi.layers |= LIMELIT
 	grip(side).add_child(mi)
 	if steady:
 		_steady.append(mi)

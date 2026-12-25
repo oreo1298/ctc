@@ -9,6 +9,8 @@
 		"sun_side": 138,
 		"rim": "#8fa0c4",
 		"rim_energy": 1.0,
+		"limelight": "#ffd8b4",
+		"limelight_energy": 1.5,
 		"ambient": "#6c7090",
 		"ambient_energy": 0.7,
 		"horizon": "#ff9b52",
