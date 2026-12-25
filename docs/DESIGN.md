@@ -149,6 +149,25 @@ per castle and shown on the rack.
 | Frost flask | putting out fire, making stone brittle |
 | Void flask | pulling people out of holes |
 
+Every kind should be the best choice in at least three castles. `make choice`
+measures it: each kind on the rack, with every counterweight, across the whole
+swing, with and without the third tap, at the worth a human thumb gets out of
+it, and then the best boulder after it. Best, or within two points in a hundred
+of the best (2026-12-25, some 17 000 sieges):
+
+| Ammo | Best at | On the rack of |
+|---|---|---|
+| Boulder | 21 | 48 |
+| Iron ball | 16 | 38 |
+| Powder keg | 10 | 26 |
+| Chain shot | 10 | 19 |
+| Firepot | 7 | 19 |
+| Void flask | 4 | 7 |
+| Scatter-stones | 3 | 15 |
+| Frost flask | 3 | 12 |
+
+The last two only just make it.
+
 ## 4. Castles
 
 A castle is a cutaway building with rooms, a reason to exist and **one
@@ -701,3 +720,4 @@ that no single one wins too easily.
 | 2026-12-25 | **Credits are in the game** (Settings, Thanks), with every licence in full. Some of the voices ask to be named where people can see it, and a phone has no folder to look in. |
 | 2026-12-25 | **A phone gets larger print, not a different interface.** One unit is never less than 0.65 points (up to 1.3 times the desktop's size), which puts the smallest text at 10 to 11 points. Cards have to fit an iPhone SE from 2016, and a test holds them to it. `--phone=844x390` shows any screen that way on a desk, notch and keyboard included. |
 | 2026-12-25 | **Slow machines keep their camera.** The recoil of a hit was a stiff spring worked out once per picture, and under 18 pictures a second it threw the camera out of the world for good. Every film we had looked at ran at 60. |
+| 2026-12-25 | **Ammunition is judged by two shots, not one** (§3.2). Measured by a single shot without the third tap, the frost and void flasks were best at only two castles each. But frost breaks nothing by itself, and opening the void in the air is the whole trick. Judged by what stands after one of them and a boulder, every kind is best at three castles or more, and no castle had to change. |
