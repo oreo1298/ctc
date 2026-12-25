@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Siegefall contributors
 # SPDX-License-Identifier: MIT
 class_name MapTabs
-extends HBoxContainer
+extends HFlowContainer
 ## The other maps, by their labels. A realm nobody has reached yet keeps its
 ## seal on, but the King likes to know what is coming.
 
@@ -9,7 +9,8 @@ signal picked(realm: String)
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 8)
+	add_theme_constant_override("h_separation", 8)
+	add_theme_constant_override("v_separation", 6)
 
 
 func show_realms(now: String) -> void:

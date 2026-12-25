@@ -63,6 +63,14 @@ msgstr ""
 msgid "A Taller Tower"
 msgstr ""
 
+#: data/workshop.json
+msgid "A baker's dozen"
+msgstr ""
+
+#: data/workshop.json
+msgid "A bit of the lodestone"
+msgstr ""
+
 #: classic/editor/editor.gd
 msgid "A code or file for friends"
 msgstr ""
@@ -853,6 +861,7 @@ msgstr ""
 msgid "Cinder Bridge"
 msgstr ""
 
+#: data/campaign.json
 #: data/realms/cinderreach.json
 msgid "Cinderreach"
 msgstr ""
@@ -1220,6 +1229,10 @@ msgstr ""
 
 #: classic/editor/editor.gd
 msgid "Dawn"
+msgstr ""
+
+#: data/workshop.json
+msgid "Days since the last one"
 msgstr ""
 
 #: data/lines.json
@@ -2089,6 +2102,10 @@ msgstr ""
 
 #: data/workshop.json
 msgid "He always wanted to be the one who does the pushing."
+msgstr ""
+
+#: data/workshop.json
+msgid "He had it in a case, with a card. He was waiting for the right person."
 msgstr ""
 
 #: data/castles/star-shaft.json
@@ -3474,6 +3491,10 @@ msgstr ""
 msgid "It gets a lot of sun, suddenly."
 msgstr ""
 
+#: data/workshop.json
+msgid "It goes at six. Everybody stops. Some of them had only just started."
+msgstr ""
+
 #: data/lines.json
 msgid "It has gone very close, suddenly."
 msgstr ""
@@ -3484,6 +3505,14 @@ msgstr ""
 
 #: data/lines.json
 msgid "It has only been on fire since April."
+msgstr ""
+
+#: data/workshop.json
+msgid "It has only ever needed the one number."
+msgstr ""
+
+#: data/workshop.json
+msgid "It has picked up two spoons and a hat since Tuesday."
 msgstr ""
 
 #: data/lines.json
@@ -3684,6 +3713,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "It was like that when I got here."
+msgstr ""
+
+#: data/workshop.json
+msgid "It was meant to be an A."
 msgstr ""
 
 #: data/castles/avenue-of-ancestors.json
@@ -5412,6 +5445,10 @@ msgstr ""
 msgid "Shatters into flames. Wood, thatch and cloth keep burning."
 msgstr ""
 
+#: data/workshop.json
+msgid "She always makes two, in case one is hit by a relative."
+msgstr ""
+
 #: data/castles/thin-ice.json
 msgid "She has a hole in her floor and eats what comes up."
 msgstr ""
@@ -6888,6 +6925,18 @@ msgstr ""
 msgid "The finale came first. It was generally agreed to be the best part."
 msgstr ""
 
+#: data/workshop.json
+msgid "The fire buckets"
+msgstr ""
+
+#: data/workshop.json
+msgid "The first stone"
+msgstr ""
+
+#: data/workshop.json
+msgid "The flat bell"
+msgstr ""
+
 #: data/castles/short-weight-mill.json
 msgid "The flour has been redistributed. Mostly upwards."
 msgstr ""
@@ -7048,6 +7097,10 @@ msgstr ""
 msgid "The side of the family that WORKS, Pip. We do not talk about them."
 msgstr ""
 
+#: data/campaign.json
+msgid "The side of the family that works for a living. They made your crown. They have the receipt."
+msgstr ""
+
 #: ui/pause_card.gd
 msgid "The siege is adjourned."
 msgstr ""
@@ -7062,6 +7115,10 @@ msgstr ""
 
 #: data/workshop.json
 msgid "The spare anchor"
+msgstr ""
+
+#: data/workshop.json
+msgid "The spare head"
 msgstr ""
 
 #: data/lines.json
@@ -7137,6 +7194,10 @@ msgid "The windlass winds down in half the time."
 msgstr ""
 
 #: data/workshop.json
+msgid "The works whistle"
+msgstr ""
+
+#: data/workshop.json
 msgid "The wreath"
 msgstr ""
 
@@ -7154,6 +7215,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "There are people in there with nothing on but a hat!"
+msgstr ""
+
+#: data/workshop.json
+msgid "There are twelve. It is a long way home from a bakery."
 msgstr ""
 
 #: data/lines.json
@@ -7520,6 +7585,10 @@ msgstr ""
 
 #: data/levels/greenmantle/greenmantle-03.json
 msgid "Two Thrones"
+msgstr ""
+
+#: data/workshop.json
+msgid "Two are sand. The third is Uncle Gethin's lunch."
 msgstr ""
 
 #: ui/siege_hud.gd

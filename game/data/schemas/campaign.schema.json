@@ -179,7 +179,8 @@
 								"enum": [
 									"desert",
 									"snow",
-									"marsh"
+									"marsh",
+									"works"
 								],
 								"description": "What the hills, trees and houses are drawn as; green country if left out"
 							},

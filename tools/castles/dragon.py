@@ -27,7 +27,7 @@ d["look"] = "embers"
 d["wind"] = 0
 d["trebuchet"] = [0, 0]
 d["supply"] = {"boulder": -1, "iron": 2, "scatter": 1, "chain": 1, "frost": 1}
-d["par"] = {"gold": 4, "silver": 6, "bronze": 9}
+d["par"] = {"gold": 4, "silver": 7, "bronze": 10}
 d["ground"] = [[-60, 0], [90, 0]]
 TIN = {"style": "scale"}
 

@@ -470,9 +470,9 @@
 		},
 		"crust": {
 			"texture": "plaster",
-			"dark": "#3b1c0a",
-			"base": "#93572a",
-			"light": "#d9a566",
+			"dark": "#2e170a",
+			"base": "#7a4a26",
+			"light": "#c39a68",
 			"scale": 1.4,
 			"rough": 0.8,
 			"relief": 0.8,

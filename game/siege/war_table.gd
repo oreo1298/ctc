@@ -746,6 +746,12 @@ func _process(delta: float) -> void:
 	_foley.show_frame(delta)
 	_band.show_frame(delta)
 	_bubble.step(delta)
+	# As many to a row as there is room for beside the orders.
+	var room: float = (_card.position.x if _card.visible else _ui.size.x) - _tabs.position.x - 20.0
+	var fit := Vector2(room, _tabs.get_combined_minimum_size().y)
+	if not _tabs.size.is_equal_approx(fit):
+		_tabs.size = fit
+	_tabs.position.y = _ui.size.y - 36.0 - _tabs.size.y
 	_tabs.modulate.a = move_toward(_tabs.modulate.a, 0.0 if _busy else 1.0, delta * 4.0)
 	if _speaker != null:
 		_bubble.target = _camera.unproject_position(_speaker.mouth())

@@ -25,6 +25,7 @@ static func banner(id: String, h: float) -> Node3D:
 				TrimmingsSaffron.banner(id, b, h)
 				or TrimmingsFrost.banner(id, b, h)
 				or TrimmingsFen.banner(id, b, h)
+				or TrimmingsWorks.banner(id, b, h)
 			):
 				_colours(b, h)
 	return b.instance()
@@ -154,7 +155,9 @@ static func top(id: String) -> Node3D:
 			var far: Node3D = TrimmingsSaffron.top(id)
 			if far == null:
 				far = TrimmingsFrost.top(id)
-			return far if far != null else TrimmingsFen.top(id)
+			if far == null:
+				far = TrimmingsFen.top(id)
+			return far if far != null else TrimmingsWorks.top(id)
 	return b.instance()
 
 
@@ -257,7 +260,9 @@ static func arm(id: String, m: TrebuchetModel) -> Array[Node3D]:
 	var far: Array[Node3D] = TrimmingsSaffron.arm(id, m)
 	if far.is_empty():
 		far = TrimmingsFrost.arm(id, m)
-	return far if not far.is_empty() else TrimmingsFen.arm(id, m)
+	if far.is_empty():
+		far = TrimmingsFen.arm(id, m)
+	return far if not far.is_empty() else TrimmingsWorks.arm(id, m)
 
 
 static func _hang(b: Bundle, x: float, z: float, loose: float) -> Node3D:
@@ -393,7 +398,8 @@ static func weight(id: String, b: Bundle, s: Vector2) -> Bundle:
 	var saffron: bool = TrimmingsSaffron.holds(id)
 	var frost: bool = TrimmingsFrost.holds(id)
 	var fen: bool = TrimmingsFen.holds(id)
-	if not id in ["beer-tub", "foundation-stone"] and not (saffron or frost or fen):
+	var works: bool = TrimmingsWorks.holds(id)
+	if not id in ["beer-tub", "foundation-stone"] and not (saffron or frost or fen or works):
 		return null
 	var low: float = -0.12 - s.y * 0.92
 	var rim: float = -0.72
@@ -413,6 +419,8 @@ static func weight(id: String, b: Bundle, s: Vector2) -> Bundle:
 		TrimmingsFrost.weight(id, b, low, rim)
 	elif fen:
 		TrimmingsFen.weight(id, b, low, rim)
+	elif works:
+		TrimmingsWorks.weight(id, b, low, rim)
 	else:
 		_foundation(b, low, rim)
 	return b

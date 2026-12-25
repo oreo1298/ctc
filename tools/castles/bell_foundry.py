@@ -26,7 +26,7 @@ d["verdict"] = "It is the largest bell I own, and quite the lowest."
 d["look"] = "embers"
 d["wind"] = 0
 d["trebuchet"] = [0, 0]
-d["supply"] = {"boulder": -1, "chain": 2, "iron": 1, "keg": 1}
+d["supply"] = {"boulder": -1, "chain": 2, "iron": 2}
 d["par"] = {"gold": 3, "silver": 5, "bronze": 8}
 d["ground"] = [[-60, 0], [90, 0]]
 BRICK = {"style": "brick"}
@@ -36,11 +36,11 @@ H, T = (2.9, 2.9, 2.8), (1.0, 0.92, 0.84)
 y, F = 0, [0]
 for i in range(3):
     y = c.ledged(A, y, H[i], t=T[i], course=0.85, ids=[f"f{i}{k}" for k in range(3)], thick=0.26,
-                 wall=dict(tough=1.7 - 0.2 * i, heavy=1.2, **BRICK), slab=dict(tough=1.5))
+                 wall=dict(tough=2.6 - 0.3 * i, heavy=1.5, **BRICK), slab=dict(tough=1.5))
     F.append(y + 0.26)
 # The casting loft: two piers and a beam, open to the yard.
 for x in (A[1], A[2]):
-    c.wall(x, y, 0.8, 3.4, 0.85, tough=1.5, heavy=1.1, **BRICK)
+    c.wall(x, y, 0.8, 3.4, 0.85, tough=2.2, heavy=1.3, **BRICK)
 TOP = y + 3.4
 c.on(34.1, TOP, 6.4, 0.5, "wood", style="great_beam", id="beam", tough=3.4, heavy=1.2)
 c.on(34.1, TOP + 0.5, 6.0, 1.9, "slate", shape="tri", style="roof", tough=2, heavy=0.45)
@@ -51,7 +51,7 @@ c.merlons(36.8, 39.3, y + 0.26, w=0.55, h=0.75, gap=0.5, tough=1.2)
 POT = (34.1, y + 1.55)
 c.part(POT[0], POT[1], 1.7, 1.15, "iron", style="crucible", tag="crucible", id="pot", heavy=0.45, tough=1.2, stiff=0.6)
 for sx in (-0.75, 0.75):
-    c.link("rope", "pot", (POT[0] + sx, TOP), (POT[0] + sx, POT[1] + 0.5), a="beam", chain=True, tough=2)
+    c.link("rope", "pot", (POT[0] + sx, TOP), (POT[0] + sx, POT[1] + 0.5), a="beam", chain=True, tough=1.3)
 
 c.on(29.5, F[0], 1.0, 1.0, "wood", style="barrel")
 c.on(33.3, F[0], 1.5, 1.1, "stone", style="mould", id="mould_0", tough=1.3)
