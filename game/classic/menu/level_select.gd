@@ -6,6 +6,8 @@ extends MenuBase
 ## last level is completed.
 
 const LOCK: Texture2D = preload("res://art/ui/lock.svg")
+## Screens lower than this, in units of the interface, are phones.
+const LOW: float = 640.0
 
 var _realm_index: int = 0
 var _grid: GridContainer
@@ -62,13 +64,25 @@ func _rebuild() -> void:
 	medals.tooltip_text = tr("Gold · Silver · Bronze medals")
 	top.add_child(medals)
 
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	# On a phone the heading scrolls away with the levels, or little would be
+	# left of them.
+	var page := VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 14)
+	scroll.add_child(page)
+	var head: VBoxContainer = page if get_viewport_rect().size.y < LOW else col
+
 	# Six realms do not fit beside Back on a phone: the tabs get their own
 	# row and wrap if they must.
 	_tabs = HFlowContainer.new()
 	_tabs.add_theme_constant_override("h_separation", 8)
 	_tabs.add_theme_constant_override("v_separation", 8)
 	_tabs.alignment = FlowContainer.ALIGNMENT_CENTER
-	col.add_child(_tabs)
+	head.add_child(_tabs)
 	for i: int in Data.realms.size():
 		var r: Dictionary = Data.realms[i]
 		var open: bool = Game.is_realm_unlocked(str(r.get("id", "")))
@@ -77,7 +91,7 @@ func _rebuild() -> void:
 		tab.disabled = not open
 		if not open:
 			tab.icon = LOCK
-			tab.expand_icon = false
+			tab.add_theme_constant_override("icon_max_width", 26)
 		tab.toggle_mode = true
 		tab.button_pressed = i == _realm_index
 		_tabs.add_child(tab)
@@ -87,22 +101,18 @@ func _rebuild() -> void:
 	_title.add_theme_font_size_override("font_size", roundi(60 * Settings.text_scale))
 	_title.text = tr(str(realm.get("name", "")))
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(_title)
+	head.add_child(_title)
 	_tagline = Label.new()
 	_tagline.theme_type_variation = "HudLabel"
 	_tagline.add_theme_font_size_override("font_size", roundi(20 * Settings.text_scale))
 	_tagline.text = tr(str(realm.get("tagline", "")))
 	_tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(_tagline)
-
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	head.add_child(_tagline)
 	col.add_child(scroll)
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(center)
+	page.add_child(center)
 	_grid = GridContainer.new()
 	var vp_w: float = get_viewport().get_visible_rect().size.x
 	_grid.columns = clampi(int(vp_w / (230.0 * Settings.text_scale)), 2, 6)

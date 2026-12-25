@@ -63,6 +63,7 @@ var _result: Dictionary = {}
 ## Orders from a replay code (or the demo option) instead of a player.
 var _ghost: Array[Dictionary] = []
 var _haunted: bool = false
+var _pause_soon: bool = false
 
 
 func _ready() -> void:
@@ -164,6 +165,8 @@ func _arrive() -> void:
 	if not is_inside_tree():
 		return
 	hud.curtain(false)
+	if _pause_soon:
+		pause()
 	if Game.seen_intro == castle.id or _haunted and not Game.cli.has("intro"):
 		_get_ready()
 		return
@@ -777,7 +780,11 @@ func _watch_again() -> void:
 func pause() -> void:
 	if phase in [Phase.RESULT, Phase.WON]:
 		return
-	hud.show_pause()
+	# Behind the shut curtain the castle is still settling. If that stood
+	# still, the curtain would never open.
+	_pause_soon = sim.warming_up()
+	if not _pause_soon:
+		hud.show_pause()
 
 
 func restart() -> void:

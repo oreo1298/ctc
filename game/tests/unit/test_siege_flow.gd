@@ -4,6 +4,8 @@ extends GutTest
 ## A real siege on the real stage: two taps fire, a third brings the camera
 ## home, and the tea break can always be ended.
 
+const SIEGE: PackedScene = preload("res://siege/siege.tscn")
+
 var siege: Siege
 
 
@@ -12,7 +14,7 @@ func before_each() -> void:
 	Game.seen_intro = "greenmantle-keep"
 	Game.replay = {}
 	Game.castle_id = "greenmantle-keep"
-	siege = (load("res://siege/siege.tscn") as PackedScene).instantiate()
+	siege = SIEGE.instantiate()
 	add_child_autofree(siege)
 	await wait_until(func() -> bool: return siege.phase == Siege.Phase.READY, 6.0)
 
@@ -96,3 +98,23 @@ func test_a_win_can_be_hurried_along() -> void:
 	siege.tap()
 	await wait_until(func() -> bool: return siege.phase == Siege.Phase.RESULT, 4.0)
 	assert_eq(siege.phase, Siege.Phase.RESULT, "and another to the dispatch")
+
+
+## Somebody who leaves the game while the castle is still settling must not
+## come back to a curtain that never opens.
+func test_a_pause_waits_for_the_curtain() -> void:
+	siege.free()
+	siege = SIEGE.instantiate()
+	add_child_autofree(siege)
+	siege.pause()
+	assert_false(get_tree().paused, "the castle goes on settling")
+	# Not GUT's own waits: those stand still while the game is paused.
+	var frames: int = 0
+	while frames < 600 and not (get_tree().paused and siege.hud._curtain.amount == 0.0):
+		frames += 1
+		await get_tree().process_frame
+	assert_true(get_tree().paused, "then it pauses")
+	assert_eq(siege.hud._curtain.amount, 0.0, "with the curtain open")
+	siege.hud.close_pause()
+	assert_false(get_tree().paused)
+	get_tree().paused = false

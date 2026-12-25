@@ -89,16 +89,18 @@ static func behind(shade: Control, ui: Control) -> void:
 
 ## How much a card has to shrink to stay on the screen. Large text on a small
 ## phone asks for it; nothing else should.
-static func squeeze(card: Vector2, area: Vector2) -> float:
-	return minf(1.0, minf((area.x - 8.0) / maxf(card.x, 1.0), (area.y - 8.0) / maxf(card.y, 1.0)))
+## `edge` is what stays free of it, both sides together.
+static func squeeze(card: Vector2, area: Vector2, edge: float = 8.0) -> float:
+	var k: Vector2 = (area - Vector2(edge, edge)) / card.max(Vector2.ONE)
+	return minf(1.0, minf(k.x, k.y))
 
 
 ## Do so by itself from now on. `hold` is the point of the card, from 0 to 1,
 ## that stays where it is.
-static func keep(card: Control, hold: Vector2 = Vector2(0.5, 0.5)) -> void:
+static func keep(card: Control, hold: Vector2 = Vector2(0.5, 0.5), edge: float = 8.0) -> void:
 	var fit_it := func() -> void:
 		card.pivot_offset = card.size * hold
-		card.scale = Vector2.ONE * squeeze(card.size, card.get_parent_control().size)
+		card.scale = Vector2.ONE * squeeze(card.size, card.get_parent_control().size, edge)
 	card.resized.connect(fit_it)
 	card.get_parent_control().resized.connect(fit_it)
 	fit_it.call()

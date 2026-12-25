@@ -240,6 +240,7 @@ func _build_bottom() -> void:
 	_bottom.add_theme_constant_override("separation", 9)
 	_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bottom_box.add_child(_bottom)
+	Handheld.keep(_bottom_box, Vector2(0.5, 1.0))
 	_load = LoadPicker.new()
 	_load.picked.connect(func(n: int) -> void: load_picked.emit(n))
 	_bottom.add_child(_load)

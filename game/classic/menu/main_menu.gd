@@ -6,13 +6,14 @@ extends MenuBase
 
 func _ready() -> void:
 	build_frame("", "golden")
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	ui.add_child(center)
 	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	box.grow_vertical = Control.GROW_DIRECTION_BOTH
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 14)
-	center.add_child(box)
+	ui.add_child(box)
+	Handheld.keep(box)
 	var title := Label.new()
 	title.theme_type_variation = "TitleLabel"
 	title.text = str(ProjectSettings.get_setting("application/config/name"))

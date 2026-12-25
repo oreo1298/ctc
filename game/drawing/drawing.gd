@@ -7,6 +7,7 @@ extends Node3D
 ## mouse, fingers and keys into changes to the Blueprint, and keeps every
 ## change on the shelf.
 
+const NAME_MOST: float = 250.0
 const DRAG_PX: float = 7.0
 const NEAR_MOUSE: float = 20.0
 const NEAR_FINGER: float = 36.0
@@ -192,6 +193,19 @@ func _top_bar(to: Control) -> void:
 	_button(h, tr("Will it stand?"), try_it, tr("Take the scaffolding away (T)"))
 	var go: Button = _button(h, tr("Besiege it"), func() -> void: _besiege({}), tr("Play it (F5)"))
 	go.theme_type_variation = "RedButton"
+	Handheld.keep(h, Vector2.ZERO, 24.0)
+
+
+## A long name must not push the other buttons off the screen.
+func _show_name(text: String) -> void:
+	_name.text = text
+	_name.tooltip_text = "%s\n%s" % [text, tr("Name, shots and speeches")]
+	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var font: Font = _name.get_theme_font("font")
+	var px: int = _name.get_theme_font_size("font_size")
+	var wide: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	wide += _name.get_theme_stylebox("normal").get_minimum_size().x + 2.0
+	_name.custom_minimum_size.x = clampf(ceilf(wide), 50.0, NAME_MOST)
 
 
 func _button(to: Control, text: String, cb: Callable, tip: String) -> Button:
@@ -227,7 +241,7 @@ func _on_changed() -> void:
 
 
 func _refresh() -> void:
-	_name.text = str(blueprint.doc["name"])
+	_show_name(str(blueprint.doc["name"]))
 	_undo.disabled = not blueprint.can_undo()
 	_redo.disabled = not blueprint.can_redo()
 	inspector.refresh()

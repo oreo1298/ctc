@@ -81,8 +81,12 @@ All notable changes are documented here. The format follows
 - **Fixed: `make test` wrote into the player's own folder** and could replace a
   campaign in progress with a test's save. Tests now run in a folder that is
   thrown away.
-- **Phones and tablets**: everything is drawn larger on a small screen, cards
-  fit above the home bar, and the page rises above the keyboard.
+- **Fixed: pausing in the first second of a siege** (or leaving the app on a
+  phone) left the curtain shut over the menu. The pause now waits for the
+  curtain.
+- **Phones and tablets**: everything is drawn larger on a small screen, fits
+  even the smallest iPhone that iOS 15 runs on, stays above the home bar and
+  rises above the keyboard. This goes for the classic game's menus too.
 - **Thanks**: who made what the game is made of, in the settings, with every
   licence in full.
 - **Music in layers** that follow the shot, and layered, recorded effects.
@@ -90,6 +94,11 @@ All notable changes are documented here. The format follows
 - Tools: `make strip`, `make human`, `make benchmark`, `make icons`,
   `scripts/record.sh`.
 - Godot 4.8 and godot-rapier v0.36.2.
+
+### Fixed (classic)
+- `make check-levels` could fail on a busy machine: the bot let go of the sling
+  by the clock instead of by the frame, and sometimes reported a loss while the
+  win was still being counted. Players were not affected.
 
 ### Added (content)
 - Three new realms with 12 levels each, harder than the first three: the

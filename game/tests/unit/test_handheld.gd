@@ -128,3 +128,62 @@ func test_the_page_rises_above_the_keyboard() -> void:
 	assert_almost_eq(layer.offset.y, 300.0 - KeyboardLift.ROOM - line.get_rect().end.y, 0.1)
 	l.lift(line, 0.0)
 	assert_eq(layer.offset.y, 0.0, "and comes down again")
+
+
+## The largest castle there is: eight kinds of ammunition, seven relatives.
+func test_every_button_is_on_the_screen() -> void:
+	var home: CastleData = CastleData.load_file("res://data/castles/home.json")
+	var sim := Simulation.new()
+	add_child_autofree(sim)
+	sim.build(home)
+	for p: Vector2 in SCREENS:
+		var glass: SubViewport = _glass(p)
+		var hud := SiegeHud.new()
+		glass.add_child(hud)
+		hud.setup(home, sim)
+		hud.show_controls(true)
+		await wait_seconds(0.8)
+		_assert_inside(glass, "the siege on %s" % p)
+		glass.free()
+
+
+func test_every_tool_is_on_the_screen() -> void:
+	Game.plan = CastlePlan.example("test")
+	Game.plan["name"] = "Wolfenbuttelshausen Castle, Lower Annexe"
+	for p: Vector2 in SCREENS:
+		var glass: SubViewport = _glass(p)
+		glass.add_child((load("res://drawing/drawing.tscn") as PackedScene).instantiate())
+		await wait_seconds(0.4)
+		_assert_inside(glass, "the drawing office on %s" % p)
+		glass.free()
+	Game.plan = {}
+
+
+## A screen of so many points, with the notch.
+func _glass(p: Vector2) -> SubViewport:
+	_room(p)
+	var glass := SubViewport.new()
+	var unit: float = minf(p.x / 1280.0, p.y / 720.0) * Handheld.enlarge(p)
+	glass.size = Vector2i((p / unit).round())
+	add_child_autofree(glass)
+	return glass
+
+
+func _assert_inside(glass: SubViewport, where: String) -> void:
+	# A thumb needs a little room at the sides.
+	var all := Rect2(8.0, 0.0, glass.size.x - 16.0, glass.size.y)
+	var seen: int = 0
+	for n: Node in glass.find_children("*", "Control", true, false):
+		var c := n as Control
+		if not (c is BaseButton or c is LoadPicker) or not c.is_visible_in_tree():
+			continue
+		# What scrolls may well be out of sight.
+		var up: Node = c.get_parent()
+		while up != null and not up is ScrollContainer:
+			up = up.get_parent()
+		if up != null:
+			continue
+		seen += 1
+		var box: Rect2 = c.get_global_transform() * Rect2(Vector2.ZERO, c.size)
+		assert_true(all.encloses(box), "%s: %s %s" % [where, c, box])
+	assert_gt(seen, 6, where)
