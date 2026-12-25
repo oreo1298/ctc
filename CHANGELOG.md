@@ -78,6 +78,13 @@ All notable changes are documented here. The format follows
   siege gets too much, the 3D picture gets a little coarser instead of
   stuttering. The interface stays sharp. Machines without Vulkan draw it all in
   OpenGL.
+- **Fixed: `make test` wrote into the player's own folder** and could replace a
+  campaign in progress with a test's save. Tests now run in a folder that is
+  thrown away.
+- **Phones and tablets**: everything is drawn larger on a small screen, cards
+  fit above the home bar, and the page rises above the keyboard.
+- **Thanks**: who made what the game is made of, in the settings, with every
+  licence in full.
 - **Music in layers** that follow the shot, and layered, recorded effects.
 - Medals from 1.0 saves are kept as a "classic" record; unlocks carry over.
 - Tools: `make strip`, `make human`, `make benchmark`, `make icons`,

@@ -4,7 +4,7 @@
 <component type="desktop-application">
   <id>@APP_ID@</id>
   <metadata_license>MIT</metadata_license>
-  <project_license>MIT AND CC-BY-SA-4.0 AND OFL-1.1</project_license>
+  <project_license>MIT AND CC-BY-SA-4.0 AND CC-BY-4.0 AND CC0-1.0 AND OFL-1.1</project_license>
   <name>@APP_NAME@</name>
   <summary>@APP_SUMMARY@</summary>
   <developer id="@APP_DEVELOPER_ID@">
@@ -12,16 +12,19 @@
   </developer>
   <description>
     <p>
-      King Grumbold the Petty has grievances. His neighbours' moats are wider, their
-      banners are brighter and one of them laughed at his hat. Swing the trebuchet,
+      King Grumbold the Petty has grievances, nearly all of them about his own family.
+      One cousin will not stay put. One uncle has a bigger hat. Swing the trebuchet,
       let go at just the right moment, and bring their castles down.
     </p>
     <ul>
-      <li>36 hand-built castles across three realms, each proven beatable by a bot that also sets the medals</li>
-      <li>Seven materials that crack and break into real pieces; fire spreads and frost shatters</li>
-      <li>Eight kinds of ammo, most with a mid-air trick</li>
-      <li>A castle editor with test-play and short share codes that work offline</li>
+      <li>48 castles in six realms and six kinds of weather, each with an idea of its own</li>
+      <li>Stone, timber, glass and ice that crack and fall for real, with the family inside</li>
+      <li>More than eighty relatives, and every one of them has an opinion</li>
+      <li>Eight kinds of ammunition, most with a mid-air trick</li>
+      <li>Trophies, groats and a trebuchet to dress up; nothing to buy</li>
+      <li>A drawing office for castles of your own, and short share codes that work offline</li>
       <li>One-button mode, reduced shake and flash, text scaling and remappable controls</li>
+      <li>The 72 castles of the classic game are included</li>
     </ul>
     <p>
       No ads, no in-app purchases, no tracking and no network, ever.
@@ -33,20 +36,24 @@
   <url type="vcs-browser">@APP_HOMEPAGE@</url>
   <screenshots>
     <screenshot type="default">
-      <caption>Aiming at a castle in the Greenmantle hills</caption>
-      <image>@SCREENSHOT_BASE@/aim.png</image>
+      <caption>Aiming: the whole castle is in view</caption>
+      <image>@SCREENSHOT_BASE@/aiming.jpg</image>
     </screenshot>
     <screenshot>
-      <caption>The collapse</caption>
-      <image>@SCREENSHOT_BASE@/impact.png</image>
+      <caption>Cousin Wendel is asked to reconsider</caption>
+      <image>@SCREENSHOT_BASE@/collapse.jpg</image>
     </screenshot>
     <screenshot>
-      <caption>Every material breaks its own way</caption>
-      <image>@SCREENSHOT_BASE@/shatter.png</image>
+      <caption>The war table</caption>
+      <image>@SCREENSHOT_BASE@/war-table.jpg</image>
     </screenshot>
     <screenshot>
-      <caption>The castle editor</caption>
-      <image>@SCREENSHOT_BASE@/editor.png</image>
+      <caption>Skyreach, in a thunderstorm</caption>
+      <image>@SCREENSHOT_BASE@/skyreach.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>The drawing office</caption>
+      <image>@SCREENSHOT_BASE@/drawing-office.jpg</image>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1">

@@ -19,7 +19,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | 4e | Cinderreach (castles 33 to 40) | **done** |
 | 4f | Skyreach (castles 41 to 48) and the end of the campaign | **done** |
 | 5a | The drawing office: castles of your own, with the new look and parts | **done** |
-| 5b | Performance tiers, packages, iOS | next |
+| 5b | Performance tiers | **done**, not measured on a graphics card |
+| 5c | Packages for Linux and Windows | **done**, nothing published |
+| 5d | iOS | next |
 
 ## 1.0 (classic)
 

@@ -120,6 +120,8 @@ stdenv.mkDerivation {
     license = with lib.licenses; [
       mit
       cc-by-sa-40
+      cc-by-40
+      cc0
       ofl
     ];
     sourceProvenance = with lib.sourceTypes; [

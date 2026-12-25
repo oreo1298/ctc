@@ -32,8 +32,16 @@ the editor's own template folder) and writes, per target:
 |---|---|
 | `siegefall` / `Siegefall.exe` | Godot export template with the game data (`.pck`) appended |
 | `libgodot_rapier.*.so` / `.dll` | the physics engine (GDExtension), loaded from next to the executable |
-| `THIRD-PARTY-NOTICES.txt` | Godot's licence and every notice compiled into it, plus godot-rapier's |
+| `THIRD-PARTY-NOTICES.txt` | Godot's licence and every notice compiled into it, godot-rapier's and the fonts' (`core/notices.gd`, which the game shows as well) |
 | `BUILD_INFO` | version, target, Godot release, commit |
+
+The store pictures in the AppStream data are `docs/screenshots/store/`, by
+the address they will have once the version is tagged.
+
+The executable is about 750 MB: 390 of people, 200 of pictures, 105 of sound.
+It is compressed already, so a package is hardly smaller. `package.sh` stages
+it with hard links rather than a copy per format, and needs some 8 GB of free
+disk for every format and both architectures.
 
 **Never strip the executable.** The game data is appended to it, and `strip`,
 `objcopy` or debug-info splitting cut it off. Every package here disables
@@ -75,7 +83,7 @@ Player data never lives there: saves and castles go to
 | Flatpak | `flatpak-builder` | Freedesktop runtime 25.08; Wayland with X11 fallback, PulseAudio, DRI, gamepads; **no network permission**. `dist/` gets a manifest with release URLs (for Flathub), `build/pkg/flatpak/` one with local paths |
 | AUR | templates | `siegefall-bin` (release tarballs) and `siegefall` (from source with the pinned Godot; downloads the 1.3 GB template archive but unpacks one file) |
 | Nix | `flake.nix` | from source in the sandbox with the pinned Godot (`autoPatchelf`), runtime libraries added to the RUNPATH |
-| Windows zip | `zip` | portable folder |
+| Windows zip | `zip` | portable folder, with `README.txt` and `CREDITS.txt` |
 | Windows installer | `makensis` | per-user (no admin), Start menu + optional desktop shortcut, listed in Apps & features; the uninstaller only deletes saves if the box is ticked |
 
 ## Install scripts
@@ -114,8 +122,9 @@ castles and settings, after asking (or with `--yes`).
 Nothing in this repository publishes anything. For a release:
 
 1. Bump `APP_VERSION` in `app.env`, add a `CHANGELOG.md` entry, `make sync-identity`.
-2. Tag `v<version>` and push it. CI keeps the packages as the `dist`
-   artifact of that run.
+2. Tag `v<version>` and push it. CI keeps the packages of that run as
+   artifacts, one per system: `dist-linux-x86_64`, `dist-linux-arm64`,
+   `dist-windows` and `ios-unsigned`.
 3. Attach the files to a GitHub release by hand.
 4. AUR: `make package ARGS=aur` writes both PKGBUILDs with the release
    tarballs' SHA-256 (the files in `dist/` must be the ones uploaded). On Arch,

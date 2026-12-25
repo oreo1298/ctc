@@ -57,7 +57,7 @@ _sed_esc() {
 render_template() {
 	local in="$1" out="$2" kv
 	shift 2
-	local base="${APP_HOMEPAGE/https:\/\/github.com/https://raw.githubusercontent.com}/main/docs/screenshots"
+	local base="${APP_HOMEPAGE/https:\/\/github.com/https://raw.githubusercontent.com}/v${APP_VERSION}/docs/screenshots/store"
 	local -a pairs=(
 		"APP_NAME=${APP_NAME}" "APP_ID=${APP_ID}" "APP_SLUG=${APP_SLUG}"
 		"APP_VERSION=${APP_VERSION}" "APP_SUMMARY=${APP_SUMMARY}"
@@ -98,6 +98,16 @@ require_export() {
 		die "no Linux $1 build in ${dir#"${SF_ROOT}"/}. Run: make build ARGS='--target linux-$1'"
 }
 
+# place FILE DEST -- put a program in place. The game is most of a gigabyte and
+# package.sh stages it once per format, so there (SF_STAGE_LINK=1) it is a
+# hard link; nothing after that may write to it.
+place() {
+	if [[ "${SF_STAGE_LINK:-0}" == 1 && "${DRY_RUN}" == 0 ]] && ln -f "$1" "$2" 2>/dev/null; then
+		return 0
+	fi
+	run install -m 0755 "$1" "$2"
+}
+
 # stage_linux ARCH DESTDIR PREFIX
 # Lay out an installed tree for PREFIX (e.g. /usr) inside DESTDIR:
 #   PREFIX/lib/SLUG/{SLUG,*.so}  PREFIX/bin/SLUG -> ../lib/SLUG/SLUG
@@ -112,7 +122,7 @@ stage_linux() {
 		"${root}/share/man/man6" \
 		"${root}/share/metainfo" "${root}/share/doc/${APP_SLUG}" \
 		"${root}/share/licenses/${APP_SLUG}" "${root}/share/icons/hicolor/scalable/apps"
-	run install -m 0755 "${src}/${APP_SLUG}" "${root}/lib/${APP_SLUG}/${APP_SLUG}"
+	place "${src}/${APP_SLUG}" "${root}/lib/${APP_SLUG}/${APP_SLUG}"
 	local so
 	for so in "${src}"/*.so; do
 		[[ -e "${so}" ]] || continue

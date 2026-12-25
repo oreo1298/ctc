@@ -528,6 +528,14 @@ Forward+ is for desktops, Mobile for iOS, and OpenGL is the way out for
 machines without Vulkan. All three were looked at in all six realms on
 software drivers. That shows whether a picture is right and says nothing about speed.
 
+One picture could not be drawn at all: the war table in Frostfang at High
+crashes Mesa's software Vulkan driver (LLVM 20.1.2), every time. It is a null
+read inside the driver's own shader code, it goes away with 2× smoothing
+instead of 4×, and Vulkan's validation layers find nothing wrong with what the
+game asks for. So it is put down to the driver, and is worth one look on a real
+card (`--no-save` keeps your own campaign out of it):
+`make run ARGS="-- --no-save --screen=table --won=20 --quality=high"`.
+
 **The goals are 4K at 120 fps on an RTX 4090 for High and 1080p at 60 fps on
 integrated graphics or an M1 for Low. Neither has been measured yet:** the
 build environment has no graphics card. `make benchmark` measures them on the
@@ -689,3 +697,7 @@ that no single one wins too easily.
 | 2026-12-25 | **The classic game stays, its editor goes.** Two editors would be one too many. The 72 levels are finished, cost little space and keep the shared code honest. This changes what §6.6 used to say. |
 | 2026-12-25 | **The picture gives way before the frame rate** (§6.4). Nobody here can measure a laptop, so the game measures it where it runs. A coarser picture for a moment is hard to see; a stutter at the moment of release costs a shot. |
 | 2026-12-25 | **Six lamps on Low instead of two.** Two left half of the rooms dark, and the promise that every target can be seen holds on every tier. |
+| 2026-12-25 | **The download is most of a gigabyte, and stays that way.** Half of it is people: 97 of them, each with a face that moves. Rounding their numbers would save a tenth and rewrite every file in the repository's history. Fewer or coarser people would be a worse game. |
+| 2026-12-25 | **Credits are in the game** (Settings, Thanks), with every licence in full. Some of the voices ask to be named where people can see it, and a phone has no folder to look in. |
+| 2026-12-25 | **A phone gets larger print, not a different interface.** One unit is never less than 0.65 points (up to 1.3 times the desktop's size), which puts the smallest text at 10 to 11 points. Cards have to fit an iPhone SE from 2016, and a test holds them to it. `--phone=844x390` shows any screen that way on a desk, notch and keyboard included. |
+| 2026-12-25 | **Slow machines keep their camera.** The recoil of a hit was a stiff spring worked out once per picture, and under 18 pictures a second it threw the camera out of the world for good. Every film we had looked at ran at 60. |

@@ -7,7 +7,7 @@ pkgrel=1
 pkgdesc="@APP_SUMMARY@ (prebuilt)"
 arch=('x86_64' 'aarch64')
 url="@APP_HOMEPAGE@"
-license=('MIT' 'CC-BY-SA-4.0' 'OFL-1.1')
+license=('MIT' 'CC-BY-SA-4.0' 'CC-BY-4.0' 'CC0-1.0' 'OFL-1.1')
 depends=('glibc' 'libglvnd' 'alsa-lib' 'libxkbcommon' 'hicolor-icon-theme')
 optdepends=('libpulse: PulseAudio or PipeWire-Pulse sound'
             'vulkan-icd-loader: Vulkan renderer (falls back to OpenGL)'

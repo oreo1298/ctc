@@ -7,8 +7,10 @@ Comment: Full licence texts are in /usr/share/licenses/@APP_SLUG@/, including
 
 Files: *
 Copyright: @YEAR@ @APP_DEVELOPER@
-License: MIT AND CC-BY-SA-4.0
-Comment: Code is MIT; art, audio, levels and text are CC BY-SA 4.0.
+License: MIT AND CC-BY-SA-4.0 AND CC-BY-4.0 AND CC0-1.0
+Comment: Code is MIT; art, audio, levels and text are CC BY-SA 4.0. Some of
+ the voices are CC BY 4.0, and people and scanned surfaces are CC0: see
+ /usr/share/doc/@APP_SLUG@/CREDITS.md.
 
 Files: usr/lib/@APP_SLUG@/@APP_SLUG@
 Copyright: 2014-present Godot Engine contributors, 2007-2014 Juan Linietsky, Ariel Manzur
@@ -26,3 +28,9 @@ License: MIT
 
 License: CC-BY-SA-4.0
  See /usr/share/licenses/@APP_SLUG@/CC-BY-SA-4.0.txt.
+
+License: CC-BY-4.0
+ See /usr/share/licenses/@APP_SLUG@/CC-BY-4.0.txt.
+
+License: CC0-1.0
+ See /usr/share/licenses/@APP_SLUG@/CC0-1.0.txt.

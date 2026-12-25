@@ -17,7 +17,7 @@ Name:           @APP_SLUG@
 Version:        @VERSION_TILDE@
 Release:        1
 Summary:        @APP_SUMMARY@
-License:        MIT AND CC-BY-SA-4.0 AND OFL-1.1
+License:        MIT AND CC-BY-SA-4.0 AND CC-BY-4.0 AND CC0-1.0 AND OFL-1.1
 URL:            @APP_HOMEPAGE@
 # Godot loads these at run time (dlopen), so they are not found automatically.
 Requires:       libGL.so.1()(64bit)
@@ -39,15 +39,16 @@ Recommends:     libdbus-1.so.3()(64bit)
 Recommends:     libudev.so.1()(64bit)
 
 %description
-King Grumbold the Petty has grievances. Swing the trebuchet, let go at just
-the right moment, and bring his neighbours' castles down: 36 castles in three
-realms, seven breakable materials, eight kinds of ammo, and a castle editor
-with offline share codes.
+King Grumbold the Petty has grievances, nearly all of them about his own
+family. Swing the trebuchet, let go at just the right moment, and bring their
+castles down: 48 castles in six realms, more than eighty relatives, eight
+kinds of ammunition, and a drawing office for castles of your own, with share
+codes that work offline. The 72 castles of the classic game are in there too.
 
 No ads, no in-app purchases, no tracking and no network.
 
 %install
-cp -a %{sf_stage}/. %{buildroot}/
+cp -al %{sf_stage}/. %{buildroot}/ || cp -a %{sf_stage}/. %{buildroot}/
 
 %files
 %{_bindir}/@APP_SLUG@

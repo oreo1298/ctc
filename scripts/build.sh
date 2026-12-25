@@ -168,20 +168,6 @@ godot_run "${SF_BUILD}/logs/import.log" --headless --path "${SF_GAME_DIR}" --imp
 notices="${SF_BUILD}/THIRD-PARTY-NOTICES.txt"
 godot_run "${SF_BUILD}/logs/licenses.log" --headless --path "${SF_GAME_DIR}" \
 	-s res://tools/dump_licenses.gd -- "${notices}"
-if [[ "${DRY_RUN}" == 0 ]]; then
-	rapier="${SF_GAME_DIR}/addons/godot-rapier2d"
-	{
-		printf '\n\ngodot-rapier %s (physics, https://github.com/appsinacup/godot-rapier-physics)\n' \
-			"${RAPIER_VERSION}"
-		printf '%s\n' "========================================================================"
-		cat "${rapier}/LICENSE"
-		if [[ -f "${rapier}/THIRDPARTY.txt" ]]; then
-			printf '\n'
-			cat "${rapier}/THIRDPARTY.txt"
-		fi
-	} >>"${notices}"
-fi
-
 # --------------------------------------------------------------- exports ---
 for t in "${TARGETS[@]}"; do
 	out="${SF_EXPORT}/${t}"

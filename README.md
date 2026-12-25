@@ -7,47 +7,91 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 *Working title, see [docs/classic/DESIGN.md §10](docs/classic/DESIGN.md#10-naming).*
 
-> **This is the 2.0 rebuild (branch `siegefall-2.0`).** The whole campaign is
-> there, *Greenmantle*, *Saffron Reach*, *Frostfang*, *Mirefen*, *Cinderreach* and
-> *Skyreach*: forty-eight castles in 3D, more than eighty relatives, a war table,
-> trophies, a band, replays, an ending, and a drawing office for castles of your
-> own. Packages and iOS still have to catch up with it. The title screen starts it, and the classic game (below) is still in the menu.
-> It is not on the repository's default branch yet, so name the branch when
-> you clone:
->
-> ```bash
-> git clone -b siegefall-2.0 https://github.com/oreo1298/ctc.git siegefall-2.0
-> cd siegefall-2.0
-> make dev && make run
-> ```
->
-> There are no packages of 2.0 yet. See
-> [docs/DESIGN.md](docs/DESIGN.md) and [docs/ART_REVIEW.md](docs/ART_REVIEW.md).
+King Grumbold the Petty has grievances, nearly all of them about his own
+family. You have a trebuchet. Tap once to start the swing and tap again to let
+go: the moment of release is your aim.
 
-![Siegefall 2.0: the title screen, with Greenmantle Keep](docs/screenshots/2.0/title.webp)
+![Aiming: the whole castle is in view](docs/screenshots/store/aiming.jpg)
 
-![The drawing office, where players draw castles of their own](docs/screenshots/2.0/drawing-office.webp)
-
-A free and open-source 2D physics game. A petty king wants his rivals'
-castles flattened, and you have a trebuchet. Tap once to start the swing and
-tap again to let go. The moment of release is your aim.
-
-* Unlimited shots, with gold/silver/bronze medals for doing it in fewer
-* 8 kinds of ammo (boulders, iron balls, powder kegs, frost flasks, a tiny
-  black hole…) and 8 materials that each break their own way
-* 6 realms × 12 levels (72 castles), plus a castle builder with shareable
-  level codes
-* Made for Linux first, also on Windows and iOS
+* **48 castles in six realms**, each with an idea of its own: a house on a
+  single arch, a family that is half painted boards, a cellar full of rising
+  dough, the King's own funeral going by in boats
+* **Stone, timber, glass and ice that crack and fall for real**, in rooms with
+  furniture and people in them. Fire spreads, frost makes brittle, powder does
+  what powder does
+* **More than eighty relatives**, and every one of them has an opinion
+* **Eight kinds of ammunition**, a counterweight to choose, and a window of at
+  least 50 ms to hit what you aimed at
+* **A war table, trophies and a yard** where the trebuchet is dressed up.
+  Nothing is for sale and nothing has to be played twice
+* **A drawing office** for castles of your own, sent to friends as a short code
+* One-button mode, slower swing, less shake and flash, bigger text, every
+  control remappable
+* Made for Linux first, also for Windows and iOS
 * No ads, no in-app purchases, no tracking, no network. Ever.
 
-> **The classic game: release candidate 1.0.0-rc.1.** Milestones 0–7 are done: the
-> full campaign (6 realms × 12 levels, each proven beatable by a bot that
-> also sets par), wind, powder stores that chain-react,
-> eight ammo types, seven materials that crack and break into real pieces,
-> fire and frost, procedural sound, level select, settings and accessibility
-> options, a castle editor with offline share codes, and packages for
-> Linux, Windows and iOS. Nothing has been published yet.
-> See [docs/ROADMAP.md](docs/ROADMAP.md).
+| | |
+|---|---|
+| ![A powder keg reaches the tower](docs/screenshots/store/collapse.jpg) | ![The war table](docs/screenshots/store/war-table.jpg) |
+| ![Skyreach, in a thunderstorm](docs/screenshots/store/skyreach.jpg) | ![The drawing office](docs/screenshots/store/drawing-office.jpg) |
+
+<sub>Drawn by the game itself at the High setting, on a software renderer.</sub>
+
+> **Where it stands: 2.0.0-alpha.1.** The campaign is complete, with an ending.
+> Nothing has been released yet, so there is nothing to download: build it from
+> source, as below. It has been checked by tests, by a bot that plays like a
+> person, and by looking at pictures. Speed on real graphics cards, how it
+> sounds, and iOS devices still need a person. See
+> [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Play it now
+
+You need `git`, `bash`, `make` and about 6 GB of disk. Everything else is
+installed by the bootstrap script, which detects your distro:
+
+```bash
+git clone -b siegefall-2.0 https://github.com/oreo1298/ctc.git siegefall-2.0
+cd siegefall-2.0
+make dev      # packages (sudo), pinned Godot (no root), once
+make run      # play
+```
+
+`-b siegefall-2.0` matters while this is not the repository's default branch:
+without it you get the classic game of 1.0, whose `make dev` stops with
+"godot-rapier zip does not match the pinned SHA-256".
+
+To have it in your menu, `make build && make install` puts it into `~/.local`
+(or `make install ARGS=--system` for `/usr/local`). `make uninstall` takes it
+out again and keeps your saves unless you add `ARGS=--purge`.
+
+How fast is it on your machine? `make benchmark` finds out and writes
+`build/benchmark.md`.
+
+## How to play
+
+* **Tap, click, Space or gamepad A** starts the swing, and again lets go. Early
+  is a high lob, late is flat and fast, too late is the dirt. A short chalk arc
+  shows where a release *now* would land.
+* **W / S** (or the D-pad, or tap the stones) add and remove counterweight.
+  More stones throw further and hit harder.
+* **Q / E** (or the shoulder buttons, or the wheel) choose the ammunition.
+  Boulders never run out. Everything else is counted.
+* Some ammunition does one more thing on a tap **in flight**: scatter-stones
+  burst, a keg goes off early.
+* Once it has landed, a tap brings you straight back to the trebuchet.
+* **Z** or Tab looks closer, **R** starts again, **Esc** pauses.
+
+Everybody pictured at the top left has to go. Fewer shots win better
+medals, and a medal never decides what you may play next.
+
+## The classic game
+
+The 72 levels of 1.0 are still in the menu, with their medals and their own
+drawn look. Their castle editor has gone, and castles and `SF1…` codes made
+with it still open in the drawing office.
+
+<details>
+<summary>Pictures of the classic game</summary>
 
 | | |
 |---|---|
@@ -57,29 +101,12 @@ tap again to let go. The moment of release is your aim.
 | ![Saffron Reach at night](docs/screenshots/saffron.png) | ![The Frostfang Citadel under the aurora](docs/screenshots/frostfang.png) |
 | ![Level select](docs/screenshots/levels.png) | ![The void flask](docs/screenshots/void.png) |
 
-<sub>Rendered by `make screenshots` (software OpenGL, the low-quality tier).</sub>
+</details>
 
-## How to play
+## Packages
 
-* **Tap / click / Space / gamepad A** once to start the swing and again to let
-  go. Let go early for a high lob, later for a flat fast shot, and too late
-  sends it into the dirt.
-* Knock out every royal and knight. Fewer shots earn better medals.
-* **R** restarts instantly, **Esc** pauses, and **Q / E** (or the shoulder
-  buttons, or the mouse wheel) switch ammo once you have more than one.
-* Some ammo has a mid-air action. Tap again in flight to burst scatter-stones,
-  light a powder keg early, snap a chain shot or open a void flask.
-* Settings → Access has one-button mode, a slower swing, reduced shake and
-  flashing, material patterns that don't rely on colour, and text size.
-  Every control can be remapped.
-
-## Install
-
-**Nothing has been released yet, so there is nothing to download. The AUR
-packages don't exist yet either, and the Nix command points at the classic
-branch.** For now, [build from source](#build-from-source). The table shows what `make build &&
-make package` is set up to produce in `dist/`. The packages have been tested
-with the classic game, not with 2.0.
+`make build ARGS="--target all" && make package` makes all of these in `dist/`.
+None is published yet, and the AUR packages do not exist yet either.
 
 | System | Package | Install |
 |---|---|---|
@@ -89,39 +116,23 @@ with the classic game, not with 2.0.
 | Debian, Ubuntu, Mint | `siegefall_<ver>-1_<arch>.deb` | `sudo apt install ./siegefall_*.deb` |
 | Fedora, openSUSE | `siegefall-<ver>-1.<arch>.rpm` | `sudo dnf install ./siegefall-*.rpm` / `sudo zypper install ./siegefall-*.rpm` |
 | Flatpak | `Siegefall-<ver>.flatpak` | `flatpak install ./Siegefall-*.flatpak` |
-| NixOS / Nix | `flake.nix` | `nix run github:oreo1298/ctc` |
+| NixOS / Nix | `flake.nix` | `nix run github:oreo1298/ctc/siegefall-2.0` |
 | Windows 10/11 | `siegefall-<ver>-windows-x86_64-setup.exe` or `.zip` | run the installer (no admin rights), or unzip and play |
 | iPhone, iPad | Xcode project / unsigned `.ipa` | build and sign it yourself: [docs/IOS.md](docs/IOS.md) |
 
-From a clone, `make build && make install` installs your own build into `~/.local` (or
-`make install ARGS=--system` for `/usr/local`). Remove it with
-`make uninstall`, or `~/.local/lib/siegefall/uninstall.sh`. Saves are kept
-unless you add `--purge`. Packaging details are in
-[docs/PACKAGING.md](docs/PACKAGING.md).
+Details are in [docs/PACKAGING.md](docs/PACKAGING.md).
 
-## Build from source
-
-You need `git`, `bash` and `make`. Everything else is installed by the
-bootstrap script, which detects your distro:
+## Working on it
 
 ```bash
-git clone -b siegefall-2.0 https://github.com/oreo1298/ctc.git siegefall-2.0
-cd siegefall-2.0
-make dev      # = scripts/bootstrap.sh: packages (sudo), pinned Godot (no root)
-make run      # play
-make test     # unit tests + smoke test
+make test     # unit tests, determinism, smoke test
 make lint     # shellcheck, gdlint/gdformat, data schemas, REUSE
+make help     # everything else
 ```
-
-Without `-b siegefall-2.0` you get the classic game, whose `make dev` stops
-with "godot-rapier zip does not match the pinned SHA-256". The fix is only on
-this branch.
 
 `scripts/bootstrap.sh --help` lists every option. Useful ones are
 `--dry-run`, `--skip-packages` (no sudo at all) and `--editor-only` (skips
-the 1.3 GB export templates).
-
-### Per-distro notes
+the 1.3 GB export templates, which only packages need).
 
 | Distro family | What `make dev` does |
 |---|---|
@@ -139,24 +150,21 @@ The Godot editor (4.8-stable, pinned in [`toolchain.lock`](toolchain.lock)) is
 downloaded into `~/.cache/siegefall-dev/` and checked against its official
 SHA-512. Export templates go into `~/.local/share/godot/export_templates/`.
 
-### Where your data lives
-
-* Linux: saves and your castles in `~/.local/share/siegefall/`, settings in
-  `~/.config/siegefall/` (Flatpak: under `~/.var/app/io.github.oreo1298.Siegefall/`)
-* Windows: `%APPDATA%\siegefall\`
-
-## Contributing
+Saves and your castles live in `~/.local/share/siegefall/`, settings in
+`~/.config/siegefall/` (Flatpak: under
+`~/.var/app/io.github.oreo1298.Siegefall/`; Windows: `%APPDATA%\siegefall\`).
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Design
-decisions are explained in [docs/DESIGN.md](docs/DESIGN.md), and the level
+decisions are explained in [docs/DESIGN.md](docs/DESIGN.md), what we thought
+of our own pictures in [docs/ART_REVIEW.md](docs/ART_REVIEW.md), and the castle
 file format in [docs/LEVEL_FORMAT.md](docs/LEVEL_FORMAT.md).
 
 ## Licence
 
 Code is [MIT](LICENSES/MIT.txt). Original art, audio, levels and docs are
 [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Third-party assets keep their own
-licences, which are listed in [CREDITS.md](CREDITS.md). The repository is
-[REUSE](https://reuse.software)-compliant.
+licences, which are listed in [CREDITS.md](CREDITS.md) and in the game under
+Settings → Thanks. The repository is [REUSE](https://reuse.software)-compliant.
 
 Siegefall is an original game inspired by the genre that *Castle Clout* and
 *Crush the Castle* started. It uses none of their names, art, sounds, or

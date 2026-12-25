@@ -6,7 +6,8 @@
 # machine without a screen or GPU it uses Xvfb and software Vulkan (slow:
 # seconds per frame).
 #   scripts/film.sh OUT_DIR [--castle=ID] [--shots=...] [--at=90,300] [...]
-# SIZE=1280x720 and METHOD=forward_plus|mobile|gl_compatibility set the rest.
+# SIZE=1280x720, METHOD=forward_plus|mobile|gl_compatibility and FPS=60 (pictures
+# per second of play) set the rest.
 set -Eeuo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 out="${1:?usage: scripts/film.sh OUT_DIR [options]}"
@@ -34,7 +35,7 @@ driver=()
 [[ ${method} == mobile ]] && export GALLIVM_PERF="${GALLIVM_PERF:-nopt}"
 [[ ${method} == gl_compatibility ]] && driver=(--rendering-driver opengl3)
 scripts/godot.sh --display-driver x11 --audio-driver Dummy --rendering-method "${method}" \
-	"${driver[@]}" --resolution "${size}" --fixed-fps 60 --path game \
+	"${driver[@]}" --resolution "${size}" --fixed-fps "${FPS:-60}" --path game \
 	"${SCENE:-res://tools/film/film.tscn}" -- "--out=${out}" "$@" || {
 	# 137: the film scene ends itself once its last picture is saved.
 	code=$?

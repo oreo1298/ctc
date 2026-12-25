@@ -4,13 +4,42 @@
 # Exports and packages the game, then installs and runs every package on the
 # systems it is for. Nothing is published: tagged runs keep the packages as
 # workflow artifacts for a person to attach to a release.
+#
+# The game is most of a gigabyte, so this only runs by itself where packaging
+# changed. For anything else: Actions > Packages > Run workflow.
 name: Packages
 
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main, "siegefall-2.0", "claude/**"]
     tags: ["v*"]
+    paths:
+      - "packaging/**"
+      - "scripts/lib/**"
+      - "scripts/bootstrap.sh"
+      - "scripts/build.sh"
+      - "scripts/install.sh"
+      - "scripts/package.sh"
+      - "scripts/uninstall.sh"
+      - "tests/packaging/**"
+      - "app.env"
+      - "toolchain.lock"
+      - "flake.*"
+      - ".github/workflows/packages.yml"
   pull_request:
+    paths:
+      - "packaging/**"
+      - "scripts/lib/**"
+      - "scripts/bootstrap.sh"
+      - "scripts/build.sh"
+      - "scripts/install.sh"
+      - "scripts/package.sh"
+      - "scripts/uninstall.sh"
+      - "tests/packaging/**"
+      - "app.env"
+      - "toolchain.lock"
+      - "flake.*"
+      - ".github/workflows/packages.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +54,10 @@ jobs:
     name: Export + package (Linux x86_64/arm64, Windows, iOS project)
     runs-on: ubuntu-24.04
     steps:
+      - name: Make room (four exports and a dozen packages)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
       - uses: actions/checkout@v5
       - name: Cache pinned Godot, export templates and tools
         uses: actions/cache@v4
@@ -51,12 +84,44 @@ jobs:
           grep -q '^\[smoke\] ok' smoke.log
       - name: install.sh / uninstall.sh
         run: make test-install
+      - run: df -h / && ls -l dist
+      # One artifact per system, so that nobody downloads the others'. They
+      # are compressed already.
       - uses: actions/upload-artifact@v4
         with:
-          name: dist
-          path: dist/
+          name: dist-linux-x86_64
+          path: |
+            dist/SHA256SUMS
+            dist/*-x86_64.AppImage
+            dist/*-linux-x86_64.tar.gz
+            dist/*_amd64.deb
+            dist/*.x86_64.rpm
+            dist/*.yml
+            dist/aur/
           if-no-files-found: error
-          retention-days: 14
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-linux-arm64
+          path: |
+            dist/SHA256SUMS
+            dist/*-aarch64.AppImage
+            dist/*-linux-arm64.tar.gz
+            dist/*_arm64.deb
+            dist/*.aarch64.rpm
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-windows
+          path: |
+            dist/SHA256SUMS
+            dist/*-windows-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - name: Pack the iOS Xcode project
         run: tar -C build/export -czf ios-xcode.tar.gz ios
       - uses: actions/upload-artifact@v4
@@ -64,7 +129,8 @@ jobs:
           name: ios-xcode
           path: ios-xcode.tar.gz
           if-no-files-found: error
-          retention-days: 7
+          compression-level: 0
+          retention-days: 3
 
   distros:
     name: Install on ${{ matrix.distro }}
@@ -78,7 +144,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with:
-          name: dist
+          name: dist-linux-x86_64
           path: dist
       - run: tests/packaging/containers.sh --distro ${{ matrix.distro }}
 
@@ -90,7 +156,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with:
-          name: dist
+          name: dist-linux-arm64
           path: dist
       - name: AppImage starts
         run: |
@@ -109,7 +175,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v5
         with:
-          name: dist
+          name: dist-linux-x86_64
           path: dist
       - name: Point the manifest at the tarballs from this run
         run: |
@@ -180,6 +246,7 @@ jobs:
           name: ios-unsigned
           path: "*-ios-unsigned.ipa"
           if-no-files-found: error
+          compression-level: 0
           retention-days: 14
 
   windows:
@@ -195,7 +262,7 @@ jobs:
           sparse-checkout: app.env
       - uses: actions/download-artifact@v5
         with:
-          name: dist
+          name: dist-windows
           path: dist
       - name: Portable zip starts
         run: |

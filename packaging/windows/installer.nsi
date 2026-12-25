@@ -20,6 +20,7 @@ InstallDir "$LOCALAPPDATA\Programs\${APP_NAME}"
 InstallDirRegKey HKCU "Software\${APP_NAME}" "InstallDir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
+SetCompressorDictSize 1
 ManifestDPIAware true
 BrandingText "${APP_NAME} ${APP_VERSION}"
 
@@ -59,6 +60,7 @@ Section "!${APP_NAME}" SecGame
 	File "${SRC_DIR}/*.dll"
 	File "${SRC_DIR}/README.txt"
 	File "${SRC_DIR}/LICENSE.txt"
+	File "${SRC_DIR}/CREDITS.txt"
 	File "${SRC_DIR}/THIRD-PARTY-NOTICES.txt"
 	WriteUninstaller "$INSTDIR\Uninstall.exe"
 	CreateShortcut "$SMPROGRAMS\${APP_NAME}.lnk" "$INSTDIR\${APP_NAME}.exe"
@@ -89,6 +91,7 @@ Section "un.${APP_NAME}" UnSecGame
 	Delete "$INSTDIR\*.dll"
 	Delete "$INSTDIR\README.txt"
 	Delete "$INSTDIR\LICENSE.txt"
+	Delete "$INSTDIR\CREDITS.txt"
 	Delete "$INSTDIR\THIRD-PARTY-NOTICES.txt"
 	Delete "$INSTDIR\Uninstall.exe"
 	RMDir "$INSTDIR"

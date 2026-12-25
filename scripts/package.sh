@@ -84,6 +84,7 @@ PKG="${SF_BUILD}/pkg"
 WIN_SRC="${SF_EXPORT}/windows-x86_64"
 STEM="${APP_SLUG}-${APP_VERSION}"
 run mkdir -p "${DIST}" "${PKG}"
+SF_STAGE_LINK=1
 
 made=()
 skipped=()
@@ -187,6 +188,7 @@ make_appimage() {
 			cat "${rt}" "${PKG}/appimage/payload.squashfs" >"${out}"
 			chmod 0755 "${out}"
 		fi
+		run rm -f "${PKG}/appimage/payload.squashfs"
 		made+=("${out}")
 	done
 }
@@ -217,7 +219,7 @@ make_deb() {
 		run mkdir -p "${root}/DEBIAN"
 		render_template "${SF_PACKAGING}/deb/control.in" "${root}/DEBIAN/control" \
 			"DEB_ARCH=${darch}" "INSTALLED_SIZE=${size}"
-		run dpkg-deb --root-owner-group -Zxz --build "${root}" "${out}"
+		run dpkg-deb --root-owner-group -Zxz -z1 --build "${root}" "${out}"
 		made+=("${out}")
 	done
 }
@@ -238,7 +240,8 @@ make_rpm() {
 			"RPM_DATE=$(LC_ALL=C date -u -d "$(release_date)" '+%a %b %d %Y')"
 		run rpmbuild --quiet -bb --target "${rarch}" \
 			--define "_topdir ${top}" --define "sf_stage ${root}" "${spec}"
-		run cp "${top}/RPMS/${rarch}/${APP_SLUG}-$(version_tilde)-1.${rarch}.rpm" "${DIST}/"
+		run mv "${top}/RPMS/${rarch}/${APP_SLUG}-$(version_tilde)-1.${rarch}.rpm" "${DIST}/"
+		run rm -rf "${top}"
 		made+=("${DIST}/${APP_SLUG}-$(version_tilde)-1.${rarch}.rpm")
 	done
 }
@@ -343,11 +346,13 @@ stage_windows() {
 	local root="$1"
 	run rm -rf "${root}"
 	run mkdir -p "${root}"
-	run cp "${WIN_SRC}/${APP_NAME}.exe" "${WIN_SRC}"/*.dll "${WIN_SRC}/THIRD-PARTY-NOTICES.txt" "${root}/"
+	place "${WIN_SRC}/${APP_NAME}.exe" "${root}/${APP_NAME}.exe"
+	run cp "${WIN_SRC}"/*.dll "${WIN_SRC}/THIRD-PARTY-NOTICES.txt" "${root}/"
 	render_template "${SF_PACKAGING}/windows/README.txt.in" "${root}/README.txt"
 	if [[ "${DRY_RUN}" == 0 ]]; then
 		sed -i 's/$/\r/' "${root}/README.txt"
 		sed 's/$/\r/' "${SF_ROOT}/LICENSE" >"${root}/LICENSE.txt"
+		sed 's/$/\r/' "${SF_ROOT}/CREDITS.md" >"${root}/CREDITS.txt"
 	fi
 }
 
