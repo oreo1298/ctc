@@ -21,7 +21,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | 5a | The drawing office: castles of your own, with the new look and parts | **done** |
 | 5b | Performance tiers | **done**, not measured on a graphics card |
 | 5c | Packages for Linux and Windows | **done**, nothing published |
-| 5d | iOS | next |
+| 5d | iOS | **done**, not run on a device |
 
 ## 1.0 (classic)
 

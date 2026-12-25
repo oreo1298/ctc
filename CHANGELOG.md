@@ -71,7 +71,7 @@ All notable changes are documented here. The format follows
   At least 50 ms to hit within a metre at 30 m, checked by a test.
 - **Special ammo is a supply** per castle. Boulders stay unlimited.
 - **King Grumbold is on screen**, with a squire, and everybody has something
-  to say: gibberish voices with speech bubbles.
+  to say, in gibberish of their own, with speech bubbles.
 - **The last blow is replayed** from a better angle, and any siege can be
   shared as a replay code (`SR1…`).
 - **It keeps up.** Three quality tiers picked by the graphics chip, and when a

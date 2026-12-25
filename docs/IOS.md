@@ -10,10 +10,10 @@ only, with touch controls, safe areas, haptics and auto-pause. There is no App
 Store release; you build it yourself and install it on your own device.
 
 **No version 2.0 has run on a real device yet.** What has been checked: the
-Xcode project exports and compiles, every screen was looked at in the shape of
-an iPhone with a notch, and all six realms were looked at in the Mobile
-renderer on a software driver. What has not: speed, memory, heat, and how the
-swing feels under a thumb.
+Xcode project exports and compiles, the screens were looked at in the shape of
+an iPhone with a notch and of the smallest iPhone iOS 15 runs on, and all six
+realms were looked at in the Mobile renderer on a software driver. What has
+not: speed, memory, heat, and how the swing feels under a thumb.
 
 ## What CI produces
 
