@@ -50,6 +50,7 @@ var _arm: ArmView
 var _beams: Dictionary[int, BeamView] = {}
 var _fen: FenView
 var _works: CinderView
+var _sky: SkyView
 
 
 func setup(data: CastleData, line: Timeline, quality: StageLight.Tier) -> void:
@@ -140,6 +141,7 @@ func rewind(to_tick: int) -> void:
 	turtle = null
 	_fen = null
 	_works = null
+	_sky = null
 	camp.dig_out()
 	for d: Dictionary in [things, ropes, actors, _pos, _to, _holding, _cast, _beams]:
 		d.clear()
@@ -174,6 +176,7 @@ func advance(to_cursor: float, dt: float) -> void:
 			if not castle.marsh.is_empty():
 				_open_fen()
 			_open_works()
+			_open_sky()
 			backing = Backing.new()
 			_castle_root.add_child(backing)
 			backing.setup(castle, things, tier)
@@ -224,6 +227,9 @@ func advance(to_cursor: float, dt: float) -> void:
 	if _works != null:
 		_works.cursor = cursor
 		_works.show_frame(dt, things)
+	if _sky != null:
+		_sky.cursor = cursor
+		_sky.show_frame(dt, things, threat_point(), ropes)
 	for id: int in _beams:
 		effects.scorch(_beams[id].show_frame(dt), dt)
 	var threat: Vector3 = threat_point()
@@ -436,6 +442,22 @@ func _apply(e: Dictionary) -> void:
 			_open_works()
 			_works.on_event(e, things, _quiet)
 			_trade(e)
+		&"splash" when bool(e.get("cloud", false)):
+			_open_sky()
+			_sky.on_event(e, things, ropes, _quiet)
+		&"crackle", &"brewing", &"strike", &"post", &"clock", &"door":
+			_open_sky()
+			_sky.on_event(e, things, ropes, _quiet)
+			_gossip(e)
+		&"snatch", &"laid", &"creak", &"gave", &"flown":
+			if castle.heights.has("roost"):
+				_open_sky()
+				_sky.on_event(e, things, ropes, _quiet)
+				_gossip(e)
+		&"up":
+			_get_up(e)
+		&"no_room":
+			_hers(&"no_room")
 		&"thud":
 			_hers(&"replied" if bool(e["hit"]) else &"shied")
 			if bool(e["hit"]) and not _quiet:
@@ -478,6 +500,7 @@ func _apply(e: Dictionary) -> void:
 ## Is this the one who works the engine over there?
 func _engineer(id: int) -> bool:
 	var who: Dictionary = castle.winter.get("reply", castle.cinder.get("throws", {}))
+	who = castle.heights.get("mother", who)
 	return str(_cast.get(id, {}).get("name", "")) == str(who.get("by", "?"))
 
 
@@ -515,6 +538,52 @@ func _open_works() -> void:
 	_works = CinderView.new()
 	_castle_root.add_child(_works)
 	_works.setup(castle, effects)
+
+
+func _open_sky() -> void:
+	if _sky != null or castle.heights.is_empty():
+		return
+	_sky = SkyView.new()
+	_castle_root.add_child(_sky)
+	_sky.setup(castle, effects, weather)
+
+
+## What the storm and everything in it are doing just now.
+func sky() -> SkyView:
+	_open_sky()
+	return _sky
+
+
+## Mother has spoken. Up he gets.
+func _get_up(e: Dictionary) -> void:
+	var a: ActorView = actors[int(e["id"])]
+	things[int(e["id"])] = a
+	var p: Vector2 = e["p"]
+	_pos[int(e["id"])] = Vector3(p.x, p.y, 0.0)
+	a.get_up()
+	if not _quiet:
+		effects.dust(
+			Vector3(p.x, p.y, 0.6), 9, StageFx.STONE_DUST, Vector3(0, 0.7, 0.6), 0.8, 0.4, 1.3
+		)
+	_hers(&"up")
+
+
+## What the family has to say about the weather, the post and the time.
+func _gossip(e: Dictionary) -> void:
+	var at: Vector2 = e.get("p", middle())
+	match e["k"]:
+		&"strike":
+			_remark(&"earthed" if bool(e["safe"]) else &"struck", at)
+		&"post":
+			if e["s"] == &"out":
+				_remark(&"posted", at)
+			elif e["s"] == &"lost":
+				_remark(&"leaking", at)
+		&"clock":
+			if e["s"] == &"strike" or e["s"] == &"stopped":
+				_remark(&"cuckoo" if e["s"] == &"strike" else &"stopped", at)
+		&"snatch", &"creak", &"gave":
+			_remark(StringName({&"snatch": "caught", &"creak": "heavy"}.get(e["k"], "gone")), at)
 
 
 ## What the family has to say about its own machinery.

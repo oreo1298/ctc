@@ -27,6 +27,8 @@ var _wait: float = 6.0
 var _rng := RandomNumberGenerator.new()
 var _sun: float = 0.0
 var _strikes: bool = false
+## Here the lightning means something, and only strikes when it does.
+var _on_call: bool = false
 var _roofs: Rect2 = Rect2()
 var _sand: Array[ShaderMaterial] = []
 var _carried: float = 0.0
@@ -132,13 +134,18 @@ func blow(dt: float, wind: float, gust: float) -> void:
 func show_frame(dt: float, gentle: bool) -> void:
 	if not _strikes or gentle:
 		return
-	_wait -= dt
+	if not _on_call:
+		_wait -= dt
 	if _wait <= 0.0:
 		_wait = _rng.randf_range(9.0, 19.0)
 		strike()
 	if _bolt > 0.0:
 		_bolt = maxf(0.0, _bolt - dt * 1.9)
 		_glare(_bolt * _bolt)
+
+
+func wait_for_it() -> void:
+	_on_call = true
 
 
 ## One long, soft flash: never a flicker.

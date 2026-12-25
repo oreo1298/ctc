@@ -480,7 +480,7 @@ static func _mooring(b: Bundle, s: Vector2) -> void:
 
 # ---------------------------------------------------------------- the post ---
 static func _bolts(b: Bundle, at: Transform3D, r: float, n: int, size: float) -> void:
-	var k: MeshKit = b.place("bronze", at, Color.WHITE * 0.8)
+	var k: MeshKit = b.place("brass", at, Color.WHITE * 0.8)
 	for i: int in n:
 		var a: float = TAU * i / n
 		k.lump(Vector3(cos(a) * r, 0.0, sin(a) * r), Vector3.ONE * size, 6)
@@ -492,7 +492,7 @@ static func _drum(b: Bundle, r: float, z: Vector2) -> void:
 	var z1: float = z.y + 0.25
 	var up := Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(0, 0, z.x))
 	var deep: float = z1 - z.x
-	b.place("bronze", up).lathe(
+	b.place("brass", up).lathe(
 		PackedVector2Array(
 			[
 				Vector2(0.0, 0.0),
@@ -511,7 +511,13 @@ static func _drum(b: Bundle, r: float, z: Vector2) -> void:
 		36
 	)
 	_bolts(b, Transform3D(up.basis, Vector3(0, 0, z1)), r * 0.92, 24, 0.035)
-	# Four holes and a boss, and a lid on each hole.
+
+
+## Four holes and the hand that says whose turn it is; SkyView turns it.
+static func drum_face(r: float, z1: float) -> Bundle:
+	var b := Bundle.new()
+	b.rng.seed = 4
+	var up := Basis(Vector3(1, 0, 0), PI * 0.5)
 	for k: int in 4:
 		var a: float = PI * 0.25 + k * PI * 0.5
 		var at := Vector3(cos(a) * r * 0.52, sin(a) * r * 0.52, z1 - 0.06)
@@ -522,7 +528,7 @@ static func _drum(b: Bundle, r: float, z: Vector2) -> void:
 			20
 		)
 		b.place("gold", face).lathe(Props.ring(r * 0.25, 0.02, 0.05, 0.03), Vector3.ZERO, 20)
-	b.place("gold", Transform3D(up.basis, Vector3(0, 0, z1 - 0.06))).lathe(
+	b.place("gold", Transform3D(up, Vector3(0, 0, z1 - 0.06))).lathe(
 		PackedVector2Array(
 			[
 				Vector2(r * 0.2, 0.0),
@@ -550,20 +556,21 @@ static func _drum(b: Bundle, r: float, z: Vector2) -> void:
 		z1 + 0.09,
 		0.01
 	)
+	return b
 
 
 static func _pipe(b: Bundle, s: Vector2, z: float) -> void:
 	var w: float = s.x * 0.5
 	var r: float = s.y * 0.43
 	var along := Transform3D(Basis(Vector3(0, 0, 1), -PI * 0.5), Vector3(0, 0, z))
-	b.place("bronze", along, Color(1.0, 0.94, 0.84)).lathe(
+	b.place("brass", along, Color(1.0, 0.94, 0.84)).lathe(
 		PackedVector2Array([Vector2(r, -w), Vector2(r, w)]), Vector3.ZERO, 22
 	)
 	# Made in lengths, and joined by somebody who was paid by the rivet.
 	var n: int = maxi(1, roundi(s.x / 1.5))
 	for k: int in n + 1:
 		var y: float = lerpf(-w + 0.06, w - 0.06, k / float(n))
-		b.place("bronze", along, Color.WHITE * 0.8).lathe(
+		b.place("brass", along, Color.WHITE * 0.8).lathe(
 			PackedVector2Array(
 				[
 					Vector2(r, y - 0.07),
@@ -576,7 +583,7 @@ static func _pipe(b: Bundle, s: Vector2, z: float) -> void:
 			22
 		)
 		_bolts(b, along * Transform3D(Basis.IDENTITY, Vector3(0, y, 0)), r + 0.06, 12, 0.022)
-	b.place("bronze", along, VERDIGRIS * 0.9).lathe(
+	b.place("brass", along, VERDIGRIS * 0.9).lathe(
 		PackedVector2Array([Vector2(r + 0.004, -w + 0.2), Vector2(r + 0.004, -w + 0.32)]),
 		Vector3.ZERO,
 		22
@@ -587,7 +594,7 @@ static func _pipe(b: Bundle, s: Vector2, z: float) -> void:
 static func _funnel(b: Bundle, s: Vector2, z: float) -> void:
 	var h: float = s.y * 0.5
 	var w: float = s.x * 0.5
-	b.place("bronze", Transform3D(Basis.IDENTITY, Vector3(0, 0, z)), Color(1.0, 0.94, 0.84)).lathe(
+	b.place("brass", Transform3D(Basis.IDENTITY, Vector3(0, 0, z)), Color(1.0, 0.94, 0.84)).lathe(
 		PackedVector2Array(
 			[
 				Vector2(0.36, -h - 0.12),
@@ -728,8 +735,8 @@ static func _clock_door(b: Bundle, s: Vector2) -> void:
 				true
 			)
 		var turn := Transform3D(
-			Basis(Vector3.UP, PI * 0.5) * Basis(Vector3(1, 0, 0), PI * 0.5),
-			Vector3(side * w * 0.8, h * 0.45, 0)
+			Basis(Vector3(1, 0, 0), PI * 0.5) * Basis(Vector3(0, 0, 1), -side * PI * 0.5),
+			Vector3(side * (w * 0.72 + 0.022), h * 0.42, 0.0)
 		)
 		_pip(b, turn, "h", 0.3, RED * 1.3)
 	for y: float in [-h * 0.7, h * 0.7]:

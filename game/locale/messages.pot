@@ -1517,6 +1517,10 @@ msgstr ""
 msgid "Earl Brask built on a hill so he could look down on me. Literally."
 msgstr ""
 
+#: ui/sky_gauge.gd
+msgid "Earthed"
+msgstr ""
+
 #: classic/editor/editor.gd
 msgid "Edit"
 msgstr ""
@@ -1597,8 +1601,16 @@ msgstr ""
 msgid "Everybody I have ever beaten will be there, and there is to be cake."
 msgstr ""
 
+#: ui/sky_gauge.gd
+msgid "Everybody in"
+msgstr ""
+
 #: data/lines.json
 msgid "Everybody is whispering. Why is everybody whispering?"
+msgstr ""
+
+#: ui/sky_gauge.gd
+msgid "Everybody out"
 msgstr ""
 
 #: data/lines.json
@@ -4676,6 +4688,10 @@ msgstr ""
 msgid "Not INGRID!"
 msgstr ""
 
+#: ui/sky_gauge.gd
+msgid "Not earthed"
+msgstr ""
+
 #: ui/siege_hud.gd
 msgid "Not fooled"
 msgstr ""
@@ -6130,6 +6146,10 @@ msgstr ""
 msgid "Stone thrown in glass house. By the owner"
 msgstr ""
 
+#: ui/sky_gauge.gd
+msgid "Stopped"
+msgstr ""
+
 #: data/looks/tempest.json
 msgid "Storm Night"
 msgstr ""
@@ -7320,6 +7340,14 @@ msgstr ""
 msgid "The rockets that did not go off"
 msgstr ""
 
+#: ui/sky_gauge.gd
+msgid "The roof holds"
+msgstr ""
+
+#: ui/sky_gauge.gd
+msgid "The roof is creaking"
+msgstr ""
+
 #: data/lines.json
 msgid "The second half was rather close."
 msgstr ""
@@ -7749,6 +7777,7 @@ msgid "To the yard"
 msgstr ""
 
 #: ui/hush_gauge.gd
+#: ui/sky_gauge.gd
 msgid "Too late"
 msgstr ""
 

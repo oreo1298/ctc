@@ -109,6 +109,7 @@ var _rack_goal: float = 0.0
 var _supply_sim: Simulation
 var _sock: Windsock
 var _hush: HushGauge
+var _heights: SkyGauge
 
 
 func _init() -> void:
@@ -263,6 +264,14 @@ func setup(castle: CastleData, sim: Simulation) -> void:
 		_hush.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 		_hush.offset_left = -196
 		_hush.offset_top = 80
+	var watch: String = SkyGauge.wanted(castle)
+	if not watch.is_empty():
+		_heights = SkyGauge.new()
+		_top.add_child(_heights)
+		_heights.setup(watch)
+		_heights.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		_heights.offset_left = -196
+		_heights.offset_top = 80
 	_par = castle.par
 	var i: int = 0
 	for id: String in castle.supply:
@@ -523,6 +532,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 # ------------------------------------------------------------------- frame ---
+func look_up(dt: float, stage: Stage) -> void:
+	if _heights != null:
+		_heights.show_frame(dt, stage.sky())
+
+
 func show_frame(dt: float) -> void:
 	if _hush != null:
 		_hush.show_frame(dt)
@@ -537,7 +551,9 @@ func show_frame(dt: float) -> void:
 	_bottom_box.offset_bottom = lerpf(150.0, 6.0, q)
 	_bottom_box.offset_top = _bottom_box.offset_bottom - _bottom_box.get_combined_minimum_size().y
 	# The wind gauge hangs lower than the rest.
-	_top.position.y = lerpf(-120.0 if _sock == null and _hush == null else -170.0, 0.0, k)
+	_top.position.y = lerpf(
+		-120.0 if _sock == null and _hush == null and _heights == null else -170.0, 0.0, k
+	)
 	_hint.modulate.a = k * (0.9 + 0.1 * sin(Time.get_ticks_msec() * 0.005))
 	_dark = lerpf(_dark, _dark_goal, 1.0 - exp(-dt * 7.0))
 	(_vignette.material as ShaderMaterial).set_shader_parameter("dark", 0.2 + 0.5 * _dark)

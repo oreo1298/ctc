@@ -103,7 +103,7 @@ static func _rock(land: Diorama) -> ShaderMaterial:
 	for k: String in ["rock_dark", "rock_light", "grass"]:
 		m.set_shader_parameter(k, Units.color(look[k]))
 	var sea: Array = Data.look["sea"]
-	m.set_shader_parameter("cloud", Units.color(sea[1]).lerp(Units.color(sea[2]), 0.4))
+	m.set_shader_parameter("cloud", Units.color(sea[1]).lerp(Units.color(sea[0]), 0.3))
 	m.set_shader_parameter("bounce", Units.color(sea[0]).lerp(Units.color(sea[2]), 0.3))
 	m.set_shader_parameter("cloud_y", CLOUD)
 	m.set_shader_parameter("wet", float(Data.look.get("wet", 0.0)) if land.tier > 0 else 0.0)
@@ -188,18 +188,14 @@ static func _bulge(land: Diorama, p: Vector3, d: float) -> float:
 	return ledge + rib
 
 
+## Open: a top, seen from above. Closed: sides, seen from outside.
 static func _grid(st: SurfaceTool, across: int, rows: int, closed: bool) -> void:
 	for r: int in rows - 1:
 		for k: int in across if closed else across - 1:
 			var j: int = (k + 1) % across
-			for i: int in [
-				r * across + k,
-				(r + 1) * across + k,
-				r * across + j,
-				r * across + j,
-				(r + 1) * across + k,
-				(r + 1) * across + j
-			]:
+			var a: int = r * across + (j if closed else k)
+			var b: int = r * across + (k if closed else j)
+			for i: int in [a, a + across, b, b, a + across, b + across]:
 				st.add_index(i)
 	st.generate_normals()
 
@@ -253,6 +249,8 @@ static func _spire(
 	const SIDES: int = 44
 	const DOWN: Array[float] = [-0.35, 0.0, 0.3, 0.9, 1.8, 3.0, 4.6, 6.6, 9.0, 12.0, 16.0, 22.0]
 	var odd: float = r.randf() * 300.0
+	# Under the cloud it draws its feet in, or they come out of the next bank.
+	var wet: float = maxf(at.y - _brim(at.z) + 1.5, 1.0)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for j: int in DOWN.size():
@@ -267,6 +265,7 @@ static func _spire(
 				var s := Vector3(way.x * wide * 1.6 + odd, 0.0, way.z * wide * 1.6)
 				out += (_bulge(land, s, d) * 0.9 + d * 0.13) * minf(d, 1.0)
 				out += wide * 0.3 * land.rough(way.x * 60.0 + odd, d * 4.0 + way.z * 60.0)
+				out = lerpf(out, wide * 0.35, smoothstep(wet, wet + 4.0, d))
 			var y: float = -d + land.fine(way.x * 7.0 + odd, way.z * 7.0) * 0.5
 			st.set_uv(Vector2(i * 0.4, maxf(d, 0.0) * 0.6))
 			st.add_vertex(at + way * maxf(out, 0.4) + Vector3(0.0, y, 0.0))
@@ -274,8 +273,8 @@ static func _spire(
 	var mid: int = DOWN.size() * SIDES
 	for i: int in SIDES:
 		st.add_index(mid)
-		st.add_index(i)
 		st.add_index((i + 1) % SIDES)
+		st.add_index(i)
 	_grid(st, SIDES, DOWN.size(), true)
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
@@ -379,6 +378,11 @@ static func _pines(land: Diorama, r: RandomNumberGenerator) -> void:
 
 
 # --------------------------------------------------------------- the cloud ---
+static func _brim(z: float) -> float:
+	var near: float = 1.5 - z * 0.14 if z > 0.0 else 0.0
+	return CLOUD + near + maxf(-z - 3.0, 0.0) * 0.062
+
+
 ## Bank behind bank to the horizon, each going its own way at its own pace.
 static func _sea(land: Diorama, r: RandomNumberGenerator) -> void:
 	var zs: Array[float] = [
@@ -410,7 +414,9 @@ static func _sea(land: Diorama, r: RandomNumberGenerator) -> void:
 		var size := Vector2(170.0 if z > -4.0 else 170.0 - z * 2.6, tall + 14.0)
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://stage/shaders/cloud_bank.gdshader")
-		m.set_shader_parameter("bank", load("res://art/scans/clouds_%d.webp" % (i % 3)))
+		# The first has towers with sheer sides, which close by look cut off.
+		var which: int = i % 3 if z < 0.0 else 1 + i % 2
+		m.set_shader_parameter("bank", load("res://art/scans/clouds_%d.webp" % which))
 		# The nearest are out of the moon: what matters is behind them.
 		var dim: float = lerpf(1.0, 0.34, smoothstep(2.0, 12.0, z))
 		m.set_shader_parameter("lit", Units.color(tones[0]) * dim)
@@ -429,6 +435,6 @@ static func _sea(land: Diorama, r: RandomNumberGenerator) -> void:
 		mi.mesh = quad
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# Half of the picture is cloud; lower towards us, so as to hide nothing.
-		var brim: float = CLOUD - maxf(z, 0.0) * 0.06 + maxf(-z - 3.0, 0.0) * 0.062
+		var brim: float = _brim(z)
 		mi.position = Vector3(24.0, brim + tall * 0.42 - size.y * 0.5, z)
 		land.add_child(mi)

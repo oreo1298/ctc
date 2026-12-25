@@ -56,7 +56,7 @@ for i, (h, t) in enumerate(((2.9, 1.0), (2.8, 0.92), (2.7, 0.84), (2.6, 0.76))):
 c.roof(46.7, R[4], 5.2, 3.9, tough=1.6, heavy=0.5)
 
 # ---------------------------------------------------------- everything he left here ---
-c.on(38.35, H1, 1.2, 1.7, "wood", style="throne", tag="throne", tough=1.6)
+c.on(38.35, H1, 1.2, 1.7, "wood", style="throne_old", tag="throne", tough=1.6)
 c.on(35.0, H1, 0.8, 0.85, "wood", style="table")
 c.on(41.6, H1, 0.8, 0.85, "wood", style="table")
 c.on(35.5, G, 1.0, 1.0, "wood", style="barrel")
@@ -89,7 +89,7 @@ for i, look in enumerate(("bedroom", "study", "hall")):
     c.room(29.1, L[i], 31.75, L[i] + 2.6, look, f"l{i}", windows=[30.4])
 for k in range(3):
     c.room(XS[k] + 0.5, G, XS[k + 1] - 0.5, G + 2.95, "cellar", f"h{k}")
-c.room(XS[0] + 0.45, H1, XS[3] - 0.45, H1 + 3.3, "hall", "hr", windows=[35.5, 38.4, 41.3])
+c.room(XS[0] + 0.45, H1, XS[3] - 0.45, H1 + 3.3, "hall", "hr", windows=[35.5, 41.3], banners=[37.35, 39.35])
 for i, look in enumerate(("store", "study", "bedroom", "study")):
     c.room(45.4, R[i], 48.05, R[i] + 2.6, look, f"r{i}", windows=[46.7])
 

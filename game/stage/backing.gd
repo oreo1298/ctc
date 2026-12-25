@@ -47,7 +47,17 @@ const LOOSE: Array[String] = [
 	"scale_pan",
 	"crane",
 	"counterweight",
-	"pole"
+	"pole",
+	"clock_door",
+	"tray",
+	"clockwork",
+	"pendulum",
+	"balloon",
+	"nest",
+	"nest_rim",
+	"pipe",
+	"funnel",
+	"drum"
 ]
 const GLASS: Array[Color] = [
 	Color(0.4, 0.03, 0.03), Color(0.03, 0.08, 0.38), Color(0.56, 0.33, 0.05), Color(0.04, 0.22, 0.1)

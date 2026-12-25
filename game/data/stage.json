@@ -178,6 +178,18 @@
 			"wear": 0.5,
 			"weather": 0.0
 		},
+		"brass": {
+			"texture": "iron",
+			"dark": "#3a2c14",
+			"base": "#8a6a34",
+			"light": "#d2a95c",
+			"scale": 0.6,
+			"rough": 0.42,
+			"metal": 0.45,
+			"relief": 0.5,
+			"wear": 0.45,
+			"weather": 0.35
+		},
 		"gold": {
 			"texture": "iron",
 			"dark": "#4d3510",
@@ -308,11 +320,11 @@
 			"base": "#968d80",
 			"light": "#d8cfc0",
 			"scale": 1.6,
-			"rough": 0.42,
+			"rough": 0.66,
 			"relief": 0.22,
 			"wear": 0.04,
 			"translucent": 0.45,
-			"weather": 0.3
+			"weather": 0.12
 		},
 		"glaze": {
 			"texture": "plaster",

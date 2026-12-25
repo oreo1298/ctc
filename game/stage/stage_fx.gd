@@ -453,7 +453,7 @@ func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
 			_broken(e)
 		&"hit":
 			_hit(e)
-		&"splash":
+		&"splash" when not bool(e.get("cloud", false)):
 			_splash(e)
 		&"blast":
 			_blast(e)
@@ -511,7 +511,7 @@ func on_event(e: Dictionary, things: Dictionary[int, Node3D]) -> void:
 			flash(_at(e["p"], 1.0), Color(1.0, 0.7, 0.35), 3.0, 7.0)
 		&"void":
 			_void(e)
-		&"laid":
+		&"laid" when castle.heights.is_empty():
 			# Mortar, a knock, and somebody pleased with himself.
 			var p: Vector3 = _at(e["p"], 0.8)
 			dust(p, 6, FLOUR, Vector3(0, 0.3, 0.4), 0.8, 0.3, 0.9)
@@ -652,6 +652,14 @@ func _broken(e: Dictionary) -> void:
 				box
 			)
 			dust(p, int(n * 0.5), Color(0.9, 0.75, 0.45, 0.6), push * 0.4, 0.9, 0.7, 1.7)
+		"card":
+			feathers(p, int(n * 0.8) + 8, Color(1.0, 0.95, 0.86))
+			feathers(p, int(n * 0.3) + 3, Color(0.7, 0.1, 0.09))
+		"balloon":
+			feathers(p, 26, Color(0.95, 0.88, 0.7))
+			feathers(p, 20, Color(0.75, 0.2, 0.12))
+			dust(p, 16, STEAM, Vector3.ZERO, 3.4, 0.9, 0.7)
+			fire_ball(p + Vector3(0, -s * 0.5, 0.4), 6, 0.5)
 		&"cloth", "cloth":
 			chips(p, 10, Color(0.7, 0.12, 0.14), push + Vector3(0, 1.0, 0), 1.4, 0.08, 2.0, box)
 		&"iron", "iron":

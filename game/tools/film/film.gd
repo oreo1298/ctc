@@ -11,6 +11,17 @@ extends Node
 ## Several cameras are separated by "/": each takes every moment.
 
 const MOMENTS: Array[StringName] = [
+	&"strike",
+	&"post",
+	&"clock",
+	&"door",
+	&"snatch",
+	&"laid",
+	&"creak",
+	&"gave",
+	&"flown",
+	&"up",
+	&"no_room",
 	&"fired",
 	&"impact",
 	&"blast",
@@ -101,7 +112,7 @@ func _run() -> void:
 	print("[film] simulated %d ticks in %d ms" % [line.tick, Time.get_ticks_msec() - t0])
 	for e: Dictionary in line.events:
 		if e["k"] in MOMENTS or (e["k"] == &"actor" and e["s"] == &"out"):
-			print("[film] tick %d %s" % [e["t"], e["k"]])
+			print("[film] tick %d %s %s" % [e["t"], e["k"], e.get("s", "")])
 	if listing > 0:
 		OS.kill(OS.get_process_id())
 		return

@@ -783,4 +783,5 @@ func _process(delta: float) -> void:
 	guide.show_frame(real, phase == Phase.READY and camera.mode <= StageCamera.Mode.FREE)
 	talk.show_frame(real)
 	sound.show_frame(real)
+	hud.look_up(real, stage)
 	hud.show_frame(real)

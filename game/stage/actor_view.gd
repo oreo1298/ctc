@@ -407,6 +407,23 @@ func _leave_door() -> void:
 
 
 # ---------------------------------------------------------------- the end ---
+## Up, brushed off, and back in place. Mother does not say things twice.
+func get_up() -> void:
+	out = false
+	visible = true
+	_state = &"calm"
+	_act = 0.0
+	_landed = -1.0
+	rotation = Vector3.ZERO
+	_vel = Vector3.ZERO
+	_spin = Vector3.ZERO
+	position.z = 0.0
+	for n: Node3D in _extra:
+		n.visible = true
+	_settle()
+	_perform("dizzy", &"beaten", 1.4)
+
+
 func _go_out(e: Dictionary) -> void:
 	out = true
 	visible = true
