@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 class_name DrawingOffice
 extends Node3D
-## Where the player draws castles of their own (docs/DESIGN.md §5.5). What is
+## Where the player draws castles of their own (docs/DESIGN.md §5.4). What is
 ## drawn is the real thing, standing in the real weather; this scene turns
 ## mouse, fingers and keys into changes to the Blueprint, and keeps every
 ## change on the shelf.

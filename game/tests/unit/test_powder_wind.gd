@@ -15,7 +15,6 @@ func after_each() -> void:
 
 func _load(level: Dictionary) -> void:
 	Game.cli["no-save"] = "true"
-	Game.custom_from_editor = false
 	Game.custom_level = level
 	Game.current_level_id = ""
 	lv = (load("res://classic/level/level.tscn") as PackedScene).instantiate()

@@ -170,3 +170,35 @@ func test_nobody_at_home_is_no_siege() -> void:
 	d._besiege({})
 	assert_false(d._leaving)
 	assert_true(d._slip.visible)
+
+
+## The first finger comes as a mouse too, and that comes first.
+func _finger(n: int, px: Vector2, down: bool) -> void:
+	if n == 0:
+		_mouse(px, down)
+	var e := InputEventScreenTouch.new()
+	e.index = n
+	e.position = px
+	e.pressed = down
+	d._unhandled_input(e)
+
+
+func test_two_fingers_look_around_and_move_nothing() -> void:
+	_tap_tile("room:hall")
+	_click(Vector2(33.0, 3.0))
+	var was: Dictionary = d.blueprint.doc.duplicate(true)
+	var tall: float = d.board.tall
+	var a: Vector2 = d.board.to_px(Vector2(33.0, 1.0))
+	_finger(0, a, true)
+	_finger(1, a + Vector2(100, 0), true)
+	var e := InputEventScreenDrag.new()
+	e.index = 1
+	e.position = a + Vector2(200, 0)
+	d._unhandled_input(e)
+	d._process(0.0)
+	_finger(0, a, false)
+	_finger(1, a + Vector2(200, 0), false)
+	assert_almost_eq(d.board.tall, tall * 0.5, tall * 0.1, "twice as near")
+	assert_eq(d.blueprint.doc, was)
+	assert_eq(d._drag, "")
+	assert_eq(str(d.blueprint.sel["kind"]), "room", "and it is still chosen")

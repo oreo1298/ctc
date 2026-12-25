@@ -18,7 +18,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | 4d | Mirefen (castles 25 to 32) | **done** |
 | 4e | Cinderreach (castles 33 to 40) | **done** |
 | 4f | Skyreach (castles 41 to 48) and the end of the campaign | **done** |
-| 5 | Castle editor on the new look and parts; performance tiers; packages; iOS | next |
+| 5a | The drawing office: castles of your own, with the new look and parts | **done** |
+| 5b | Performance tiers, packages, iOS | next |
 
 ## 1.0 (classic)
 
@@ -40,6 +41,4 @@ Milestones are worked in order. Each ends with a commit and a short summary.
 
 * More realms through community level packs (the realm format is already
   pluggable).
-* More weather: gusts or wind that changes between shots.
-* Replays: share a code that reproduces your exact shots.
 * More languages.

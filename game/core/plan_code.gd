@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 class_name PlanCode
 extends RefCounted
-## Castles as text (docs/LEVEL_FORMAT.md §5).
+## Castles as text (docs/LEVEL_FORMAT.md, "Plans").
 ##
 ##   SF2.<payload>.<check>
 ##

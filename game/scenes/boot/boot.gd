@@ -80,7 +80,5 @@ func _route() -> void:
 		Game.goto_levels()
 	elif Game.cli.get("screen", "") == "settings":
 		Game.goto_settings()
-	elif Game.cli.get("screen", "") == "editor":
-		Game.goto_editor()
 	else:
 		Game.goto_menu()

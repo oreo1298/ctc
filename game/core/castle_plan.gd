@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 class_name CastlePlan
 extends RefCounted
-## A castle on the drawing board (docs/LEVEL_FORMAT.md §4): rooms, loose
+## A castle on the drawing board (docs/LEVEL_FORMAT.md, "Plans"): rooms, loose
 ## pieces and people in metres, y up. A plan says what somebody wants;
 ## PlanBuilder works out the stones. Plans come from strangers, as codes and
 ## files, so everything in one passes through `clean` first.

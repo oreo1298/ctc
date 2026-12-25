@@ -5,15 +5,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Level formats
 
-There are two. **Levels** (v1, below) are the classic game's, and what the
-castle editor and `SF1` share codes use. **Castles** are the 2.0 campaign's:
+There are three. **Levels** (v1, below) are the classic game's, and what
+`SF1` codes contain. **Plans** are what players draw in the drawing office, and
+what `SF2` codes contain. **Castles** are the 2.0 campaign's:
 `game/data/castles/*.json`, written by the scripts in `tools/castles/` and
 described by `game/data/schemas/castle.schema.json`, which `make lint-data`
 checks. They share the units and axes in §1. What castles add: named parts
 with a drawing style and a strength relative to their size, links (ropes,
 chains, hinges), rooms with doors and furniture, actors with roles and
-refuges, water, a supply per ammo, and the weather. The editor moves
-to this format in step 5 of the [roadmap](ROADMAP.md).
+refuges, water, a supply per ammo, and the weather. A plan is turned into a
+castle before anything else sees it, so a drawn castle and one of the
+campaign's are the same thing to the simulation and to the stage.
 
 Most castles need nothing beyond that. A realm's own rules are optional
 blocks, and a castle without the block never runs their code:
@@ -86,6 +88,62 @@ relative is a part tagged `decoy`, and `of` says whose likeness it is.
   `by` metres, and its `door`.
 * `mother`: who stands people up again (`by`), and which part is whose floor
   (`floors`). Whoever is down gets up as long as that part is there.
+
+# Plans
+
+A plan says what somebody wants: this room here, that roof on it, a keg under
+the stairs. `PlanBuilder` (`game/core/plan_builder.gd`) works out the stones,
+floors, lintels, footings, torches and windows. Plans are small JSON files in
+`user://castles/` (on Linux `~/.local/share/siegefall/castles/`).
+
+```jsonc
+{
+  "format": "plan", "version": 1,
+  "id": "castle-overdraft",
+  "name": "Castle Overdraft",
+  "lines": ["He charged ME for the wedding."],   // up to three, said by the King
+  "verdict": "Much better.",                     // and when it is down
+  "look": "gloom",                               // a sky from the catalogue
+  "wind": 0,                                     // m/s, against the shot is negative
+  "ground": [[24, 0], [52, 0]],                  // the top of the land, left to right
+  "water": false,                                // fills whatever lies below 0
+  "rooms": [
+    { "box": [30, 0, 4, 2.9], "thick": 0.8, "wall": "stone",
+      "look": "cellar", "top": "slate", "dark": false }
+  ],
+  "pieces": [{ "kind": "barrel", "at": [31.4, 0.5], "size": [0.9, 1.0], "rot": 0 }],
+  "people": [{ "who": "odo", "at": [35.3, 0], "role": "feast", "flip": false }],
+  "supply": { "boulder": -1, "iron": 2, "keg": 1 },
+  "par": { "gold": 3, "silver": 4, "bronze": 6 } // only once its author has won
+}
+```
+
+* Metres, y up. A room's `box` is `[x, y, w, h]`: `x` is the *middle* of its
+  left wall and `w` runs to the middle of the right one, so two rooms side by
+  side share the wall between them. `y` is where one stands.
+* A piece's `at` is its middle, a person's is where their feet are.
+* `nailed: true` keeps a piece where it is, whatever hits it.
+* Every name comes from `game/data/catalogue.json`: walls, tops, rooms, pieces,
+  people, roles, sites and skies. A piece of kind `old` is a block of the
+  classic game (`of`, `shape`, `points`).
+* At most 40 rooms, 160 pieces, 24 people and 40 points of land.
+* `par` disappears when the castle is changed, and comes back when its author
+  wins against it again. Changing only the words keeps it.
+
+## SF2 codes
+
+`SF2.<payload>.<check>`: the same envelope as [SF1](#5-share-codes). The payload
+is the plan as compact JSON (centimetres, tenths of a degree, and every name once
+in a table of its own), compressed with DEFLATE, in base64url. Names travel as
+names and not as numbers, so the catalogue may grow without breaking old codes.
+
+Codes and files come from strangers. Everything in them passes through
+`CastlePlan.clean`, which keeps what a plan may contain, in sensible amounts,
+and drops the rest. A castle that is opened gets a new id and never replaces one
+of your own.
+
+`SF1` codes and old saved levels open in the drawing office too. `OldPlan`
+builds them again with today's materials.
 
 # Levels (v1)
 
@@ -203,21 +261,17 @@ points if they are hit.
 * *payload*: a compact JSON form of the level (integer arrays in
   centimetres and tenths of a degree, indices for shapes, materials and
   people), compressed with DEFLATE and encoded as base64url without padding.
-  The author's `par` (set by beating the castle in the editor's test-play)
-  is shared; the solutions are not.
+  The author's `par` is shared; the solutions are not.
 * *check*: the first 4 bytes of SHA-256(payload), in base64url. It catches
   typos and truncated pastes.
-* `SF1` is the format version. Future versions keep decoding old codes.
+* `SF1` is the format version. Nothing writes these any more, but they still
+  open (see [Plans](#plans)).
 
-## 5a. Your castles
+Castles built with the classic editor are level files in `user://levels/` (on
+Linux `~/.local/share/siegefall/levels/`). They are listed beside the new ones,
+and are left as they are: drawing on one saves a new plan.
 
-Castles built in the editor are ordinary level files in `user://levels/`
-(on Linux `~/.local/share/siegefall/levels/`). Their ids start with
-`custom-`. Codes and files you open are copied there under a new id, so
-they never replace a castle of your own. A custom castle's `par` is set by
-its author beating it in test-play.
-
-## 5b. Campaign authoring
+## 5a. Campaign authoring
 
 Campaign castles are written as short Python functions in
 `tools/levels/build_levels.py`. The building primitives place blocks so they

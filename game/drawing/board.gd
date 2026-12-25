@@ -3,7 +3,7 @@
 class_name Board
 extends Node3D
 ## A plan, standing in the landscape as the real thing: the same stones,
-## rooms, people, weather and light as in a siege (docs/DESIGN.md §5.5). Only
+## rooms, people, weather and light as in a siege (docs/DESIGN.md §5.4). Only
 ## what changed is built again, so things can be dragged about.
 ##
 ## While somebody finds out whether it will stand, the same pieces are moved

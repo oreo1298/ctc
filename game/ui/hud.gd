@@ -13,9 +13,6 @@ signal next_pressed
 signal main_menu_pressed
 signal ammo_cycle(direction: int)
 
-## Text of the button that leaves the level for the level list ("Edit
-## castle" when test-playing from the editor).
-var menu_label: String = ""
 var _root: Control
 var _margin: MarginContainer
 var _shots: Label
@@ -278,8 +275,7 @@ func show_win(
 	score: int,
 	best: bool,
 	unlocked: PackedStringArray,
-	has_next: bool,
-	note: String = ""
+	has_next: bool
 ) -> void:
 	_gauge.visible = false
 	# The jingle over the music, then the wax seal lands with a thump.
@@ -316,20 +312,12 @@ func show_win(
 		u.add_theme_color_override("font_color", UiTheme.ACCENT)
 		u.text = tr("New ammo unlocked: %s") % tr(str(Data.ammo_def(id).get("name", id)))
 		box.add_child(u)
-	if not note.is_empty():
-		var nl := Label.new()
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		nl.custom_minimum_size.x = 360.0 * Settings.text_scale
-		nl.add_theme_color_override("font_color", UiTheme.ACCENT)
-		nl.text = note
-		box.add_child(nl)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 14)
 	box.add_child(row)
 	var menu := Button.new()
-	menu.text = menu_label if not menu_label.is_empty() else tr("Levels")
+	menu.text = tr("Levels")
 	menu.pressed.connect(menu_pressed.emit)
 	row.add_child(menu)
 	var retry := Button.new()
@@ -380,7 +368,7 @@ func show_pause() -> void:
 	for item: Array in [
 		[tr("Resume"), resume_pressed, "BigButton"],
 		[tr("Restart"), restart_pressed, ""],
-		[menu_label if not menu_label.is_empty() else tr("Choose level"), menu_pressed, ""],
+		[tr("Choose level"), menu_pressed, ""],
 		[tr("Main menu"), main_menu_pressed, ""],
 	]:
 		var b := Button.new()

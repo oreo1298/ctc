@@ -75,7 +75,7 @@ func setup(id: String, enemy_def: Dictionary, pos_m: Vector2, flip: bool) -> voi
 		add_child(_headgear)
 
 
-## The character's body art, scaled to its height (also used by the editor).
+## The character's body art, scaled to its height.
 static func body_sprite(enemy_def: Dictionary, flip: bool) -> Sprite2D:
 	var h: float = float(enemy_def.get("height", 1.1)) * Units.PX_PER_M
 	var body := Sprite2D.new()

@@ -4,7 +4,7 @@ class_name LevelData
 extends RefCounted
 ## A parsed, validated level (docs/LEVEL_FORMAT.md). Construct with
 ## LevelData.parse(dict, data_registry) and check `errors` before use: the
-## same code path loads campaign levels, editor saves and share codes, so it
+## same code path loads campaign levels, share codes and castles of the old editor, so it
 ## must never trust its input.
 
 const FORMAT: String = "level"

@@ -10,5 +10,6 @@ parts="${ONLY:-ammo,stone,seal king,goat,wendel,hortensia,pumble,knight odo,sybi
 	wilf,barnaby,prudence,osbert,osgar,constance,humphrey matilda,mason,ermintrude,theobald
 	frode,sigrun,arvid linnea,ragnar,hedvig torsten,solveig bjarne,thyra
 	joost,griet,maarten,fenna pieter,cornelis,lotte saskia,huib,wilhelmina dilys,emlyn,blodwen idris,gethin angharad,emrys myfanwy,ifor,bronwen
-	mother,ruprecht,walburga,balduin kunigunde,eberhard,roswitha leberecht,adelbert,irmgard board}"
+	mother,ruprecht,walburga,balduin kunigunde,eberhard,roswitha leberecht,adelbert,irmgard board
+	build/piece build/wall,build/top build/room build/site build/sky}"
 xargs -n 1 <<<"${parts}" | xargs -P 3 -I{} scripts/film.sh "${1:-game/art/icons}" --only={}

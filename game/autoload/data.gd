@@ -13,7 +13,6 @@ var ammo_by_id: Dictionary = {}
 var enemies: Dictionary = {}
 var trebuchet: Dictionary = {}
 var time_of_day: Dictionary = {}
-var editor: Dictionary = {}
 ## The 2.0 trebuchet; `trebuchet` is the classic one.
 var engine: Dictionary = {}
 ## How the 2.0 stage paints things (surfaces, lights).
@@ -43,7 +42,6 @@ func reload() -> void:
 	enemies = _dict(load_json("enemies.json").get("enemies", {}))
 	trebuchet = load_json("trebuchet.json")
 	time_of_day = _dict(load_json("time_of_day.json").get("grades", {}))
-	editor = load_json("editor.json")
 	set_look(FIRST_LOOK)
 	lines = load_json("lines.json")
 	engine = load_json("engine.json")

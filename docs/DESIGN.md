@@ -431,6 +431,36 @@ crowns the relatives were wearing when he knocked their houses down.
 - Nothing in it is simulated. It is the stage of the last castle with a hall and
   a table set up on it (`game/stage/supper_hall.gd`).
 
+### 5.4 The drawing office
+
+Where players draw castles of their own, reached from the title screen.
+`game/drawing/`.
+
+- **What you draw is what gets hit.** There is no grid and no blueprint view.
+  The board is the stage of a siege, with the same light, weather, stones and
+  people, and one looks at it from where the trebuchet stands.
+- **Rooms, not blocks.** In the classic editor a house was put together beam by
+  beam. Here a room is one piece: put it down and it has walls,
+  a door, a window, lamps, a floor and something on the walls. Next to another it
+  shares the wall, on top of another it takes over the roof. Everything standing
+  in it comes along when it moves. Loose stones and beams are there for whoever
+  wants to build a tower out of doors.
+- **Anything can be anything.** 33 rooms, 5 kinds of wall, 5 kinds of roof, 57
+  pieces, 5 sites, 6 skies and every relative of the campaign, in any
+  combination. Somebody will put Grandmother in the powder room.
+- **"Will it stand?"** takes the scaffolding away and lets the real physics have
+  it for a few seconds. What moved is outlined in red, and nothing in the
+  drawing changes. What overlaps or hangs in the air is outlined before that.
+- **Orders for the siege** are the castle's name, what the King has against it,
+  what he says afterwards, and what he may throw. If nobody writes a reason he
+  makes one up.
+- **It comes with medals once you have earned one.** Winning against your own
+  castle sets its gold; others get a little longer for silver and bronze.
+- **Sending one** is a code that starts with `SF2.` or a file. There is no
+  server. Old `SF1` codes and the castles of the classic editor open here as well.
+- A mouse or fingers can do all of it, and there are keys for most. Every change
+  can be undone, and everything is saved as it is drawn.
+
 ## 6. How it is built
 
 ### 6.1 Two halves that do not mix
@@ -502,11 +532,13 @@ flight, impact, collapse, win, replay and dispatch. No visual change is
 finished until someone has looked at that strip. What they said is in
 [ART_REVIEW.md](ART_REVIEW.md). `scripts/record.sh` records a clip with sound.
 
-### 6.6 While the rebuild is going on
+### 6.6 The classic game
 
-The classic scenes live in `game/classic/` so that the old campaign and the
-editor keep working until their replacements land. Nothing new depends on
-them. They are deleted when the last realm and the editor have moved.
+The 72 levels of 1.0 live in `game/classic/` and are in the menu under "The
+classic campaign", with their medals. Nothing new depends on them. They share the
+trebuchet's model, the fracture, the settings and the save file, and their bot
+proves that all 72 can still be won. Its castle editor is gone. What it made
+still opens (§5.4).
 
 ### 6.7 Sound
 
@@ -638,3 +670,6 @@ that no single one wins too easily.
 | 2026-12-25 | **Ten relatives with one nose.** They are his own side, so they all have his. It is the only thing the ten models share, and it does more for the realm than a banner would. |
 | 2026-12-25 | **No crowns at the table** (§5.3). The first version of the supper said "no hats", and then half the family turned out to be wearing one. The King noticing that is better than what was there before. |
 | 2026-12-25 | **The last scene is not a cut-scene engine.** It is one list of lines, looks and camera positions in one file. There is one ending, and it did not need a tool. |
+| 2026-12-25 | **The editor draws rooms** (§5.4), in the real stage. Everything the campaign's castles are made of was already there to be used, and a builder that works out stones from rooms is a page of rules; an editor of single stones would have needed snapping, groups and patience. |
+| 2026-12-25 | **A plan is its own small format**, and is turned into a castle when it is needed. Castles have links, trades and lightning in them, which no stranger's file should be able to ask for, and a plan can be built better later without breaking a single code. |
+| 2026-12-25 | **The classic game stays, its editor goes.** Two editors would be one too many. The 72 levels are finished, cost little space and keep the shared code honest. This changes what §6.6 used to say. |

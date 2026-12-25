@@ -55,7 +55,8 @@ again to renew. A paid developer account lasts a year.
 * **Display:** landscape left and right, full screen, safe areas respected in
   the HUD, menus and editor (`UiTheme.safe_insets`).
 * **Touch:** tap to swing and release, tap in flight for the ammo trick, the
-  ammo button cycles ammo, two-finger pan and pinch in the castle editor.
+  ammo button cycles ammo, one finger moves things and two pan and pinch in
+  the drawing office.
   One-button mode works with a single tap.
 * **Haptics:** a short pulse on big impacts (Settings → Play → Vibration).
 * **Auto-pause:** leaving the app (home gesture, a call, locking) pauses the

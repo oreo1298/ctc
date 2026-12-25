@@ -10,7 +10,6 @@ var lv: Level
 func before_each() -> void:
 	Game.cli["no-save"] = "true"
 	Game.custom_level = {}
-	Game.custom_from_editor = false
 	Game.current_level_id = "greenmantle-01"
 	lv = (load("res://classic/level/level.tscn") as PackedScene).instantiate()
 	add_child_autofree(lv)

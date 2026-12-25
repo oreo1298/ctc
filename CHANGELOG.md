@@ -61,6 +61,11 @@ All notable changes are documented here. The format follows
   to nail onto it, and groats from your best results buy paint, a portrait of
   the King, a faster windlass and longer chalk. Nothing changes how it throws,
   and playing a castle again for money never pays.
+- **A drawing office** instead of the castle editor. Rooms come out of a drawer,
+  furnished, and are pulled about in the real landscape with the real weather.
+  Every room, wall, roof, piece of mischief and relative of the campaign can be
+  used. "Will it stand?" takes the scaffolding away and shows what moves. Send
+  a castle as an `SF2…` code or a file; old `SF1…` codes and castles still open.
 - **Aiming is a skill.** The whole castle is in view. Choose the counterweight,
   tap to swing, and a short chalk arc shows where a release now would land.
   At least 50 ms to hit within a metre at 30 m, checked by a test.

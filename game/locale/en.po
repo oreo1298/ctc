@@ -13,11 +13,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 
-#: classic/editor/editor.gd
-#, c-format
-msgid "%d characters"
-msgstr "%d characters"
-
 #: ui/yard_card.gd
 #, c-format
 msgid "%d gr."
@@ -27,11 +22,6 @@ msgstr "%d gr."
 #, c-format
 msgid "%d houses, %d stones, and nobody hurt who will admit to it."
 msgstr "%d houses, %d stones, and nobody hurt who will admit to it."
-
-#: classic/editor/editor.gd
-#, c-format
-msgid "%d m"
-msgstr "%d m"
 
 #: ui/windsock.gd
 #, c-format
@@ -89,10 +79,6 @@ msgstr "A cliff"
 msgid "A code for somebody else"
 msgstr "A code for somebody else"
 
-#: classic/editor/editor.gd
-msgid "A code or file for friends"
-msgstr "A code or file for friends"
-
 #: data/looks/gloom.json
 msgid "A cold, wet morning after three weeks of siege."
 msgstr "A cold, wet morning after three weeks of siege."
@@ -108,10 +94,6 @@ msgstr "A drowned moon, and lanterns on the water. Something out there is singin
 #: siege/verdict.gd
 msgid "A fair and balanced victory"
 msgstr "A fair and balanced victory"
-
-#: classic/editor/editor.gd
-msgid "A fresh hill. Pick a block on the left to start."
-msgstr "A fresh hill. Pick a block on the left to start."
 
 #: data/workshop.json
 msgid "A great-great-uncle"
@@ -269,15 +251,6 @@ msgstr "About time."
 msgid "Access"
 msgstr "Access"
 
-#: classic/editor/editor.gd
-#, c-format
-msgid "Added “%s” to your castles."
-msgstr "Added “%s” to your castles."
-
-#: classic/editor/editor.gd
-msgid "Afternoon"
-msgstr "Afternoon"
-
 #: ui/result_card.gd
 msgid "Again"
 msgstr "Again"
@@ -361,10 +334,6 @@ msgstr "Amen."
 #: drawing/inspector.gd
 msgid "An old block"
 msgstr "An old block"
-
-#: classic/editor/editor.gd
-msgid "Anchor: never moves or breaks (A)"
-msgstr "Anchor: never moves or breaks (A)"
 
 #: data/lines.json
 msgid "And I had got it so TIDY."
@@ -652,20 +621,16 @@ msgstr "Avert your eyes!"
 msgid "Awake"
 msgstr "Awake"
 
-#: classic/editor/editor.gd
 #: classic/menu/level_select.gd
 #: classic/menu/settings_menu.gd
 #: drawing/drawing.gd
+#: drawing/drawing_cards.gd
 msgid "Back"
 msgstr "Back"
 
 #: ui/pause_card.gd
 msgid "Back to the drawing"
 msgstr "Back to the drawing"
-
-#: classic/editor/editor.gd
-msgid "Back to the main menu (your castle is saved)"
-msgstr "Back to the main menu (your castle is saved)"
 
 #: ui/pause_card.gd
 msgid "Back to the map"
@@ -691,10 +656,6 @@ msgstr "Bakery"
 #: siege/verdict.gd
 msgid "Bakery outgrown by its bread"
 msgstr "Bakery outgrown by its bread"
-
-#: data/editor.json
-msgid "Ball"
-msgstr "Ball"
 
 #: data/materials.json
 msgid "Balloon"
@@ -755,14 +716,6 @@ msgstr "Battlement"
 #: data/catalogue.json
 msgid "Battlements"
 msgstr "Battlements"
-
-#: data/editor.json
-msgid "Beam"
-msgstr "Beam"
-
-#: classic/editor/editor.gd
-msgid "Beat it in Test to set its medals."
-msgstr "Beat it in Test to set its medals."
 
 #: data/catalogue.json
 msgid "Bedchamber"
@@ -833,10 +786,6 @@ msgstr "Better chalk"
 msgid "Better the rod than the lodger."
 msgstr "Better the rod than the lodger."
 
-#: classic/editor/editor.gd
-msgid "Bigger"
-msgstr "Bigger"
-
 #: data/lines.json
 msgid "Bigger, he says. Always BIGGER!"
 msgstr "Bigger, he says. Always BIGGER!"
@@ -867,22 +816,9 @@ msgstr "Black stone, red skies and powder magazines. Everything here is one spar
 msgid "Bless her."
 msgstr "Bless her."
 
-#: data/editor.json
-msgid "Block"
-msgstr "Block"
-
 #: data/catalogue.json
 msgid "Block of ice"
 msgstr "Block of ice"
-
-#: classic/editor/editor_palette.gd
-msgid "Blocks"
-msgstr "Blocks"
-
-#: classic/editor/editor.gd
-#, c-format
-msgid "Blocks: %d · People: %d"
-msgstr "Blocks: %d · People: %d"
 
 #: data/levels/mirefen/mirefen-05.json
 msgid "Bog Standard"
@@ -981,10 +917,6 @@ msgstr "COME IN!"
 msgid "Cabinet"
 msgstr "Cabinet"
 
-#: classic/editor/editor.gd
-msgid "Calm"
-msgstr "Calm"
-
 #: ui/settings_card.gd
 msgid "Calm camera"
 msgstr "Calm camera"
@@ -1037,25 +969,13 @@ msgstr "Carving"
 msgid "Casimir! A little to the left! He is getting AWAY!"
 msgstr "Casimir! A little to the left! He is getting AWAY!"
 
-#: data/editor.json
-msgid "Cask"
-msgstr "Cask"
-
 #: ui/siege_hud.gd
 msgid "Cast in bronze"
 msgstr "Cast in bronze"
 
-#: classic/editor/editor.gd
-msgid "Castle"
-msgstr "Castle"
-
 #: data/castles/castle-perpetual.json
 msgid "Castle Perpetual"
 msgstr "Castle Perpetual"
-
-#: classic/editor/editor.gd
-msgid "Castle deleted."
-msgstr "Castle deleted."
 
 #: classic/menu/main_menu.gd
 msgid "Castle editor"
@@ -1069,7 +989,6 @@ msgstr "Castle flattened!"
 msgid "Castle in the Air"
 msgstr "Castle in the Air"
 
-#: classic/editor/editor.gd
 #: drawing/drawing.gd
 msgid "Castles"
 msgstr "Castles"
@@ -1181,10 +1100,6 @@ msgstr "Closing down sale."
 msgid "Cloth"
 msgstr "Cloth"
 
-#: classic/editor/editor.gd
-msgid "Code copied."
-msgstr "Code copied."
-
 #: data/levels/frostfang/frostfang-01.json
 msgid "Cold Reception"
 msgstr "Cold Reception"
@@ -1250,12 +1165,10 @@ msgstr "Copied. Paste it into a message."
 msgid "Copy"
 msgstr "Copy"
 
-#: classic/editor/editor.gd
 #: drawing/inspector.gd
 msgid "Copy (Ctrl+D)"
 msgstr "Copy (Ctrl+D)"
 
-#: classic/editor/editor.gd
 #: drawing/drawing_cards.gd
 #: ui/result_card.gd
 msgid "Copy code"
@@ -1272,10 +1185,6 @@ msgstr "Could the fire come in a little softer?"
 #: data/lines.json
 msgid "Could you do that a little more softly, dear?"
 msgstr "Could you do that a little more softly, dear?"
-
-#: classic/editor/editor.gd
-msgid "Couldn't save there. Try another folder?"
-msgstr "Couldn't save there. Try another folder?"
 
 #: data/levels/mirefen/mirefen-07.json
 msgid "Count Heron perches on stilts and looks down his beak at everyone. Bring him down to earth."
@@ -1560,10 +1469,6 @@ msgstr "Crate"
 msgid "Crypt"
 msgstr "Crypt"
 
-#: data/editor.json
-msgid "Cube"
-msgstr "Cube"
-
 #: data/lines.json
 msgid "Cuckoo! I say, cuckoo! We could not afford the bird."
 msgstr "Cuckoo! I say, cuckoo! We could not afford the bird."
@@ -1611,10 +1516,6 @@ msgstr "Dame Philippa has made a snowman of me."
 msgid "Damp Squib"
 msgstr "Damp Squib"
 
-#: classic/editor/editor.gd
-msgid "Dawn"
-msgstr "Dawn"
-
 #: data/workshop.json
 msgid "Days since the last one"
 msgstr "Days since the last one"
@@ -1635,22 +1536,9 @@ msgstr "Dearly beloved. Duck."
 msgid "Defrosted"
 msgstr "Defrosted"
 
-#: classic/editor/editor.gd
-msgid "Delete"
-msgstr "Delete"
-
-#: classic/editor/editor.gd
 #: drawing/inspector.gd
 msgid "Delete (Del)"
 msgstr "Delete (Del)"
-
-#: classic/editor/editor.gd
-msgid "Delete castle"
-msgstr "Delete castle"
-
-#: classic/editor/editor.gd
-msgid "Delete castle?"
-msgstr "Delete castle?"
 
 #: siege/verdict.gd
 msgid "Delivered by hand, to the desk, with regrets"
@@ -1797,7 +1685,6 @@ msgstr "Does this count as something blue?"
 msgid "Does this mean I have the evening off?"
 msgstr "Does this mean I have the evening off?"
 
-#: classic/editor/editor.gd
 #: drawing/drawing_cards.gd
 #: ui/settings_card.gd
 msgid "Done"
@@ -1837,14 +1724,6 @@ msgstr "Down tools!"
 msgid "Dr Hieronymus"
 msgstr "Dr Hieronymus"
 
-#: classic/editor/editor.gd
-msgid "Drag a point to shape the ground. Click the ground to add a point."
-msgstr "Drag a point to shape the ground. Click the ground to add a point."
-
-#: classic/editor/editor_palette.gd
-msgid "Drag empty space to move around; pinch to zoom."
-msgstr "Drag empty space to move around; pinch to zoom."
-
 #: drawing/drawer.gd
 msgid "Drag one onto the drawing. Rooms share walls with their neighbours."
 msgstr "Drag one onto the drawing. Rooms share walls with their neighbours."
@@ -1852,10 +1731,6 @@ msgstr "Drag one onto the drawing. Rooms share walls with their neighbours."
 #: drawing/drawer.gd
 msgid "Drag the brass pins to shape the ground. Tap the ground for another."
 msgstr "Drag the brass pins to shape the ground. Tap the ground for another."
-
-#: classic/editor/editor_palette.gd
-msgid "Drag the ground's points; click the ground to add one (G)"
-msgstr "Drag the ground's points; click the ground to add one (G)"
 
 #: siege/verdict.gd
 msgid "Dragon returns stone, warmer"
@@ -1897,10 +1772,6 @@ msgstr "Dry, with a sudden dooownwards!"
 msgid "Due back on Thursday."
 msgstr "Due back on Thursday."
 
-#: classic/editor/editor.gd
-msgid "Dusk"
-msgstr "Dusk"
-
 #: data/lines.json
 msgid "Dusk! It is DUSK!"
 msgstr "Dusk! It is DUSK!"
@@ -1916,14 +1787,6 @@ msgstr "Earl Brask built on a hill so he could look down on me. Literally."
 #: ui/sky_gauge.gd
 msgid "Earthed"
 msgstr "Earthed"
-
-#: classic/editor/editor.gd
-msgid "Edit"
-msgstr "Edit"
-
-#: classic/level/level.gd
-msgid "Edit castle"
-msgstr "Edit castle"
 
 #: data/lines.json
 msgid "Edwin! Your tower is in my kitchen!"
@@ -2065,7 +1928,6 @@ msgstr "Excuse me"
 msgid "Eyrie"
 msgstr "Eyrie"
 
-#: classic/editor/editor.gd
 #: drawing/inspector.gd
 msgid "Face the other way (F)"
 msgstr "Face the other way (F)"
@@ -2106,7 +1968,6 @@ msgstr "Fifty-two pick-up"
 msgid "Fifty-two. Somebody will have to pick them up, and it will not be me."
 msgstr "Fifty-two. Somebody will have to pick them up, and it will not be me."
 
-#: core/custom_levels.gd
 #: core/shelf.gd
 msgid "File not found."
 msgstr "File not found."
@@ -2461,7 +2322,6 @@ msgstr "Going up in the world"
 msgid "Gold"
 msgstr "Gold"
 
-#: classic/editor/editor.gd
 #: drawing/drawing_cards.gd
 #: ui/orders_card.gd
 #, c-format
@@ -2476,10 +2336,6 @@ msgstr "Gold · Silver · Bronze medals"
 #, c-format
 msgid "Gold ≤ %d"
 msgstr "Gold ≤ %d"
-
-#: classic/editor/editor.gd
-msgid "Golden hour"
-msgstr "Golden hour"
 
 #: data/lines.json
 msgid "Good MORNING! It is not March! Go back to bed!"
@@ -2551,10 +2407,6 @@ msgstr "Grandmother's scarf"
 #: data/catalogue.json
 msgid "Grandstand"
 msgstr "Grandstand"
-
-#: classic/editor/editor.gd
-msgid "Grass"
-msgstr "Grass"
 
 #: data/catalogue.json
 msgid "Great cask"
@@ -2646,10 +2498,6 @@ msgstr "Greenmantle Keep"
 msgid "Greenmantle gloom"
 msgstr "Greenmantle gloom"
 
-#: classic/editor/editor.gd
-msgid "Grievance"
-msgstr "Grievance"
-
 #: data/castles/short-weight-mill.json
 msgid "Grind her mill. Coarsely."
 msgstr "Grind her mill. Coarsely."
@@ -2661,11 +2509,6 @@ msgstr "Grind it finer, sir! You are leaving lumps!"
 #: ui/siege_hud.gd
 msgid "Grist to the mill"
 msgstr "Grist to the mill"
-
-#: classic/editor/editor.gd
-#: classic/editor/editor_palette.gd
-msgid "Ground"
-msgstr "Ground"
 
 #: data/lines.json
 msgid "Ground rent. How apt."
@@ -2875,7 +2718,6 @@ msgstr "He wished to be sure of a good room."
 msgid "Heads up!"
 msgstr "Heads up!"
 
-#: classic/editor/editor.gd
 #: ui/hud.gd
 #, c-format
 msgid "Headwind %d m/s"
@@ -2973,10 +2815,6 @@ msgstr "Holding forth"
 #: data/castles/home.json
 msgid "Home"
 msgstr "Home"
-
-#: classic/editor/editor_palette.gd
-msgid "Home: frame the castle."
-msgstr "Home: frame the castle."
 
 #: data/enemies.json
 msgid "Hostage"
@@ -4878,7 +4716,6 @@ msgstr "Keep 'em coming. We're on day rate."
 msgid "Keep going, Bishop! KEEP GOING!"
 msgstr "Keep going, Bishop! KEEP GOING!"
 
-#: classic/editor/editor.gd
 #: drawing/drawing_cards.gd
 msgid "Keep it"
 msgstr "Keep it"
@@ -5282,10 +5119,6 @@ msgstr "Mason Wat"
 msgid "Master volume"
 msgstr "Master volume"
 
-#: classic/editor/editor_palette.gd
-msgid "Material"
-msgstr "Material"
-
 #: classic/menu/settings_menu.gd
 msgid "Material patterns"
 msgstr "Material patterns"
@@ -5471,10 +5304,6 @@ msgstr "Molten bronze"
 msgid "Moon, rain and lightning. The rooms are the only warm thing for miles."
 msgstr "Moon, rain and lightning. The rooms are the only warm thing for miles."
 
-#: classic/editor/editor.gd
-msgid "Morning"
-msgstr "Morning"
-
 #: data/castles/home.json
 #: data/lines.json
 msgid "Mother"
@@ -5577,10 +5406,6 @@ msgstr "Nailed down"
 msgid "Nailed down it stays where it is, even in the air, and nothing breaks it"
 msgstr "Nailed down it stays where it is, even in the air, and nothing breaks it"
 
-#: classic/editor/editor.gd
-msgid "Name"
-msgstr "Name"
-
 #: drawing/drawing_cards.gd
 msgid "Name of the castle"
 msgstr "Name of the castle"
@@ -5588,14 +5413,6 @@ msgstr "Name of the castle"
 #: drawing/drawing.gd
 msgid "Name, shots and speeches"
 msgstr "Name, shots and speeches"
-
-#: classic/editor/editor.gd
-msgid "Name, sky, scenery and size"
-msgstr "Name, sky, scenery and size"
-
-#: classic/editor/editor.gd
-msgid "Narrower"
-msgstr "Narrower"
 
 #: data/catalogue.json
 msgid "Neighbours share one, if they are on speaking terms."
@@ -5609,10 +5426,6 @@ msgstr "New ammo unlocked: %s"
 #: ui/hud.gd
 msgid "New best!"
 msgstr "New best!"
-
-#: classic/editor/editor.gd
-msgid "New castle"
-msgstr "New castle"
 
 #: ui/hud.gd
 msgid "Next"
@@ -5631,10 +5444,6 @@ msgstr "Nice and quiet down here."
 msgid "Nice bear. Quiet bear."
 msgstr "Nice bear. Quiet bear."
 
-#: classic/editor/editor.gd
-msgid "Night"
-msgstr "Night"
-
 #: data/lines.json
 msgid "Nine years of complaints, and he delivers them all by hand."
 msgstr "Nine years of complaints, and he delivers them all by hand."
@@ -5642,10 +5451,6 @@ msgstr "Nine years of complaints, and he delivers them all by hand."
 #: data/lines.json
 msgid "No boots in the warm room!"
 msgstr "No boots in the warm room!"
-
-#: classic/editor/editor.gd
-msgid "No castles yet. Everything you build is kept here."
-msgstr "No castles yet. Everything you build is kept here."
 
 #: data/lines.json
 msgid "No fire. No candles. No soup. House rules!"
@@ -5750,10 +5555,6 @@ msgstr "Nobody will miss it. Nobody could find it."
 #: ui/settings_card.gd
 msgid "None"
 msgstr "None"
-
-#: classic/editor/editor.gd
-msgid "Noon"
-msgstr "Noon"
 
 #: data/lines.json
 msgid "Nope."
@@ -6182,14 +5983,6 @@ msgstr "Oooooh!"
 msgid "Open a code"
 msgstr "Open a code"
 
-#: classic/editor/editor.gd
-msgid "Open code"
-msgstr "Open code"
-
-#: classic/editor/editor.gd
-msgid "Open file…"
-msgstr "Open file…"
-
 #: drawing/drawing_cards.gd
 #: siege/title.gd
 msgid "Open it"
@@ -6327,14 +6120,6 @@ msgstr "Pardon?"
 msgid "Parlour"
 msgstr "Parlour"
 
-#: classic/editor/editor.gd
-msgid "Paste"
-msgstr "Paste"
-
-#: classic/editor/editor.gd
-msgid "Paste a castle code (SF1.…)"
-msgstr "Paste a castle code (SF1.…)"
-
 #: siege/title.gd
 msgid "Paste a code"
 msgstr "Paste a code"
@@ -6367,10 +6152,6 @@ msgstr "Peak Watch"
 msgid "Peep."
 msgstr "Peep."
 
-#: classic/editor/editor_palette.gd
-msgid "People"
-msgstr "People"
-
 #: data/lines.json
 msgid "Perfectly, sire."
 msgstr "Perfectly, sire."
@@ -6379,25 +6160,13 @@ msgstr "Perfectly, sire."
 msgid "Pharaoh-ish Pteran built a pyramid. I didn't even know we had pyramids."
 msgstr "Pharaoh-ish Pteran built a pyramid. I didn't even know we had pyramids."
 
-#: classic/editor/editor.gd
-msgid "Pick a block on the left, then click to place it."
-msgstr "Pick a block on the left, then click to place it."
-
 #: ui/yard_card.gd
 msgid "Pick something"
 msgstr "Pick something"
 
-#: classic/editor/editor_palette.gd
-msgid "Pick, drag and edit pieces (V)"
-msgstr "Pick, drag and edit pieces (V)"
-
 #: ui/settings_card.gd
 msgid "Picture"
 msgstr "Picture"
-
-#: data/editor.json
-msgid "Pillar"
-msgstr "Pillar"
 
 #: data/levels/cinderreach/cinderreach-06.json
 msgid "Pillar of Fire"
@@ -6423,24 +6192,14 @@ msgstr "Pip! It has gone down my NECK!"
 msgid "Pip! Write down that I meant it."
 msgstr "Pip! Write down that I meant it."
 
-#: core/editor_model.gd
-#: tests/unit/test_editor_model.gd
-msgid "Place a king, queen or knight to defeat."
-msgstr "Place a king, queen or knight to defeat."
-
 #: ui/yard_card.gd
 msgid "Plain, and none the worse for it."
 msgstr "Plain, and none the worse for it."
-
-#: data/editor.json
-msgid "Plank"
-msgstr "Plank"
 
 #: data/levels/mirefen/mirefen-10.json
 msgid "Plank Walk"
 msgstr "Plank Walk"
 
-#: classic/editor/editor.gd
 #: classic/menu/main_menu.gd
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
@@ -6450,10 +6209,6 @@ msgstr "Play"
 #: drawing/drawing.gd
 msgid "Play it (F5)"
 msgstr "Play it (F5)"
-
-#: classic/editor/editor.gd
-msgid "Play your castle (F5)"
-msgstr "Play your castle (F5)"
 
 #: data/catalogue.json
 #: data/materials.json
@@ -6591,10 +6346,6 @@ msgstr "Put me down lying. It saves on stone."
 msgid "Put that down, Grumbold."
 msgstr "Put that down, Grumbold."
 
-#: classic/editor/editor_palette.gd
-msgid "Q/E: turn. Del: delete. Ctrl+Z: undo."
-msgstr "Q/E: turn. Del: delete. Ctrl+Z: undo."
-
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
 msgid "Quality"
@@ -6633,20 +6384,10 @@ msgstr "RIGHT! That is what I sound like!"
 msgid "Reading"
 msgstr "Reading"
 
-#: classic/editor/editor.gd
-#, c-format
-msgid "Ready to test. Blocks: %d · People: %d"
-msgstr "Ready to test. Blocks: %d · People: %d"
-
 #: data/workshop.json
 msgid "Real gold. Pip has counted the nails."
 msgstr "Real gold. Pip has counted the nails."
 
-#: classic/editor/editor.gd
-msgid "Redo"
-msgstr "Redo"
-
-#: classic/editor/editor.gd
 #: drawing/drawing.gd
 msgid "Redo (Ctrl+Y)"
 msgstr "Redo (Ctrl+Y)"
@@ -6761,26 +6502,14 @@ msgstr "Right on the sunburn!"
 msgid "Right on the thumb!"
 msgstr "Right on the thumb!"
 
-#: classic/editor/editor_palette.gd
-msgid "Right-click or Esc: back to Select."
-msgstr "Right-click or Esc: back to Select."
-
 #: data/lines.json
 msgid "Right. Tea."
 msgstr "Right. Tea."
-
-#: classic/editor/editor.gd
-msgid "Rock"
-msgstr "Rock"
 
 #: data/catalogue.json
 #: data/materials.json
 msgid "Rocket"
 msgstr "Rocket"
-
-#: data/editor.json
-msgid "Roof"
-msgstr "Roof"
 
 #: drawing/drawer.gd
 msgid "Rooms"
@@ -6832,7 +6561,6 @@ msgstr "Saffron dust"
 msgid "Saffron stain"
 msgstr "Saffron stain"
 
-#: classic/editor/editor.gd
 #: data/materials.json
 msgid "Sand"
 msgstr "Sand"
@@ -6848,15 +6576,6 @@ msgstr "Sandstone, silk awnings and a sultan who won't return King Grumbold's le
 #: drawing/drawing_cards.gd
 msgid "Save as a file…"
 msgstr "Save as a file…"
-
-#: classic/editor/editor.gd
-msgid "Save file…"
-msgstr "Save file…"
-
-#: classic/editor/editor.gd
-#, c-format
-msgid "Saved %s"
-msgstr "Saved %s"
 
 #: drawing/drawing_cards.gd
 #, c-format
@@ -6875,10 +6594,6 @@ msgstr "Scatter-stones"
 msgid "Scattered Thoughts"
 msgstr "Scattered Thoughts"
 
-#: classic/editor/editor.gd
-msgid "Scenery"
-msgstr "Scenery"
-
 #: ui/hud.gd
 #, c-format
 msgid "Score %d"
@@ -6896,10 +6611,6 @@ msgstr "Scullery"
 #: data/lines.json
 msgid "Sea view! Not yet, but wait!"
 msgstr "Sea view! Not yet, but wait!"
-
-#: classic/editor/editor_palette.gd
-msgid "Select"
-msgstr "Select"
 
 #: ui/siege_hud.gd
 msgid "Self-raising"
@@ -6933,10 +6644,6 @@ msgstr "Send it to somebody"
 msgid "Send my regards to the architect."
 msgstr "Send my regards to the architect."
 
-#: classic/editor/editor.gd
-msgid "Send this code to a friend. They open it with Castles, then Open code. No internet needed."
-msgstr "Send this code to a friend. They open it with Castles, then Open code. No internet needed."
-
 #: classic/menu/main_menu.gd
 #: classic/menu/settings_menu.gd
 #: siege/title.gd
@@ -6955,10 +6662,6 @@ msgstr "Shall I move? I can move. I have not unpacked."
 #: data/lines.json
 msgid "Shall we say best of three?"
 msgstr "Shall we say best of three?"
-
-#: classic/editor/editor.gd
-msgid "Share"
-msgstr "Share"
 
 #: data/ammo.json
 msgid "Shatters into flames. Wood, thatch and cloth keep burning."
@@ -7100,10 +6803,6 @@ msgstr "Short"
 msgid "Short Weight Mill"
 msgstr "Short Weight Mill"
 
-#: classic/editor/editor.gd
-msgid "Shorter"
-msgstr "Shorter"
-
 #: ui/hud.gd
 #, c-format
 msgid "Shots: %d"
@@ -7129,7 +6828,6 @@ msgstr "Shush. He is nibbling."
 msgid "Shut the door! You are letting the warm in!"
 msgstr "Shut the door! You are letting the warm in!"
 
-#: classic/editor/editor.gd
 #: drawing/drawing_cards.gd
 msgid "Siegefall castle"
 msgstr "Siegefall castle"
@@ -7269,10 +6967,6 @@ msgstr "Sixteen ounces! It was SIXTEEN OUNCES!"
 msgid "Skipping ahead..."
 msgstr "Skipping ahead..."
 
-#: classic/editor/editor.gd
-msgid "Sky"
-msgstr "Sky"
-
 #: data/campaign.json
 #: data/realms/skyreach.json
 msgid "Skyreach"
@@ -7319,10 +7013,6 @@ msgstr "Slow motion on big hits"
 msgid "Small powder cask"
 msgstr "Small powder cask"
 
-#: classic/editor/editor.gd
-msgid "Smaller"
-msgstr "Smaller"
-
 #: data/catalogue.json
 msgid "Smithy"
 msgstr "Smithy"
@@ -7331,7 +7021,6 @@ msgstr "Smithy"
 msgid "Sniff."
 msgstr "Sniff."
 
-#: classic/editor/editor.gd
 #: data/materials.json
 msgid "Snow"
 msgstr "Snow"
@@ -7387,10 +7076,6 @@ msgstr "Softly, softly! He has only just turned over!"
 #: data/lines.json
 msgid "Solid rock! I would only mention it!"
 msgstr "Solid rock! I would only mention it!"
-
-#: core/editor_model.gd
-msgid "Some blocks overlap (red). They will jump apart when play starts."
-msgstr "Some blocks overlap (red). They will jump apart when play starts."
 
 #: data/lines.json
 msgid "Somebody built that on purpose. Imagine."
@@ -7451,10 +7136,6 @@ msgstr "Somebody's throne"
 #: data/lines.json
 msgid "Something is coming through. It is rather large for a birthday."
 msgstr "Something is coming through. It is rather large for a birthday."
-
-#: core/editor_model.gd
-msgid "Something is past the edge of the world (dashed line)."
-msgstr "Something is past the edge of the world (dashed line)."
 
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
@@ -7700,7 +7381,6 @@ msgstr "THAT WAS THE GOOD ANVIL!"
 msgid "Table"
 msgstr "Table"
 
-#: classic/editor/editor.gd
 #: ui/hud.gd
 #, c-format
 msgid "Tailwind %d m/s"
@@ -7729,18 +7409,6 @@ msgstr "Take your time. Everybody does."
 #: ui/settings_card.gd
 msgid "Takes effect at the next siege."
 msgstr "Takes effect at the next siege."
-
-#: classic/editor/editor.gd
-msgid "Taller"
-msgstr "Taller"
-
-#: classic/editor/editor_palette.gd
-msgid "Tap Select to pick up and drag pieces."
-msgstr "Tap Select to pick up and drag pieces."
-
-#: classic/editor/editor_palette.gd
-msgid "Tap a piece, then tap to place it."
-msgstr "Tap a piece, then tap to place it."
 
 #: ui/siege_hud.gd
 msgid "Tap to swing"
@@ -7786,10 +7454,6 @@ msgstr "Tenants leave as island departs"
 msgid "Tenors! Was that you?"
 msgstr "Tenors! Was that you?"
 
-#: classic/editor/editor.gd
-msgid "Test"
-msgstr "Test"
-
 #: classic/menu/settings_menu.gd
 #: ui/settings_card.gd
 msgid "Text size"
@@ -7819,11 +7483,6 @@ msgstr "That box said THIS WAY UP!"
 msgid "That came out of a GREENHOUSE!"
 msgstr "That came out of a GREENHOUSE!"
 
-#: classic/editor/editor.gd
-#, c-format
-msgid "That castle can't be played yet: %s"
-msgstr "That castle can't be played yet: %s"
-
 #: siege/title.gd
 msgid "That castle is not in this version of the game."
 msgstr "That castle is not in this version of the game."
@@ -7849,17 +7508,14 @@ msgstr "That does not count as weight!"
 msgid "That doesn't look like a castle code (they start with SF1.)."
 msgstr "That doesn't look like a castle code (they start with SF1.)."
 
-#: core/custom_levels.gd
 #: core/shelf.gd
 msgid "That file can't be opened."
 msgstr "That file can't be opened."
 
-#: core/custom_levels.gd
 #: core/shelf.gd
 msgid "That file is too large to be a castle."
 msgstr "That file is too large to be a castle."
 
-#: core/custom_levels.gd
 #: core/shelf.gd
 msgid "That file isn't a Siegefall castle."
 msgstr "That file isn't a Siegefall castle."
@@ -9502,10 +9158,6 @@ msgstr "Time stood still"
 msgid "Tin Cans"
 msgstr "Tin Cans"
 
-#: classic/editor/editor.gd
-msgid "Tip: beat your castle in Test first, so friends get medals to aim for."
-msgstr "Tip: beat your castle in Test first, so friends get medals to aim for."
-
 #: classic/level/level.gd
 msgid "Tip: tap while the castle settles to load the next shot sooner"
 msgstr "Tip: tap while the castle settles to load the next shot sooner"
@@ -9530,16 +9182,6 @@ msgstr "Too late"
 #: data/lines.json
 msgid "Too late on the release. You get that from your father."
 msgstr "Too late on the release. You get that from your father."
-
-#: core/editor_model.gd
-#, c-format
-msgid "Too many blocks: %d is the most a castle can have."
-msgstr "Too many blocks: %d is the most a castle can have."
-
-#: core/editor_model.gd
-#, c-format
-msgid "Too many people: %d is the most."
-msgstr "Too many people: %d is the most."
 
 #: siege/verdict.gd
 msgid "Too much sun, say doctors"
@@ -9573,7 +9215,6 @@ msgstr "Traditional. Nobody remembers why."
 msgid "Tumbledown Tower"
 msgstr "Tumbledown Tower"
 
-#: classic/editor/editor.gd
 #: drawing/inspector.gd
 msgid "Turn left (Q)"
 msgstr "Turn left (Q)"
@@ -9582,7 +9223,6 @@ msgstr "Turn left (Q)"
 msgid "Turn me over at half past!"
 msgstr "Turn me over at half past!"
 
-#: classic/editor/editor.gd
 #: drawing/inspector.gd
 msgid "Turn right (E)"
 msgstr "Turn right (E)"
@@ -9809,11 +9449,6 @@ msgstr "Uncle Torsten is moving south. He has been moving for eleven years."
 msgid "Under the hammer"
 msgstr "Under the hammer"
 
-#: classic/editor/editor.gd
-msgid "Undo"
-msgstr "Undo"
-
-#: classic/editor/editor.gd
 #: drawing/drawing.gd
 msgid "Undo (Ctrl+Z)"
 msgstr "Undo (Ctrl+Z)"
@@ -10067,10 +9702,6 @@ msgstr "Weather"
 msgid "Wedding cake"
 msgstr "Wedding cake"
 
-#: data/editor.json
-msgid "Wedge"
-msgstr "Wedge"
-
 #: data/castles/bakehouse.json
 msgid "Well done on the outside. We shall need more butter."
 msgstr "Well done on the outside. We shall need more butter."
@@ -10142,10 +9773,6 @@ msgstr "What? WHAT?"
 #: data/catalogue.json
 msgid "Whatever was lying about"
 msgstr "Whatever was lying about"
-
-#: classic/editor/editor_palette.gd
-msgid "Wheel: zoom. Right-drag: pan."
-msgstr "Wheel: zoom. Right-drag: pan."
 
 #: data/castles/going-down.json
 msgid "Whenever the ground floor goes they add one at the top."
@@ -10239,18 +9866,6 @@ msgstr "Whose idea were stairs?"
 msgid "Why it has to go, in the King's words"
 msgstr "Why it has to go, in the King's words"
 
-#: classic/editor/editor.gd
-msgid "Why must this castle fall?"
-msgstr "Why must this castle fall?"
-
-#: classic/editor/editor.gd
-msgid "Wider"
-msgstr "Wider"
-
-#: classic/editor/editor.gd
-msgid "Width"
-msgstr "Width"
-
 #: drawing/drawing.gd
 msgid "Will it stand?"
 msgstr "Will it stand?"
@@ -10262,10 +9877,6 @@ msgstr "Will she be wanting the nest?"
 #: drawing/drawing_cards.gd
 msgid "Win against it yourself first, and it comes with medals to aim for."
 msgstr "Win against it yourself first, and it comes with medals to aim for."
-
-#: classic/editor/editor.gd
-msgid "Wind"
-msgstr "Wind"
 
 #: drawing/drawer.gd
 #, c-format
@@ -10601,10 +10212,6 @@ msgstr "Your best yet"
 msgid "Your castles"
 msgstr "Your castles"
 
-#: classic/editor/editor.gd
-msgid "Your castles, and opening shared ones"
-msgstr "Your castles, and opening shared ones"
-
 #: drawing/drawing.gd
 msgid "Your castles, and other people's"
 msgstr "Your castles, and other people's"
@@ -10661,10 +10268,6 @@ msgstr "fitted"
 msgid "from the classic game"
 msgstr "from the classic game"
 
-#: classic/editor/editor.gd
-msgid "open now"
-msgstr "open now"
-
 #: ui/yard_card.gd
 msgid "yours"
 msgstr "yours"
@@ -10673,7 +10276,6 @@ msgstr "yours"
 msgid "— King Grumbold the Petty"
 msgstr "— King Grumbold the Petty"
 
-#: classic/editor/editor.gd
 #: drawing/drawing_cards.gd
 #, c-format
 msgid "“%s” will be gone for good."
@@ -10706,24 +10308,3 @@ msgid "Fell in %d shot"
 msgid_plural "Fell in %d shots"
 msgstr[0] "Fell in %d shot"
 msgstr[1] "Fell in %d shots"
-
-#: classic/level/level.gd
-#, c-format
-msgid "New record! Players need %d shot for gold."
-msgid_plural "New record! Players need %d shots for gold."
-msgstr[0] "New record! Players need %d shot for gold."
-msgstr[1] "New record! Players need %d shots for gold."
-
-#: classic/editor/editor.gd
-#, c-format
-msgid "Your record goes with it: gold in %d shot."
-msgid_plural "Your record goes with it: gold in %d shots."
-msgstr[0] "Your record goes with it: gold in %d shot."
-msgstr[1] "Your record goes with it: gold in %d shots."
-
-#: classic/editor/editor.gd
-#, c-format
-msgid "Your record: %d shot"
-msgid_plural "Your record: %d shots"
-msgstr[0] "Your record: %d shot"
-msgstr[1] "Your record: %d shots"

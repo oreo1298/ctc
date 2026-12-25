@@ -32,7 +32,7 @@ func _ready() -> void:
 	box.add_child(play)
 	for pair: Array in [
 		[tr("Choose level"), Game.goto_levels],
-		[tr("Castle editor"), Game.goto_editor],
+		[tr("Castle editor"), Game.goto_drawing],
 		[tr("Settings"), Game.goto_settings],
 		[tr("Back to the new game"), Game.goto_menu],
 	]:
