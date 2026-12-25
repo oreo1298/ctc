@@ -163,6 +163,10 @@ strip: import ## Film strip of a siege: make strip CODE=SR1... [OUT=build/strip.
 human: import ## How a human-like player fares: make human [CASTLE=greenmantle-keep] [ARGS=--runs=32]
 	scripts/human.sh "$(or $(CASTLE),greenmantle-keep)" $(ARGS)
 
+.PHONY: choice
+choice: import ## Which ammunition is best at which castle (long): make choice [ARGS="--steps=8 home"]
+	scripts/choice.sh $(ARGS)
+
 .PHONY: benchmark
 benchmark: import ## Frame times on this machine, full screen (ARGS=--size=3840x2160)
 	scripts/benchmark.sh $(ARGS)
