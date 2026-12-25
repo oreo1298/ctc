@@ -27,6 +27,7 @@ func _ready() -> void:
 	_menu.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_menu.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(_menu)
+	Handheld.keep(_menu)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	v.custom_minimum_size.x = 320

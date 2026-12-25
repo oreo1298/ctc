@@ -41,6 +41,18 @@ func test_two_taps_fire_and_a_third_goes_home() -> void:
 	assert_eq(siege.camera.mode, StageCamera.Mode.HOME)
 
 
+func test_a_slow_machine_keeps_its_camera() -> void:
+	siege.camera.shaky = true
+	siege.camera.punch(9.0)
+	for i: int in 40:
+		siege.camera.show_frame(1.0 / 8.0)
+	assert_true(siege.camera.position.is_finite())
+	assert_lt(siege.camera.distance_to_go(), 1.0)
+	var at: Vector3 = siege.camera.position
+	siege.camera.show_frame(1.0 / 8.0)
+	assert_lt(at.distance_to(siege.camera.position), 0.05, "eight frames a second, and calm")
+
+
 func test_the_camera_comes_home_by_itself() -> void:
 	siege.tap()
 	await wait_seconds(0.9)

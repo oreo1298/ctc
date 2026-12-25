@@ -93,7 +93,7 @@ func _interface() -> void:
 	m.shader = preload("res://ui/vignette.gdshader")
 	m.set_shader_parameter("dark", 0.6)
 	shade.material = m
-	_ui.add_child(shade)
+	Handheld.behind(shade, _ui)
 	UiTheme.fit_safe_area(_ui)
 	_bubble = SpeechBubble.new()
 	_bubble.beside = true

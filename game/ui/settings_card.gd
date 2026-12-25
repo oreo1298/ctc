@@ -15,6 +15,7 @@ var _tab: int = 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_tab = clampi(int(str(Game.cli.get("page", "0"))), 0, 5)
 	_rebuild()
 
 
@@ -28,6 +29,7 @@ func _rebuild() -> void:
 	sheet.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	sheet.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(sheet)
+	Handheld.keep(sheet)
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 12)
 	_box.custom_minimum_size.x = 700
@@ -39,9 +41,9 @@ func _rebuild() -> void:
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs.add_theme_constant_override("separation", 10)
 	_box.add_child(tabs)
-	var pages: Array[Callable] = [_play, _access, _sound, _picture, _keys]
+	var pages: Array[Callable] = [_play, _access, _sound, _picture, _keys, _thanks]
 	var names: Array[String] = [
-		tr("Play"), tr("Comfort"), tr("Sound"), tr("Picture"), tr("Controls")
+		tr("Play"), tr("Comfort"), tr("Sound"), tr("Picture"), tr("Controls"), tr("Thanks")
 	]
 	for i: int in pages.size():
 		var b := Button.new()
@@ -57,6 +59,7 @@ func _rebuild() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size.y = 300
+	scroll.follow_focus = true
 	_box.add_child(scroll)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -179,7 +182,7 @@ func _picture(v: VBoxContainer) -> void:
 		[tr("Automatic"), tr("Full"), tr("High"), tr("Medium"), tr("Low")],
 		tr("Automatic draws a coarser picture when a siege gets too much for the machine.")
 	)
-	if not OS.has_feature("mobile"):
+	if not Handheld.yes():
 		var fs := CheckButton.new()
 		fs.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		fs.toggled.connect(
@@ -204,6 +207,10 @@ func _picture(v: VBoxContainer) -> void:
 			tr("Renderer: %s") % RenderingServer.get_current_rendering_method(), 16, Paper.INK_SOFT
 		)
 	)
+
+
+func _thanks(v: VBoxContainer) -> void:
+	v.add_child(Thanks.new())
 
 
 func _keys(v: VBoxContainer) -> void:

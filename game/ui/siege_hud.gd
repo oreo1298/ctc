@@ -326,7 +326,7 @@ func show_load(n: int) -> void:
 
 
 func hint(what: String) -> void:
-	var touch: bool = DisplayServer.is_touchscreen_available()
+	var touch: bool = Handheld.touch()
 	match what:
 		"swing":
 			_hint.text = tr("Tap to swing") if touch else tr("Click or press Space to swing")

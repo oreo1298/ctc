@@ -11,13 +11,13 @@ config_version=5
 [application]
 
 config/name="Siegefall"
-config/description="Fling a trebuchet at petty kings' castles"
+config/description="Settle family quarrels with a trebuchet"
 config/version="2.0.0-alpha.1"
 run/main_scene="res://scenes/boot/boot.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="siegefall"
 config/features=PackedStringArray("4.7", "Mobile")
-boot_splash/bg_color=Color(0.953, 0.918, 0.835, 1)
+boot_splash/bg_color=Color(0.071, 0.055, 0.047, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 

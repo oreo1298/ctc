@@ -15,6 +15,7 @@ const LIST: float = 262.0
 
 var _save: SaveGame
 var _v: VBoxContainer
+var _roll: ScrollContainer
 var _slot: String = "top"
 var _pick: String = ""
 var _slide: float = 0.0
@@ -65,15 +66,15 @@ func _write() -> void:
 	top.add_child(coins)
 	_v.add_child(_tabs())
 	var worn: String = str(Workshop.fitted(_save).get(_slot, ""))
-	var roll := ScrollContainer.new()
-	roll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	roll.custom_minimum_size = Vector2(WIDE, LIST)
-	roll.follow_focus = true
-	_v.add_child(roll)
+	_roll = ScrollContainer.new()
+	_roll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_roll.custom_minimum_size = Vector2(WIDE, LIST)
+	_roll.follow_focus = true
+	_v.add_child(_roll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 2)
-	roll.add_child(list)
+	_roll.add_child(list)
 	if _slot != Workshop.CREW:
 		list.add_child(
 			_line("", tr("As it came"), tr("Plain, and none the worse for it."), "", worn == "")
@@ -202,9 +203,12 @@ func _do() -> void:
 func _process(delta: float) -> void:
 	_slide = minf(1.0, _slide + delta * 3.4)
 	var k: float = 1.0 - pow(1.0 - _slide, 3.0)
-	size = Vector2.ZERO
 	var area: Vector2 = get_parent_control().size
-	position = Vector2(area.x - size.x - 40.0, maxf(10.0, (area.y - size.y) * 0.5))
+	var rest: float = get_combined_minimum_size().y - _roll.custom_minimum_size.y
+	_roll.custom_minimum_size.y = clampf(area.y - rest - 12.0, 120.0, LIST)
+	size = Vector2.ZERO
+	position = Vector2(area.x - size.x - 40.0, (area.y - size.y) * 0.5)
 	pivot_offset = size * 0.5
+	scale = Vector2.ONE * Handheld.squeeze(size, area)
 	rotation = lerpf(0.035, 0.0, k)
 	modulate.a = clampf(_slide * 2.5, 0.0, 1.0)

@@ -23,20 +23,7 @@ const HEADING_FONT: FontFile = preload("res://fonts/Fraunces.ttf")
 ## keep interface clear of notches, rounded corners and the home indicator.
 ## Zero on desktop.
 static func safe_insets(vp_size: Vector2) -> Vector4:
-	if not OS.has_feature("mobile"):
-		return Vector4.ZERO
-	var safe: Rect2i = DisplayServer.get_display_safe_area()
-	var screen: Vector2i = DisplayServer.screen_get_size()
-	if screen.x <= 0 or screen.y <= 0 or safe.size.x <= 0:
-		return Vector4.ZERO
-	var sx: float = vp_size.x / screen.x
-	var sy: float = vp_size.y / screen.y
-	return Vector4(
-		safe.position.x * sx,
-		safe.position.y * sy,
-		(screen.x - safe.end.x) * sx,
-		(screen.y - safe.end.y) * sy
-	)
+	return Handheld.insets(vp_size)
 
 
 ## Keep a full-rect Control inside the safe area (and re-fit on resize).

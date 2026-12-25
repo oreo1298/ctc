@@ -54,6 +54,7 @@ func _sheet(title: String, wide: float) -> VBoxContainer:
 	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	p.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(p)
+	Handheld.keep(p)
 	var v := VBoxContainer.new()
 	v.custom_minimum_size.x = wide
 	v.add_theme_constant_override("separation", 10)
@@ -166,9 +167,13 @@ func _shots(grid: Control, id: String, what: String) -> void:
 				show_n.call()
 		)
 		b.custom_minimum_size = Vector2(44, 44)
-		for s: String in ["normal", "hover", "pressed"]:
+		b.add_theme_font_size_override("font_size", roundi(26 * minf(Settings.text_scale, 1.2)))
+		var tints: Dictionary[String, Color] = {
+			"normal": Color("b99f78"), "hover": Color("cdb48c"), "pressed": Color("a0875f")
+		}
+		for s: String in tints:
 			var box: StyleBoxTexture = Paper.box(Paper.DISC, 0.0, Vector2.ZERO, 4.0)
-			box.modulate_color = Color(0.86, 0.84, 0.82) if s == "pressed" else Color.WHITE
+			box.modulate_color = tints[s]
 			b.add_theme_stylebox_override(s, box)
 		h.add_child(b)
 		if by < 0:

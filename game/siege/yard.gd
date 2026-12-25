@@ -74,7 +74,7 @@ func _interface() -> void:
 	m.shader = preload("res://ui/vignette.gdshader")
 	m.set_shader_parameter("dark", 0.5)
 	shade.material = m
-	ui.add_child(shade)
+	Handheld.behind(shade, ui)
 	UiTheme.fit_safe_area(ui)
 	_bubble = SpeechBubble.new()
 	_bubble.set_anchors_preset(Control.PRESET_FULL_RECT)

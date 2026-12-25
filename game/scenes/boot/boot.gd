@@ -72,13 +72,25 @@ func _route() -> void:
 			Game.goto_drawing()
 		else:
 			Game.besiege_plan(plan, "board")
-	elif Game.cli.get("screen", "") == "draw":
-		Game.goto_drawing()
-	elif Game.cli.get("screen", "") == "classic":
-		Game.goto_classic()
-	elif Game.cli.get("screen", "") == "levels":
-		Game.goto_levels()
-	elif Game.cli.get("screen", "") == "settings":
-		Game.goto_settings()
 	else:
-		Game.goto_menu()
+		_open(str(Game.cli.get("screen", "")))
+
+
+func _open(screen: String) -> void:
+	match screen:
+		"table":
+			Game.goto_table()
+		"yard":
+			Game.goto_yard()
+		"supper":
+			Game.goto_supper()
+		"draw":
+			Game.goto_drawing()
+		"classic":
+			Game.goto_classic()
+		"levels":
+			Game.goto_levels()
+		"settings":
+			Game.goto_settings()
+		_:
+			Game.goto_menu()

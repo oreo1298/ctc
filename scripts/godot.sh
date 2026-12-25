@@ -12,11 +12,13 @@ load_identity
 case "${1:-}" in
 -h | --help)
 	cat <<EOF
-Usage: scripts/godot.sh [--dry-run] [godot arguments...]
+Usage: scripts/godot.sh [--dry-run | --throwaway] [godot arguments...]
 
 Runs the pinned Godot ${GODOT_TAG} (installed by scripts/bootstrap.sh) with the
 given arguments. Set GODOT=/path/to/godot to override the binary.
-  --dry-run   print the command instead of running it (must come first)
+  --dry-run    print the command instead of running it (must come first)
+  --throwaway  keep saves, settings and castles in a folder that is deleted
+               afterwards, so that tests never touch yours (must come first)
 Examples:
   scripts/godot.sh --path game              # run the game
   scripts/godot.sh --path game --editor     # open the editor
@@ -28,11 +30,22 @@ EOF
 	DRY_RUN=1
 	shift
 	;;
+--throwaway)
+	THROWAWAY=1
+	shift
+	;;
 esac
 
 bin="$(resolve_godot)"
 if [[ "${DRY_RUN}" == 1 ]]; then
 	run "${bin}" "$@"
+	exit 0
+fi
+if [[ "${THROWAWAY:-0}" == 1 ]]; then
+	mkdir -p "${SF_ROOT}/build"
+	home="$(mktemp -d "${SF_ROOT}/build/home.XXXXXX")"
+	trap 'rm -rf "${home}"' EXIT
+	XDG_DATA_HOME="${home}/data" XDG_CONFIG_HOME="${home}/config" "${bin}" "$@"
 	exit 0
 fi
 exec "${bin}" "$@"

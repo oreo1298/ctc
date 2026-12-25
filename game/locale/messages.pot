@@ -664,6 +664,10 @@ msgstr ""
 msgid "Balloon"
 msgstr ""
 
+#: ui/thanks.gd
+msgid "Bangs, creaks and one sheep"
+msgstr ""
+
 #: data/workshop.json
 msgid "Barn red"
 msgstr ""
@@ -821,6 +825,10 @@ msgstr ""
 
 #: data/catalogue.json
 msgid "Block of ice"
+msgstr ""
+
+#: ui/thanks.gd
+msgid "Bodies and movements"
 msgstr ""
 
 #: data/levels/mirefen/mirefen-05.json
@@ -1841,6 +1849,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Encoooore!"
+msgstr ""
+
+#: ui/thanks.gd
+msgid "Engine"
 msgstr ""
 
 #: data/lines.json
@@ -4143,6 +4155,10 @@ msgstr ""
 msgid "In which there is one way in"
 msgstr ""
 
+#: ui/thanks.gd
+msgid "Instruments"
+msgstr ""
+
 #: data/levels/frostfang/frostfang-07.json
 msgid "Into the Void"
 msgstr ""
@@ -4445,6 +4461,10 @@ msgstr ""
 
 #: data/castles/the-likeness.json
 msgid "It is forty feet high. It is mostly stomach."
+msgstr ""
+
+#: ui/thanks.gd
+msgid "It is free, and yours to copy and to change."
 msgstr ""
 
 #: data/lines.json
@@ -4905,6 +4925,10 @@ msgstr ""
 
 #: ui/siege_hud.gd
 msgid "Let there be light"
+msgstr ""
+
+#: ui/thanks.gd
+msgid "Lettering"
 msgstr ""
 
 #: ui/hud.gd
@@ -7275,6 +7299,10 @@ msgstr ""
 msgid "Stone thrown in glass house. By the owner"
 msgstr ""
 
+#: ui/thanks.gd
+msgid "Stone, wood, mud and skies"
+msgstr ""
+
 #: ui/sky_gauge.gd
 msgid "Stopped"
 msgstr ""
@@ -7476,6 +7504,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Thank you. You have been. That is all. You have been."
+msgstr ""
+
+#: ui/settings_card.gd
+msgid "Thanks"
 msgstr ""
 
 #: data/lines.json
@@ -8476,6 +8508,10 @@ msgstr ""
 msgid "The front-room stove"
 msgstr ""
 
+#: ui/thanks.gd
+msgid "The game"
+msgstr ""
+
 #: data/lines.json
 msgid "The goat is out! Everybody act natural."
 msgstr ""
@@ -8668,6 +8704,10 @@ msgstr ""
 msgid "The siege is adjourned."
 msgstr ""
 
+#: ui/thanks.gd
+msgid "The small print"
+msgstr ""
+
 #: data/castles/quiet-house.json
 msgid "The snow has come indoors. Aunt Solveig is heard to say a word."
 msgstr ""
@@ -8730,6 +8770,10 @@ msgstr ""
 
 #: data/workshop.json
 msgid "The upstairs chandelier"
+msgstr ""
+
+#: ui/thanks.gd
+msgid "The voices"
 msgstr ""
 
 #: data/lines.json
@@ -8979,6 +9023,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "They said Michaelmas."
+msgstr ""
+
+#: ui/thanks.gd
+msgid "They were given other words, and said nothing of the kind."
 msgstr ""
 
 #: data/lines.json

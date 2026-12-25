@@ -352,8 +352,12 @@ func show_frame(dt: float) -> void:
 	var kv: Vector4 = _pose_v + k * y
 	_pose = _goal + (k + kv * dt) * e
 	_pose_v = (_pose_v - kv * y * dt) * e
-	_punch_v += (-_punch * 220.0 - _punch_v * 22.0) * dt
-	_punch += _punch_v * dt
+	# In small steps: a stiff spring taken in the strides of a slow machine
+	# swings wider every time, and takes the camera out of the world with it.
+	var steps: int = maxi(1, ceili(dt * 120.0))
+	for i: int in steps:
+		_punch_v += (-_punch * 220.0 - _punch_v * 22.0) * dt / steps
+		_punch += _punch_v * dt / steps
 	_trauma = maxf(0.0, _trauma - dt * 1.35)
 	_apply()
 

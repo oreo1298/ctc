@@ -10,6 +10,10 @@ signal leave
 signal yard
 signal turned(by: int)
 
+const WIDE: int = 372
+## Screens of fewer units than this are low.
+const LOW: float = 640.0
+
 var _v: VBoxContainer
 var _go: Button
 var _slide: float = 0.0
@@ -18,7 +22,7 @@ var _slide: float = 0.0
 func _ready() -> void:
 	add_theme_stylebox_override("panel", Paper.sheet(Vector2(34, 26)))
 	_v = VBoxContainer.new()
-	_v.custom_minimum_size.x = 372
+	_v.custom_minimum_size.x = WIDE
 	_v.add_theme_constant_override("separation", 8)
 	add_child(_v)
 
@@ -56,8 +60,12 @@ func show_castle(c: CastleData, number: int, open: bool, had: Dictionary) -> voi
 	_go = _button(tr("Besiege it again") if not had.is_empty() else tr("Besiege"), "RedButton")
 	_go.disabled = not open
 	_go.pressed.connect(func() -> void: besiege.emit())
-	_button(tr("To the yard"), "").pressed.connect(func() -> void: yard.emit())
-	_button(tr("Leave the tent"), "").pressed.connect(func() -> void: leave.emit())
+	var to_yard: Button = _button(tr("To the yard"), "")
+	to_yard.pressed.connect(func() -> void: yard.emit())
+	var out: Button = _button(tr("Leave the tent"), "")
+	out.pressed.connect(func() -> void: leave.emit())
+	if get_parent_control().size.y < LOW:
+		_side_by_side([to_yard, out])
 	if open:
 		_aim.call_deferred()
 
@@ -66,6 +74,18 @@ func show_castle(c: CastleData, number: int, open: bool, had: Dictionary) -> voi
 func _aim() -> void:
 	if is_instance_valid(_go) and _go.is_inside_tree():
 		_go.grab_focus()
+
+
+## On a phone there is more room beside than below.
+func _side_by_side(buttons: Array[Button]) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	for b: Button in buttons:
+		_v.remove_child(b)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", roundi(18 * Settings.text_scale))
+		row.add_child(b)
+	_v.add_child(row)
 
 
 func _wrapped(text: String, size_px: int, color: Color, heading: bool = false) -> void:
@@ -125,13 +145,17 @@ func _record(c: CastleData, had: Dictionary) -> Control:
 	return h
 
 
+## Large families stand closer together, as they do for a portrait.
 func _faces(c: CastleData, beaten: bool, open: bool) -> Control:
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 4)
-	for a: Dictionary in c.actors:
-		if a["kind"] != "royal":
-			continue
-		var t: TextureRect = _picture(str(a["look"]) + ("_out" if beaten else ""), 74)
+	var royals: Array[Dictionary] = c.actors.filter(
+		func(a: Dictionary) -> bool: return a["kind"] == "royal"
+	)
+	var n: int = royals.size()
+	var tall: int = 74 if n < 6 else 64
+	h.add_theme_constant_override("separation", mini(4, (WIDE - tall * n) / maxi(1, n - 1)))
+	for a: Dictionary in royals:
+		var t: TextureRect = _picture(str(a["look"]) + ("_out" if beaten else ""), tall)
 		t.tooltip_text = tr(str(a["name"]))
 		t.mouse_filter = Control.MOUSE_FILTER_PASS
 		if not open:
@@ -142,12 +166,15 @@ func _faces(c: CastleData, beaten: bool, open: bool) -> Control:
 
 ## What the wagon brings, apart from boulders, which are everywhere.
 func _supply(c: CastleData) -> Control:
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 6)
+	var h := HFlowContainer.new()
+	h.add_theme_constant_override("h_separation", 10)
 	for id: String in c.supply:
-		h.add_child(_picture("ammo_" + id, 40))
+		var one := HBoxContainer.new()
+		one.add_theme_constant_override("separation", 4)
+		one.add_child(_picture("ammo_" + id, 40))
 		var n: int = int(c.supply[id])
-		h.add_child(Paper.label("∞" if n < 0 else "×%d" % n, 19, Paper.INK_SOFT, true))
+		one.add_child(Paper.label("∞" if n < 0 else "×%d" % n, 19, Paper.INK_SOFT, true))
+		h.add_child(one)
 	return h
 
 
@@ -176,5 +203,6 @@ func _process(delta: float) -> void:
 	var area: Vector2 = get_parent_control().size
 	position = Vector2(area.x - size.x - 40.0, (area.y - size.y) * 0.5)
 	pivot_offset = size * 0.5
+	scale = Vector2.ONE * Handheld.squeeze(size, area)
 	rotation = lerpf(0.035, 0.0, k)
 	modulate.a = clampf(_slide * 2.5, 0.0, 1.0)

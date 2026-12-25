@@ -38,6 +38,7 @@ func _ready() -> void:
 	_sheet.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_sheet.offset_right = -46
 	add_child(_sheet)
+	Handheld.keep(_sheet)
 	var v := VBoxContainer.new()
 	v.custom_minimum_size.x = 470
 	v.add_theme_constant_override("separation", 7)
@@ -133,7 +134,9 @@ func _process(delta: float) -> void:
 	var k: float = clampf((_t - 0.25) / 0.5, 0.0, 1.0)
 	k = 1.0 - pow(1.0 - k, 3.0)
 	_sheet.offset_left = 0.0
-	_sheet.position.x = lerpf(size.x + 40.0, size.x - _sheet.size.x - 46.0, k)
+	_sheet.position.x = lerpf(
+		size.x + 40.0, size.x - _sheet.size.x - 46.0 - Handheld.insets(size).z, k
+	)
 	_sheet.rotation = lerpf(0.07, 0.0, k)
 	for i: int in _rows.size():
 		var r: float = clampf((_t - 0.85 - i * 0.22) / 0.2, 0.0, 1.0)
@@ -147,10 +150,10 @@ func _process(delta: float) -> void:
 	_seal.rotation = lerpf(-0.5, -0.12, s)
 	if s >= 1.0 and not _stamped:
 		_stamped = true
-		_sheet.pivot_offset = _sheet.size * 0.5
+		var full: Vector2 = _sheet.scale
 		var tw: Tween = create_tween()
-		tw.tween_property(_sheet, "scale", Vector2.ONE * 0.985, 0.05)
-		tw.tween_property(_sheet, "scale", Vector2.ONE, 0.14)
+		tw.tween_property(_sheet, "scale", full * 0.985, 0.05)
+		tw.tween_property(_sheet, "scale", full, 0.14)
 		Foley.tap("stamp")
 
 

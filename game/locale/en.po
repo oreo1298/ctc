@@ -665,6 +665,10 @@ msgstr "Bakery outgrown by its bread"
 msgid "Balloon"
 msgstr "Balloon"
 
+#: ui/thanks.gd
+msgid "Bangs, creaks and one sheep"
+msgstr "Bangs, creaks and one sheep"
+
 #: data/workshop.json
 msgid "Barn red"
 msgstr "Barn red"
@@ -823,6 +827,10 @@ msgstr "Bless her."
 #: data/catalogue.json
 msgid "Block of ice"
 msgstr "Block of ice"
+
+#: ui/thanks.gd
+msgid "Bodies and movements"
+msgstr "Bodies and movements"
 
 #: data/levels/mirefen/mirefen-05.json
 msgid "Bog Standard"
@@ -1843,6 +1851,10 @@ msgstr "Emir Qadir keeps my favourite baker hostage. Careful: I want my pastries
 #: data/lines.json
 msgid "Encoooore!"
 msgstr "Encoooore!"
+
+#: ui/thanks.gd
+msgid "Engine"
+msgstr "Engine"
 
 #: data/lines.json
 msgid "Enough! The water has gone cold."
@@ -4144,6 +4156,10 @@ msgstr "In which there is one gate"
 msgid "In which there is one way in"
 msgstr "In which there is one way in"
 
+#: ui/thanks.gd
+msgid "Instruments"
+msgstr "Instruments"
+
 #: data/levels/frostfang/frostfang-07.json
 msgid "Into the Void"
 msgstr "Into the Void"
@@ -4447,6 +4463,10 @@ msgstr "It is flat. It says so on the label."
 #: data/castles/the-likeness.json
 msgid "It is forty feet high. It is mostly stomach."
 msgstr "It is forty feet high. It is mostly stomach."
+
+#: ui/thanks.gd
+msgid "It is free, and yours to copy and to change."
+msgstr "It is free, and yours to copy and to change."
 
 #: data/lines.json
 msgid "It is going! It is GOING! I said it would GO!"
@@ -4907,6 +4927,10 @@ msgstr "Let him who is without glass"
 #: ui/siege_hud.gd
 msgid "Let there be light"
 msgstr "Let there be light"
+
+#: ui/thanks.gd
+msgid "Lettering"
+msgstr "Lettering"
 
 #: ui/hud.gd
 msgid "Levels"
@@ -7276,6 +7300,10 @@ msgstr "Stone ledge"
 msgid "Stone thrown in glass house. By the owner"
 msgstr "Stone thrown in glass house. By the owner"
 
+#: ui/thanks.gd
+msgid "Stone, wood, mud and skies"
+msgstr "Stone, wood, mud and skies"
+
 #: ui/sky_gauge.gd
 msgid "Stopped"
 msgstr "Stopped"
@@ -7478,6 +7506,10 @@ msgstr "Thank you for having us. One had so hoped to be asked."
 #: data/lines.json
 msgid "Thank you. You have been. That is all. You have been."
 msgstr "Thank you. You have been. That is all. You have been."
+
+#: ui/settings_card.gd
+msgid "Thanks"
+msgstr "Thanks"
 
 #: data/lines.json
 msgid "That boulder has been here four minutes. That is a full hour!"
@@ -8477,6 +8509,10 @@ msgstr "The foundation stone"
 msgid "The front-room stove"
 msgstr "The front-room stove"
 
+#: ui/thanks.gd
+msgid "The game"
+msgstr "The game"
+
 #: data/lines.json
 msgid "The goat is out! Everybody act natural."
 msgstr "The goat is out! Everybody act natural."
@@ -8669,6 +8705,10 @@ msgstr "The side of the family that works for a living. They made your crown. Th
 msgid "The siege is adjourned."
 msgstr "The siege is adjourned."
 
+#: ui/thanks.gd
+msgid "The small print"
+msgstr "The small print"
+
 #: data/castles/quiet-house.json
 msgid "The snow has come indoors. Aunt Solveig is heard to say a word."
 msgstr "The snow has come indoors. Aunt Solveig is heard to say a word."
@@ -8732,6 +8772,10 @@ msgstr "The twins inherited everything equally."
 #: data/workshop.json
 msgid "The upstairs chandelier"
 msgstr "The upstairs chandelier"
+
+#: ui/thanks.gd
+msgid "The voices"
+msgstr "The voices"
 
 #: data/lines.json
 msgid "The water is coming up nicely. That is not the arrangement."
@@ -8981,6 +9025,10 @@ msgstr "They pumped out the bottom of a lake and moved in."
 #: data/lines.json
 msgid "They said Michaelmas."
 msgstr "They said Michaelmas."
+
+#: ui/thanks.gd
+msgid "They were given other words, and said nothing of the kind."
+msgstr "They were given other words, and said nothing of the kind."
 
 #: data/lines.json
 msgid "They will ask me to leave now. They always do, about now."

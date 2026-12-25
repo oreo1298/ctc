@@ -151,7 +151,7 @@ func _interface() -> void:
 	_slip.add_child(_slip_text)
 	cards = DrawingCards.new()
 	cards.blueprint = blueprint
-	safe.add_child(cards)
+	_ui.add_child(cards)
 	cards.wants.connect(_on_wants)
 	cards.besiege.connect(func(p: Dictionary) -> void: _besiege(p))
 	cards.said.connect(func(t: String) -> void: say(t))

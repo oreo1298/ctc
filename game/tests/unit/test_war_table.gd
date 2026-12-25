@@ -132,3 +132,22 @@ func test_stepping_off_a_map_leads_to_the_next_one() -> void:
 		await get_tree().process_frame
 	assert_eq(str(t.realm["id"]), str(Campaign.realms()[1]["id"]))
 	assert_eq(t.selected, _on(1)[2], "as far as the war has got")
+
+
+## The King's largest families have nine heads, and the last wagon eight loads.
+func test_the_card_stays_beside_the_map() -> void:
+	var screen := Control.new()
+	screen.size = Vector2(1280, 720)
+	screen.theme = Paper.theme(1.0)
+	add_child_autofree(screen)
+	var card := OrdersCard.new()
+	screen.add_child(card)
+	var tallest: float = 0.0
+	for id: String in Campaign.order():
+		var c: CastleData = CastleData.load_file("res://data/castles/%s.json" % id)
+		card.show_castle(c, 8, true, {})
+		card.reset_size()
+		await get_tree().process_frame
+		assert_lt(card.size.x, 445.0, "%s keeps its card narrow" % id)
+		tallest = maxf(tallest, card.size.y)
+	assert_lt(tallest, 690.0, "and on the screen")

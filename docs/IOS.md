@@ -9,6 +9,12 @@ The game runs on iPhone and iPad (iOS 15 or newer, 64-bit ARM), landscape
 only, with touch controls, safe areas, haptics and auto-pause. There is no App
 Store release; you build it yourself and install it on your own device.
 
+**No version 2.0 has run on a real device yet.** What has been checked: the
+Xcode project exports and compiles, every screen was looked at in the shape of
+an iPhone with a notch, and all six realms were looked at in the Mobile
+renderer on a software driver. What has not: speed, memory, heat, and how the
+swing feels under a thumb.
+
 ## What CI produces
 
 `.github/workflows/packages.yml` exports the Xcode project on Linux (Godot
@@ -19,7 +25,7 @@ Apple ID can.
 
 ## Build it yourself on a Mac
 
-You need Xcode 26 or newer (Godot 4.7's iOS template is built against the
+You need Xcode 26 or newer (Godot 4.8's iOS template is built against the
 iOS 26 SDK; the app itself still runs on iOS 15) and a free Apple account.
 
 1. Get the Xcode project, either from a Linux machine
@@ -52,11 +58,20 @@ again to renew. A paid developer account lasts a year.
   godot-rapier for 12.0. That covers iPhone 6s / SE (1st generation) and
   newer, and iPad (5th generation), iPad mini 4, iPad Air 2 and newer.
 
-* **Display:** landscape left and right, full screen, safe areas respected in
-  the HUD, menus and editor (`UiTheme.safe_insets`).
-* **Touch:** tap to swing and release, tap in flight for the ammo trick, the
-  ammo button cycles ammo, one finger moves things and two pan and pinch in
-  the drawing office.
+* **Size:** about 700 MB to install.
+* **Picture:** Godot's Mobile renderer at the Low setting. It draws coarser by
+  itself when a phone cannot keep up (Settings → Picture → Sharpness). Pictures
+  and shapes take about 400 MB of memory.
+* **Display:** landscape left and right, full screen. The interface is drawn
+  larger on a small screen and keeps clear of the notch and the home bar
+  (`game/ui/handheld.gd`). To see it without a phone:
+  `make run ARGS="--resolution 1688x780 -- --phone=844x390"`.
+* **Touch:** tap to swing and again to let go, tap in flight for the ammo
+  trick, and tap to come back to the trebuchet. Tap a stone to choose the
+  counterweight and a card to choose the ammunition. Pinch and drag to look
+  closer. In the drawing office one finger moves things and two pan and pinch.
+* **Typing:** the page rises so that the line being written stays above the
+  keyboard.
   One-button mode works with a single tap.
 * **Haptics:** a short pulse on big impacts (Settings → Play → Vibration).
 * **Auto-pause:** leaving the app (home gesture, a call, locking) pauses the

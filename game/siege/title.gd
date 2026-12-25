@@ -75,7 +75,7 @@ func _build() -> void:
 	m.shader = preload("res://ui/vignette.gdshader")
 	m.set_shader_parameter("dark", 0.55)
 	shade.material = m
-	_ui.add_child(shade)
+	Handheld.behind(shade, _ui)
 	_menu = VBoxContainer.new()
 	_menu.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	_menu.grow_vertical = Control.GROW_DIRECTION_BOTH
@@ -109,7 +109,7 @@ func _build() -> void:
 	_button(tr("Open a code"), "", _replay_sheet)
 	_button(tr("The classic campaign"), "", func() -> void: _go(Game.goto_classic))
 	_button(tr("Settings"), "", _settings)
-	if not OS.has_feature("mobile") and not OS.has_feature("web"):
+	if not Handheld.yes() and not OS.has_feature("web"):
 		_button(tr("Quit"), "", func() -> void: get_tree().quit())
 	_menu.add_child(ButtonScan.new())
 

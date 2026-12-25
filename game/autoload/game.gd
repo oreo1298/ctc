@@ -58,6 +58,10 @@ func _ready() -> void:
 	if cli.has("look"):
 		Data.only_look = str(cli["look"])
 		Data.set_look(Data.only_look)
+	Handheld.fit(get_window())
+	get_window().size_changed.connect(Handheld.fit.bind(get_window()))
+	if Handheld.yes():
+		add_child(KeyboardLift.new())
 	_build_fade()
 	load_save()
 	add_child(sharpness)
@@ -102,7 +106,7 @@ func _process(delta: float) -> void:
 	if not _shots.is_empty():
 		# Skip the costly part until just before the next capture (llvmpipe).
 		# Not the whole render loop: a backlog of redraws hangs lavapipe.
-		get_viewport().disable_3d = _dev_time < float(_shots[0]["t"]) - 0.06
+		get_viewport().disable_3d = _dev_time < float(_shots[0]["t"]) - maxf(0.06, delta * 3.0)
 		while not _shots.is_empty() and _dev_time >= float(_shots[0]["t"]):
 			var file: String = str(_shots[0]["file"])
 			_shots.remove_at(0)
