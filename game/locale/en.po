@@ -242,6 +242,10 @@ msgid "Ah. That will be everything, then."
 msgstr "Ah. That will be everything, then."
 
 #: data/lines.json
+msgid "Ah. There is that knee again."
+msgstr "Ah. There is that knee again."
+
+#: data/lines.json
 msgid "Ah. You have met the lodger."
 msgstr "Ah. You have met the lodger."
 
@@ -290,6 +294,10 @@ msgid "All the way"
 msgstr "All the way"
 
 #: data/lines.json
+msgid "Am I to stay out here? I can stay out here. I have done worse."
+msgstr "Am I to stay out here? I can stay out here. I have done worse."
+
+#: data/lines.json
 msgid "Amen."
 msgstr "Amen."
 
@@ -322,6 +330,10 @@ msgid "And stay out of it!"
 msgstr "And stay out of it!"
 
 #: data/lines.json
+msgid "And there goes the tallest thing I ever lived under."
+msgstr "And there goes the tallest thing I ever lived under."
+
+#: data/lines.json
 msgid "And there is plenty more where that came from. It came from the wall."
 msgstr "And there is plenty more where that came from. It came from the wall."
 
@@ -348,6 +360,10 @@ msgstr "Another floor for the ground. It is only fair."
 #: data/lines.json
 msgid "Another round! On the house! On YOUR house!"
 msgstr "Another round! On the house! On YOUR house!"
+
+#: data/lines.json
+msgid "Any landing one is shouted at after is a good landing."
+msgstr "Any landing one is shouted at after is a good landing."
 
 #: data/lines.json
 msgid "Are those hobnails? On THAT foot?"
@@ -384,6 +400,10 @@ msgstr "At least it is over with."
 #: data/castles/tumbledown-tower.json
 msgid "At night. In my nightshirt."
 msgstr "At night. In my nightshirt."
+
+#: data/lines.json
+msgid "At seventeen minutes to! Of all times!"
+msgstr "At seventeen minutes to! Of all times!"
 
 #: data/lines.json
 msgid "Audience! I am AUDIENCE!"
@@ -459,6 +479,7 @@ msgstr "Aunt Irmgard"
 #: data/castles/cuckoo-clock.json
 #: data/castles/family-tree.json
 #: data/castles/post-house.json
+#: data/lines.json
 msgid "Aunt Kunigunde"
 msgstr "Aunt Kunigunde"
 
@@ -666,6 +687,10 @@ msgstr "Best of three!"
 msgid "Better chalk"
 msgstr "Better chalk"
 
+#: data/lines.json
+msgid "Better the rod than the lodger."
+msgstr "Better the rod than the lodger."
+
 #: classic/editor/editor.gd
 msgid "Bigger"
 msgstr "Bigger"
@@ -678,6 +703,10 @@ msgstr "Bigger, he says. Always BIGGER!"
 #: data/lines.json
 msgid "Bishop Theobald"
 msgstr "Bishop Theobald"
+
+#: data/lines.json
+msgid "Bit of a breeze getting up."
+msgstr "Bit of a breeze getting up."
 
 #: data/lines.json
 msgid "Bit to the left."
@@ -796,6 +825,10 @@ msgstr "Can I have the day off?"
 #: data/lines.json
 msgid "Can a man not have ONE quiet morning?"
 msgstr "Can a man not have ONE quiet morning?"
+
+#: data/lines.json
+msgid "Can anybody else feel that? No? Then I shall keep it."
+msgstr "Can anybody else feel that? No? Then I shall keep it."
 
 #: data/lines.json
 msgid "Can you feel that? No? Quite. It is MINE."
@@ -967,6 +1000,10 @@ msgstr "Come in, it is open."
 #: data/lines.json
 msgid "Come up and say that! You cannot! There are no stairs!"
 msgstr "Come up and say that! You cannot! There are no stairs!"
+
+#: data/lines.json
+msgid "Come up! It is glorious! Bring a coat!"
+msgstr "Come up! It is glorious! Bring a coat!"
 
 #: ui/settings_card.gd
 msgid "Comfort"
@@ -1257,6 +1294,10 @@ msgid "Cube"
 msgstr "Cube"
 
 #: data/lines.json
+msgid "Cuckoo! I say, cuckoo! We could not afford the bird."
+msgstr "Cuckoo! I say, cuckoo! We could not afford the bird."
+
+#: data/lines.json
 msgid "DID SOMETHING FALL?"
 msgstr "DID SOMETHING FALL?"
 
@@ -1347,6 +1388,10 @@ msgstr "Did that go down your neck? Good."
 msgid "Did you even RSVP?"
 msgstr "Did you even RSVP?"
 
+#: data/lines.json
+msgid "Did you wipe your feet?"
+msgstr "Did you wipe your feet?"
+
 #: ui/result_card.gd
 #, c-format
 msgid "Dispatch from %s"
@@ -1355,6 +1400,10 @@ msgstr "Dispatch from %s"
 #: data/lines.json
 msgid "Do NOT draw this!"
 msgstr "Do NOT draw this!"
+
+#: data/lines.json
+msgid "Do NOT run on the stairs!"
+msgstr "Do NOT run on the stairs!"
 
 #: data/lines.json
 msgid "Do NOT tell Grandmother about the jumper."
@@ -1401,8 +1450,16 @@ msgid "Do not make me laugh, I am being carved!"
 msgstr "Do not make me laugh, I am being carved!"
 
 #: data/lines.json
+msgid "Do not mind me. Nobody has."
+msgstr "Do not mind me. Nobody has."
+
+#: data/lines.json
 msgid "Do not mind the snoring! That is the plumbing!"
 msgstr "Do not mind the snoring! That is the plumbing!"
+
+#: data/lines.json
+msgid "Do not open it. Nothing good ever came by pipe."
+msgstr "Do not open it. Nothing good ever came by pipe."
 
 #: data/lines.json
 msgid "Do not panic! Panic is after the interval!"
@@ -1411,6 +1468,10 @@ msgstr "Do not panic! Panic is after the interval!"
 #: data/lines.json
 msgid "Do not tell Rufus. Whatever you do, do not tell Rufus."
 msgstr "Do not tell Rufus. Whatever you do, do not tell Rufus."
+
+#: data/lines.json
+msgid "Do not touch the hands! ONE does not touch the HANDS!"
+msgstr "Do not touch the hands! ONE does not touch the HANDS!"
 
 #: data/lines.json
 msgid "Do try the left a bit!"
@@ -1452,6 +1513,10 @@ msgstr "Down she goes. I do like a good pace."
 #: data/lines.json
 msgid "Down the hatch!"
 msgstr "Down the hatch!"
+
+#: data/lines.json
+msgid "Down the pipe in one and a half. Not bad, for an amateur."
+msgstr "Down the pipe in one and a half. Not bad, for an amateur."
 
 #: ui/siege_hud.gd
 msgid "Down to earth"
@@ -1551,6 +1616,10 @@ msgid "Eight castles, Pip. All family. All wrong."
 msgstr "Eight castles, Pip. All family. All wrong."
 
 #: data/lines.json
+msgid "Eight more, Pip. My own side. The ones who have known me since I was SMALL."
+msgstr "Eight more, Pip. My own side. The ones who have known me since I was SMALL."
+
+#: data/lines.json
 msgid "Eighty years old, that! It was only finished on Monday!"
 msgstr "Eighty years old, that! It was only finished on Monday!"
 
@@ -1586,6 +1655,10 @@ msgstr "Enough! The water has gone cold."
 msgid "Esc or Start resumes"
 msgstr "Esc or Start resumes"
 
+#: data/lines.json
+msgid "Every bird in the county just sat down."
+msgstr "Every bird in the county just sat down."
+
 #: data/workshop.json
 msgid "Every house up there is this colour. It was a very large barn."
 msgstr "Every house up there is this colour. It was a very large barn."
@@ -1593,6 +1666,10 @@ msgstr "Every house up there is this colour. It was a very large barn."
 #: data/castles/post-house.json
 msgid "Every letter came back. 'Not known at this address.' It is MY address she wrote that on."
 msgstr "Every letter came back. 'Not known at this address.' It is MY address she wrote that on."
+
+#: data/lines.json
+msgid "Every quarter of a minute. I used to like birds."
+msgstr "Every quarter of a minute. I used to like birds."
 
 #: data/levels/saffron/saffron-03.json
 msgid "Every stall at the Saffron market sells my portrait. Upside down."
@@ -1610,9 +1687,17 @@ msgstr "Everybody in"
 msgid "Everybody is whispering. Why is everybody whispering?"
 msgstr "Everybody is whispering. Why is everybody whispering?"
 
+#: data/lines.json
+msgid "Everybody let go of anything metal. And of me."
+msgstr "Everybody let go of anything metal. And of me."
+
 #: ui/sky_gauge.gd
 msgid "Everybody out"
 msgstr "Everybody out"
+
+#: data/lines.json
+msgid "Everybody out. I believe that is my trick."
+msgstr "Everybody out. I believe that is my trick."
 
 #: data/lines.json
 msgid "Everybody to the other side! No, the OTHER other side!"
@@ -1665,6 +1750,10 @@ msgstr "Feel that. Go on. That is a thousand knots of NO."
 #: data/levels/mirefen/mirefen-09.json
 msgid "Fen Fort"
 msgstr "Fen Fort"
+
+#: data/lines.json
+msgid "Fifty-two. Somebody will have to pick them up, and it will not be me."
+msgstr "Fifty-two. Somebody will have to pick them up, and it will not be me."
 
 #: core/custom_levels.gd
 msgid "File not found."
@@ -1738,6 +1827,10 @@ msgstr "Flying Colours"
 msgid "Fog after Dark"
 msgstr "Fog after Dark"
 
+#: data/lines.json
+msgid "Fold! Fooold!"
+msgstr "Fold! Fooold!"
+
 #: data/workshop.json
 msgid "For the engine that has nothing to hide."
 msgstr "For the engine that has nothing to hide."
@@ -1745,6 +1838,10 @@ msgstr "For the engine that has nothing to hide."
 #: data/workshop.json
 msgid "For the engine. The crew may stand near it."
 msgstr "For the engine. The crew may stand near it."
+
+#: data/lines.json
+msgid "For the first time in forty years, I do not know when it is."
+msgstr "For the first time in forty years, I do not know when it is."
 
 #: data/workshop.json
 msgid "For the post. Grandmother has seen it standing out in all weathers."
@@ -1791,6 +1888,10 @@ msgid "Four hours a side, it takes! Do NOT get dust on it!"
 msgstr "Four hours a side, it takes! Do NOT get dust on it!"
 
 #: data/lines.json
+msgid "Four o'clock collection! Everybody out!"
+msgstr "Four o'clock collection! Everybody out!"
+
+#: data/lines.json
 msgid "Four pages, all in order. Remarkable."
 msgstr "Four pages, all in order. Remarkable."
 
@@ -1817,6 +1918,10 @@ msgstr "From here it looks quite straight."
 #: data/lines.json
 msgid "From here you look like something I dropped!"
 msgstr "From here you look like something I dropped!"
+
+#: data/lines.json
+msgid "From such a heiiight!"
+msgstr "From such a heiiight!"
 
 #: data/lines.json
 msgid "From the diaphragm!"
@@ -1912,6 +2017,10 @@ msgstr "Glass Houses"
 msgid "Go away! I am resting in advance!"
 msgstr "Go away! I am resting in advance!"
 
+#: data/lines.json
+msgid "Go on. Pick a card. Any card. Not THAT one."
+msgstr "Go on. Pick a card. Any card. Not THAT one."
+
 #: siege/title.gd
 msgid "Go to war"
 msgstr "Go to war"
@@ -1927,6 +2036,10 @@ msgstr "Goes off a moment after it lands. Tap to light it early."
 #: data/castles/going-down.json
 msgid "Going Down"
 msgstr "Going Down"
+
+#: data/lines.json
+msgid "Going second claaass!"
+msgstr "Going second claaass!"
 
 #: ui/hud.gd
 msgid "Gold"
@@ -1966,6 +2079,10 @@ msgstr "Good ice, that. A hand thick. Was."
 #: data/lines.json
 msgid "Good shot, dear. Now put my house back."
 msgstr "Good shot, dear. Now put my house back."
+
+#: data/lines.json
+msgid "Goodbye! Write! She cannot write. Oh, dear."
+msgstr "Goodbye! Write! She cannot write. Oh, dear."
 
 #: siege/verdict.gd
 msgid "Goods returned, forcefully"
@@ -2060,6 +2177,7 @@ msgstr "Great-Uncle Ignatius has moved into his tomb early."
 #: data/castles/family-tree.json
 #: data/castles/home.json
 #: data/castles/post-house.json
+#: data/lines.json
 msgid "Great-Uncle Leberecht"
 msgstr "Great-Uncle Leberecht"
 
@@ -2109,6 +2227,10 @@ msgid "Ground rent. How apt."
 msgstr "Ground rent. How apt."
 
 #: data/lines.json
+msgid "Ground. I had forgotten. It is very hard, is it not?"
+msgstr "Ground. I had forgotten. It is very hard, is it not?"
+
+#: data/lines.json
 msgid "Guess who!"
 msgstr "Guess who!"
 
@@ -2119,6 +2241,10 @@ msgstr "HAS IT STOPPED? WHY HAS IT STOPPED?"
 #: data/lines.json
 msgid "Ha! Missed the barrel, missed the man!"
 msgstr "Ha! Missed the barrel, missed the man!"
+
+#: data/lines.json
+msgid "Ha! Only a flesh balloon!"
+msgstr "Ha! Only a flesh balloon!"
 
 #: data/lines.json
 msgid "Ha! Over here!"
@@ -2221,6 +2347,10 @@ msgid "He is pouring another one tomorrow. I should like to be in time for it."
 msgstr "He is pouring another one tomorrow. I should like to be in time for it."
 
 #: data/lines.json
+msgid "He may stay down, then. But he is not to make a habit of it."
+msgstr "He may stay down, then. But he is not to make a habit of it."
+
+#: data/lines.json
 msgid "He pushed!"
 msgstr "He pushed!"
 
@@ -2277,6 +2407,10 @@ msgid "He was so young! He was not? He was so OLD!"
 msgstr "He was so young! He was not? He was so OLD!"
 
 #: data/lines.json
+msgid "He will have somebody's eye out. Mark my words. It will be mine."
+msgstr "He will have somebody's eye out. Mark my words. It will be mine."
+
+#: data/lines.json
 msgid "He will want feeding, of course."
 msgstr "He will want feeding, of course."
 
@@ -2313,6 +2447,10 @@ msgstr "Heavy and dense. Punches straight through wood."
 #: data/lines.json
 msgid "Hello! Are you the new one?"
 msgstr "Hello! Are you the new one?"
+
+#: data/lines.json
+msgid "Hello! Good evening! I am going in again now!"
+msgstr "Hello! Good evening! I am going in again now!"
 
 #: data/castles/castle-perpetual.json
 msgid "Help him finish."
@@ -2424,6 +2562,10 @@ msgid "I FELT that. I did not HEAR it."
 msgstr "I FELT that. I did not HEAR it."
 
 #: data/lines.json
+msgid "I KNEW it!"
+msgstr "I KNEW it!"
+
+#: data/lines.json
 msgid "I TOLD him!"
 msgstr "I TOLD him!"
 
@@ -2468,6 +2610,10 @@ msgid "I am having the falling one again!"
 msgstr "I am having the falling one again!"
 
 #: data/lines.json
+msgid "I am here until it is paid. I have taken the room with the view of the till."
+msgstr "I am here until it is paid. I have taken the room with the view of the till."
+
+#: data/lines.json
 msgid "I am holding this family up, and I will thank you to notice!"
 msgstr "I am holding this family up, and I will thank you to notice!"
 
@@ -2496,6 +2642,10 @@ msgid "I am on it as well, Pip. There is a branch with my name on it."
 msgstr "I am on it as well, Pip. There is a branch with my name on it."
 
 #: data/lines.json
+msgid "I am only staying until the weather turns. I said that in the spring. In A spring."
+msgstr "I am only staying until the weather turns. I said that in the spring. In A spring."
+
+#: data/lines.json
 msgid "I am perfectly all right. I am furious."
 msgstr "I am perfectly all right. I am furious."
 
@@ -2510,6 +2660,10 @@ msgstr "I am sitting on the stock."
 #: data/lines.json
 msgid "I am so very sorry for your loss. Which one is it?"
 msgstr "I am so very sorry for your loss. Which one is it?"
+
+#: data/lines.json
+msgid "I am still taller. Measure me. Measure me lying down."
+msgstr "I am still taller. Measure me. Measure me lying down."
 
 #: data/lines.json
 msgid "I am the KING! You throw things at the MACHINE!"
@@ -2530,6 +2684,10 @@ msgstr "I asked for the top. I was told it was much the same."
 #: data/castles/thin-ice.json
 msgid "I asked what happens in spring. She said: soup."
 msgstr "I asked what happens in spring. She said: soup."
+
+#: data/lines.json
+msgid "I believe I am nesting."
+msgstr "I believe I am nesting."
 
 #: data/castles/family-tree.json
 msgid "I believe some of these have died out. I am nearly sure of it."
@@ -2572,8 +2730,16 @@ msgid "I can see spots! I have always seen spots!"
 msgstr "I can see spots! I have always seen spots!"
 
 #: data/lines.json
+msgid "I can see what you have on your head."
+msgstr "I can see what you have on your head."
+
+#: data/lines.json
 msgid "I can see you, you know. That is the whole point of it."
 msgstr "I can see you, you know. That is the whole point of it."
+
+#: data/lines.json
+msgid "I can see your house from here. I can see INTO it."
+msgstr "I can see your house from here. I can see INTO it."
 
 #: data/lines.json
 msgid "I can skate backwards! Look! Are you looking?"
@@ -2602,6 +2768,14 @@ msgstr "I counted all the way down."
 #: data/lines.json
 msgid "I demand a recount!"
 msgstr "I demand a recount!"
+
+#: data/lines.json
+msgid "I did ask if you would mind. You were not in."
+msgstr "I did ask if you would mind. You were not in."
+
+#: data/lines.json
+msgid "I did look after it. I looked after the jam as well."
+msgstr "I did look after it. I looked after the jam as well."
 
 #: data/lines.json
 msgid "I did not sign up for masonry."
@@ -2636,8 +2810,16 @@ msgid "I do not know how to do this when it is me."
 msgstr "I do not know how to do this when it is me."
 
 #: data/lines.json
+msgid "I do not mind what you do to the house. I mind the TONE."
+msgstr "I do not mind what you do to the house. I mind the TONE."
+
+#: data/lines.json
 msgid "I do! I DO!"
 msgstr "I do! I DO!"
+
+#: data/lines.json
+msgid "I felt nothing. Stand up straight."
+msgstr "I felt nothing. Stand up straight."
 
 #: data/lines.json
 msgid "I felt that in my foundations!"
@@ -2646,6 +2828,10 @@ msgstr "I felt that in my foundations!"
 #: data/lines.json
 msgid "I felt that in my good knee."
 msgstr "I felt that in my good knee."
+
+#: data/lines.json
+msgid "I felt that in the KNEES. Both knees. They are iron."
+msgstr "I felt that in the KNEES. Both knees. They are iron."
 
 #: data/lines.json
 msgid "I felt that more than he would!"
@@ -2688,12 +2874,24 @@ msgid "I had a lake here. I had it taken away."
 msgstr "I had a lake here. I had it taken away."
 
 #: data/lines.json
+msgid "I had a very good hand. I had several."
+msgstr "I had a very good hand. I had several."
+
+#: data/lines.json
 msgid "I had eyebrows in the spring."
 msgstr "I had eyebrows in the spring."
 
 #: data/lines.json
 msgid "I had eyebrows. They were a great deal of trouble."
 msgstr "I had eyebrows. They were a great deal of trouble."
+
+#: data/lines.json
+msgid "I had forty-one kinds in there. Now I have none, and a King."
+msgstr "I had forty-one kinds in there. Now I have none, and a King."
+
+#: data/lines.json
+msgid "I had four shillings on Thursday for that."
+msgstr "I had four shillings on Thursday for that."
 
 #: data/lines.json
 msgid "I had further to fall, once. In society."
@@ -2706,6 +2904,10 @@ msgstr "I had nearly gone golden!"
 #: data/lines.json
 msgid "I had not even THOUGHT of water!"
 msgstr "I had not even THOUGHT of water!"
+
+#: data/lines.json
+msgid "I had nowhere else to go, Your Majesty. You saw to that yourself."
+msgstr "I had nowhere else to go, Your Majesty. You saw to that yourself."
 
 #: data/lines.json
 msgid "I had one of those before you had teeth."
@@ -2752,6 +2954,10 @@ msgid "I have been let down."
 msgstr "I have been let down."
 
 #: data/lines.json
+msgid "I have been meaning to come dooown!"
+msgstr "I have been meaning to come dooown!"
+
+#: data/lines.json
 msgid "I have been rolled over by my own stock!"
 msgstr "I have been rolled over by my own stock!"
 
@@ -2766,6 +2972,10 @@ msgstr "I have been slapped harder by breakfast!"
 #: data/castles/windcatcher.json
 msgid "I have been sweating since the spring."
 msgstr "I have been sweating since the spring."
+
+#: data/lines.json
+msgid "I have been through your woollens. We shall speak about it."
+msgstr "I have been through your woollens. We shall speak about it."
 
 #: data/lines.json
 msgid "I have been thrown further than that by a cow."
@@ -2852,6 +3062,10 @@ msgid "I have three floors of cousins over my head. Do your worst."
 msgstr "I have three floors of cousins over my head. Do your worst."
 
 #: data/lines.json
+msgid "I have timed you. It is not long."
+msgstr "I have timed you. It is not long."
+
+#: data/lines.json
 msgid "I have to order those from the mountain!"
 msgstr "I have to order those from the mountain!"
 
@@ -2876,6 +3090,10 @@ msgid "I knew it. I did not know what, but I knew it."
 msgstr "I knew it. I did not know what, but I knew it."
 
 #: data/lines.json
+msgid "I knew this would end badly. I said so at the wedding. The first one."
+msgstr "I knew this would end badly. I said so at the wedding. The first one."
+
+#: data/lines.json
 msgid "I know the saying. I have never cared for it."
 msgstr "I know the saying. I have never cared for it."
 
@@ -2898,6 +3116,10 @@ msgstr "I may have been a little short with people."
 #: data/lines.json
 msgid "I meant to put a crack there."
 msgstr "I meant to put a crack there."
+
+#: data/lines.json
+msgid "I never bet against weather. I ought to have said so."
+msgstr "I never bet against weather. I ought to have said so."
 
 #: data/lines.json
 msgid "I never thought to measure myself."
@@ -2952,8 +3174,16 @@ msgid "I quiiit!"
 msgstr "I quiiit!"
 
 #: data/lines.json
+msgid "I read your letters. The spelling was the best part."
+msgstr "I read your letters. The spelling was the best part."
+
+#: data/lines.json
 msgid "I regret nothiiing!"
 msgstr "I regret nothiiing!"
+
+#: data/lines.json
+msgid "I regret to inform you."
+msgstr "I regret to inform you."
 
 #: data/lines.json
 msgid "I resign. In triplicate."
@@ -2966,6 +3196,10 @@ msgstr "I said MIND the goat!"
 #: data/lines.json
 msgid "I said it would end in barrels."
 msgstr "I said it would end in barrels."
+
+#: data/lines.json
+msgid "I said it would rain. I said so on Tuesday. Look at it."
+msgstr "I said it would rain. I said so on Tuesday. Look at it."
 
 #: data/lines.json
 msgid "I said. I said it at Easter, and I said it at the picnic."
@@ -2986,6 +3220,10 @@ msgstr "I shall add it to the bill."
 #: data/lines.json
 msgid "I shall adjust the almanac."
 msgstr "I shall adjust the almanac."
+
+#: data/lines.json
+msgid "I shall be down in a miiinute..."
+msgstr "I shall be down in a miiinute..."
 
 #: data/lines.json
 msgid "I shall be writing to your mother."
@@ -3020,6 +3258,10 @@ msgid "I shall just lie here, then."
 msgstr "I shall just lie here, then."
 
 #: data/lines.json
+msgid "I shall just stand very still, and try to look indigestible."
+msgstr "I shall just stand very still, and try to look indigestible."
+
+#: data/lines.json
 msgid "I shall need another programme. Mine is on fire."
 msgstr "I shall need another programme. Mine is on fire."
 
@@ -3046,6 +3288,14 @@ msgstr "I shall put that under breakages."
 #: data/lines.json
 msgid "I shall say this only forty times."
 msgstr "I shall say this only forty times."
+
+#: data/lines.json
+msgid "I shall see myself ouuut!"
+msgstr "I shall see myself ouuut!"
+
+#: data/lines.json
+msgid "I shall see your boulder, and raise you a roof."
+msgstr "I shall see your boulder, and raise you a roof."
 
 #: data/lines.json
 msgid "I shall send them a card."
@@ -3084,6 +3334,10 @@ msgid "I should like to return it. All of it."
 msgstr "I should like to return it. All of it."
 
 #: data/lines.json
+msgid "I should like, for the first time, to be shorter."
+msgstr "I should like, for the first time, to be shorter."
+
+#: data/lines.json
 msgid "I sleep beautifully, thank you for asking!"
 msgstr "I sleep beautifully, thank you for asking!"
 
@@ -3108,6 +3362,10 @@ msgid "I thought she was holding very still."
 msgstr "I thought she was holding very still."
 
 #: data/lines.json
+msgid "I thought this was my room. I have thought so since Easter."
+msgstr "I thought this was my room. I have thought so since Easter."
+
+#: data/lines.json
 msgid "I told them! I wrote it on the DOOR!"
 msgstr "I told them! I wrote it on the DOOR!"
 
@@ -3118,6 +3376,10 @@ msgstr "I told you all it leaned!"
 #: data/lines.json
 msgid "I told you it was too big. You said you would grow."
 msgstr "I told you it was too big. You said you would grow."
+
+#: data/lines.json
+msgid "I told you sooo!"
+msgstr "I told you sooo!"
 
 #: data/lines.json
 msgid "I told your mother about you. I told her at the christening."
@@ -3162,6 +3424,10 @@ msgstr "I was not aware that I had a wife."
 #: data/lines.json
 msgid "I was not finished!"
 msgstr "I was not finished!"
+
+#: data/lines.json
+msgid "I was on this branch when it was a stick."
+msgstr "I was on this branch when it was a stick."
 
 #: data/lines.json
 msgid "I was only reflecting."
@@ -3292,6 +3558,10 @@ msgid "If anyone objects, a letter would do."
 msgstr "If anyone objects, a letter would do."
 
 #: data/lines.json
+msgid "If she drops it, I did not see anything."
+msgstr "If she drops it, I did not see anything."
+
+#: data/lines.json
 msgid "If that has gone flat I shall know who to thank."
 msgstr "If that has gone flat I shall know who to thank."
 
@@ -3308,12 +3578,20 @@ msgid "In Aunt Solveig's house nobody has spoken up since 1187."
 msgstr "In Aunt Solveig's house nobody has spoken up since 1187."
 
 #: data/lines.json
+msgid "In a PUDDLE. Naturally."
+msgstr "In a PUDDLE. Naturally."
+
+#: data/lines.json
 msgid "In front of the children!"
 msgstr "In front of the children!"
 
 #: data/workshop.json
 msgid "In key until April."
 msgstr "In key until April."
+
+#: data/lines.json
+msgid "In my day a wall stayed where one had put it."
+msgstr "In my day a wall stayed where one had put it."
 
 #: data/lines.json
 msgid "In my defence, the rock has not moved."
@@ -3544,6 +3822,10 @@ msgid "Is anybody else spinning?"
 msgstr "Is anybody else spinning?"
 
 #: data/lines.json
+msgid "Is anybody sleeping here?"
+msgstr "Is anybody sleeping here?"
+
+#: data/lines.json
 msgid "Is anything lit? Somebody LOOK if anything is lit!"
 msgstr "Is anything lit? Somebody LOOK if anything is lit!"
 
@@ -3558,6 +3840,10 @@ msgstr "Is everybody up there sitting DOWN?"
 #: data/lines.json
 msgid "Is it finished?"
 msgstr "Is it finished?"
+
+#: data/lines.json
+msgid "Is it for me? It is never for me."
+msgstr "Is it for me? It is never for me."
 
 #: data/lines.json
 msgid "Is it lit? Am I lit?"
@@ -3576,6 +3862,10 @@ msgid "Is it morning?"
 msgstr "Is it morning?"
 
 #: data/lines.json
+msgid "Is it over? Did we win? Which are we?"
+msgstr "Is it over? Did we win? Which are we?"
+
+#: data/lines.json
 msgid "Is it over? I am not being brave. I cannot hear."
 msgstr "Is it over? I am not being brave. I cannot hear."
 
@@ -3588,8 +3878,16 @@ msgid "Is it supposed to come THIS way?"
 msgstr "Is it supposed to come THIS way?"
 
 #: data/lines.json
+msgid "Is it the spring already?"
+msgstr "Is it the spring already?"
+
+#: data/lines.json
 msgid "Is it time? Is that somebody coming to weigh my heart?"
 msgstr "Is it time? Is that somebody coming to weigh my heart?"
+
+#: data/lines.json
+msgid "Is nobody else looking at that ceiling?"
+msgstr "Is nobody else looking at that ceiling?"
 
 #: data/lines.json
 msgid "Is somebody whispering?"
@@ -3616,12 +3914,20 @@ msgid "Is that the plumber?"
 msgstr "Is that the plumber?"
 
 #: data/lines.json
+msgid "Is that you down there, or is it a cow? Moo, if it is you."
+msgstr "Is that you down there, or is it a cow? Moo, if it is you."
+
+#: data/lines.json
 msgid "Is there any butter?"
 msgstr "Is there any butter?"
 
 #: data/lines.json
 msgid "Is there more house? Can you do the other house?"
 msgstr "Is there more house? Can you do the other house?"
+
+#: data/lines.json
+msgid "Is this about the spoons? I was going to bring back the spoons."
+msgstr "Is this about the spoons? I was going to bring back the spoons."
 
 #: data/lines.json
 msgid "Is this overtime?"
@@ -3631,6 +3937,10 @@ msgstr "Is this overtime?"
 msgid "Is this the overture?"
 msgstr "Is this the overture?"
 
+#: data/lines.json
+msgid "Is this what it is like down here?"
+msgstr "Is this what it is like down here?"
+
 #: data/castles/family-tree.json
 msgid "It always comes back stronger if you cut it hard. That is what worries me."
 msgstr "It always comes back stronger if you cut it hard. That is what worries me."
@@ -3638,6 +3948,14 @@ msgstr "It always comes back stronger if you cut it hard. That is what worries m
 #: data/lines.json
 msgid "It always does that."
 msgstr "It always does that."
+
+#: data/lines.json
+msgid "It cleared me by inches. It is not supposed to clear me."
+msgstr "It cleared me by inches. It is not supposed to clear me."
+
+#: data/lines.json
+msgid "It could have been worse. It was going to be. I had a list."
+msgstr "It could have been worse. It was going to be. I had a list."
 
 #: data/castles/the-dragon.json
 msgid "It fits. Look, Pip, it FITS. Do not breathe."
@@ -3655,6 +3973,10 @@ msgstr "It gets a lot of sun, suddenly."
 msgid "It goes at six. Everybody stops. Some of them had only just started."
 msgstr "It goes at six. Everybody stops. Some of them had only just started."
 
+#: data/lines.json
+msgid "It has STOPPED. We are OUT. We cannot be OUT when it has STOPPED!"
+msgstr "It has STOPPED. We are OUT. We cannot be OUT when it has STOPPED!"
+
 #: data/castles/castle-in-the-air.json
 msgid "It has been raining on us off his gutters since Michaelmas, Pip."
 msgstr "It has been raining on us off his gutters since Michaelmas, Pip."
@@ -3666,6 +3988,10 @@ msgstr "It has gone very close, suddenly."
 #: data/workshop.json
 msgid "It has his nose. It is a carrot."
 msgstr "It has his nose. It is a carrot."
+
+#: data/lines.json
+msgid "It has missed! It has MISSED! I said it would miss!"
+msgstr "It has missed! It has MISSED! I said it would miss!"
 
 #: data/lines.json
 msgid "It has only been on fire since April."
@@ -3711,9 +4037,17 @@ msgstr "It is a lively little vintage."
 msgid "It is a mild winter. I shall sleep in the coat."
 msgstr "It is a mild winter. I shall sleep in the coat."
 
+#: data/lines.json
+msgid "It is a perfectly sound house. It is held up by confidence."
+msgstr "It is a perfectly sound house. It is held up by confidence."
+
 #: data/castles/family-tree.json
 msgid "It is a twig. It is on the north side, and somebody has hung washing on it."
 msgstr "It is a twig. It is on the north side, and somebody has hung washing on it."
+
+#: data/lines.json
+msgid "It is all right, little one. It is only the house."
+msgstr "It is all right, little one. It is only the house."
 
 #: data/lines.json
 msgid "It is all right. They grow back. It takes a hundred years."
@@ -3726,6 +4060,10 @@ msgstr "It is an ill wind. It was, however, very well aimed."
 #: data/lines.json
 msgid "It is due out any minute!"
 msgstr "It is due out any minute!"
+
+#: data/lines.json
+msgid "It is easy, you simply fla-aaap!"
+msgstr "It is easy, you simply fla-aaap!"
 
 #: data/castles/barnabys-brewery.json
 msgid "It is flat. It says so on the label."
@@ -3746,6 +4084,10 @@ msgstr "It is in the BEDS, now!"
 #: data/lines.json
 msgid "It is meant to sway. It says so here. In pencil."
 msgstr "It is meant to sway. It says so here. In pencil."
+
+#: data/lines.json
+msgid "It is meant to sway. Tall things sway. You would not know."
+msgstr "It is meant to sway. Tall things sway. You would not know."
 
 #: data/castles/bad-air.json
 msgid "It is much fresher in there now. One can see right through."
@@ -3774,6 +4116,10 @@ msgstr "It is out. So is everybody else."
 #: data/castles/cuckoo-clock.json
 msgid "It is right twice a day now. That is a great improvement."
 msgstr "It is right twice a day now. That is a great improvement."
+
+#: data/lines.json
+msgid "It is so very DRY here. I have wept, but it does not reach the corners."
+msgstr "It is so very DRY here. I have wept, but it does not reach the corners."
 
 #: data/lines.json
 msgid "It is supposed to do that. It is not supposed to do that THERE."
@@ -3882,6 +4228,10 @@ msgstr "It was a long siege"
 #: data/castles/the-wedding.json
 msgid "It was a lovely service. Short."
 msgstr "It was a lovely service. Short."
+
+#: data/lines.json
+msgid "It was a very HIGH ruin."
+msgstr "It was a very HIGH ruin."
 
 #: data/lines.json
 msgid "It was dry when we moved in."
@@ -4079,6 +4429,10 @@ msgid "Leave it a minute. I can use that."
 msgstr "Leave it a minute. I can use that."
 
 #: data/lines.json
+msgid "Leave it. I shall do it after."
+msgstr "Leave it. I shall do it after."
+
+#: data/lines.json
 msgid "Leave it. It looks natural."
 msgstr "Leave it. It looks natural."
 
@@ -4097,6 +4451,10 @@ msgstr "Leave the tent"
 #: data/workshop.json
 msgid "Left out for one winter. They are longer there."
 msgstr "Left out for one winter. They are longer there."
+
+#: data/lines.json
+msgid "Left with a neighbour, then."
+msgstr "Left with a neighbour, then."
 
 #: ui/siege_hud.gd
 msgid "Let go before the arm comes over"
@@ -4118,9 +4476,17 @@ msgstr "Levels"
 msgid "Lift with the knees! Ow! Not MY knees!"
 msgstr "Lift with the knees! Ow! Not MY knees!"
 
+#: data/lines.json
+msgid "Lighten the load! Throw out Eberhard!"
+msgstr "Lighten the load! Throw out Eberhard!"
+
 #: ui/settings_card.gd
 msgid "Lighter counterweight"
 msgstr "Lighter counterweight"
+
+#: data/lines.json
+msgid "Lightning. And I am dressed as a fork."
+msgstr "Lightning. And I am dressed as a fork."
 
 #: siege/verdict.gd
 msgid "Lights out at dinner"
@@ -4158,6 +4524,10 @@ msgstr "Look upon me! From slightly further left!"
 #: data/lines.json
 msgid "Look! I am up! I am UP!"
 msgstr "Look! I am up! I am UP!"
+
+#: data/lines.json
+msgid "Look. LOOK. No, you frightened it. You are frightening all of it."
+msgstr "Look. LOOK. No, you frightened it. You are frightening all of it."
 
 #: data/lines.json
 msgid "Loose!"
@@ -4334,6 +4704,10 @@ msgid "Mind the Guests"
 msgstr "Mind the Guests"
 
 #: data/lines.json
+msgid "Mind the HAT!"
+msgstr "Mind the HAT!"
+
+#: data/lines.json
 msgid "Mind the MIRROR! It is seven years' bad luck, and I shall see that you get them!"
 msgstr "Mind the MIRROR! It is seven years' bad luck, and I shall see that you get them!"
 
@@ -4398,6 +4772,10 @@ msgid "Mind your toooes!"
 msgstr "Mind your toooes!"
 
 #: data/lines.json
+msgid "Mine! All mine! All of it that is left!"
+msgstr "Mine! All mine! All of it that is left!"
+
+#: data/lines.json
 msgid "Mine! Mine again!"
 msgstr "Mine! Mine again!"
 
@@ -4451,12 +4829,17 @@ msgid "Morning"
 msgstr "Morning"
 
 #: data/castles/home.json
+#: data/lines.json
 msgid "Mother"
 msgstr "Mother"
 
 #: data/lines.json
 msgid "Mother likes me better!"
 msgstr "Mother likes me better!"
+
+#: data/lines.json
+msgid "Much better. I ought to have come down in the nineties."
+msgstr "Much better. I ought to have come down in the nineties."
 
 #: data/lines.json
 msgid "Much further, and I should have had to start again."
@@ -4573,6 +4956,10 @@ msgid "Night"
 msgstr "Night"
 
 #: data/lines.json
+msgid "Nine years of complaints, and he delivers them all by hand."
+msgstr "Nine years of complaints, and he delivers them all by hand."
+
+#: data/lines.json
 msgid "No boots in the warm room!"
 msgstr "No boots in the warm room!"
 
@@ -4605,6 +4992,14 @@ msgid "No returns"
 msgstr "No returns"
 
 #: data/lines.json
+msgid "No, no. My own fault for standing here."
+msgstr "No, no. My own fault for standing here."
+
+#: data/lines.json
+msgid "Nobody breathe. Not you, dear, you may stop altogether."
+msgstr "Nobody breathe. Not you, dear, you may stop altogether."
+
+#: data/lines.json
 msgid "Nobody clap."
 msgstr "Nobody clap."
 
@@ -4615,6 +5010,10 @@ msgstr "Nobody clap. Please nobody clap."
 #: data/castles/the-funeral.json
 msgid "Nobody has asked me to say a few words. I have brought them anyway."
 msgstr "Nobody has asked me to say a few words. I have brought them anyway."
+
+#: data/lines.json
+msgid "Nobody is dead in this house until I say so."
+msgstr "Nobody is dead in this house until I say so."
 
 #: data/lines.json
 msgid "Nobody look!"
@@ -4689,6 +5088,10 @@ msgstr "Not DOWN! It was meant to be UP!"
 msgid "Not INGRID!"
 msgstr "Not INGRID!"
 
+#: data/lines.json
+msgid "Not NOOOOOW!"
+msgstr "Not NOOOOOW!"
+
 #: ui/sky_gauge.gd
 msgid "Not earthed"
 msgstr "Not earthed"
@@ -4720,6 +5123,10 @@ msgstr "Not now, dear, I have something in."
 #: data/lines.json
 msgid "Not on the clean floor!"
 msgstr "Not on the clean floor!"
+
+#: data/lines.json
+msgid "Not on the floor, dear. People have to walk there."
+msgstr "Not on the floor, dear. People have to walk there."
 
 #: data/lines.json
 msgid "Not on the good one! Take your boulder off first!"
@@ -4780,6 +5187,10 @@ msgstr "Not the polishing arm!"
 #: data/lines.json
 msgid "Not the ripe ones!"
 msgstr "Not the ripe ones!"
+
+#: data/lines.json
+msgid "Not the staircase. I fell down that staircase. I am fond of it."
+msgstr "Not the staircase. I fell down that staircase. I am fond of it."
 
 #: data/lines.json
 msgid "Not the velvet!"
@@ -4884,6 +5295,10 @@ msgid "Oh good, I still have elbows!"
 msgstr "Oh good, I still have elbows!"
 
 #: data/lines.json
+msgid "Oh! I had that up my sleeve!"
+msgstr "Oh! I had that up my sleeve!"
+
+#: data/lines.json
 msgid "Oh! It is a CONSTANT!"
 msgstr "Oh! It is a CONSTANT!"
 
@@ -4894,6 +5309,10 @@ msgstr "Oh! There goes the horizon."
 #: data/lines.json
 msgid "Oh, REALLY."
 msgstr "Oh, REALLY."
+
+#: data/lines.json
+msgid "Oh, WELL caught! Did you see her? Did you SEE her?"
+msgstr "Oh, WELL caught! Did you see her? Did you SEE her?"
 
 #: data/lines.json
 msgid "Oh, a rock. Lovely. Put it with the rest."
@@ -4980,6 +5399,10 @@ msgid "One cousin, delivered. Slightly dented."
 msgstr "One cousin, delivered. Slightly dented."
 
 #: data/lines.json
+msgid "One day it will miss, you know."
+msgstr "One day it will miss, you know."
+
+#: data/lines.json
 msgid "One down. Strike it off, Pip. No, harder."
 msgstr "One down. Strike it off, Pip. No, harder."
 
@@ -4990,6 +5413,14 @@ msgstr "One for the glazier"
 #: data/castles/avenue-of-ancestors.json
 msgid "One hand to steady the first of them would have done it."
 msgstr "One hand to steady the first of them would have done it."
+
+#: data/lines.json
+msgid "One hundred and ninety-five. Without the hat."
+msgstr "One hundred and ninety-five. Without the hat."
+
+#: data/lines.json
+msgid "One less looking down on me."
+msgstr "One less looking down on me."
 
 #: siege/verdict.gd
 msgid "One stone. One. Tell everybody."
@@ -5072,6 +5503,10 @@ msgid "Out of puff"
 msgstr "Out of puff"
 
 #: data/lines.json
+msgid "Out we come! Wave to the King!"
+msgstr "Out we come! Wave to the King!"
+
+#: data/lines.json
 msgid "Out. And I never touched it."
 msgstr "Out. And I never touched it."
 
@@ -5110,6 +5545,10 @@ msgstr "Ow! Saturn!"
 #: data/lines.json
 msgid "Ow! Surcharge!"
 msgstr "Ow! Surcharge!"
+
+#: data/lines.json
+msgid "Ow! That needs a stamp!"
+msgstr "Ow! That needs a stamp!"
 
 #: data/lines.json
 msgid "Ow. Sorry. Ow."
@@ -5174,6 +5613,10 @@ msgstr "Peacock blue"
 #: data/levels/frostfang/frostfang-11.json
 msgid "Peak Watch"
 msgstr "Peak Watch"
+
+#: data/lines.json
+msgid "Peep."
+msgstr "Peep."
 
 #: classic/editor/editor_palette.gd
 msgid "People"
@@ -5361,6 +5804,10 @@ msgstr "Put it on the wagon. No, with the good chairs."
 msgid "Put me down lying. It saves on stone."
 msgstr "Put me down lying. It saves on stone."
 
+#: data/lines.json
+msgid "Put that down, Grumbold."
+msgstr "Put that down, Grumbold."
+
 #: classic/editor/editor_palette.gd
 msgid "Q/E: turn. Del: delete. Ctrl+Z: undo."
 msgstr "Q/E: turn. Del: delete. Ctrl+Z: undo."
@@ -5435,6 +5882,10 @@ msgstr "Remember me as I was. A minute ago."
 msgid "Renderer: %s"
 msgstr "Renderer: %s"
 
+#: data/lines.json
+msgid "Rent? I shall take it off the bill."
+msgstr "Rent? I shall take it off the bill."
+
 #: ui/result_card.gd
 msgid "Replay"
 msgstr "Replay"
@@ -5461,6 +5912,10 @@ msgstr "Resume"
 #: ui/hud.gd
 msgid "Retry"
 msgstr "Retry"
+
+#: data/lines.json
+msgid "Return to sender. That is you. You are the sender."
+msgstr "Return to sender. That is you. You are the sender."
 
 #: data/lines.json
 msgid "Right in the bilges!"
@@ -5638,6 +6093,14 @@ msgstr "Settings"
 msgid "Shaken off"
 msgstr "Shaken off"
 
+#: data/lines.json
+msgid "Shall I move? I can move. I have not unpacked."
+msgstr "Shall I move? I can move. I have not unpacked."
+
+#: data/lines.json
+msgid "Shall we say best of three?"
+msgstr "Shall we say best of three?"
+
 #: classic/editor/editor.gd
 msgid "Share"
 msgstr "Share"
@@ -5653,6 +6116,10 @@ msgstr "She always makes two, in case one is hit by a relative."
 #: data/castles/thin-ice.json
 msgid "She has a hole in her floor and eats what comes up."
 msgstr "She has a hole in her floor and eats what comes up."
+
+#: data/lines.json
+msgid "She has better hands than I have, and she has none."
+msgstr "She has better hands than I have, and she has none."
 
 #: data/castles/house-of-cards.json
 msgid "She has five aces, Pip. I have counted them. She lives in one."
@@ -5678,6 +6145,10 @@ msgstr "She has never missed twice."
 msgid "She has not flinched yet."
 msgstr "She has not flinched yet."
 
+#: data/lines.json
+msgid "She has put on a little weight. It is iron."
+msgstr "She has put on a little weight. It is iron."
+
 #: data/castles/burning-glass.json
 msgid "She has seen the error of her ways, brightly lit and from very close by."
 msgstr "She has seen the error of her ways, brightly lit and from very close by."
@@ -5693,6 +6164,10 @@ msgstr "She hung one over my chair. She said it was an honour."
 #: data/lines.json
 msgid "She is awaaay!"
 msgstr "She is awaaay!"
+
+#: data/lines.json
+msgid "She is only settling. They do like to settle."
+msgstr "She is only settling. They do like to settle."
 
 #: data/lines.json
 msgid "She is supposed to do that!"
@@ -5714,6 +6189,10 @@ msgstr "She says left! I say left of WHAT!"
 msgid "She says that is because I have never paid for it, and she has let it out a little every year."
 msgstr "She says that is because I have never paid for it, and she has let it out a little every year."
 
+#: data/lines.json
+msgid "She thinks it is an egg. Nobody is to tell her."
+msgstr "She thinks it is an egg. Nobody is to tell her."
+
 #: data/castles/burning-glass.json
 msgid "She uses it to hold up a mirror."
 msgstr "She uses it to hold up a mirror."
@@ -5723,8 +6202,16 @@ msgid "She was drying."
 msgstr "She was drying."
 
 #: data/lines.json
+msgid "She will drop it. You watch. She will drop it on ME."
+msgstr "She will drop it. You watch. She will drop it on ME."
+
+#: data/lines.json
 msgid "She will have seen us by now. She will be warming up her elbow."
 msgstr "She will have seen us by now. She will be warming up her elbow."
+
+#: data/lines.json
+msgid "She will not come back, you know. I would not."
+msgstr "She will not come back, you know. I would not."
 
 #: data/castles/the-nest.json
 msgid "She would like us to keep our voices down."
@@ -5762,6 +6249,10 @@ msgstr "Shorter"
 #, c-format
 msgid "Shots: %d"
 msgstr "Shots: %d"
+
+#: data/lines.json
+msgid "Shoulders back. He can see you."
+msgstr "Shoulders back. He can see you."
 
 #: data/castles/hanging-house.json
 msgid "Show him the ground."
@@ -6052,6 +6543,14 @@ msgstr "Somebody wake the goat!"
 msgid "Somebody will be billed for this wobble!"
 msgstr "Somebody will be billed for this wobble!"
 
+#: data/lines.json
+msgid "Somebody wind it! I have the key! The key is INSIDE!"
+msgstr "Somebody wind it! I have the key! The key is INSIDE!"
+
+#: data/lines.json
+msgid "Something is coming through. It is rather large for a birthday."
+msgstr "Something is coming through. It is rather large for a birthday."
+
 #: core/editor_model.gd
 msgid "Something is past the edge of the world (dashed line)."
 msgstr "Something is past the edge of the world (dashed line)."
@@ -6084,6 +6583,10 @@ msgstr "Spoke up"
 #: data/lines.json
 msgid "Squelch."
 msgstr "Squelch."
+
+#: data/lines.json
+msgid "Ssh. She has only just dropped off."
+msgstr "Ssh. She has only just dropped off."
 
 #: classic/menu/settings_menu.gd
 msgid "Stamps a pattern on each material so they can be told apart without colour."
@@ -6158,6 +6661,10 @@ msgstr "Storm Night"
 #: data/levels/skyreach/skyreach-07.json
 msgid "Storm Wall"
 msgstr "Storm Wall"
+
+#: data/lines.json
+msgid "Straight down the rod. I designed that. It is the highest rod."
+msgstr "Straight down the rod. I designed that. It is the highest rod."
 
 #: data/lines.json
 msgid "Straight through our own window! Did you see?"
@@ -6300,6 +6807,10 @@ msgid "Text size"
 msgstr "Text size"
 
 #: data/lines.json
+msgid "Thank you for having us. One had so hoped to be asked."
+msgstr "Thank you for having us. One had so hoped to be asked."
+
+#: data/lines.json
 msgid "Thank you. You have been. That is all. You have been."
 msgstr "Thank you. You have been. That is all. You have been."
 
@@ -6335,6 +6846,10 @@ msgstr "That code is too long."
 #: data/lines.json
 msgid "That creak is new."
 msgstr "That creak is new."
+
+#: data/lines.json
+msgid "That creak is the sound of quality."
+msgstr "That creak is the sound of quality."
 
 #: data/lines.json
 msgid "That does not count as weight!"
@@ -6405,6 +6920,10 @@ msgid "That is damage to the landlord!"
 msgstr "That is damage to the landlord!"
 
 #: data/lines.json
+msgid "That is eight houses. I am beginning to think it is me."
+msgstr "That is eight houses. I am beginning to think it is me."
+
+#: data/lines.json
 msgid "That is extra!"
 msgstr "That is extra!"
 
@@ -6413,12 +6932,20 @@ msgid "That is four hundred goblets. That is three hundred and ninety-nine."
 msgstr "That is four hundred goblets. That is three hundred and ninety-nine."
 
 #: data/lines.json
+msgid "That is good air, that! I could be USING that!"
+msgstr "That is good air, that! I could be USING that!"
+
+#: data/lines.json
 msgid "That is ground for a complaint!"
 msgstr "That is ground for a complaint!"
 
 #: data/lines.json
 msgid "That is her out, then. Shall I put it in the book?"
 msgstr "That is her out, then. Shall I put it in the book?"
+
+#: data/lines.json
+msgid "That is mishandling."
+msgstr "That is mishandling."
 
 #: data/lines.json
 msgid "That is my crown you have on. I have a receipt. You do not."
@@ -6457,6 +6984,10 @@ msgid "That is not the sunset. That is the bakery."
 msgstr "That is not the sunset. That is the bakery."
 
 #: data/lines.json
+msgid "That is not what a cuckoo sounds like at ALL."
+msgstr "That is not what a cuckoo sounds like at ALL."
+
+#: data/lines.json
 msgid "That is on the bill."
 msgstr "That is on the bill."
 
@@ -6467,6 +6998,10 @@ msgstr "That is one less invoice."
 #: data/lines.json
 msgid "That is only settling!"
 msgstr "That is only settling!"
+
+#: data/lines.json
+msgid "That is the damp getting in."
+msgstr "That is the damp getting in."
 
 #: data/lines.json
 msgid "That is the good soap!"
@@ -6549,12 +7084,20 @@ msgid "That was a crack. I know cracks. That was one of the long ones."
 msgstr "That was a crack. I know cracks. That was one of the long ones."
 
 #: data/lines.json
+msgid "That was a good floor. I scrubbed that floor."
+msgstr "That was a good floor. I scrubbed that floor."
+
+#: data/lines.json
 msgid "That was a load-bearing awning!"
 msgstr "That was a load-bearing awning!"
 
 #: data/lines.json
 msgid "That was a load-bearing wall!"
 msgstr "That was a load-bearing wall!"
+
+#: data/lines.json
+msgid "That was a low blow. They all are, from down there."
+msgstr "That was a low blow. They all are, from down there."
 
 #: data/lines.json
 msgid "That was a net! It WAS a net!"
@@ -6593,6 +7136,10 @@ msgid "That was load-bearing! It was also a ladle!"
 msgstr "That was load-bearing! It was also a ladle!"
 
 #: data/lines.json
+msgid "That was marked FRAGILE. I am marked FRAGILE."
+msgstr "That was marked FRAGILE. I am marked FRAGILE."
+
+#: data/lines.json
 msgid "That was not in the PROGRAMME!"
 msgstr "That was not in the PROGRAMME!"
 
@@ -6607,6 +7154,10 @@ msgstr "That was not me! That one was NOT me!"
 #: data/lines.json
 msgid "That was not on the chart!"
 msgstr "That was not on the chart!"
+
+#: data/lines.json
+msgid "That was not the rod! Why was that not the ROD?"
+msgstr "That was not the rod! Why was that not the ROD?"
 
 #: data/lines.json
 msgid "That was starched!"
@@ -6641,8 +7192,20 @@ msgid "That was the nose! That was the ONLY nose!"
 msgstr "That was the nose! That was the ONLY nose!"
 
 #: data/lines.json
+msgid "That was the pantry! Mind the PANTRY!"
+msgstr "That was the pantry! Mind the PANTRY!"
+
+#: data/lines.json
 msgid "That was the stairs! We LIKED those stairs!"
 msgstr "That was the stairs! We LIKED those stairs!"
+
+#: data/lines.json
+msgid "That was very nearly on time."
+msgstr "That was very nearly on time."
+
+#: data/lines.json
+msgid "That was where I usually stand!"
+msgstr "That was where I usually stand!"
 
 #: data/lines.json
 msgid "That was your christening mug."
@@ -6651,6 +7214,10 @@ msgstr "That was your christening mug."
 #: data/lines.json
 msgid "That will be Balthazar."
 msgstr "That will be Balthazar."
+
+#: data/lines.json
+msgid "That will be four seconds a week, that."
+msgstr "That will be four seconds a week, that."
 
 #: data/lines.json
 msgid "That will be nine shillings."
@@ -7314,6 +7881,10 @@ msgid "The other windmill"
 msgstr "The other windmill"
 
 #: data/lines.json
+msgid "The post is escaping! That is an offence!"
+msgstr "The post is escaping! That is an offence!"
+
+#: data/lines.json
 msgid "The release, usually, is the good part."
 msgstr "The release, usually, is the good part."
 
@@ -7501,6 +8072,10 @@ msgstr "There is a charge for doing thiiis!"
 msgid "There is a chimney, and a weathercock, and a very quiet Uncle Cornelis."
 msgstr "There is a chimney, and a weathercock, and a very quiet Uncle Cornelis."
 
+#: data/lines.json
+msgid "There is a draught. I have been saying there is a draught for YEARS."
+msgstr "There is a draught. I have been saying there is a draught for YEARS."
+
 #: data/castles/avenue-of-ancestors.json
 msgid "There is a gap where I should be."
 msgstr "There is a gap where I should be."
@@ -7525,6 +8100,10 @@ msgstr "There is now a fire. Before this, there was a situation."
 msgid "There is sand on this map, Pip. Is it ours or theirs?"
 msgstr "There is sand on this map, Pip. Is it ours or theirs?"
 
+#: data/lines.json
+msgid "There is something in the pipe. In my day it was only draughts."
+msgstr "There is something in the pipe. In my day it was only draughts."
+
 #: siege/verdict.gd
 msgid "There used to be a castle here"
 msgstr "There used to be a castle here"
@@ -7537,9 +8116,17 @@ msgstr "There used to be two horns. Ask me about the other horn!"
 msgid "There! THERE! Who is laughing now?"
 msgstr "There! THERE! Who is laughing now?"
 
+#: data/lines.json
+msgid "There! To the second! Out, everybody, out, OUT!"
+msgstr "There! To the second! Out, everybody, out, OUT!"
+
 #: data/castles/home.json
 msgid "There. I have won. Where do we sit?"
 msgstr "There. I have won. Where do we sit?"
+
+#: data/lines.json
+msgid "There. My house. My own HOUSE. ... Hello, Mother."
+msgstr "There. My house. My own HOUSE. ... Hello, Mother."
 
 #: data/castles/hammer-mill.json
 msgid "There. Now we can all hear ourselves think. I wish I had not."
@@ -7548,6 +8135,10 @@ msgstr "There. Now we can all hear ourselves think. I wish I had not."
 #: data/lines.json
 msgid "There. THAT is how you let go."
 msgstr "There. THAT is how you let go."
+
+#: data/lines.json
+msgid "There. THERE. What did I say?"
+msgstr "There. THERE. What did I say?"
 
 #: data/lines.json
 msgid "They all have jobs, Pip. Every one of them. It is not natural."
@@ -7572,6 +8163,10 @@ msgstr "They are not bruised. They are sweet on one side."
 #: data/castles/rocket-festival.json
 msgid "They are quite right."
 msgstr "They are quite right."
+
+#: data/lines.json
+msgid "They can see where they went wrong from there. They can see everything from there."
+msgstr "They can see where they went wrong from there. They can see everything from there."
 
 #: data/lines.json
 msgid "They did say. They all said."
@@ -7609,6 +8204,10 @@ msgstr "They have never agreed on anything."
 msgid "They have not had a candle lit since Michaelmas, nor a hot dinner."
 msgstr "They have not had a candle lit since Michaelmas, nor a hot dinner."
 
+#: data/lines.json
+msgid "They live above the weather. They would."
+msgstr "They live above the weather. They would."
+
 #: data/castles/houseboat.json
 msgid "They live on the water, and would I please not rock it."
 msgstr "They live on the water, and would I please not rock it."
@@ -7632,6 +8231,10 @@ msgstr "They pumped out the bottom of a lake and moved in."
 #: data/lines.json
 msgid "They said Michaelmas."
 msgstr "They said Michaelmas."
+
+#: data/lines.json
+msgid "They will ask me to leave now. They always do, about now."
+msgstr "They will ask me to leave now. They always do, about now."
 
 #: data/castles/powder-works.json
 msgid "They will have heard that at home. They will have SEEN it at home."
@@ -7710,6 +8313,10 @@ msgid "This is not the pose!"
 msgstr "This is not the pose!"
 
 #: data/lines.json
+msgid "This is the SPARE room? I had imagined the spare room of a KING."
+msgstr "This is the SPARE room? I had imagined the spare room of a KING."
+
+#: data/lines.json
 msgid "This one is called the Weeping Willow! I do not know what it does!"
 msgstr "This one is called the Weeping Willow! I do not know what it does!"
 
@@ -7737,6 +8344,10 @@ msgstr "This way to the exiiit."
 msgid "This week there was none, and she says I should come and see why."
 msgstr "This week there was none, and she says I should come and see why."
 
+#: data/lines.json
+msgid "This will put the whole of Thursday back."
+msgstr "This will put the whole of Thursday back."
+
 #: data/looks/dust.json
 msgid "Three days of sand in everything, with the sun somewhere behind it."
 msgstr "Three days of sand in everything, with the sun somewhere behind it."
@@ -7746,12 +8357,24 @@ msgid "Three powder huts, three royals, and not one fire bucket between them. I'
 msgstr "Three powder huts, three royals, and not one fire bucket between them. I'm only helping."
 
 #: data/lines.json
+msgid "Three seconds from the flash to the bang. No. None."
+msgstr "Three seconds from the flash to the bang. No. None."
+
+#: data/lines.json
 msgid "Thump it! Hear that? That is quality!"
 msgstr "Thump it! Hear that? That is quality!"
 
 #: data/levels/skyreach/skyreach-10.json
 msgid "Thunderhead"
 msgstr "Thunderhead"
+
+#: data/lines.json
+msgid "Tick. That is all I have to say to you. Tock."
+msgstr "Tick. That is all I have to say to you. Tock."
+
+#: data/lines.json
+msgid "Time has stopped. I shall never hear the last of it."
+msgstr "Time has stopped. I shall never hear the last of it."
 
 #: data/levels/greenmantle/greenmantle-05.json
 msgid "Tin Cans"
@@ -7895,6 +8518,10 @@ msgstr "Two pennies to be fired at. Children half price."
 #: data/castles/toll-bridge.json
 msgid "Two pennies. Three for kings."
 msgstr "Two pennies. Three for kings."
+
+#: data/lines.json
+msgid "Two point one seconds. I should have said two point three."
+msgstr "Two point one seconds. I should have said two point three."
 
 #: data/workshop.json
 msgid "Two sieges for the price of one. No returns."
@@ -8055,6 +8682,14 @@ msgid "Unforeseen!"
 msgstr "Unforeseen!"
 
 #: data/lines.json
+msgid "Up like a balloon. Down like the rest of the balloon."
+msgstr "Up like a balloon. Down like the rest of the balloon."
+
+#: data/lines.json
+msgid "Up you get."
+msgstr "Up you get."
+
+#: data/lines.json
 msgid "Vallhaaalla! No? The cellar, then!"
 msgstr "Vallhaaalla! No? The cellar, then!"
 
@@ -8062,6 +8697,10 @@ msgstr "Vallhaaalla! No? The cellar, then!"
 #, c-format
 msgid "Version %s"
 msgstr "Version %s"
+
+#: data/lines.json
+msgid "Very good, dear. Now put it back."
+msgstr "Very good, dear. Now put it back."
 
 #: data/lines.json
 msgid "Very well. Good night."
@@ -8184,8 +8823,16 @@ msgid "We appear to be out of water. I shall say that again more slowly."
 msgstr "We appear to be out of water. I shall say that again more slowly."
 
 #: data/lines.json
+msgid "We appear to be stuck. I am used to it. Usually there is a tree."
+msgstr "We appear to be stuck. I am used to it. Usually there is a tree."
+
+#: data/lines.json
 msgid "We applaud at the END, dear!"
 msgstr "We applaud at the END, dear!"
+
+#: data/lines.json
+msgid "We are closed. There is a notice. I posted it to you."
+msgstr "We are closed. There is a notice. I posted it to you."
 
 #: data/lines.json
 msgid "We are closing early."
@@ -8264,8 +8911,16 @@ msgid "Well risen"
 msgstr "Well risen"
 
 #: data/lines.json
+msgid "Well, I am not surprised. I should like that noted."
+msgstr "Well, I am not surprised. I should like that noted."
+
+#: data/lines.json
 msgid "Well, I never!"
 msgstr "Well, I never!"
+
+#: data/lines.json
+msgid "Well, he has nowhere to stand NOW."
+msgstr "Well, he has nowhere to stand NOW."
 
 #: data/lines.json
 msgid "Well, that is the bread ruined. And the house."
@@ -8328,12 +8983,24 @@ msgid "Who had the anvil? I had the anvil. Sorry."
 msgstr "Who had the anvil? I had the anvil. Sorry."
 
 #: data/lines.json
+msgid "Who has put a WHAT in the post?"
+msgstr "Who has put a WHAT in the post?"
+
+#: data/lines.json
 msgid "Who is going to sweep that? I will tell you who!"
 msgstr "Who is going to sweep that? I will tell you who!"
 
 #: data/lines.json
 msgid "Who is swinging? Somebody down there is swinging!"
 msgstr "Who is swinging? Somebody down there is swinging!"
+
+#: data/lines.json
+msgid "Who is that? Is it the baby? He has got a beard."
+msgstr "Who is that? Is it the baby? He has got a beard."
+
+#: data/lines.json
+msgid "Who left that wall there?"
+msgstr "Who left that wall there?"
 
 #: data/lines.json
 msgid "Who made this? It is shocking work."
@@ -8352,6 +9019,10 @@ msgid "Who put a cup on Greenmantle?"
 msgstr "Who put a cup on Greenmantle?"
 
 #: data/lines.json
+msgid "Who sneezed?"
+msgstr "Who sneezed?"
+
+#: data/lines.json
 msgid "Who started this? I mean, before me?"
 msgstr "Who started this? I mean, before me?"
 
@@ -8362,6 +9033,10 @@ msgstr "Who wants a carrot? I have a spare carrot!"
 #: data/lines.json
 msgid "Whoops! Lean, everybody! LEAN!"
 msgstr "Whoops! Lean, everybody! LEAN!"
+
+#: data/lines.json
+msgid "Whoosh! I should like to go in that."
+msgstr "Whoosh! I should like to go in that."
 
 #: data/lines.json
 msgid "Whose idea were stairs?"
@@ -8378,6 +9053,10 @@ msgstr "Wider"
 #: classic/editor/editor.gd
 msgid "Width"
 msgstr "Width"
+
+#: data/lines.json
+msgid "Will she be wanting the nest?"
+msgstr "Will she be wanting the nest?"
 
 #: classic/editor/editor.gd
 msgid "Wind"
@@ -8420,12 +9099,20 @@ msgid "Worth more than the engine. It does not wash out of Pip."
 msgstr "Worth more than the engine. It does not wash out of Pip."
 
 #: data/lines.json
+msgid "Would you happen to have a spare room?"
+msgstr "Would you happen to have a spare room?"
+
+#: data/lines.json
 msgid "Would you mind being further away? About a county?"
 msgstr "Would you mind being further away? About a county?"
 
 #: data/lines.json
 msgid "Would you mind not doing that quite so near the shed?"
 msgstr "Would you mind not doing that quite so near the shed?"
+
+#: data/lines.json
+msgid "Would you mind throwing something LIGHTER?"
+msgstr "Would you mind throwing something LIGHTER?"
 
 #: data/lines.json
 msgid "Write that down, Pip!"
@@ -8456,8 +9143,20 @@ msgid "You are in my light! There was not any, but you are IN it!"
 msgstr "You are in my light! There was not any, but you are IN it!"
 
 #: data/lines.json
+msgid "You are late. You were late at eleven minutes past, and you are later now."
+msgstr "You are late. You were late at eleven minutes past, and you are later now."
+
+#: data/lines.json
+msgid "You are not hurt. You are lying down."
+msgstr "You are not hurt. You are lying down."
+
+#: data/lines.json
 msgid "You are only jealous of the plinth!"
 msgstr "You are only jealous of the plinth!"
+
+#: data/lines.json
+msgid "You are ruffling us."
+msgstr "You are ruffling us."
 
 #: data/lines.json
 msgid "You are standing in my shade!"
@@ -8490,6 +9189,10 @@ msgstr "You can come in when you have shaken yourself out!"
 #: data/lines.json
 msgid "You can hit it as much as you like, dear, he won't fix it."
 msgstr "You can hit it as much as you like, dear, he won't fix it."
+
+#: data/lines.json
+msgid "You cannot tax the SKY, cousin!"
+msgstr "You cannot tax the SKY, cousin!"
 
 #: data/lines.json
 msgid "You could have paid. It would have been a good deal cheaper."
@@ -8552,12 +9255,28 @@ msgid "You have your father's manners. And you have left the gate open."
 msgstr "You have your father's manners. And you have left the gate open."
 
 #: data/lines.json
+msgid "You have your great-grandfather's arm. He could not hit anything either."
+msgstr "You have your great-grandfather's arm. He could not hit anything either."
+
+#: data/lines.json
 msgid "You know, I never liked the view."
 msgstr "You know, I never liked the view."
 
 #: data/lines.json
 msgid "You may as well. Nobody else is working on it."
 msgstr "You may as well. Nobody else is working on it."
+
+#: data/lines.json
+msgid "You must be the little one. You were always the little one."
+msgstr "You must be the little one. You were always the little one."
+
+#: data/lines.json
+msgid "You owe me a palace. This is not one. I have looked."
+msgstr "You owe me a palace. This is not one. I have looked."
+
+#: data/lines.json
+msgid "You see? Even the lightning looks up to me."
+msgstr "You see? Even the lightning looks up to me."
 
 #: data/lines.json
 msgid "You see? It has no sense of tempo."
@@ -8592,6 +9311,10 @@ msgid "You were a very smeary child."
 msgstr "You were a very smeary child."
 
 #: data/lines.json
+msgid "You were away such a lot. It seemed a pity about the bed."
+msgstr "You were away such a lot. It seemed a pity about the bed."
+
+#: data/lines.json
 msgid "You were taller. I am quite sure I was told you were taller."
 msgstr "You were taller. I am quite sure I was told you were taller."
 
@@ -8614,6 +9337,14 @@ msgstr "You will be sorry. I only had your nose left to do."
 #: data/lines.json
 msgid "You will be wanting a boat before I am done, young man."
 msgstr "You will be wanting a boat before I am done, young man."
+
+#: data/lines.json
+msgid "You will catch your death out there. I hope you brought a scarf."
+msgstr "You will catch your death out there. I hope you brought a scarf."
+
+#: data/lines.json
+msgid "You will come in when you have finished that, and wash your hands."
+msgstr "You will come in when you have finished that, and wash your hands."
 
 #: data/lines.json
 msgid "You will wipe your feet before you come in here."
@@ -8639,6 +9370,10 @@ msgstr "Your best yet"
 msgid "Your castles, and opening shared ones"
 msgstr "Your castles, and opening shared ones"
 
+#: data/lines.json
+msgid "Your father sat in that chair. He did not like it either."
+msgstr "Your father sat in that chair. He did not like it either."
+
 #: data/campaign.json
 msgid "Your father's side. They moved here for the climate, and have been right about it ever since."
 msgstr "Your father's side. They moved here for the climate, and have been right about it ever since."
@@ -8650,6 +9385,10 @@ msgstr "Your grandmother's side. They do not care for company. They have been ex
 #: data/campaign.json
 msgid "Your mother's side. They have mud, and opinions."
 msgstr "Your mother's side. They have mud, and opinions."
+
+#: data/lines.json
+msgid "Your stove smokes, child. I have told it so."
+msgstr "Your stove smokes, child. I have told it so."
 
 #: data/campaign.json
 msgid "Your wife's side. You have never married. They say it was a lovely service."

@@ -107,6 +107,16 @@ ONSETS = {
     "myfanwy": "m f n w v sh l".split(),
     "ifor": "f v y r sp t w".split(),
     "bronwen": "br n w r gr d l".split(),
+    "mother": "m n r d st w b".split(),
+    "ruprecht": "r pr h l v g".split(),
+    "walburga": "w l b r g sh k".split(),
+    "balduin": "b l d v w pl fl".split(),
+    "kunigunde": "k n g d st p r".split(),
+    "eberhard": "t k b d h t k".split(),
+    "roswitha": "r z w p h f l".split(),
+    "leberecht": "l b r m n h v".split(),
+    "adelbert": "d l b m n s w".split(),
+    "irmgard": "m g r n w t h".split(),
 }
 VOWELS = {
     "king": "o u a oo or um ar".split(),
@@ -188,6 +198,16 @@ VOWELS = {
     "myfanwy": "u a oo i ew".split(),
     "ifor": "ee or i u ay".split(),
     "bronwen": "o e ow or ee".split(),
+    "mother": "u or ar o ee".split(),
+    "ruprecht": "oo e ay or ee".split(),
+    "walburga": "a er ah oo i".split(),
+    "balduin": "a oo ow i oh".split(),
+    "kunigunde": "oo i u ee o".split(),
+    "eberhard": "i o e i ar".split(),
+    "roswitha": "o i ee ay oo".split(),
+    "leberecht": "ay e er oh u".split(),
+    "adelbert": "a e er i u".split(),
+    "irmgard": "er ar i ow or".split(),
 }
 # Nonsense must stay nonsense.
 RUDE = re.compile(r"f[uo]+c?k|sh[iey]+t|[ck]u+n+t|d[iy]+c?k|c[oa]+c?k|k[oa]+c?k|t[iy]+tt?s?$|n[iey]+g|f[ae]+g|p[uo]+ss|b[iey]+t?ch|[ck]u+m|w[ae]n?k|"
@@ -274,6 +294,16 @@ CAST = {
     "myfanwy": ("en_GB-cori-medium", None, 1.14, 1.12, 0.6),
     "ifor": ("en_US-bryce-medium", None, 1.36, 0.82, 1.0),
     "bronwen": ("en_GB-cori-medium", None, 0.86, 1.10, 1.0),
+    "mother": ("en_GB-alba-medium", None, 0.86, 0.96, 0.7),
+    "ruprecht": ("en_GB-northern_english_male-medium", None, 0.94, 1.16, 0.6),
+    "walburga": ("en_GB-alba-medium", None, 0.98, 1.04, 0.9),
+    "balduin": ("en_US-bryce-medium", None, 0.90, 0.92, 1.0),
+    "kunigunde": ("en_GB-cori-medium", None, 1.06, 0.90, 0.6),
+    "eberhard": ("en_US-norman-medium", None, 1.20, 0.80, 0.5),
+    "roswitha": ("en_GB-alba-medium", None, 1.20, 1.10, 0.8),
+    "leberecht": ("en_US-norman-medium", None, 1.00, 1.50, 1.0),
+    "adelbert": ("en_US-bryce-medium", None, 1.20, 1.06, 0.8),
+    "irmgard": ("en_GB-cori-medium", None, 1.12, 0.88, 1.0),
 }
 
 
@@ -316,7 +346,8 @@ KIN = {"barnaby": "king", "mason_a": "king", "osbert": "wendel", "osgar": "wende
        "frode": "king", "sigrun": "prudence", "arvid": "wendel", "ragnar": "tobias", "hedvig": "griselda",
        "torsten": "king", "joost": "king", "griet": "prudence", "pieter": "tobias", "cornelis": "theobald",
        "saskia": "griselda", "wilhelmina": "hortensia",
-       "emlyn": "tobias", "idris": "king", "gethin": "theobald"}
+       "emlyn": "tobias", "idris": "king", "gethin": "theobald",
+       "ruprecht": "sybil", "balduin": "king", "kunigunde": "prudence", "adelbert": "wendel", "walburga": "griselda"}
 
 
 def whisper(x: np.ndarray) -> np.ndarray:
@@ -358,6 +389,21 @@ def dress(who: str, x: np.ndarray, aloud: bool = True) -> np.ndarray:
     if who == "emrys":
         # He does not so much speak as ring, in A.
         return ring(band(x, 130), [(220 * r, 40.0, g) for r, g in ((1, 1.6), (2, 1.3), (2.5, 0.9), (3, 0.9), (4, 0.6))])
+    if who == "mother":
+        # She does not raise it. The room lowers itself.
+        return ring(band(x, 110) + 0.45 * band(x, None, 380), [(640, 2.5, 0.4), (2400, 3.0, 0.4)])
+    if who == "eberhard":
+        # On the beat: eleven to the second, and a tick on every one.
+        beat = np.clip(np.cos(2 * np.pi * 5.5 * t), -0.25, 1.0)[:, None]
+        return ring(band(x, 260), [(1750, 6.0, 0.9), (3500, 8.0, 0.5)]) * (0.72 + 0.28 * beat)
+    if who == "leberecht":
+        # A slower shake than Thyra's, and a whistle where there was a tooth.
+        d = (0.0021 * np.sin(2 * np.pi * 4.3 * t) + 0.0022) * SR
+        i = np.clip(np.arange(len(x)) - d, 0, len(x) - 1)
+        k = i.astype(int)
+        f = (i - k)[:, None]
+        x = x[k] * (1 - f) + x[np.minimum(k + 1, len(x) - 1)] * f
+        return ring(band(x, 190, 6000), [(1300, 3.0, 0.5), (3900, 9.0, 0.7)])
     if who == "bronwen":
         # From the inside of a dragon, through its nose.
         y = ring(band(dsp.soft(x * 3.0, 1.4), 180, 3400), [(310, 6.0, 0.9), (740, 7.0, 0.8), (1480, 6.0, 0.6)])

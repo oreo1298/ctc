@@ -33,7 +33,9 @@ func setup(
 func say(who: StringName, line: StringName, from: Node3D) -> void:
 	var d: Dictionary = Data.lines
 	var mine: Dictionary = (d["lines"] as Dictionary).get(str(who), {})
-	var choices: Array = mine.get(str(line), [])
+	# Some of them have something else to say about one house in particular.
+	var here: String = "%s/%s" % [_castle.id, line]
+	var choices: Array = mine.get(here, mine.get(str(line), []))
 	if choices.is_empty() or from == null:
 		return
 	var rank: int = int((d["rank"] as Dictionary).get(str(line), 1))

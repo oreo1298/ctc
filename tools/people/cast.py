@@ -267,6 +267,8 @@ if __name__ == "__main__":
     CAST |= fen.CAST
     import works  # noqa: E402
     CAST |= works.CAST
+    import sky  # noqa: E402
+    CAST |= sky.CAST
     src, skel, out, *names = sys.argv[sys.argv.index("--") + 1:]
     base = dict(np.load(src)); rest = json.load(open(skel))
     for name in names or CAST:

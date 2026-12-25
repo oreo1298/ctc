@@ -560,6 +560,76 @@
 			"pitch": 50,
 			"rate": 0.85,
 			"timbre": "dame"
+		},
+		"mother": {
+			"name": "Mother",
+			"portrait": "mother",
+			"pitch": 54,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"ruprecht": {
+			"name": "Uncle Ruprecht",
+			"portrait": "ruprecht",
+			"pitch": 46,
+			"rate": 0.85,
+			"timbre": "reed"
+		},
+		"walburga": {
+			"name": "Aunt Walburga",
+			"portrait": "walburga",
+			"pitch": 60,
+			"rate": 0.95,
+			"timbre": "dame"
+		},
+		"balduin": {
+			"name": "Cousin Balduin",
+			"portrait": "balduin",
+			"pitch": 50,
+			"rate": 1.1,
+			"timbre": "walrus"
+		},
+		"kunigunde": {
+			"name": "Aunt Kunigunde",
+			"portrait": "kunigunde",
+			"pitch": 64,
+			"rate": 1.05,
+			"timbre": "dame"
+		},
+		"eberhard": {
+			"name": "Uncle Eberhard",
+			"portrait": "eberhard",
+			"pitch": 58,
+			"rate": 1.15,
+			"timbre": "reed"
+		},
+		"roswitha": {
+			"name": "Cousin Roswitha",
+			"portrait": "roswitha",
+			"pitch": 72,
+			"rate": 0.85,
+			"timbre": "dame"
+		},
+		"leberecht": {
+			"name": "Great-Uncle Leberecht",
+			"portrait": "leberecht",
+			"pitch": 56,
+			"rate": 0.65,
+			"timbre": "reed"
+		},
+		"adelbert": {
+			"name": "Cousin Adelbert",
+			"portrait": "adelbert",
+			"pitch": 62,
+			"rate": 0.95,
+			"timbre": "boy"
+		},
+		"irmgard": {
+			"name": "Aunt Irmgard",
+			"portrait": "irmgard",
+			"pitch": 68,
+			"rate": 1.1,
+			"timbre": "dame"
 		}
 	},
 	"chance": {
@@ -598,7 +668,18 @@
 		"roaring": 0.6,
 		"sneezed": 1.0,
 		"puffed": 1.0,
-		"beaned": 1.0
+		"beaned": 1.0,
+		"up": 1.0,
+		"no_room": 1.0,
+		"earthed": 0.55,
+		"struck": 1.0,
+		"posted": 0.8,
+		"leaking": 0.9,
+		"cuckoo": 0.3,
+		"stopped": 1.0,
+		"caught": 1.0,
+		"heavy": 0.8,
+		"gone": 1.0
 	},
 	"rank": {
 		"won": 9,
@@ -636,7 +717,18 @@
 		"roaring": 5,
 		"sneezed": 7,
 		"puffed": 7,
-		"beaned": 8
+		"beaned": 8,
+		"up": 8,
+		"no_room": 8,
+		"earthed": 5,
+		"struck": 7,
+		"posted": 6,
+		"leaking": 6,
+		"cuckoo": 4,
+		"stopped": 7,
+		"caught": 7,
+		"heavy": 6,
+		"gone": 7
 	},
 	"lines": {
 		"king": {
@@ -797,6 +889,22 @@
 				"That is one less invoice.",
 				"Leave a note. Say we called.",
 				"Mark it as settled."
+			],
+			"home/won": [
+				"There. My house. My own HOUSE. ... Hello, Mother.",
+				"Mine! All mine! All of it that is left!"
+			],
+			"map_new_skyreach": [
+				"Eight more, Pip. My own side. The ones who have known me since I was SMALL.",
+				"They live above the weather. They would."
+			],
+			"map_won_skyreach": [
+				"One less looking down on me.",
+				"They can see where they went wrong from there. They can see everything from there."
+			],
+			"home/missed": [
+				"That was the pantry! Mind the PANTRY!",
+				"Not the staircase. I fell down that staircase. I am fond of it."
 			]
 		},
 		"wendel": {
@@ -842,6 +950,10 @@
 			"landed": [
 				"I yield, I yield.",
 				"May I keep the cloak?"
+			],
+			"home/taunt": [
+				"I had nowhere else to go, Your Majesty. You saw to that yourself.",
+				"I did ask if you would mind. You were not in."
 			]
 		},
 		"hortensia": {
@@ -944,6 +1056,18 @@
 			],
 			"unplugged": [
 				"Somebody has left the kettle on!"
+			],
+			"earthed": [
+				"Lightning. And I am dressed as a fork."
+			],
+			"struck": [
+				"I felt that in the KNEES. Both knees. They are iron."
+			],
+			"caught": [
+				"I shall just stand very still, and try to look indigestible."
+			],
+			"cuckoo": [
+				"Every quarter of a minute. I used to like birds."
 			]
 		},
 		"goat": {
@@ -1983,6 +2107,10 @@
 			],
 			"landed": [
 				"Do not look at me. No. Do. Everybody does."
+			],
+			"home/taunt": [
+				"This is the SPARE room? I had imagined the spare room of a KING.",
+				"You owe me a palace. This is not one. I have looked."
 			]
 		},
 		"casimir": {
@@ -2274,6 +2402,10 @@
 			"shied": [
 				"That one was only to get my eye in.",
 				"I am giving you a sporting chance. It is the last one."
+			],
+			"home/taunt": [
+				"Your stove smokes, child. I have told it so.",
+				"I have been through your woollens. We shall speak about it."
 			]
 		},
 		"joost": {
@@ -2587,6 +2719,10 @@
 			],
 			"splash": [
 				"This is SILK."
+			],
+			"home/taunt": [
+				"It is so very DRY here. I have wept, but it does not reach the corners.",
+				"Thank you for having us. One had so hoped to be asked."
 			]
 		},
 		"dilys": {
@@ -2961,6 +3097,406 @@
 			],
 			"puffed": [
 				"Pump, you two! I am a TERROR! I am supposed to be a TERROR!"
+			],
+			"home/taunt": [
+				"I am here until it is paid. I have taken the room with the view of the till.",
+				"Rent? I shall take it off the bill."
+			]
+		},
+		"mother": {
+			"up": [
+				"Up you get.",
+				"You are not hurt. You are lying down.",
+				"Not on the floor, dear. People have to walk there.",
+				"Shoulders back. He can see you.",
+				"Nobody is dead in this house until I say so."
+			],
+			"no_room": [
+				"Well, he has nowhere to stand NOW.",
+				"That was a good floor. I scrubbed that floor.",
+				"He may stay down, then. But he is not to make a habit of it."
+			],
+			"taunt": [
+				"Put that down, Grumbold.",
+				"I can see what you have on your head.",
+				"You will come in when you have finished that, and wash your hands.",
+				"I do not mind what you do to the house. I mind the TONE."
+			],
+			"shaken": [
+				"Who left that wall there?",
+				"Leave it. I shall do it after."
+			],
+			"ouch": [
+				"I felt nothing. Stand up straight."
+			],
+			"fall": [
+				"Do NOT run on the stairs!"
+			],
+			"landed": [
+				"Did you wipe your feet?"
+			],
+			"beaten": [
+				"Very good, dear. Now put it back."
+			]
+		},
+		"ruprecht": {
+			"taunt": [
+				"I can see your house from here. I can see INTO it.",
+				"One hundred and ninety-five. Without the hat.",
+				"You must be the little one. You were always the little one."
+			],
+			"shaken": [
+				"It is meant to sway. Tall things sway. You would not know.",
+				"That was a low blow. They all are, from down there."
+			],
+			"ouch": [
+				"Mind the HAT!"
+			],
+			"fall": [
+				"From such a heiiight!"
+			],
+			"beaten": [
+				"I am still taller. Measure me. Measure me lying down.",
+				"It was a very HIGH ruin."
+			],
+			"landed": [
+				"Is this what it is like down here?"
+			],
+			"earthed": [
+				"Straight down the rod. I designed that. It is the highest rod.",
+				"You see? Even the lightning looks up to me."
+			],
+			"struck": [
+				"That was not the rod! Why was that not the ROD?",
+				"I should like, for the first time, to be shorter."
+			],
+			"caught": [
+				"It cleared me by inches. It is not supposed to clear me."
+			],
+			"heavy": [
+				"That creak is the sound of quality."
+			],
+			"gone": [
+				"And there goes the tallest thing I ever lived under."
+			]
+		},
+		"walburga": {
+			"taunt": [
+				"Nobody breathe. Not you, dear, you may stop altogether.",
+				"I shall see your boulder, and raise you a roof.",
+				"Go on. Pick a card. Any card. Not THAT one."
+			],
+			"shaken": [
+				"Who sneezed?",
+				"It is a perfectly sound house. It is held up by confidence."
+			],
+			"ouch": [
+				"Oh! I had that up my sleeve!"
+			],
+			"fall": [
+				"Fold! Fooold!"
+			],
+			"beaten": [
+				"Shall we say best of three?",
+				"I had a very good hand. I had several."
+			],
+			"landed": [
+				"Fifty-two. Somebody will have to pick them up, and it will not be me."
+			],
+			"struck": [
+				"I never bet against weather. I ought to have said so."
+			],
+			"cuckoo": [
+				"Everybody out. I believe that is my trick."
+			],
+			"caught": [
+				"She has better hands than I have, and she has none."
+			],
+			"gone": [
+				"I had four shillings on Thursday for that."
+			]
+		},
+		"balduin": {
+			"taunt": [
+				"You cannot tax the SKY, cousin!",
+				"Come up! It is glorious! Bring a coat!",
+				"Is that you down there, or is it a cow? Moo, if it is you."
+			],
+			"shaken": [
+				"Bit of a breeze getting up.",
+				"Lighten the load! Throw out Eberhard!"
+			],
+			"ouch": [
+				"Ha! Only a flesh balloon!"
+			],
+			"fall": [
+				"I have been meaning to come dooown!"
+			],
+			"beaten": [
+				"Any landing one is shouted at after is a good landing.",
+				"Up like a balloon. Down like the rest of the balloon."
+			],
+			"landed": [
+				"Ground. I had forgotten. It is very hard, is it not?"
+			],
+			"posted": [
+				"Whoosh! I should like to go in that."
+			],
+			"leaking": [
+				"That is good air, that! I could be USING that!"
+			],
+			"struck": [
+				"Everybody let go of anything metal. And of me."
+			],
+			"cuckoo": [
+				"Out we come! Wave to the King!"
+			],
+			"stopped": [
+				"We appear to be stuck. I am used to it. Usually there is a tree."
+			]
+		},
+		"kunigunde": {
+			"taunt": [
+				"I read your letters. The spelling was the best part.",
+				"Return to sender. That is you. You are the sender.",
+				"We are closed. There is a notice. I posted it to you."
+			],
+			"shaken": [
+				"That is mishandling.",
+				"That was marked FRAGILE. I am marked FRAGILE."
+			],
+			"ouch": [
+				"Ow! That needs a stamp!"
+			],
+			"fall": [
+				"Going second claaass!"
+			],
+			"beaten": [
+				"I regret to inform you.",
+				"Nine years of complaints, and he delivers them all by hand."
+			],
+			"landed": [
+				"Left with a neighbour, then."
+			],
+			"posted": [
+				"Something is coming through. It is rather large for a birthday.",
+				"Who has put a WHAT in the post?"
+			],
+			"leaking": [
+				"The post is escaping! That is an offence!"
+			],
+			"cuckoo": [
+				"Four o'clock collection! Everybody out!"
+			],
+			"stopped": [
+				"This will put the whole of Thursday back."
+			]
+		},
+		"eberhard": {
+			"taunt": [
+				"You are late. You were late at eleven minutes past, and you are later now.",
+				"Tick. That is all I have to say to you. Tock.",
+				"I have timed you. It is not long."
+			],
+			"shaken": [
+				"Do not touch the hands! ONE does not touch the HANDS!",
+				"That will be four seconds a week, that."
+			],
+			"ouch": [
+				"At seventeen minutes to! Of all times!"
+			],
+			"fall": [
+				"Not NOOOOOW!"
+			],
+			"beaten": [
+				"Time has stopped. I shall never hear the last of it.",
+				"For the first time in forty years, I do not know when it is."
+			],
+			"landed": [
+				"Two point one seconds. I should have said two point three."
+			],
+			"cuckoo": [
+				"There! To the second! Out, everybody, out, OUT!",
+				"Cuckoo! I say, cuckoo! We could not afford the bird."
+			],
+			"stopped": [
+				"It has STOPPED. We are OUT. We cannot be OUT when it has STOPPED!",
+				"Somebody wind it! I have the key! The key is INSIDE!"
+			],
+			"earthed": [
+				"Three seconds from the flash to the bang. No. None."
+			],
+			"posted": [
+				"Down the pipe in one and a half. Not bad, for an amateur."
+			],
+			"struck": [
+				"That was very nearly on time."
+			]
+		},
+		"roswitha": {
+			"taunt": [
+				"Ssh. She has only just dropped off.",
+				"Would you mind throwing something LIGHTER?",
+				"Look. LOOK. No, you frightened it. You are frightening all of it."
+			],
+			"shaken": [
+				"It is all right, little one. It is only the house.",
+				"You are ruffling us."
+			],
+			"ouch": [
+				"Peep."
+			],
+			"fall": [
+				"It is easy, you simply fla-aaap!"
+			],
+			"beaten": [
+				"I had forty-one kinds in there. Now I have none, and a King.",
+				"She will not come back, you know. I would not."
+			],
+			"landed": [
+				"I believe I am nesting."
+			],
+			"caught": [
+				"Oh, WELL caught! Did you see her? Did you SEE her?",
+				"She thinks it is an egg. Nobody is to tell her."
+			],
+			"heavy": [
+				"She is only settling. They do like to settle.",
+				"She has put on a little weight. It is iron."
+			],
+			"gone": [
+				"Goodbye! Write! She cannot write. Oh, dear."
+			],
+			"struck": [
+				"Every bird in the county just sat down."
+			],
+			"cuckoo": [
+				"That is not what a cuckoo sounds like at ALL."
+			]
+		},
+		"leberecht": {
+			"taunt": [
+				"Who is that? Is it the baby? He has got a beard.",
+				"I was on this branch when it was a stick.",
+				"You have your great-grandfather's arm. He could not hit anything either."
+			],
+			"shaken": [
+				"Is it the spring already?",
+				"In my day a wall stayed where one had put it."
+			],
+			"ouch": [
+				"Ah. There is that knee again."
+			],
+			"fall": [
+				"I shall be down in a miiinute..."
+			],
+			"beaten": [
+				"Is it over? Did we win? Which are we?",
+				"I knew this would end badly. I said so at the wedding. The first one."
+			],
+			"landed": [
+				"Much better. I ought to have come down in the nineties."
+			],
+			"posted": [
+				"There is something in the pipe. In my day it was only draughts."
+			],
+			"leaking": [
+				"Can anybody else feel that? No? Then I shall keep it."
+			],
+			"home/taunt": [
+				"I thought this was my room. I have thought so since Easter.",
+				"Your father sat in that chair. He did not like it either."
+			]
+		},
+		"adelbert": {
+			"taunt": [
+				"Do not mind me. Nobody has.",
+				"I am only staying until the weather turns. I said that in the spring. In A spring.",
+				"Is this about the spoons? I was going to bring back the spoons."
+			],
+			"shaken": [
+				"Shall I move? I can move. I have not unpacked.",
+				"They will ask me to leave now. They always do, about now."
+			],
+			"ouch": [
+				"No, no. My own fault for standing here."
+			],
+			"fall": [
+				"I shall see myself ouuut!"
+			],
+			"beaten": [
+				"Would you happen to have a spare room?",
+				"That is eight houses. I am beginning to think it is me."
+			],
+			"landed": [
+				"Is anybody sleeping here?"
+			],
+			"earthed": [
+				"Better the rod than the lodger."
+			],
+			"struck": [
+				"That was where I usually stand!"
+			],
+			"posted": [
+				"Is it for me? It is never for me."
+			],
+			"cuckoo": [
+				"Hello! Good evening! I am going in again now!"
+			],
+			"stopped": [
+				"Am I to stay out here? I can stay out here. I have done worse."
+			],
+			"caught": [
+				"If she drops it, I did not see anything."
+			],
+			"gone": [
+				"Will she be wanting the nest?"
+			],
+			"home/taunt": [
+				"You were away such a lot. It seemed a pity about the bed.",
+				"I did look after it. I looked after the jam as well."
+			]
+		},
+		"irmgard": {
+			"taunt": [
+				"I said it would rain. I said so on Tuesday. Look at it.",
+				"You will catch your death out there. I hope you brought a scarf.",
+				"He will have somebody's eye out. Mark my words. It will be mine."
+			],
+			"shaken": [
+				"There. THERE. What did I say?",
+				"That is the damp getting in."
+			],
+			"ouch": [
+				"I KNEW it!"
+			],
+			"fall": [
+				"I told you sooo!"
+			],
+			"beaten": [
+				"Well, I am not surprised. I should like that noted.",
+				"It could have been worse. It was going to be. I had a list."
+			],
+			"landed": [
+				"In a PUDDLE. Naturally."
+			],
+			"earthed": [
+				"One day it will miss, you know."
+			],
+			"struck": [
+				"It has missed! It has MISSED! I said it would miss!"
+			],
+			"posted": [
+				"Do not open it. Nothing good ever came by pipe."
+			],
+			"leaking": [
+				"There is a draught. I have been saying there is a draught for YEARS."
+			],
+			"caught": [
+				"She will drop it. You watch. She will drop it on ME."
+			],
+			"heavy": [
+				"Is nobody else looking at that ceiling?"
 			]
 		}
 	}

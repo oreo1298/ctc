@@ -86,6 +86,16 @@ const STATURE: Dictionary = {
 	"myfanwy": 1.64,
 	"ifor": 1.6,
 	"bronwen": 1.62,
+	"mother": 1.56,
+	"ruprecht": 1.95,
+	"walburga": 1.68,
+	"balduin": 1.76,
+	"kunigunde": 1.68,
+	"eberhard": 1.7,
+	"roswitha": 1.62,
+	"leberecht": 1.66,
+	"adelbert": 1.7,
+	"irmgard": 1.64,
 }
 ## role: [clip, speed, mood, which way they face if not at us].
 const ROLES: Dictionary = {
