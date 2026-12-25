@@ -1,0 +1,344 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Siegefall building catalogue",
+	"description": "What the drawing office has to offer: walls, roofs, rooms, pieces, people. Ids are written into castle codes, so they are never renamed.",
+	"type": "object",
+	"additionalProperties": false,
+	"required": [
+		"walls",
+		"tops",
+		"rooms",
+		"pieces",
+		"people",
+		"roles",
+		"sites",
+		"skies",
+		"guards"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"walls": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"id",
+					"name",
+					"material",
+					"style",
+					"course",
+					"thick",
+					"floor"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9_-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"material": {
+						"type": "string",
+						"minLength": 1
+					},
+					"style": {
+						"type": "string",
+						"minLength": 1
+					},
+					"course": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"thick": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"tough": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"heavy": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"floor": {
+						"enum": [
+							"wood",
+							"ice"
+						]
+					}
+				}
+			}
+		},
+		"tops": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"id",
+					"name"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9_-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"blurb": {
+						"type": "string",
+						"minLength": 1
+					}
+				}
+			}
+		},
+		"rooms": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"id",
+					"name"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9_-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"window": {
+						"type": "boolean"
+					}
+				}
+			}
+		},
+		"pieces": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"id",
+					"name",
+					"group",
+					"material",
+					"style",
+					"size"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9_-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"group": {
+						"enum": [
+							"masonry",
+							"furniture",
+							"mischief"
+						]
+					},
+					"material": {
+						"type": "string",
+						"minLength": 1
+					},
+					"style": {
+						"type": "string"
+					},
+					"shape": {
+						"enum": [
+							"rect",
+							"tri",
+							"circle"
+						]
+					},
+					"size": {
+						"type": "array",
+						"items": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"min": {
+						"type": "array",
+						"items": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"max": {
+						"type": "array",
+						"items": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"minItems": 2,
+						"maxItems": 2
+					},
+					"tough": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"heavy": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"stiff": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"hang": {
+						"type": "boolean",
+						"description": "Wants something above it to hang from."
+					}
+				}
+			}
+		},
+		"people": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"id",
+					"name",
+					"from"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9_-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"kind": {
+						"enum": [
+							"knight",
+							"goat"
+						]
+					},
+					"from": {
+						"type": "string",
+						"minLength": 1
+					},
+					"width": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"height": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					}
+				}
+			}
+		},
+		"roles": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"id",
+					"name"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9_-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"width": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					},
+					"height": {
+						"type": "number",
+						"exclusiveMinimum": 0
+					}
+				}
+			}
+		},
+		"sites": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"id",
+					"name"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9_-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					}
+				}
+			}
+		},
+		"skies": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [
+					"id",
+					"name"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9_-]+$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					}
+				}
+			}
+		},
+		"guards": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			},
+			"minItems": 1
+		}
+	}
+}
