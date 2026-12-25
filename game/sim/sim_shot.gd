@@ -11,6 +11,8 @@ const WIND_ACCEL: float = 0.35
 const PUNCH: float = 0.8
 ## What a balloon leaves of its speed.
 const SILK: float = 0.3
+## The same for iron and chains, which mind it less.
+const SILK_IRON: float = 0.52
 ## Snow that has been rolled on, kg/m².
 const SNOW: float = 700.0
 const STILL_TICKS: int = 24
@@ -140,7 +142,10 @@ func set_wind_accel(mps2: float) -> void:
 
 
 func can_trick() -> bool:
-	return not (trick_used or done or _spent or in_pipe) and str(ammo.get("tap_action", "none")) != "none"
+	return (
+		not (trick_used or done or _spent or in_pipe)
+		and str(ammo.get("tap_action", "none")) != "none"
+	)
 
 
 func use_trick() -> void:
@@ -162,10 +167,10 @@ func punch_through(easing: float) -> void:
 		linear_velocity = linear_velocity.lerp(pre_velocity, easing * PUNCH)
 
 
-## Twelve square metres of silk round it. Iron and chains mind less.
+## Twelve square metres of silk round it.
 func smothered() -> void:
 	if not done:
-		linear_velocity = pre_velocity * (0.7 if cutting() >= 2.0 else SILK)
+		linear_velocity = pre_velocity * (SILK_IRON if cutting() >= 2.0 else SILK)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:

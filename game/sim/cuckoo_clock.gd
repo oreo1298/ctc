@@ -10,10 +10,10 @@ extends RefCounted
 ## everybody wherever they happen to be.
 
 ## Seconds a tray takes one way, and that the works clear their throat before.
-const SLIDE: float = 0.9
+const SLIDE: float = 1.7
 const WHIRR: float = 1.4
 ## How far the pendulum swings, radians, and how long a swing takes, s.
-const SWING: float = 0.42
+const SWING: float = 0.34
 const BEAT: float = 2.0
 ## A tray this far out (0-1) has somebody on it who can be seen.
 const SHOWN: float = 0.35
@@ -30,6 +30,7 @@ var _bob: SimPart = null
 var _pivot: Vector2 = Vector2.ZERO
 var _long: float = 100.0
 var _doors: Array[SimPart] = []
+var _doors_mind: int = 0
 var _state: StringName = &"in"
 ## Everybody was out when it stopped.
 var _caught: bool = false
@@ -46,12 +47,13 @@ func _init(sim: Simulation, rule: Dictionary) -> void:
 	_bob.freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
 	_bob.freeze = true
 	for t: Dictionary in rule["trays"]:
-		trays.append(Carrier.new(sim, {"part": t["part"], "kind": "rise"}))
+		trays.append(Carrier.new(sim, {"part": t["part"], "kind": "tray"}))
 		var door: SimPart = sim.part_named(str(t["door"]))
 		door.vessel = true
 		door.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 		door.freeze = true
 		_doors.append(door)
+		_doors_mind = door.collision_mask
 
 
 func trim() -> void:
@@ -70,21 +72,19 @@ func how_far(ticks_from_now: float = 0.0) -> float:
 	return _out_at(time + (0.0 if stopped else ticks_from_now / Units.TICKS_PER_SECOND))
 
 
-## Metres the tray under somebody will have moved by then.
-func ahead(b: SimBody, ticks: float) -> Vector2:
+## Metres from where somebody is to where they will be once they are out.
+func to_the_front(b: SimBody) -> Vector2:
+	if stopped:
+		return Vector2.ZERO
 	for i: int in trays.size():
 		if trays[i].has_crew(b):
-			var by: float = float(_rule["trays"][i]["by"])
-			return Vector2((how_far(ticks) - how_far()) * by, 0.0)
+			return Vector2((1.0 - how_far()) * float(_rule["trays"][i]["by"]), 0.0)
 	return Vector2.ZERO
 
 
-## Is this somebody who comes and goes, and will they be out by then?
-func shows(b: SimBody, ticks: float) -> bool:
-	for t: Carrier in trays:
-		if t.has_crew(b):
-			return how_far(ticks) > 0.95
-	return true
+## Will everybody be out by then? Never mind, once it has stopped.
+func shows(ticks: float) -> bool:
+	return stopped or how_far(ticks) > 0.95
 
 
 func tick() -> void:
@@ -108,7 +108,7 @@ func tick() -> void:
 func _stop() -> void:
 	stopped = true
 	_caught = how_far() > SHOWN
-	_sim.emit(&"clock", {"s": &"stopped", "k": how_far()})
+	_sim.emit(&"clock", {"s": &"stopped", "out": how_far()})
 	if not _bob.gone:
 		_bob.pre_velocity = Vector2.ZERO
 
@@ -128,7 +128,7 @@ func _strike_or_not() -> void:
 	_state = s
 	if s == &"strike":
 		strikes += 1
-	_sim.emit(&"clock", {"s": s, "n": strikes, "k": how_far()})
+	_sim.emit(&"clock", {"s": s, "n": strikes, "out": how_far()})
 
 
 func _swing() -> void:
@@ -152,6 +152,7 @@ func _mind_the_door(i: int, k: float) -> void:
 	if open == (d.collision_layer == 0):
 		return
 	d.collision_layer = 0 if open else SimBody.Layer.PARTS
+	d.collision_mask = 0 if open else _doors_mind
 	_sim.emit(&"door", {"id": d.eid, "open": open})
 
 

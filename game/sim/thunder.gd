@@ -58,9 +58,7 @@ func _top_of(b: SimBody) -> Vector2:
 	if b is SimActor:
 		var a := b as SimActor
 		return a.position - Vector2(0.0, float(a.def.get("height", 1.6)) * 0.5 * Units.PX_PER_M)
-	var poly: PackedVector2Array = (
-		b.transform * ShapeGeometry.polygon_for((b as SimPart).spec)
-	)
+	var poly: PackedVector2Array = b.transform * ShapeGeometry.polygon_for((b as SimPart).spec)
 	var best: Vector2 = poly[0]
 	for q: Vector2 in poly:
 		if q.y < best.y - 1.0:

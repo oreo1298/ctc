@@ -201,10 +201,16 @@ class Castle:
             x, y = (a.get("hideouts") or [a])[0]["pos"]
             solid.append(({"id": a["name"], "pos": [x, y]}, outline(
                 {"pos": [x, y + a.get("height", 1.6) / 2], "size": [a.get("width", 0.62), a.get("height", 1.6)]})))
+        # Limbs grow out of each other, and out of a trunk.
+        grown = lambda p: p.get("tag") in ("limb", "twig", "trunk") or any("limb" in t for t in tags(p))
+        named = {p["id"]: p for p in self.d["parts"] if "id" in p}
+        tags = lambda p: [named[n].get("tag", "") for n in p.get("held", []) if n in named]
         bad = 0
         for i, (p, pp) in enumerate(solid):
             for q, qq in solid[:i]:
                 if frozenset((p.get("id"), q.get("id"))) in joined:
+                    continue
+                if grown(p) and grown(q):
                     continue
                 deep = overlap(pp, qq)
                 if deep > slack:

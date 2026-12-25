@@ -10,9 +10,11 @@ extends RefCounted
 ## A pipe with a piece missing delivers to wherever the piece was.
 
 ## How near (px) the middle of a funnel a shot has to pass.
-const MOUTH: float = 78.0
+const MOUTH: float = 100.0
 ## A length of pipe this far (px) from where it was put is no pipe.
 const ASTRAY: float = 40.0
+## How far (px) from the end of the pipe it is properly out of it.
+const CLEAR: float = 58.0
 ## Whoever goes this soon after a delivery (ticks) had it coming.
 const LATELY: int = 110
 
@@ -64,7 +66,9 @@ func _gets_in(s: SimShot, funnel: Dictionary) -> bool:
 	var into: Vector2 = Units.to_px(Units.vec2(way[1])) - at
 	if s.linear_velocity.dot(into) <= 0.0:
 		return false
-	return Geometry2D.get_closest_point_to_segment(at, s.prev_pos, s.position).distance_to(at) < MOUTH
+	return (
+		Geometry2D.get_closest_point_to_segment(at, s.prev_pos, s.position).distance_to(at) < MOUTH
+	)
 
 
 func _post(s: SimShot, i: int) -> void:
@@ -112,7 +116,7 @@ func _carry(id: int) -> void:
 func _deliver(s: SimShot, at: Vector2, dir: Vector2, job: Dictionary, lost: bool) -> void:
 	_under_way.erase(s.eid)
 	var out: Dictionary = _rule["out"][int(job["to"])]
-	s.position = at
+	s.position = at + dir * CLEAR
 	s.out_of_pipe(dir * float(out.get("spit", 14.0)) * Units.PX_PER_M)
 	_last = _sim.tick
 	delivered += 1

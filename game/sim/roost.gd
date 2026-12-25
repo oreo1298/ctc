@@ -16,6 +16,8 @@ const AGAIN: int = 40
 ## A nest this far (px) from where it was built is firewood.
 const ASTRAY: float = 85.0
 const LATELY: int = 320
+## Ticks after that until everybody knows how it went.
+const SETTLE: int = 90
 
 ## Kilograms of ours it has collected, and how many things.
 var hoard: float = 0.0
@@ -29,6 +31,7 @@ var _at: Vector2 = Vector2.ZERO
 var _carrying: Dictionary = {}
 var _rest: int = 0
 var _gave_at: int = -100000
+var _laid_at: int = -100000
 
 
 func _init(sim: Simulation, rule: Dictionary) -> void:
@@ -97,6 +100,7 @@ func _put_down() -> void:
 	var what: Dictionary = _carrying
 	_carrying = {}
 	_rest = AGAIN
+	_laid_at = _sim.tick
 	var def: Dictionary = what["ammo"]
 	var fx: Variant = def.get("effect", {})
 	_sim.emit(&"laid", {"n": things, "p": Units.to_m(_at), "ammo": def.get("id", "")})
@@ -114,22 +118,25 @@ func _put_down() -> void:
 	var r: float = clampf(float(what["r"]), 0.2, 0.42)
 	# Between the others, one to the left, one to the right.
 	var side: float = [0.0, -0.75, 0.75, -0.4, 0.4][things % 5]
-	_sim.add_piece(
-		{
-			"shape": "circle",
-			"material": str(def.get("material", "stone")),
-			"radius": r,
-			"size": Vector2(r, r) * 2.0,
-			"pos": Units.to_m(_at) + Vector2(side, 0.6),
-			"style": "clutch",
-			"tag": "clutch",
-			"tough": 6.0,
-		}
+	(
+		_sim
+		. add_piece(
+			{
+				"shape": "circle",
+				"material": str(def.get("material", "stone")),
+				"radius": r,
+				"size": Vector2(r, r) * 2.0,
+				"pos": Units.to_m(_at) + Vector2(side, 0.6),
+				"style": "clutch",
+				"tag": "clutch",
+				"tough": 6.0,
+			}
+		)
 	)
 	if hoard >= float(_rule["bears"]):
 		_give()
 	else:
-		_sim.emit(&"creak", {"k": load_share(), "p": Units.to_m(_at)})
+		_sim.emit(&"creak", {"share": load_share(), "p": Units.to_m(_at)})
 
 
 ## One too many.
@@ -146,6 +153,10 @@ func _give() -> void:
 func _leave() -> void:
 	flown = true
 	_sim.emit(&"flown", {"p": Units.to_m(_at), "n": things})
+
+
+func busy() -> bool:
+	return not _carrying.is_empty() or _sim.tick - _laid_at < SETTLE
 
 
 func to_blame() -> bool:

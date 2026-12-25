@@ -92,6 +92,10 @@ func _play(data: CastleData, seed_value: int) -> Dictionary:
 		var gust: float = float(plan.get("gust", 0.0))
 		while not data.gusts.is_empty() and absf(data.gust_at(sim.tick + 1) - gust) > 0.06:
 			await get_tree().physics_frame
+		# At a clock, wait until it will just have struck.
+		var there: float = float(plan.get("far", 0.0)) * Units.TICKS_PER_SECOND
+		while _clock(sim) != null and not _clock(sim).shows(there + rng.randf_range(0.0, 40.0)):
+			await get_tree().physics_frame
 		var curve: SwingCurve = _curves[int(plan["load"]) - 1]
 		# The thumb: a normal error in the moment of release.
 		var t: float = curve.time_at(float(plan["phase"])) + rng.randfn(0.0, error_ms / 1000.0)
@@ -198,6 +202,7 @@ func _hunch(sim: Simulation, rng: RandomNumberGenerator) -> Dictionary:
 				if v > best_v:
 					best_v = v
 					best = {"ammo": ammo, "load": load, "phase": f["phase"], "who": "a hunch"}
+					best["far"] = _seconds(sim, f["phase"], scale, f["goal"])
 	return best
 
 
@@ -216,6 +221,8 @@ func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) ->
 		if a.is_target and not a.is_out():
 			# People aim at the body, near enough.
 			goals[a as SimBody] = a.pos_m() + Vector2(rng.randfn(0.0, 0.25), rng.randfn(0.0, 0.25))
+			if _clock(sim) != null:
+				goals[a as SimBody] += _clock(sim).to_the_front(a)
 	if sim.marsh != null:
 		# From where they stand, a well-painted aunt is an aunt.
 		for p: SimPart in sim.marsh.plausible():
@@ -236,7 +243,9 @@ func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) ->
 							var v: float = _judge(
 								sim, f["goal"], f["phase"], scale, def, ammo, wind
 							)
-							plans.append({"phase": f["phase"], "who": _called(a), "v": v})
+							var plan: Dictionary = {"phase": f["phase"], "who": _called(a), "v": v}
+							plan["far"] = _seconds(sim, f["phase"], scale, f["goal"])
+							plans.append(plan)
 				for p: Dictionary in plans:
 					var bored: float = float(misses.get(p["who"], 0))
 					var v: float = (
@@ -249,7 +258,8 @@ func _choose(sim: Simulation, rng: RandomNumberGenerator, misses: Dictionary) ->
 							"load": load,
 							"phase": p["phase"],
 							"who": p["who"],
-							"gust": gust
+							"gust": gust,
+							"far": p.get("far", 0.0)
 						}
 	return best
 
@@ -288,6 +298,16 @@ func _ways(
 
 func _called(b: SimBody) -> String:
 	return (b as SimActor).actor_name if b is SimActor else "a board"
+
+
+func _clock(sim: Simulation) -> CuckooClock:
+	return sim.heights.clock if sim.heights != null else null
+
+
+## Seconds until it gets there.
+func _seconds(sim: Simulation, phase: float, scale: float, goal: Vector2) -> float:
+	var vx: float = maxf(sim.model.launch_velocity(phase, scale).x, 1.0)
+	return (goal.x - sim.launch_position(phase).x) / vx
 
 
 ## Off an awning and up again: which of a handful of arcs ends near somebody.

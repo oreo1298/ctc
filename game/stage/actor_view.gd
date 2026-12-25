@@ -119,6 +119,9 @@ const ROLES: Dictionary = {
 	"knit": ["idle-rail", 0.6, "smug"],
 	"sob": ["tired-hunched", 0.8, "beaten"],
 	"keep": ["idle-torch", 0.5, "calm"],
+	# As tall as he can.
+	"proud": ["idle-foldarms", 0.45, "smug", 0.25],
+	"spy": ["idle-torch", 0.35, "alert", -0.9],
 	# Up, and down, and up. For the good of the parish.
 	"pump": ["mining", 0.75, "alert", -1.15],
 	"forge": ["hammering", 0.75, "calm", -1.1],
@@ -143,6 +146,7 @@ const HANDS: Dictionary = {
 	"polish": {"r": "rag"},
 	"sob": {"l": "handkerchief"},
 	"keep": {"l": "candle"},
+	"spy": {"l": "spyglass"},
 	"forge": {"r": "hammer"},
 }
 

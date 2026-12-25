@@ -22,6 +22,8 @@ const EVEN: float = 0.96
 const AWAY: float = 2.0
 ## Anything faster than this (px/s) has not come to rest on it.
 const LANDED: float = 420.0
+## A tray is for one, and one is no taller than this, px.
+const TALL: float = 200.0
 ## A turtle that has been knocked on: seconds down, seconds until it looks out.
 const DUCK_DOWN: float = 0.16
 const DUCK_BACK: float = 2.6
@@ -83,7 +85,7 @@ func trim() -> void:
 	var back: Transform2D = _last.affine_inverse()
 	for id: int in _sim.bodies:
 		var p := _sim.bodies[id] as SimPart
-		if p != null and p != part and _over(back * p.position):
+		if p != null and p != part and kind != "tray" and _over(back * p.position):
 			_crew.append([p, back * p.home])
 	for a: SimActor in _sim.actors:
 		for h: Dictionary in a.hideouts:
@@ -102,6 +104,8 @@ func has_crew(b: SimBody) -> bool:
 
 
 func _over(local: Vector2) -> bool:
+	if kind == "tray":
+		return absf(local.x) < _half and local.y < 0.0 and local.y > -TALL
 	return absf(local.x) < _half + 40.0 and local.y < 60.0
 
 
@@ -221,7 +225,7 @@ func _plan() -> void:
 				turn = 0.022 * sin(k * PI) * (1.0 if steps % 2 == 0 else -1.0)
 		"walk":
 			_walk(now)
-		# "rise" goes where the dough tells it to.
+		# "rise" goes where the dough tells it to, and a "tray" when the clock does.
 	if _step >= 0:
 		_step += 1
 		if _step > _step_ticks:

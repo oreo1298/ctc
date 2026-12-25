@@ -51,6 +51,8 @@ const WET_MORTAR: float = 0.55
 const BEAM_EVERY: int = 6
 const BEAM_LIGHTS: int = 42
 const BEAM_REACH_PX: float = 9000.0
+## What is left of a balloon's hurry when nobody holds on to it any more.
+const DAWDLE: float = 0.4
 ## Metres into the cloud at which something is no longer there.
 const CLOUD_DEEP: float = 1.6
 const LAUNCH_SNAP: float = 1.0 / 1024.0
@@ -569,6 +571,8 @@ func _tick_flow() -> void:
 		return
 	if _since_impact >= 0 and _since_impact < 45:
 		return
+	if heights != null and heights.busy():
+		return
 	_close_shot()
 
 
@@ -746,11 +750,22 @@ func _cut(k: SimLink, how: StringName, at_px: Vector2) -> void:
 	k.detach()
 	if k.b is SimPart:
 		(k.b as SimPart).let_loose = true
+		_up_and_away(k.b as SimPart)
 	if not k.visible_line():
 		return
 	var at: Vector2 = Units.to_m(at_px)
 	emit(&"cut", {"id": k.id, "how": how, "p": at})
 	score.link_cut(how, at)
+
+
+## A balloon with nothing left to hold up is in no hurry.
+func _up_and_away(p: SimPart) -> void:
+	if not p.spec.has("lift"):
+		return
+	for k: SimLink in links:
+		if not k.cut and (k.a == p or k.b == p):
+			return
+	p.gravity_scale = -DAWDLE
 
 
 func _light_link(k: SimLink) -> void:
@@ -766,6 +781,10 @@ func remove_body(b: SimBody, how: StringName) -> void:
 		return
 	b.gone = true
 	bodies.erase(b.eid)
+	# By the next tick there is nothing left to untie them from.
+	for k: SimLink in links:
+		if not k.cut and (k.a == b or k.b == b):
+			_cut(k, &"broke", k.anchor_a() if k.b == b else k.anchor_b())
 	if b is SimShot:
 		_live.erase(b)
 	remove_child(b)

@@ -131,7 +131,7 @@
   "grievance": ["Uncle Ruprecht's house is taller than mine.", "He had it measured. He had MINE measured. He sent me both numbers, framed.", "Look at him, Pip. Up there. In this weather."],
   "verdict": "We measured it again. It came out rather shorter.",
   "supply": {"boulder": -1, "chain": 1, "iron": 2},
-  "par": {"gold": 4, "silver": 6, "bronze": 9},
+  "par": {"gold": 3, "silver": 4, "bronze": 7},
   "heights": {"lightning": {"rod": "rod", "earth": 0}},
   "tells": [
     {"part": "rod"},

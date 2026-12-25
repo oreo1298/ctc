@@ -26,7 +26,7 @@ d["grievance"] = [
 ]
 d["verdict"] = "We measured it again. It came out rather shorter."
 d["supply"] = {"boulder": -1, "chain": 1, "iron": 2}
-d["par"] = {"gold": 4, "silver": 6, "bronze": 9}
+d["par"] = {"gold": 3, "silver": 4, "bronze": 7}
 S = {"style": "ashlar"}
 
 

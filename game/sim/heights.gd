@@ -6,6 +6,7 @@ extends RefCounted
 ## "heights" entry (docs/LEVEL_FORMAT.md):
 ##   lightning  strikes the highest thing standing after every shot (Thunder)
 ##   cards      parts tagged "card" are counted when they come down
+##   pruning    limbs, and who was sitting on them
 ##   ceiling    metres up at which somebody has left
 ##   post       pipes that deliver whatever gets into them (TubePost)
 ##   roost      something large on the roof that collects stones (Roost)
@@ -30,7 +31,9 @@ var mother: Mother = null
 
 var _sim: Simulation
 var _rules: Dictionary = {}
-var _cards: Array[SimPart] = []
+## Ids, because a card that is gone is really gone.
+var _cards: Array[int] = []
+var _card_at: Vector2 = Vector2.ZERO
 var _pruned_at: int = -100000
 
 
@@ -67,14 +70,20 @@ func new_shot() -> void:
 	for id: int in _sim.bodies:
 		var p := _sim.bodies[id] as SimPart
 		if p != null and p.tag == &"card" and p.generation == 0 and not _is_down(p):
-			_cards.append(p)
+			_cards.append(id)
+			_card_at = Units.to_m(p.home)
 
 
 func _is_down(p: SimPart) -> bool:
-	if not is_instance_valid(p) or p.gone:
+	if p == null or p.gone:
 		return true
 	var was: float = Units.rot_to_godot(float(p.spec.get("rot", 0.0)))
 	return p.position.distance_to(p.home) > SLID or absf(angle_difference(p.rotation, was)) > FLAT
+
+
+## Somebody has it and has not put it down yet.
+func busy() -> bool:
+	return roost != null and roost.busy()
 
 
 func shot_over() -> void:
@@ -119,11 +128,11 @@ func tick() -> void:
 
 func _count_cards() -> void:
 	var down: int = 0
-	for p: SimPart in _cards:
-		if _is_down(p):
+	for id: int in _cards:
+		if _is_down(_sim.bodies.get(id) as SimPart):
 			down += 1
 	if down >= PICKUP:
-		_sim.score.award(&"fifty_two_pickup", Units.to_m(_cards[0].home))
+		_sim.score.award(&"fifty_two_pickup", _card_at)
 		_cards.clear()
 
 

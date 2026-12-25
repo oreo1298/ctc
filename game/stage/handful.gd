@@ -26,6 +26,8 @@ static func of(what: String) -> Bundle:
 			_open_book(b, Color(0.5, 0.42, 0.42), 0.11, 0.17)
 		"astrolabe":
 			_astrolabe(b)
+		"spyglass":
+			_spyglass(b)
 		"mallet":
 			_mallet(b)
 		"hammer":
@@ -224,6 +226,22 @@ static func _open_book(b: Bundle, cover: Color, wide: float, tall: float) -> voi
 				0.001
 			)
 	b.move(Transform3D.IDENTITY)
+
+
+## Three brass draws, up to the eye and a little to one side of it.
+static func _spyglass(b: Bundle) -> void:
+	var from := Vector3(0.0, 0.03, -0.1)
+	var along: Vector3 = Vector3(0.0, 0.16, 1.0).normalized()
+	for k: int in 3:
+		var a: Vector3 = from + along * (0.13 * k)
+		var r: float = 0.017 + 0.007 * k
+		var draw: String = "leather" if k == 2 else "bronze"
+		b.on(draw).tube(PackedVector3Array([a, a + along * 0.14]), r, 14)
+		b.on("gold").tube(
+			PackedVector3Array([a + along * 0.125, a + along * 0.143]), r + 0.0035, 14
+		)
+	var far: Vector3 = from + along * 0.4
+	b.on("glass").tube(PackedVector3Array([far, far + along * 0.004]), 0.028, 14)
 
 
 static func _astrolabe(b: Bundle) -> void:

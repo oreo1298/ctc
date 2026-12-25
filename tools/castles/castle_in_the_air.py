@@ -23,7 +23,7 @@ d["grievance"] = [
 ]
 d["verdict"] = "It is on my land now. That will be nine years, with interest."
 d["supply"] = {"boulder": -1, "scatter": 2, "iron": 1}
-d["par"] = {"gold": 4, "silver": 6, "bronze": 9}
+d["par"] = {"gold": 3, "silver": 4, "bronze": 6}
 d["firm"] = 8
 
 D = 9.0
@@ -54,7 +54,7 @@ c.on(40.0, D, 0.8, 0.75, "wood", style="desk", heavy=0.6)
 c.on(38.7, D, 0.6, 0.9, "wood", style="jar", heavy=0.6)
 
 # ---------------------------------------------------------------- the balloons ---
-LIFT = 2.5
+LIFT = 2.6
 
 
 def balloon(name, x, y, r, foot, deck, lift, tone=1.0):
@@ -83,7 +83,7 @@ c.link("rope", "balloon_5", [PX + 1.0, P - 0.05], [PX, 16.95], a="annexe", tough
 c.link("rope", "annexe", [PX, 3.0], [PX, P - 0.28], tough=0.8)
 
 # ------------------------------------------------------------- and the look-out ---
-B, BX = 13.2, 23.6
+B, BX = 13.2, 25.2
 c.part(BX, B - 0.12, 1.7, 0.24, "wood", style="deck", id="basket", tag="deck", tough=2.4, damp=0.35, stiff=0.9)
 for x in (BX - 0.72, BX + 0.72):
     c.on(x, B, 0.2, 0.75, **W)

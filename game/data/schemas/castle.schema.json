@@ -518,7 +518,9 @@
 							"pump",
 							"forge",
 							"sob",
-							"keep"
+							"keep",
+							"proud",
+							"spy"
 						]
 					},
 					"pos": {
@@ -1108,6 +1110,10 @@
 				"cards": {
 					"const": true,
 					"description": "Parts tagged \"card\" are counted when they come down."
+				},
+				"pruning": {
+					"const": true,
+					"description": "Parts tagged \"limb\" are branches, and whoever falls with one was pruned."
 				},
 				"ceiling": {
 					"type": "number",

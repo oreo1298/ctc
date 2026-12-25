@@ -228,7 +228,7 @@ func tick_rules() -> void:
 		damage(dmg, imp, _pending_point)
 		if gone:
 			if _striker != null and not _striker.gone:
-				if str(mat.get("fracture", "")) == "pop":
+				if _silken():
 					_striker.smothered()
 				else:
 					_striker.punch_through(clampf(1.0 - had / dmg, 0.0, 1.0))
@@ -281,6 +281,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		var approach: float = absf((other_v - pre_velocity).dot(state.get_contact_local_normal(i)))
 		if approach < threshold:
 			continue
+		if _silken() and other is SimPart and (other as SimPart)._silken():
+			continue
 		if other is SimPart and (other as SimPart).springy():
 			_sprung_by = other
 			_sprung_n = state.get_contact_local_normal(i)
@@ -294,6 +296,11 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		)
 		if other is SimPart and (other as SimPart).stoic():
 			(other as SimPart).feel(self, ns, state.get_contact_local_position(i))
+
+
+## Two of these may bump into each other all day.
+func _silken() -> bool:
+	return str(mat.get("fracture", "")) == "pop"
 
 
 ## Can come to harm at all.
