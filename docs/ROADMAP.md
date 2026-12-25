@@ -16,8 +16,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | 4b | Saffron Reach (castles 9 to 16) | **done** |
 | 4c | Frostfang (castles 17 to 24) | **done** |
 | 4d | Mirefen (castles 25 to 32) | **done** |
-| 4e | Cinderreach (castles 33 to 40) | next |
-| 4f | Skyreach (castles 41 to 48) | |
+| 4e | Cinderreach (castles 33 to 40) | **done** |
+| 4f | Skyreach (castles 41 to 48) | next |
 | 5 | Castle editor on the new look and parts; performance tiers; packages; iOS | |
 
 ## 1.0 (classic)

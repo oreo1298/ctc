@@ -289,6 +289,36 @@ ducks.
 answer to the question of when the wedding was. She has never seen him before
 either. The King takes the wreath from his own funeral home with him.
 
+### 4.6 Cinderreach
+
+The side of the family that works for a living. They made his crown, which is
+why it is too large, and he has never paid. The Last Light, slag heaps that are
+still warm, and a realm in which *the building is busy*: it casts, bakes,
+hammers, burns and breathes, and none of it stops for a siege.
+
+| | Castle | Hook | What it teaches |
+|---|---|---|---|
+| 1 | **The Glass House** | *They live in a glass house, and they throw stones.* | Uncle Emlyn's aim gets better. Hurry, or hit him. |
+| 2 | **The Bakehouse** | *There is dough in the cellar, it has been rising since Monday, and nobody has told the people upstairs.* | The house takes itself apart. Fire bakes dough as hard as stone, frost puts it to sleep. |
+| 3 | **The Lodestone** | *The smith keeps a lodestone as big as a cart, and anything made of iron goes to it, whatever it was doing before.* | The best ammunition bends. Aim for the bend, or heat the stone. |
+| 4 | **The Hammer Mill** | *A hammer the size of a cow comes down every five seconds, and one anvil is all that stops it.* | Let the house do it. |
+| 5 | **The House on Fire** | *The house has been on fire since the spring, and one pump is all that keeps it to a single room.* | The target is not in the house. |
+| 6 | **The Bell Foundry** | *A cauldron of molten bronze hangs under the roof, and a wooden floor is no more to it than a suggestion.* | Chains, and what is underneath. |
+| 7 | **The Powder Works** (spectacle) | *Every shed has thick walls and a thin roof, so that it blows up politely, and one of them was built the wrong way round.* | Which end is the thin one. |
+| 8 | **The Dragon** (boss) | *There is a dragon, made of tin, six relatives and a pair of bellows, and whatever flies at its face comes out of the other side on fire.* | Shoot when it is out of breath. |
+
+**One block, eight trades.** What a castle does for a living is the `cinder`
+block in its file and one script beside the simulation (`game/sim/cinder.gd`).
+Iron answers to the magnet, wood to the fire and stone to the hammer, so the
+trades also work on whatever ends up in them by accident.
+
+**People get their own light here.** The sun stands behind the castles, which
+is what the look is for, and it turned the relatives into holes in the picture.
+A soft front light falls on people and nothing else (`limelight` in a look).
+
+**Great-Aunt Bronwen** rides in the dragon's head with the bill: eleven pounds,
+four shillings and sixpence, and the tin.
+
 ## 5. After the shot
 
 * The camera always comes home, and a tap brings it home at once.
@@ -441,7 +471,9 @@ Everything is sampled or recorded, rendered to files by Python scripts in
   it turns out to have been Grandmother's lullaby. Mirefen
   (`score_mirefen.py`) buries it: a slow funeral waltz for a small organ,
   mouth organ and low bells, and the only people dancing are the ones who
-  think he is dead.
+  think he is dead. Cinderreach (`score_cinderreach.py`) puts it to work: a
+  work song at 108 bpm in which the anvil has the off-beats, and a hymn in four
+  parts, because everybody there can sing and none of them will be asked twice.
 * **Foley** (`foley.py`, `game/sound/foley.gd`): about 200 effects, each
   layered from real recordings: a crack, a body, a low thump and a tail of
   debris. They are panned and dulled by distance, and share an outdoor reverb.
@@ -537,3 +569,7 @@ that no single one wins too easily.
 | 2026-12-24 | **Water rises, it does not flow.** When the gate of the Low House goes, the pool fills to a level over eleven seconds. Simulated water would cost more than the rest of the castle together and could not be aimed at any better. |
 | 2026-12-24 | **Painted relatives are honest.** The first boards could be told apart by how the moon shone on them, which made the hook a matter of screen brightness. Now they are lit like people, and the one sure way to tell is the one in the hook: a near miss makes the real ones duck. |
 | 2026-12-24 | **The King has a widow he never met.** The realm needed a reason to be petty about, and a funeral with the deceased in attendance was the best on offer. It stays dry: nobody is really dead, least of all him. |
+| 2026-12-25 | **The building is busy** (§4.6). Fen castles move; works castles *do* things, on their own clock, whether anybody shoots or not. Each trade is a small rule on top of the solver, not a simulation of a trade: the lodestone is a pull on iron, the dough a floor that rises a step a shot, the bronze thirty-four heavy drops that burn wood. |
+| 2026-12-25 | **The Bell Foundry lost its powder keg.** With one in the rack half the bot's games were over in two shots, and nobody ever saw the cauldron pour. Taking an easy answer away did more for the hook than anything done to the cauldron. |
+| 2026-12-25 | **A light for people only** (§4.6). Brighter rooms would have cost the sunset; brighter clothes would have looked painted. |
+| 2026-12-25 | **Fire has creases.** The old fireball was forty soft blobs on top of each other, and forty soft blobs are one flat one. Each is now a solid lump, white inside and black in the folds, and the smoke goes up behind the castle, where it hides nothing. Fire also has particles of its own, because a falling castle used to use them all up on dust. |

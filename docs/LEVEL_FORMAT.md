@@ -23,6 +23,7 @@ blocks, and a castle without the block never runs their code:
 | `gusts` | wind that comes and goes | `game/sim/simulation.gd` |
 | `winter` | the cold: ice that melts, icicles, thin ice, `quiet` (how much noise the slope puts up with), `snow` (where rolling things grow), `slick` ground, the `bear`, and `reply` (an engine that throws back) | `game/sim/winter.gd` |
 | `marsh` | the fen, see below | `game/sim/marsh.gd`, `carrier.gd` |
+| `cinder` | what people with a trade do, see below | `game/sim/cinder.gd` |
 | `tells` | which parts, links and ammo the hook is about; the bot that measures par tries these every other shot | `game/tools/bot/` |
 
 `water` is a list of `{x: [left, right], y, bottom, kind}`. `kind` is `water`
@@ -43,6 +44,24 @@ relative is a part tagged `decoy`, and `of` says whose likeness it is.
 * `vents`: hot springs that blow `high` metres `every` so many seconds. `plug`
   names the part that holds the lid down.
 * `decoys`: true when some of the family are such boards.
+
+`cinder` can hold:
+
+* `throws`: who throws a stone back after every shot (`by`), and how far from
+  our engine each one lands (`aim`; the last one repeats).
+* `dough`: a `part` that rises `by` metres after every shot, up to `steps`
+  times. Heat bakes it hard, frost stops it.
+* `magnet`: a `part` that pulls anything made of iron within `reach` metres,
+  shot included. Parts it holds from the start have it in `held`.
+* `hammer`: a `part` that comes down `every` so many seconds on the first of
+  its `beds` that is still there.
+* `pump`: the `parts` and the people (`by`) that keep the `burning` parts from
+  doing worse. `lag` is how long after losing either the house notices.
+* `crucible`: a `part` that pours so many `drops` of bronze when it falls.
+* `sheds`: true when powder stores blow out through their weakest side.
+* `dragon`: its `head`, its `bellows` and who works them (`by`), where its
+  `mouth` is, how far it `reach`es and how many seconds a `breath` takes to
+  come back.
 
 # Levels (v1)
 

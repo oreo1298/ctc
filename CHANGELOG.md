@@ -11,10 +11,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-### 2.0, the rebuild (branch `siegefall-2.0`, four realms so far)
+### 2.0, the rebuild (branch `siegefall-2.0`, five realms so far)
 - **A new look.** The physics stays flat, the picture is real 3D: a grim,
   muddy little war with real-looking people, stone-by-stone masonry, firelight
-  and four kinds of weather, over reasons that stay as petty as ever.
+  and five kinds of weather, over reasons that stay as petty as ever.
 - **Greenmantle Keep**, a castle of 128 pieces with rooms, furniture, a powder
   cellar, a drawbridge, a chandelier, a bell and seven characters.
 - **Seven more castles in Greenmantle**, each with an idea of its own: a house
@@ -38,6 +38,14 @@ All notable changes are documented here. The format follows
   that go off like a clock, the King's own funeral going by in boats, and an
   island that turns out to be a turtle. Ten more relatives, all of them by a
   marriage the King knows nothing about.
+- **Cinderreach**, eight castles among the slag heaps at sunset: a glass house
+  that throws stones, a cellar full of rising dough, a lodestone that bends
+  your iron shot, a hammer the size of a cow, a house that has been on fire
+  since the spring, a cauldron of bronze, a powder works built the wrong way
+  round, and a tin dragon that sets fire to whatever flies at it. Ten more
+  relatives, who made the King's crown and would like to be paid.
+- **Fire worth the name**: powder goes off in billows, white inside and sooty
+  in the folds, and the smoke no longer hides what it did.
 - **A war table** instead of a level list: the King's map, with every castle as
   a carved model that ends up lying exactly as you left it. Each realm has its
   own map, unrolled when the one before is finished.
