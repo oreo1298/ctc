@@ -10,8 +10,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 > **This is the 2.0 rebuild (branch `siegefall-2.0`).** The whole campaign is
 > there, *Greenmantle*, *Saffron Reach*, *Frostfang*, *Mirefen*, *Cinderreach* and
 > *Skyreach*: forty-eight castles in 3D, more than eighty relatives, a war table,
-> trophies, a band, replays and an ending. The castle editor, packages and iOS
-> still have to catch up with it. The title screen starts it, and the classic game (below) is still in the menu.
+> trophies, a band, replays, an ending, and a drawing office for castles of your
+> own. Packages and iOS still have to catch up with it. The title screen starts it, and the classic game (below) is still in the menu.
 > It is not on the repository's default branch yet, so name the branch when
 > you clone:
 >
@@ -25,6 +25,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 > [docs/DESIGN.md](docs/DESIGN.md) and [docs/ART_REVIEW.md](docs/ART_REVIEW.md).
 
 ![Siegefall 2.0: the title screen, with Greenmantle Keep](docs/screenshots/2.0/title.webp)
+
+![The drawing office, where players draw castles of their own](docs/screenshots/2.0/drawing-office.webp)
 
 A free and open-source 2D physics game. A petty king wants his rivals'
 castles flattened, and you have a trebuchet. Tap once to start the swing and
@@ -54,7 +56,6 @@ tap again to let go. The moment of release is your aim.
 | ![Seven materials, cracked](docs/screenshots/materials.png) | ![Each material breaks its own way](docs/screenshots/shatter.png) |
 | ![Saffron Reach at night](docs/screenshots/saffron.png) | ![The Frostfang Citadel under the aurora](docs/screenshots/frostfang.png) |
 | ![Level select](docs/screenshots/levels.png) | ![The void flask](docs/screenshots/void.png) |
-| ![The castle editor](docs/screenshots/editor.png) | ![Sharing a castle as a code](docs/screenshots/share.png) |
 
 <sub>Rendered by `make screenshots` (software OpenGL, the low-quality tier).</sub>
 

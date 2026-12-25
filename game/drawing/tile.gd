@@ -40,8 +40,12 @@ func setup(pic: Texture2D, what: String, size_px: Vector2, wide: bool = false) -
 	_name.max_lines_visible = 2
 	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_name.add_theme_font_override("font", UiTheme.body_font(680))
+	var font: Font = UiTheme.body_font(680)
+	_name.add_theme_font_override("font", font)
 	_name.add_theme_font_size_override("font_size", 14)
+	# With lines set this close, a label takes less room than it then needs.
+	if font.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x > size_px.x - 14.0:
+		_name.custom_minimum_size.y = font.get_height(14) * 2.0
 	_name.add_theme_constant_override("line_spacing", -4)
 	_name.add_theme_color_override("font_color", Paper.INK)
 	v.add_child(_name)

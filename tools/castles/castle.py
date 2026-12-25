@@ -219,7 +219,22 @@ class Castle:
                           f"{p.get('id') or p.get('style')} {p['pos']}")
         return bad
 
+    def close_up(self):
+        """Back walls reach the ceiling: nobody wants to see the sky over one."""
+        for m in self.d["rooms"]:
+            if "lean" in m:
+                continue
+            x0, y0, x1, y1 = m["rect"]
+            over = [p["pos"][1] - p["size"][1] / 2 for p in self.d["parts"]
+                    if "size" in p and p.get("shape", "rect") == "rect" and abs(p.get("rot", 0)) < 2
+                    and min(p["pos"][0] + p["size"][0] / 2, x1) - max(p["pos"][0] - p["size"][0] / 2, x0)
+                    > 0.6 * (x1 - x0)]
+            gap = min((y - y1 for y in over if y > y1 - 0.02), default=0)
+            if 0.03 < gap < 0.4:
+                m["rect"][3] = r(y1 + gap)
+
     def write(self):
+        self.close_up()
         out = ROOT / "game/data/castles" / f"{self.id}.json"
         old = json.loads(out.read_text()) if out.exists() else {}
         # Par is measured by the validator's human mode, not written here.

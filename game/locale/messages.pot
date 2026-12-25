@@ -9770,7 +9770,7 @@ msgid "What? WHAT?"
 msgstr ""
 
 #: data/catalogue.json
-msgid "Whatever was lying about"
+msgid "Whatever lay about"
 msgstr ""
 
 #: data/castles/going-down.json

@@ -3,7 +3,7 @@
 	"walls": [
 		{"id": "stone", "name": "Dressed stone", "material": "stone", "style": "ashlar", "course": 0.93, "thick": 0.8, "tough": 1.35, "heavy": 1.1, "floor": "wood"},
 		{"id": "brick", "name": "Brick", "material": "stone", "style": "brick", "course": 0.86, "thick": 0.7, "tough": 1.5, "heavy": 1.1, "floor": "wood"},
-		{"id": "rubble", "name": "Whatever was lying about", "material": "stone", "style": "rubble", "course": 0.94, "thick": 0.8, "tough": 0.9, "heavy": 1.0, "floor": "wood"},
+		{"id": "rubble", "name": "Whatever lay about", "material": "stone", "style": "rubble", "course": 0.94, "thick": 0.8, "tough": 0.9, "heavy": 1.0, "floor": "wood"},
 		{"id": "logs", "name": "Logs", "material": "wood", "style": "logs", "course": 0.6, "thick": 0.6, "tough": 2.6, "heavy": 1.4, "floor": "wood"},
 		{"id": "ice", "name": "Lake ice", "material": "glacier", "style": "ice_block", "course": 1.4, "thick": 0.9, "tough": 1.0, "heavy": 2.0, "floor": "ice"}
 	],

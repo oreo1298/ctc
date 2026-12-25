@@ -111,16 +111,16 @@
     {"name": "Sir Gottfried", "kind": "knight", "pos": [27.0, 1.5], "look": "knight", "role": "guard", "height": 1.6}
   ],
   "rooms": [
-    {"rect": [29.1, 1.5, 31.75, 4.1], "look": "bedroom", "on": "l0", "windows": [30.4]},
-    {"rect": [29.1, 4.72, 31.75, 7.32], "look": "study", "on": "l1", "windows": [30.4]},
+    {"rect": [29.1, 1.5, 31.75, 4.4], "look": "bedroom", "on": "l0", "windows": [30.4]},
+    {"rect": [29.1, 4.72, 31.75, 7.42], "look": "study", "on": "l1", "windows": [30.4]},
     {"rect": [29.1, 7.74, 31.75, 10.34], "look": "hall", "on": "l2", "windows": [30.4]},
     {"rect": [34.5, 1.5, 36.4, 4.45], "look": "cellar", "on": "h0"},
     {"rect": [37.4, 1.5, 39.3, 4.45], "look": "cellar", "on": "h1"},
     {"rect": [40.3, 1.5, 42.2, 4.45], "look": "cellar", "on": "h2"},
     {"rect": [34.45, 4.79, 42.25, 8.09], "look": "hall", "on": "hr", "windows": [35.5, 41.3], "banners": [37.35, 39.35]},
-    {"rect": [45.4, 1.5, 48.05, 4.1], "look": "store", "on": "r0", "windows": [46.7]},
-    {"rect": [45.4, 4.72, 48.05, 7.32], "look": "study", "on": "r1", "windows": [46.7]},
-    {"rect": [45.4, 7.84, 48.05, 10.44], "look": "bedroom", "on": "r2", "windows": [46.7]},
+    {"rect": [45.4, 1.5, 48.05, 4.4], "look": "store", "on": "r0", "windows": [46.7]},
+    {"rect": [45.4, 4.72, 48.05, 7.52], "look": "study", "on": "r1", "windows": [46.7]},
+    {"rect": [45.4, 7.84, 48.05, 10.54], "look": "bedroom", "on": "r2", "windows": [46.7]},
     {"rect": [45.4, 10.86, 48.05, 13.46], "look": "study", "on": "r3", "windows": [46.7]}
   ],
   "dressing": [],
