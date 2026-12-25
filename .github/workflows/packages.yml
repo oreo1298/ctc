@@ -65,7 +65,7 @@ jobs:
           path: ~/.cache/siegefall-dev
           key: export-toolchain-${{ hashFiles('toolchain.lock') }}
       - name: Bootstrap (packages, Godot, export templates, godot-rapier)
-        run: scripts/bootstrap.sh --yes --no-venv --no-gut
+        run: scripts/bootstrap.sh --yes --refresh --no-venv --no-gut
       - name: Packaging tools
         run: |
           sudo apt-get update -qq

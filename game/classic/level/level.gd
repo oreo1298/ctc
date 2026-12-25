@@ -711,9 +711,10 @@ func _go_next() -> void:
 func _run_autoplay() -> void:
 	if bot_mode and not _bot_reported and _autoplay.is_empty() and shots > 0:
 		# Last shot is done once every projectile settled and the world rests.
+		# A win may still be on its way when the next shot is already loaded.
 		if (
-			state == State.READY
-			or (state == State.SETTLING and _world_asleep() and not _won_pending)
+			not _won_pending
+			and (state == State.READY or (state == State.SETTLING and _world_asleep()))
 		):
 			_bot_report(false)
 			return
@@ -733,7 +734,9 @@ func _run_autoplay() -> void:
 		trebuchet.start_swing()
 		state = State.SWINGING
 		hud.fade_hint()
-	elif state == State.SWINGING and trebuchet.current_phase() >= float(shot["phase"]):
+	elif state == State.SWINGING and trebuchet.phase >= float(shot["phase"]):
+		# Not current_phase(): that adds the real time since the last frame, for
+		# fingers, and would make a proof depend on how busy the machine is.
 		trebuchet.release_at(float(shot["phase"]))
 		var tap: float = float(shot["tap"])
 		_pending_tap_tick = roundi(tap * Units.TICKS_PER_SECOND) if tap >= 0.0 else -1
