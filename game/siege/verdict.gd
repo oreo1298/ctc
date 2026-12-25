@@ -4,6 +4,58 @@ class_name Verdict
 extends RefCounted
 ## Turns a finished siege into something worth reading.
 
+# In order of how remarkable it is: the first that is true goes at the top of
+# the dispatch.
+# translated
+const HEADLINES: Dictionary = {
+	&"one_shot": "One stone. One. Tell everybody.",
+	&"up_in_the_world": "House leaves",
+	&"thunderstruck": "King blames weather. Weather declines to comment",
+	&"fifty_two_pickup": "House of cards folds",
+	&"return_to_sender": "Parcel returned to King, unopened",
+	&"first_class_post": "Delivered by hand, to the desk, with regrets",
+	&"last_straw": "Stork gives notice",
+	&"time_stood_still": "Time of defeat uncertain",
+	&"standing_room_only": "Relatives asked to stand up straight",
+	&"pruned": "Family tree cut back, hard",
+	&"down_in_the_world": "House comes down in the world",
+	&"topping_out": "Construction is now complete",
+	&"self_raising": "A light and even rise",
+	&"found_wanting": "A fair and balanced victory",
+	&"bottoms_up": "Drinks are on the house. So is the cellar",
+	&"family_tree": "The family tree has been pruned",
+	&"sunburn": "Too much sun, say doctors",
+	&"no_returns": "Goods returned, forcefully",
+	&"fireworks": "The display was much admired from a distance",
+	&"last_word": "Outlived, outlasted and outthrown: Grandmother",
+	&"woke_the_lodger": "Tenant complains of noise",
+	&"off_with_my_head": "King loses head, takes it well",
+	&"spoke_up": "Snow follows raised voices",
+	&"broke_the_ice": "The ice has been broken. Conversation has not improved",
+	&"all_downhill": "House moves, with contents",
+	&"own_medicine": "Dragon returns stone, warmer",
+	&"let_him_who": "Stone thrown in glass house. By the owner",
+	&"cast_in_bronze": "Bell poured early, and in the wrong room",
+	&"under_the_hammer": "House goes under the hammer",
+	&"well_risen": "Bakery outgrown by its bread",
+	&"nobody_on_the_pump": "Fire, at last, given a free hand",
+	&"magnetic_personality": "Family irons out its differences",
+	&"wrong_way_round": "Thin wall found to be facing the house",
+	&"out_of_puff": "Dragon stops for breath, and stops",
+	&"shaken_off": "Tenants leave as island departs",
+	&"burial_at_sea": "Funeral goes ahead, then down",
+	&"on_the_hour": "Bath taken. It has not been brought back",
+	&"excuse_me": "It was the cellar",
+	&"high_water": "The lake is back, and is staying",
+	&"sinking_feeling": "Property goes down again",
+	&"not_fooled": "King sees through several relatives",
+	&"slight_list": "House leans towards surrender",
+	&"defrosted": "A thaw, against all expectations",
+	&"full_house": "All of them at once!",
+	&"saved_by_the_bell": "Rung out of his own tower",
+	&"let_there_be_light": "Lights out at dinner",
+}
+
 
 static func sum_up(castle: CastleData, sim: Simulation) -> Dictionary:
 	var deeds: Array[Dictionary] = []
@@ -40,78 +92,9 @@ static func sum_up(castle: CastleData, sim: Simulation) -> Dictionary:
 ## The first line of the dispatch: the most remarkable thing that is true.
 static func _headline(sim: Simulation, medal: Scoring.Medal) -> String:
 	var st: Array[StringName] = sim.score.styles
-	if &"one_shot" in st:
-		return I18n.tr_noop("One stone. One. Tell everybody.")
-	if &"topping_out" in st:
-		return I18n.tr_noop("Construction is now complete")
-	if &"self_raising" in st:
-		return I18n.tr_noop("A light and even rise")
-	if &"found_wanting" in st:
-		return I18n.tr_noop("A fair and balanced victory")
-	if &"bottoms_up" in st:
-		return I18n.tr_noop("Drinks are on the house. So is the cellar")
-	if &"family_tree" in st:
-		return I18n.tr_noop("The family tree has been pruned")
-	if &"sunburn" in st:
-		return I18n.tr_noop("Too much sun, say doctors")
-	if &"no_returns" in st:
-		return I18n.tr_noop("Goods returned, forcefully")
-	if &"fireworks" in st:
-		return I18n.tr_noop("The display was much admired from a distance")
-	if &"last_word" in st:
-		return I18n.tr_noop("Outlived, outlasted and outthrown: Grandmother")
-	if &"woke_the_lodger" in st:
-		return I18n.tr_noop("Tenant complains of noise")
-	if &"off_with_my_head" in st:
-		return I18n.tr_noop("King loses head, takes it well")
-	if &"spoke_up" in st:
-		return I18n.tr_noop("Snow follows raised voices")
-	if &"broke_the_ice" in st:
-		return I18n.tr_noop("The ice has been broken. Conversation has not improved")
-	if &"all_downhill" in st:
-		return I18n.tr_noop("House moves, with contents")
-	if &"own_medicine" in st:
-		return I18n.tr_noop("Dragon returns stone, warmer")
-	if &"let_him_who" in st:
-		return I18n.tr_noop("Stone thrown in glass house. By the owner")
-	if &"cast_in_bronze" in st:
-		return I18n.tr_noop("Bell poured early, and in the wrong room")
-	if &"under_the_hammer" in st:
-		return I18n.tr_noop("House goes under the hammer")
-	if &"well_risen" in st:
-		return I18n.tr_noop("Bakery outgrown by its bread")
-	if &"nobody_on_the_pump" in st:
-		return I18n.tr_noop("Fire, at last, given a free hand")
-	if &"magnetic_personality" in st:
-		return I18n.tr_noop("Family irons out its differences")
-	if &"wrong_way_round" in st:
-		return I18n.tr_noop("Thin wall found to be facing the house")
-	if &"out_of_puff" in st:
-		return I18n.tr_noop("Dragon stops for breath, and stops")
-	if &"shaken_off" in st:
-		return I18n.tr_noop("Tenants leave as island departs")
-	if &"burial_at_sea" in st:
-		return I18n.tr_noop("Funeral goes ahead, then down")
-	if &"on_the_hour" in st:
-		return I18n.tr_noop("Bath taken. It has not been brought back")
-	if &"excuse_me" in st:
-		return I18n.tr_noop("It was the cellar")
-	if &"high_water" in st:
-		return I18n.tr_noop("The lake is back, and is staying")
-	if &"sinking_feeling" in st:
-		return I18n.tr_noop("Property goes down again")
-	if &"not_fooled" in st:
-		return I18n.tr_noop("King sees through several relatives")
-	if &"slight_list" in st:
-		return I18n.tr_noop("House leans towards surrender")
-	if &"defrosted" in st:
-		return I18n.tr_noop("A thaw, against all expectations")
-	if &"full_house" in st:
-		return I18n.tr_noop("All of them at once!")
-	if &"saved_by_the_bell" in st:
-		return I18n.tr_noop("Rung out of his own tower")
-	if &"let_there_be_light" in st:
-		return I18n.tr_noop("Lights out at dinner")
+	for what: StringName in HEADLINES:
+		if what in st:
+			return HEADLINES[what]
 	if sim.wrecked() > 0.75:
 		return I18n.tr_noop("There used to be a castle here")
 	match medal:

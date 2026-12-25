@@ -516,7 +516,7 @@ def main() -> None:
     p.add_argument("--vsco", required=True)
     p.add_argument("--vcsl", required=True)
     p.add_argument("--only", default="")
-    p.add_argument("--book", default="", help="another realm's score: saffron, frostfang, mirefen, cinderreach")
+    p.add_argument("--book", default="", help="another realm's score: saffron, frostfang, mirefen, cinderreach, skyreach")
     a = p.parse_args()
     names = [n for n in ([*STEMS] if a.book else [*STEMS, *STINGERS]) if not a.only or n in a.only.split(",")]
     with ProcessPoolExecutor(4) as pool:

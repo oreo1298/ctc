@@ -140,6 +140,10 @@ msgid "A minor. Two of them."
 msgstr ""
 
 #: data/workshop.json
+msgid "A night light"
+msgstr ""
+
+#: data/workshop.json
 msgid "A parasol"
 msgstr ""
 
@@ -1375,6 +1379,10 @@ msgstr ""
 msgid "Delete castle?"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Delivered by hand, to the desk, with regrets"
+msgstr ""
+
 #: data/lines.json
 msgid "Did I move? I did not move."
 msgstr ""
@@ -1503,6 +1511,10 @@ msgstr ""
 
 #: data/materials.json
 msgid "Dough"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Down in the world"
 msgstr ""
 
 #: data/lines.json
@@ -1710,6 +1722,10 @@ msgstr ""
 msgid "Everything must GO!"
 msgstr ""
 
+#: data/workshop.json
+msgid "Everything that has come for you since you moved out."
+msgstr ""
+
 #: data/lines.json
 msgid "Exactly as I drew it!"
 msgstr ""
@@ -1734,6 +1750,10 @@ msgstr ""
 msgid "Family tree"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Family tree cut back, hard"
+msgstr ""
+
 #: data/lines.json
 msgid "Fascinating. The ground is closer than I had it."
 msgstr ""
@@ -1748,6 +1768,10 @@ msgstr ""
 
 #: data/levels/mirefen/mirefen-09.json
 msgid "Fen Fort"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Fifty-two pick-up"
 msgstr ""
 
 #: data/lines.json
@@ -1784,6 +1808,10 @@ msgstr ""
 
 #: ui/siege_hud.gd
 msgid "Fireworks"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "First-class post"
 msgstr ""
 
 #: ui/yard_card.gd
@@ -1828,6 +1856,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Fold! Fooold!"
+msgstr ""
+
+#: data/workshop.json
+msgid "For the King. The engine is not afraid of the dark."
 msgstr ""
 
 #: data/workshop.json
@@ -2038,6 +2070,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "Going second claaass!"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Going up in the world"
 msgstr ""
 
 #: ui/hud.gd
@@ -2529,6 +2565,10 @@ msgid "Hot Welcome"
 msgstr ""
 
 #: siege/verdict.gd
+msgid "House comes down in the world"
+msgstr ""
+
+#: siege/verdict.gd
 msgid "House goes under the hammer"
 msgstr ""
 
@@ -2537,7 +2577,15 @@ msgid "House leans towards surrender"
 msgstr ""
 
 #: siege/verdict.gd
+msgid "House leaves"
+msgstr ""
+
+#: siege/verdict.gd
 msgid "House moves, with contents"
+msgstr ""
+
+#: siege/verdict.gd
+msgid "House of cards folds"
 msgstr ""
 
 #: data/lines.json
@@ -3980,6 +4028,10 @@ msgstr ""
 msgid "It has been raining on us off his gutters since Michaelmas, Pip."
 msgstr ""
 
+#: data/workshop.json
+msgid "It has been struck eleven times and has never once complained."
+msgstr ""
+
 #: data/lines.json
 msgid "It has gone very close, suddenly."
 msgstr ""
@@ -4076,6 +4128,10 @@ msgstr ""
 msgid "It is going! It is GOING! I said it would GO!"
 msgstr ""
 
+#: data/workshop.json
+msgid "It is grey. He was charged for blue."
+msgstr ""
+
 #: data/lines.json
 msgid "It is in the BEDS, now!"
 msgstr ""
@@ -4138,6 +4194,10 @@ msgstr ""
 
 #: data/castles/the-nest.json
 msgid "It is the size of a barn, Pip. It is sitting on what used to be a barn."
+msgstr ""
+
+#: data/workshop.json
+msgid "It is tied to the counterweight. Nobody has thought this through."
 msgstr ""
 
 #: siege/war_table.gd
@@ -4276,6 +4336,10 @@ msgstr ""
 msgid "It was the scales! It was always the scales!"
 msgstr ""
 
+#: data/workshop.json
+msgid "It was up her sleeve, holding up the east wing."
+msgstr ""
+
 #: data/lines.json
 msgid "It was very cheap."
 msgstr ""
@@ -4342,6 +4406,10 @@ msgstr ""
 
 #: data/lines.json
 msgid "King Grumbold"
+msgstr ""
+
+#: siege/verdict.gd
+msgid "King blames weather. Weather declines to comment"
 msgstr ""
 
 #: siege/verdict.gd
@@ -5010,6 +5078,10 @@ msgstr ""
 msgid "Nobody has asked me to say a few words. I have brought them anyway."
 msgstr ""
 
+#: data/workshop.json
+msgid "Nobody has told her. It has begun to tap."
+msgstr ""
+
 #: data/lines.json
 msgid "Nobody is dead in this house until I say so."
 msgstr ""
@@ -5573,6 +5645,10 @@ msgstr ""
 msgid "Paint it. Then paint it again."
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Parcel returned to King, unopened"
+msgstr ""
+
 #: data/lines.json
 msgid "Pardon?"
 msgstr ""
@@ -5767,6 +5843,10 @@ msgstr ""
 msgid "Property goes down again"
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "Pruned"
+msgstr ""
+
 #: data/lines.json
 msgid "Pump! PUMP! Where is the other end of the pump?"
 msgstr ""
@@ -5871,6 +5951,10 @@ msgstr ""
 msgid "Reed Roofs"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Relatives asked to stand up straight"
+msgstr ""
+
 #: data/lines.json
 msgid "Remember me as I was. A minute ago."
 msgstr ""
@@ -5910,6 +5994,10 @@ msgstr ""
 
 #: ui/hud.gd
 msgid "Retry"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Return to sender"
 msgstr ""
 
 #: data/lines.json
@@ -6392,6 +6480,10 @@ msgstr ""
 msgid "Six generations of Saffrons, in stone."
 msgstr ""
 
+#: data/workshop.json
+msgid "Six names have been unpicked. Yours is in pencil."
+msgstr ""
+
 #: data/lines.json
 msgid "Sixteen ounces! It was SIXTEEN OUNCES!"
 msgstr ""
@@ -6404,6 +6496,7 @@ msgstr ""
 msgid "Sky"
 msgstr ""
 
+#: data/campaign.json
 #: data/realms/skyreach.json
 msgid "Skyreach"
 msgstr ""
@@ -6607,6 +6700,10 @@ msgstr ""
 msgid "Stand well back! That is what I should have said the first time!"
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "Standing room only"
+msgstr ""
+
 #: ui/pause_card.gd
 #: ui/settings_card.gd
 msgid "Start again"
@@ -6653,12 +6750,20 @@ msgstr ""
 msgid "Stopped"
 msgstr ""
 
+#: siege/verdict.gd
+msgid "Stork gives notice"
+msgstr ""
+
 #: data/looks/tempest.json
 msgid "Storm Night"
 msgstr ""
 
 #: data/levels/skyreach/skyreach-07.json
 msgid "Storm Wall"
+msgstr ""
+
+#: data/workshop.json
+msgid "Storm blue"
 msgstr ""
 
 #: data/lines.json
@@ -7735,12 +7840,28 @@ msgstr ""
 msgid "The display was much admired from a distance"
 msgstr ""
 
+#: data/workshop.json
+msgid "The egg"
+msgstr ""
+
+#: data/workshop.json
+msgid "The engine now lets go at a quarter past."
+msgstr ""
+
 #: data/castles/painted-house.json
 msgid "The family has been told apart. Two of the paintings were better company."
 msgstr ""
 
 #: siege/verdict.gd
 msgid "The family tree has been pruned"
+msgstr ""
+
+#: data/workshop.json
+msgid "The family tree, in wool"
+msgstr ""
+
+#: data/workshop.json
+msgid "The fifth ace"
 msgstr ""
 
 #: data/castles/rocket-festival.json
@@ -7831,6 +7952,10 @@ msgstr ""
 msgid "The ink! It runs!"
 msgstr ""
 
+#: data/workshop.json
+msgid "The iron rod"
+msgstr ""
+
 #: data/castles/low-house.json
 msgid "The lake has moved back in. Uncle Joost is asking who is laughing now."
 msgstr ""
@@ -7840,11 +7965,19 @@ msgid "The lake is back, and is staying"
 msgstr ""
 
 #: data/workshop.json
+msgid "The last balloon"
+msgstr ""
+
+#: data/workshop.json
 msgid "The last of last winter"
 msgstr ""
 
 #: data/levels/frostfang/frostfang-12.json
 msgid "The last of my rivals sits in the coldest castle of all. Warm him up. Then down."
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "The last straw"
 msgstr ""
 
 #: ui/siege_hud.gd
@@ -7877,6 +8010,14 @@ msgstr ""
 
 #: data/workshop.json
 msgid "The other windmill"
+msgstr ""
+
+#: data/workshop.json
+msgid "The pendulum"
+msgstr ""
+
+#: data/workshop.json
+msgid "The pigeonholes"
 msgstr ""
 
 #: data/lines.json
@@ -8367,12 +8508,24 @@ msgstr ""
 msgid "Thunderhead"
 msgstr ""
 
+#: ui/siege_hud.gd
+msgid "Thunderstruck"
+msgstr ""
+
 #: data/lines.json
 msgid "Tick. That is all I have to say to you. Tock."
 msgstr ""
 
 #: data/lines.json
 msgid "Time has stopped. I shall never hear the last of it."
+msgstr ""
+
+#: siege/verdict.gd
+msgid "Time of defeat uncertain"
+msgstr ""
+
+#: ui/siege_hud.gd
+msgid "Time stood still"
 msgstr ""
 
 #: data/levels/greenmantle/greenmantle-05.json
@@ -9257,6 +9410,10 @@ msgstr ""
 msgid "You have your great-grandfather's arm. He could not hit anything either."
 msgstr ""
 
+#: data/workshop.json
+msgid "You knocked it down yourself. It never did fit."
+msgstr ""
+
 #: data/lines.json
 msgid "You know, I never liked the view."
 msgstr ""
@@ -9383,6 +9540,14 @@ msgstr ""
 
 #: data/campaign.json
 msgid "Your mother's side. They have mud, and opinions."
+msgstr ""
+
+#: data/campaign.json
+msgid "Your own side. You live here. Everybody whose house you knocked down has been told that there is room."
+msgstr ""
+
+#: data/workshop.json
+msgid "Your own throne"
 msgstr ""
 
 #: data/lines.json

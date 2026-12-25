@@ -71,6 +71,16 @@ const STYLE_NAMES: Dictionary = {
 	&"wrong_way_round": "Wrong way round",
 	&"own_medicine": "Own medicine",
 	&"out_of_puff": "Out of puff",
+	&"thunderstruck": "Thunderstruck",
+	&"fifty_two_pickup": "Fifty-two pick-up",
+	&"up_in_the_world": "Going up in the world",
+	&"down_in_the_world": "Down in the world",
+	&"first_class_post": "First-class post",
+	&"return_to_sender": "Return to sender",
+	&"last_straw": "The last straw",
+	&"time_stood_still": "Time stood still",
+	&"pruned": "Pruned",
+	&"standing_room_only": "Standing room only",
 }
 
 var bubble: SpeechBubble

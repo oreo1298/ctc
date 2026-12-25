@@ -15,6 +15,7 @@ var _wind: AudioStreamPlayer
 var _blaze: AudioStreamPlayer
 var _mouth: Voicebox
 var _machines: MachineSound
+var _sky: SkySound
 var _low: AudioEffectLowPassFilter
 var _burning: Dictionary[int, bool] = {}
 var _tension: float = 0.0
@@ -54,6 +55,8 @@ func setup(stage: Stage, camera: StageCamera, tune_book: String = "") -> void:
 	_mouth = Voicebox.new()
 	stage.add_child(_mouth)
 	_machines = MachineSound.new(stage, foley)
+	if not stage.castle.heights.is_empty():
+		_sky = SkySound.new(stage, foley)
 	_low = Mixer.low_pass()
 	stage.shown.connect(_on_shown)
 
@@ -183,6 +186,9 @@ func _on_shown(e: Dictionary) -> void:
 			var heavy: float = float(e["v"]) * sqrt(float(e["mass"]))
 			foley.play("bog", _at(e), clampf(heavy / 12.0 - 10.0, -14.0, 1.0))
 			_warm(0.12)
+		&"splash" when bool(e.get("cloud", false)):
+			# It goes in without a sound, more or less, and that is all one hears of it.
+			foley.play("swing", _at(e), -9.0, 0.7)
 		&"splash":
 			var k: float = float(e["v"]) * sqrt(float(e["mass"]))
 			foley.play(
@@ -231,6 +237,8 @@ func _on_shown(e: Dictionary) -> void:
 				foley.play("hiss", _thing(e), -3.0)
 		&"gone":
 			_burning.erase(int(e["id"]))
+			if _sky != null:
+				_sky.forget(int(e["id"]))
 		&"frost":
 			foley.play("ice_small", _thing(e), -4.0, 1.2)
 		&"loose", &"adrift", &"hush", &"beast", &"winding", &"reply", &"thud":
@@ -256,6 +264,8 @@ func _on_shown(e: Dictionary) -> void:
 			_flying = false
 			if not _touched and not _over and not _replaying:
 				band.sting("miss", -2.0, 2.4)
+		_ when _sky != null:
+			_warm(_sky.hear(e))
 
 
 ## Whatever the north has to say for itself.
@@ -463,6 +473,17 @@ func _impact(e: Dictionary) -> void:
 			foley.play("stone_medium", p, g - 6.0, 0.75)
 			_land()
 			return
+		"ground" when Data.look_id == "tempest":
+			# Nothing up here but rock, and the rock is wet.
+			foley.play("stone_large" if k > 0.5 else "stone_medium", p, g - 1.0, 0.9)
+			foley.play("rubble", p, g - 6.0, 1.1)
+			_land()
+			return
+		"card":
+			foley.play("card", p, g + 5.0, 0.8)
+			foley.play("shuffle", p, g + 1.0)
+		"balloon":
+			foley.play("awning", p, g + 1.0, 0.8)
 		"wood", "drawbridge":
 			foley.play("wood_large" if k > 0.4 else "wood_medium", p, g)
 		"thatch":
@@ -505,6 +526,10 @@ func _hit(e: Dictionary) -> void:
 			foley.play("wood_" + size, p, g)
 		"thatch", "cloth":
 			foley.play("thatch", p, g - 4.0)
+		"card":
+			foley.play("card", p, clampf(g + 5.0, -20.0, 2.0), _rng.randf_range(0.85, 1.15))
+		"balloon":
+			foley.play("awning", p, g - 6.0, 0.8)
 		"iron":
 			foley.play("metal_large" if n > 1800.0 else "metal_small", p, g)
 		"glass", "clay":
@@ -530,6 +555,13 @@ func _broken(e: Dictionary) -> void:
 		"wood":
 			foley.play("wood_break", p, g + 1.0)
 			_timber += area
+			if str(e["tag"]) in ["limb", "twig", "trunk"]:
+				foley.play("leaves", p, g + 3.0)
+		"card":
+			foley.play("card", p, g + 4.0)
+			foley.play("shuffle", p, g + 2.0)
+		"balloon":
+			foley.play("pop", p, 3.0)
 		"thatch", "cloth":
 			foley.play("thatch", p, g + 1.0)
 			_timber += area * 0.6
@@ -583,6 +615,8 @@ func show_frame(real: float) -> void:
 	_music(real)
 	_beds(real)
 	_machines.show_frame(real)
+	if _sky != null:
+		_sky.show_frame(real, not get_tree().paused)
 	band.show_frame(real)
 	# Slow motion and held breath close the curtains on the treble.
 	var open: float = 20500.0 if slow > 0.8 else 2600.0

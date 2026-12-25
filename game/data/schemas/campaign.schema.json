@@ -180,7 +180,8 @@
 									"desert",
 									"snow",
 									"marsh",
-									"works"
+									"works",
+									"crags"
 								],
 								"description": "What the hills, trees and houses are drawn as; green country if left out"
 							},
@@ -207,6 +208,18 @@
 							"bears": {
 								"type": "array",
 								"description": "Across, down, and how big. Usually one is enough. In a marsh, an island",
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 3,
+									"maxItems": 3
+								}
+							},
+							"winds": {
+								"type": "array",
+								"description": "Across, down, and how big: heads that blow, facing right",
 								"items": {
 									"type": "array",
 									"items": {

@@ -53,6 +53,7 @@
 	"grime": 0.7,
 	"lamps": 3.4,
 	"weather": "rain",
+	"air": "tempest",
 	"terrain": "crags",
 	"sea": ["#93a9d6", "#0b1019", "#3b4a69"],
 	"tree_share": 0.75,

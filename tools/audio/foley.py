@@ -1316,6 +1316,411 @@ def forges(_k: int) -> np.ndarray:
     return dsp.loop(dsp.loud(dsp.limit(x * 0.05, -9.0), -30), length, cross)
 
 
+# ------------------------------------------------------------ up in the weather
+def roll(length: float, seed: int, claps: int = 5, hi: float = 420.0, slow: float = 0.7) -> np.ndarray:
+    """Thunder on its way round the hills: one push after another, each from further off."""
+    rng = np.random.default_rng(seed)
+    n = secs(length)
+    t = np.arange(n) / SR
+    env = np.zeros(n)
+    at = 0.0
+    for i in range(claps):
+        rise, die = float(rng.uniform(0.03, 0.16)), float(rng.uniform(0.35, 1.0))
+        u = t - at
+        env += np.where(u > 0, np.minimum(u / rise, 1) * np.exp(-np.maximum(u - rise, 0) / die), 0) * (1.0 - 0.11 * i) * float(rng.uniform(0.5, 1.0))
+        at += float(rng.uniform(0.18, slow))
+    low = band(noise(length + 0.1, seed + 1)[:n], 24, 130)
+    mid = band(noise(length + 0.1, seed + 2)[:n], 130, hi)
+    x = low / low.std() * 0.5 + mid / mid.std() * 0.34 * np.exp(-t / (length * 0.33))[:, None]
+    return fade(x * env[:, None], 0.004, length * 0.35)
+
+
+@recipe("thunder", 3, 0.5)
+def thunder(k: int) -> np.ndarray:
+    """It was looking for the highest thing standing."""
+    rng = np.random.default_rng(1000 + k)
+    n = secs(0.55)
+    t = np.arange(n) / SR
+    tear = np.zeros((n, 2))
+    # The tear before the bang: a great many small cracks on their way down.
+    for _ in range(70):
+        i = int(n * rng.random() ** 1.6)
+        m = min(n - i, secs(float(rng.uniform(0.004, 0.03))))
+        if m > 32:
+            g = rng.normal(size=(m, 2)) * np.exp(-np.linspace(0, 6, m))[:, None]
+            tear[i:i + m] += dsp.pan(g, float(rng.uniform(-0.5, 0.5))) * float(rng.uniform(0.3, 1.0))
+    tear = band(tear * np.exp(-t * 3.2)[:, None], 500, 9000)
+    crack = hit(["shot_03", "bang_05", "cannon_05"][k], [0.85, 0.7, 0.8][k], length=1.2)
+    x = mix((0, -2, tear / np.abs(tear).max()), (0.03, 0, soft(crack, 2.0)), (0.03, 3, sub(70, 22, 1.5, 4.0)),
+            (0.08, 1, roll(5.2, 1010 + 7 * k, 7, 520.0)), (0.05, -4, soft(hit("boom", [0.7, 0.62, 0.78][k], length=5.0), 1.6)))
+    x = soft(x / np.abs(x).max() * 1.4, 1.4)
+    return done(dsp.reverb(x, CAVE, -9), -10.5, 2.5)
+
+
+@recipe("brewing", 2, 0.4)
+def brewing(k: int) -> np.ndarray:
+    """The sky clears its throat. One has about a second and a half."""
+    length = 2.6
+    n = secs(length)
+    t = np.arange(n) / SR
+    x = roll(length, 1040 + 5 * k, 6, 300.0, 0.4)
+    hair = band(noise(length + 0.1, 1050 + k)[:n], 3200, 9500) * (np.clip(t / 1.5, 0, 1) ** 3 * np.exp(-np.maximum(t - 1.5, 0) * 9))[:, None]
+    return done(dsp.reverb(mix((0, 0, x), (0, -21, hair / np.abs(hair).max())), CAVE, -8), -20, 0.9)
+
+
+@recipe("static", 3)
+def static(k: int) -> np.ndarray:
+    """Everybody's hair goes up, and it settles on somebody."""
+    rng = np.random.default_rng(1060 + k)
+    n = secs(0.5)
+    x = np.zeros((n, 2))
+    for _ in range(34):
+        i = int(n * rng.random() ** 1.3 * 0.9)
+        m = min(n - i, secs(float(rng.uniform(0.002, 0.009))))
+        if m > 16:
+            x[i:i + m] += rng.normal(size=(m, 2)) * np.exp(-np.linspace(0, 5, m))[:, None] * float(rng.uniform(0.2, 1.0))
+    t = np.arange(n) / SR
+    hum = np.repeat((np.sign(np.sin(2 * np.pi * 100 * t)) * np.sin(np.pi * t / 0.5) ** 2)[:, None], 2, axis=1)
+    return done(air(mix((0, 0, band(x, 1700, 11000)), (0, -17, band(hum, 180, 2600))), -18), -29, 0.1)
+
+
+@recipe("earthed", 2)
+def earthed(k: int) -> np.ndarray:
+    """Down the rod, down the chain, and into the ground without a word to anybody."""
+    n = secs(0.9)
+    t = np.arange(n) / SR
+    f = np.interp(t, [0, 0.35, 0.9], [2600, 420, 180]) * (1.0 + 0.06 * k)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    zing = np.sin(ph + 1.8 * np.sin(ph * 1.41)) * np.exp(-t * 5.5)
+    fizz = band(noise(0.91, 1070 + k)[:n], 1800, 9000) * np.exp(-t * 6.0)[:, None]
+    links = scatter(["chain_01", "chain_02", "chain_03"], 8, 0.5, 1074 + k, 0.8, 1.5, 1.0)
+    return done(air(mix((0, -9, np.repeat(zing[:, None], 2, axis=1)), (0, -4, fizz / np.abs(fizz).max()), (0.02, -5, links)), -15), -22, 0.3)
+
+
+@recipe("post_in", 3)
+def post_in(k: int) -> np.ndarray:
+    """Thoop."""
+    d = [0.5, 0.58, 0.46][k]
+    n = secs(d)
+    t = np.arange(n) / SR
+    f = np.interp(t / d, [0, 0.22, 1], [[150, 420, 880], [130, 370, 760], [170, 470, 980]][k])
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    lips = np.sin(ph + 0.5 * np.sin(2 * ph)) * np.exp(-t * 7) * np.clip(t / 0.006, 0, 1)
+    draw = band(noise(d + 0.01, 1080 + k)[:n], 280, 3400) * (np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.6 * np.exp(-t * 3))[:, None]
+    flap = hit(["metal_close_01", "pot_01", "pot_02"][k], 0.8, length=0.4)
+    return done(air(mix((0, 0, np.repeat(lips[:, None], 2, axis=1)), (0, -3, draw / np.abs(draw).max()), (0.2, -9, flap)), -15), -20, 0.12)
+
+
+@recipe("post_out", 3)
+def post_out(k: int) -> np.ndarray:
+    """Phut. Somebody's name is on it. And the little bell, for service."""
+    n = secs(0.35)
+    t = np.arange(n) / SR
+    puff = band(noise(0.36, 1090 + k)[:n], 160, 3000) * (np.clip(t / 0.004, 0, 1) * np.exp(-t * 15))[:, None]
+    ph = 2 * np.pi * np.cumsum(np.interp(t, [0, 0.12, 0.35], [520, 170, 90])) / SR
+    pop = np.repeat((np.sin(ph) * np.exp(-t * 14))[:, None], 2, axis=1)
+    ting = np.arange(secs(1.3)) / SR
+    f0 = [2093.0, 2093.0, 1976.0][k]
+    bell = sum(a * np.sin(2 * np.pi * f0 * r * ting) * np.exp(-ting * d) for r, a, d in ((1, 1.0, 4.0), (2.76, 0.5, 7.0), (5.4, 0.25, 12.0)))
+    return done(air(mix((0, 1, puff / np.abs(puff).max()), (0, 0, pop), (0.16, -13, np.repeat(bell[:, None], 2, axis=1))), -14), -19, 0.4)
+
+
+@recipe("post", 1)
+def post(_k: int) -> np.ndarray:
+    """Loop: thirty stone of granite, going round a bend at the speed of a letter."""
+    length, cross = 3.0, 0.8
+    n = secs(length + cross)
+    t = np.arange(n) / SR
+    rush = band(noise(length + cross + 0.1, 1100)[:n], 240, 2600)
+    out = rush / rush.std() * 0.22 * (0.7 + 0.3 * np.sin(2 * np.pi * 4 / length * t))[:, None]
+    rng = np.random.default_rng(1101)
+    at = 0.0
+    while at < length + cross - 0.3:
+        q = hit(["pot_01", "metal_sheet_02", "metal_hit_04", "pot_02"][int(rng.integers(4))], float(rng.uniform(0.5, 0.85)), length=0.3)
+        i = secs(at)
+        m = min(len(q), n - i)
+        out[i:i + m] += band(q, 140, 3600)[:m] * float(rng.uniform(0.35, 0.9))
+        at += float(rng.uniform(0.07, 0.17))
+    return dsp.limit(dsp.loud(dsp.loop(air(out, -14)[:n], length, cross), -22), -3)
+
+
+@recipe("tock", 4)
+def tock(k: int) -> np.ndarray:
+    """Tick is the even ones."""
+    x = mix((0, 0, hit(["wooden_02", "wooden_03", "wood_hit_08", "wooden_02"][k], [0.62, 0.55, 0.62, 0.52][k], length=0.25)), (0, -6, hit("keys_03", 0.5, length=0.2)),
+            (0.0, -6, sub(130 if k % 2 == 0 else 105, 70, 0.12)), (0.045, -13, hit("winch - Marker #5", 0.9, length=0.12)))
+    return done(air(x, -15), -25, 0.08)
+
+
+@recipe("whirr", 1)
+def whirr(_k: int) -> np.ndarray:
+    """It is about to strike. It has to run up to it."""
+    d = 1.5
+    n = secs(d)
+    t = np.arange(n) / SR
+    out = np.zeros((n + secs(0.4), 2))
+    rng = np.random.default_rng(1110)
+    at = 0.0
+    while at < d - 0.05:
+        q = hit(["winch - Marker #5", "winch - Marker #6", "keys_03"][int(rng.integers(3))], float(rng.uniform(1.1, 1.4)), length=0.06)
+        i = secs(at)
+        out[i:i + len(q)] += q * (0.4 + 0.6 * at / d)
+        at += 0.055 - 0.02 * at / d
+    wheel = band(noise(d, 1111)[:n], 700, 2400) * (np.sin(np.pi * t / d) ** 0.5 * (0.6 + 0.4 * np.sin(2 * np.pi * 17 * t)))[:, None]
+    return done(air(mix((0, 0, out), (0, -10, wheel / np.abs(wheel).max()), (1.38, -2, hit("tools_05", 0.7, length=0.3))), -16), -24, 0.15)
+
+
+@recipe("strike", 3, 0.45)
+def strike(k: int) -> np.ndarray:
+    """The hour, more or less, from inside a case the size of a church."""
+    f0 = [130.8, 116.5, 138.6][k]
+    t = np.arange(secs(4.6)) / SR
+    x = np.zeros((len(t), 2))
+    rng = np.random.default_rng(1120 + k)
+    # A coiled gong: low, close partials that beat against one another.
+    for r, a, d in ((1.0, 0.9, 2.6), (1.52, 0.7, 2.2), (2.04, 1.0, 1.9), (2.93, 0.55, 1.4), (3.51, 0.5, 1.2), (4.77, 0.35, 0.8), (6.3, 0.25, 0.5), (8.9, 0.15, 0.3)):
+        for c in range(2):
+            wob = 1.0 + float(rng.uniform(-0.004, 0.004))
+            x[:, c] += a * (np.sin(2 * np.pi * f0 * r * t) + 0.7 * np.sin(2 * np.pi * f0 * r * wob * t)) * np.exp(-t * 2.2 / d)
+    x *= np.clip(t / 0.002, 0, 1)[:, None]
+    return done(dsp.reverb(mix((0, 0, x / np.abs(x).max()), (0, -9, band(hit("hammer_01", 0.6), 200, 4000)), (0, -8, sub(90, 45, 0.5))), CAVE, -13), -17, 1.8)
+
+
+@recipe("cuckoo", 2)
+def cuckoo(k: int) -> np.ndarray:
+    """Two bellows and two pipes. It has been getting this wrong for sixty years."""
+    out = np.zeros((secs(1.7), 2))
+    for i, (at, f0, d) in enumerate(((0.0, [659.0, 698.0][k], 0.32), (0.44, [523.0, 548.0][k], 0.55))):
+        n = secs(d)
+        t = np.arange(n) / SR
+        env = np.clip(t / 0.03, 0, 1) * np.clip((d - t) / 0.07, 0, 1)
+        # The second bellows has a hole in it.
+        f = f0 * (1 - 0.03 * np.exp(-t * 30)) * (1.0 - (0.10 * np.clip((t - 0.25) / 0.3, 0, 1) ** 2 if i else 0.0))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        pipe = np.sin(ph) + 0.22 * np.sin(3 * ph) + 0.1 * np.sin(2 * ph)
+        chiff = band(noise(d + 0.01, 1130 + 2 * k + i)[:n], f0 * 1.4, f0 * 5) * (env * (0.25 + np.exp(-t * 40)))[:, None]
+        j = secs(at)
+        out[j:j + n] += np.repeat((pipe * env)[:, None], 2, axis=1) * 0.5 + chiff * 0.5
+        flap = hit("book_03", 1.3, length=0.2) * 0.25
+        out[j:j + len(flap)] += flap
+    return done(air(out, -12), -21, 0.2)
+
+
+@recipe("run_down", 1)
+def run_down(_k: int) -> np.ndarray:
+    """The mainspring has waited for this. After that, nobody knows what time it is."""
+    n = secs(1.7)
+    t = np.arange(n) / SR
+    rate = 14 + 46 * np.exp(-t * 1.5)
+    twang = np.sin(2 * np.pi * np.cumsum(170 + 520 * np.exp(-t * 2.6) + 60 * np.sin(2 * np.pi * np.cumsum(rate) / SR)) / SR) * np.exp(-t * 2.1)
+    bits = scatter(["keys_03", "metal_falling_01", "item_coins_02", "chain_01"], 16, 1.4, 1140, 0.7, 1.4, 1.2)
+    x = mix((0, -5, hit("spring_01", 0.45)), (0.05, -3, np.repeat(twang[:, None], 2, axis=1)), (0.15, -5, bits), (0, -3, hit("metal_slam_01", 0.6)), (1.75, -6, hit("wooden_02", 0.5)), (2.5, -11, hit("wooden_03", 0.45)))
+    return done(air(x, -14), -18, 0.4)
+
+
+@recipe("doors", 3)
+def doors(k: int) -> np.ndarray:
+    """A small pair of painted doors. Whoever is behind them has been told to smile."""
+    x = mix((0, -7, fade(speed(src(["wood_squeak_01", "wood_squeak_02", "wood_squeak_01"][k]), [0.9, 1.05, 0.8][k])[:secs(0.3)], 0.01, 0.1)), (0.16, 0, hit(["door_close_02", "door_close_03", "door_close_01"][k], 0.95, length=0.5)))
+    return done(air(x, -16), -25, 0.12)
+
+
+def beats(count: int, first: float, gain: float, seed: int, slow: float = 1.0, body: float = 1.0) -> np.ndarray:
+    """Wings, nine feet of them: the air is shoved down, and complains."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((secs(first * count * 1.5 + 1.2), 2))
+    at = 0.0
+    for i in range(count):
+        d = 0.34 * slow
+        n = secs(d)
+        t = np.arange(n) / SR
+        env = np.clip(t / (0.09 * slow), 0, 1) * np.exp(-np.maximum(t - 0.09 * slow, 0) * 13 / slow)
+        shove = band(noise(d + 0.01, seed + 3 * i)[:n], 90, 900) * env[:, None]
+        quills = band(noise(d + 0.01, seed + 3 * i + 1)[:n], 1400, 5200) * (env * (0.6 + 0.4 * np.sin(2 * np.pi * 47 * t)))[:, None]
+        q = shove / np.abs(shove).max() * body + quills / np.abs(quills).max() * 0.22
+        j = secs(at)
+        out[j:j + n] += dsp.pan(q, -0.3 + 0.6 * i / max(count - 1, 1)) * gain ** i
+        at += first * float(rng.uniform(0.92, 1.08))
+    return out
+
+
+@recipe("wings", 3)
+def wings(k: int) -> np.ndarray:
+    """She does not leave the nest for just anything."""
+    x = beats([3, 4, 3][k], [0.34, 0.3, 0.38][k], 0.8, 1150 + 20 * k)
+    return done(air(x, -15), -19, 0.2)
+
+
+@recipe("flown", 1)
+def flown(_k: int) -> np.ndarray:
+    """She has had enough, and takes her custom elsewhere."""
+    return done(dsp.reverb(mix((0, 0, beats(11, 0.36, 0.83, 1210)), (0.1, -4, clack(2.0, 1240, 15.0))), CAVE, -13), -17, 0.8)
+
+
+def clack(length: float, seed: int, rate: float = 17.0) -> np.ndarray:
+    """A stork has no voice. It has two feet of beak, and opinions."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((secs(length + 0.3), 2))
+    at = 0.0
+    while at < length:
+        u = at / length
+        n = secs(0.03)
+        t = np.arange(n) / SR
+        f = 1050 * float(rng.uniform(0.93, 1.07)) * (1.0 + 0.35 * np.sin(np.pi * u))
+        tap = (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 2.37 * t)) * np.exp(-t * 190)
+        q = np.repeat(tap[:, None], 2, axis=1) + band(noise(0.031, int(rng.integers(1 << 30)))[:n], 1800, 7000) * np.exp(-t * 260)[:, None] * 1.2
+        j = secs(at)
+        out[j:j + n] += q * (0.35 + 0.65 * np.sin(np.pi * np.clip(u, 0.02, 0.98)) ** 0.5) * float(rng.uniform(0.75, 1.0))
+        at += 1.0 / (rate * (0.6 + 0.8 * np.sin(np.pi * u))) * float(rng.uniform(0.93, 1.07))
+    return out
+
+
+@recipe("clatter", 3)
+def clatter(k: int) -> np.ndarray:
+    return done(air(clack([1.0, 1.4, 0.7][k], 1250 + k, [17.0, 19.0, 15.0][k]), -13), -23, 0.15)
+
+
+@recipe("nest", 3)
+def nest(k: int) -> np.ndarray:
+    """Two tons of sticks, and one more thing on top."""
+    x = mix((0, 0, scatter(["bfh1_wood_falling_02", "wood_cracking_01", "impactwood14", "bfh1_wood_breaking_01"], 22, 0.8, 1260 + k, 0.9, 1.7, 1.3)), (0, -2, hit(["wood_falling_01", "wood_falling_03", "wood_falling_06"][k], 0.7)), (0.05, -5, band(noise(0.7, 1264 + k), 1200, 5000) * np.exp(-np.arange(secs(0.7)) / SR * 6)[:, None]))
+    return done(air(x, -16), -22, 0.3)
+
+
+@recipe("pop", 3, 0.45)
+def pop(k: int) -> np.ndarray:
+    """A bedsheet, a great deal of hot air, and then only a bedsheet."""
+    n = secs([1.1, 1.3, 1.0][k])
+    t = np.arange(n) / SR
+    bang = mix((0, 0, hit(["shot_01", "shot_02", "bang_02"][k], 0.7, length=0.6)), (0, 0, sub(120, 38, 0.45)))
+    flap = band(noise(len(t) / SR + 0.01, 1270 + k)[:n], 130, 2600) * (np.exp(-t * 2.6) * (0.35 + 0.65 * np.clip(np.sin(2 * np.pi * np.cumsum(9 + 16 * np.exp(-t * 2)) / SR), 0, 1) ** 2))[:, None]
+    sigh = band(noise(len(t) / SR + 0.01, 1274 + k)[:n], 500, 2300) * (np.clip(t / 0.05, 0, 1) * np.exp(-t * 3.2))[:, None]
+    return done(air(mix((0, 1, soft(bang, 1.6)), (0.06, -3, flap / np.abs(flap).max()), (0.05, -9, sigh / np.abs(sigh).max())), -14), -16, 0.4)
+
+
+@recipe("burner", 1)
+def burner(_k: int) -> np.ndarray:
+    """Loop: five spirit lamps holding up a house."""
+    length, cross = 6.0, 1.2
+    n = secs(length + cross)
+    t = np.arange(n) / SR
+    roar = band(noise(length + cross + 0.1, 1280)[:n], 90, 700)
+    breath = 0.7 + 0.3 * np.sin(2 * np.pi * 2 / length * t) * np.sin(2 * np.pi * 5 / length * t)
+    x = roar / roar.std() * 0.5 * breath[:, None] + band(noise(length + cross + 0.1, 1281)[:n], 1500, 6000) * 0.12
+    ropes = speed(cut(src("hinge"), 0.2, 1.4, 0.3), 0.33)
+    for at in (1.0, 4.1):
+        i = secs(at)
+        m = min(len(ropes), n - i)
+        x[i:i + m] += ropes[:m] / np.abs(ropes).max() * 0.55
+    return dsp.limit(dsp.loud(dsp.loop(x, length, cross), -26), -3)
+
+
+@recipe("card", 5)
+def card(k: int) -> np.ndarray:
+    """A playing card, eleven feet high, meets another."""
+    a = band(hit(["paper_01", "paper_02", "paper_03", "paper_04", "book_01"][k], [0.7, 0.75, 0.62, 0.7, 0.6][k], length=0.5), 160, 6500)
+    n = secs(0.16)
+    t = np.arange(n) / SR
+    slap = band(noise(0.17, 1290 + k)[:n], 300, 3800) * np.exp(-t * 34)[:, None]
+    return done(air(mix((0, 0, a / np.abs(a).max()), (0, -1, slap / np.abs(slap).max()), (0, -6, sub(150, 80, 0.1))), -16), -23, 0.12)
+
+
+@recipe("shuffle", 3)
+def shuffle(k: int) -> np.ndarray:
+    """All fifty-two, on their way to the floor."""
+    rng = np.random.default_rng(1300 + k)
+    out = np.zeros((secs(2.2), 2))
+    at = 0.0
+    while at < 1.5:
+        n = secs(float(rng.uniform(0.03, 0.07)))
+        t = np.arange(n) / SR
+        q = band(rng.normal(size=(n, 2)), float(rng.uniform(300, 900)), float(rng.uniform(2500, 5500))) * (np.exp(-t * 60) * np.clip(t / 0.002, 0, 1))[:, None]
+        j = secs(at)
+        out[j:j + n] += dsp.pan(q, float(rng.uniform(-0.6, 0.6))) * float(rng.uniform(0.4, 1.0)) * (1 - 0.4 * at)
+        at += float(rng.uniform(0.018, 0.06)) * (1 + 0.9 * at)
+    a = band(speed(src(["paper_03", "paper_04", "book_04"][k]), 0.5), 200, 5200)[:secs(1.4)]
+    return done(air(mix((0, 0, out / np.abs(out).max()), (0, -7, fade(a / np.abs(a).max(), 0.02, 0.4))), -16), -21, 0.3)
+
+
+@recipe("leaves", 3)
+def leaves(k: int) -> np.ndarray:
+    """Four generations of foliage, all at once."""
+    n = secs([1.2, 1.5, 1.0][k])
+    t = np.arange(n) / SR
+    sway = np.abs(band(noise(len(t) / SR + 0.01, 1310 + k)[:n], None, 14.0))
+    x = band(noise(len(t) / SR + 0.01, 1314 + k)[:n], 1500, 7500) * (0.25 + sway / sway.max()) * (np.clip(t / 0.05, 0, 1) * np.exp(-t * 3.0))[:, None]
+    twigs = scatter(["bfh1_wood_breaking_01", "wood_cracking_01", "impactwood14"], 9, 0.6, 1318 + k, 1.2, 2.0, 1.0)
+    return done(air(mix((0, 0, x / np.abs(x).max()), (0, -8, twigs)), -16), -24, 0.3)
+
+
+@recipe("dinner_bell", 2)
+def dinner_bell(k: int) -> np.ndarray:
+    """She has not raised her voice since 1140. She has a bell."""
+    out = np.zeros((secs(2.6), 2))
+    f0 = 1245.0
+    rng = np.random.default_rng(1320 + k)
+    at = 0.0
+    for i in range([5, 7][k]):
+        n = secs(1.2)
+        t = np.arange(n) / SR
+        q = np.zeros((n, 2))
+        for r, a, d in ((1, 1.0, 4.5), (2.0, 0.35, 5.5), (2.68, 0.6, 7.0), (4.15, 0.35, 11.0), (5.6, 0.2, 16.0)):
+            for c in range(2):
+                q[:, c] += a * np.sin(2 * np.pi * f0 * r * (1 + float(rng.uniform(-0.0015, 0.0015))) * t + float(rng.uniform(0, 6))) * np.exp(-t * d)
+        q *= np.clip(t / 0.0008, 0, 1)[:, None]
+        j = secs(at)
+        out[j:j + n] += dsp.pan(q, -0.25 if i % 2 else 0.25) * (1.0 if i % 2 == 0 else 0.72)
+        at += 0.115 * float(rng.uniform(0.94, 1.08))
+    return done(air(band(out, 500, 9000), -13), -23, 0.5)
+
+
+@recipe("get_up", 2)
+def get_up(k: int) -> np.ndarray:
+    """By the collar. Dusted. Put back."""
+    dust = [hit(n, r, length=0.3) for n, r in (("impactwood23", 0.6), ("bfh1_hit_07", 0.6), ("impactwood23", 0.68))]
+    haul = band(speed(src(["paper_03", "paper_04"][k]), 0.55), 200, 3600)[:secs(0.5)]
+    return done(air(mix((0, -2, fade(haul / np.abs(haul).max(), 0.05, 0.2)), (0.42, 0, band(dust[0], None, 1500)), (0.62, -2, band(dust[1], None, 1500)), (0.80, -1, band(dust[2], None, 1500))), -17), -22, 0.15)
+
+
+@recipe("tempest", 1, 0.35)
+def tempest(_k: int) -> np.ndarray:
+    """On top of the weather. The wind, the rain on the canvas, a shutter, and the rest of the storm, further down."""
+    length, cross = 32.0, 3.0
+    n = secs(length + cross)
+    t = np.arange(n) / SR
+    slow = np.abs(band(noise(length + cross, 1330)[:n], None, 0.22))
+    slow = slow / slow.max()
+    low = band(noise(length + cross, 1331)[:n], 45, 210) * (0.35 + 0.65 * slow)
+    x = low / low.std() * 0.42
+    # Three chimneys, each with its own idea of the note.
+    for i, (f, q, side) in enumerate(((310.0, 26.0, -0.6), (455.0, 34.0, 0.5), (690.0, 46.0, 0.1))):
+        gustiness = np.abs(band(noise(length + cross, 1332 + i)[:n], None, 0.35))[:, :1]
+        gustiness = (gustiness / gustiness.max()) ** 1.7
+        moan = band(noise(length + cross, 1336 + i)[:n], f - q, f + q)
+        x += dsp.pan(moan / moan.std() * gustiness, side) * (0.30, 0.22, 0.12)[i]
+    rain = band(noise(length + cross, 1340)[:n], 1800, 8500)
+    x += rain / rain.std() * 0.05 * (0.5 + 0.9 * slow)
+    drops = np.zeros((n, 2))
+    rng = np.random.default_rng(1341)
+    for _ in range(420):
+        i = int(rng.integers(n - 2000))
+        m = int(rng.integers(300, 1400))
+        drops[i:i + m] += dsp.pan(rng.normal(size=(m, 2)) * np.exp(-np.linspace(0, 7, m))[:, None], float(rng.uniform(-0.8, 0.8))) * float(rng.uniform(0.2, 1.0))
+    x += band(drops, 500, 3200) * 0.35
+    far = np.zeros((n + secs(6.0), 2))
+    for at, seed, g, side in ((3.5, 1345, 0.8, -0.4), (13.2, 1352, 1.0, 0.5), (24.6, 1359, 0.65, 0.0)):
+        q = band(roll(5.5, seed, 7, 240.0), 30, 260)
+        i = secs(at)
+        far[i:i + len(q)] += dsp.pan(q / np.abs(q).max(), side) * g
+    for at in (8.1, 8.9, 18.4, 28.0, 28.5):
+        q = band(hit("wooden_03", 0.5, length=0.4), 80, 1500)
+        i = secs(at)
+        far[i:i + len(q)] += dsp.pan(q, 0.7) * 0.22
+    far = far * 0.5 + dsp.reverb(far, dsp.room(3.4, 0.08, 1500.0, 15), -3)[: len(far)]
+    x += far[:n] * 1.9
+    return dsp.loop(dsp.loud(dsp.limit(x * 0.05, -9.0), -30), length, cross)
+
+
 # --------------------------------------------------------------- open loops
 @recipe("meadow", 1, 0.35)
 def meadow(_k: int) -> np.ndarray:

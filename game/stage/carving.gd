@@ -13,6 +13,7 @@ const BAIZE: Dictionary[String, Color] = {
 	"frost": Color(1.15, 1.2, 1.28),
 	"fog": Color(0.3, 0.34, 0.27),
 	"embers": Color(0.34, 0.27, 0.24),
+	"tempest": Color(0.44, 0.48, 0.64),
 }
 ## Board left over on either side of the castle, and below the ground.
 const SPARE: float = 1.6
@@ -56,7 +57,38 @@ static func _floor(c: CastleData) -> PackedVector2Array:
 		if g.x > span.x + 0.01 and g.x < span.y - 0.01:
 			out.append(g)
 	out.append(Vector2(span.y, c.ground_y(span.y)))
+	# Nobody whittles a whole mountain. It stops where the clouds begin.
+	for i: int in out.size():
+		out[i].y = maxf(out[i].y, _clouds(c) - 0.6)
 	return out
+
+
+static func _clouds(c: CastleData) -> float:
+	for w: Dictionary in c.water:
+		if str(w.get("kind", "")) == "cloud":
+			return float(w["y"])
+	return -INF
+
+
+## Cotton wool, out of the medicine chest, all round the foot of the board.
+static func _wool(b: Bundle, c: CastleData, z: float) -> void:
+	var span: Vector2 = width(c)
+	var from: Vector2 = origin(c)
+	var y: float = _clouds(c) - from.y
+	var x: float = span.x - from.x - 0.8
+	while x < span.y - from.x + 1.2:
+		for side: float in [-1.0, 1.0]:
+			var r: float = b.rng.randf_range(0.9, 1.6)
+			var at := Vector3(x + b.rng.randf_range(-0.4, 0.4), y - 0.5, z * side + 0.35 * side)
+			b.on("linen", Color(1.25, 1.27, 1.32), 0.05).lump(
+				at, Vector3(r * 1.25, r * 0.8, r * 0.9), 10
+			)
+		x += 1.5
+	for end: float in [span.x - from.x - 0.6, span.y - from.x + 0.6]:
+		for k: int in 3:
+			b.on("linen", Color(1.25, 1.27, 1.32), 0.05).lump(
+				Vector3(end, y - 0.6, (k - 1) * z * 0.8), Vector3(1.4, 1.0, 1.5), 10
+			)
 
 
 static func board(c: CastleData, painted: bool) -> MeshInstance3D:
@@ -85,7 +117,11 @@ static func board(c: CastleData, painted: bool) -> MeshInstance3D:
 			b.on("linen", BAIZE.get(c.look, BAIZE["gloom"]), 0.0).slab(
 				top, -z + 0.12, z - 0.12, 0.04, true
 			)
+	if _clouds(c) > -INF:
+		_wool(b, c, z)
 	for w: Dictionary in c.water:
+		if str(w.get("kind", "")) == "cloud":
+			continue
 		var y: float = float(w["y"]) - from.y
 		b.on("glaze", Color(0.3, 0.42, 0.46), 0.0).box(
 			Vector3(float(w["x0"]) - from.x, y - 0.5, -z + 0.15),
