@@ -302,6 +302,18 @@
 			"translucent": 0.1,
 			"weather": 0.7
 		},
+		"silk": {
+			"texture": "cloth",
+			"dark": "#4a443c",
+			"base": "#968d80",
+			"light": "#d8cfc0",
+			"scale": 1.6,
+			"rough": 0.42,
+			"relief": 0.22,
+			"wear": 0.04,
+			"translucent": 0.45,
+			"weather": 0.3
+		},
 		"glaze": {
 			"texture": "plaster",
 			"dark": "#6d665f",

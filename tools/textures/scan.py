@@ -40,6 +40,7 @@ SURFACES = {
     "adobe": ("sandstone_cracks", 0),
     "brick": ("medieval_red_brick", 0),
     "fen": ("brown_mud_leaves_01", 0),
+    "cliff": ("cliff_side", 0),
     # What the people wear.
     "linen": ("rough_linen", 0),
     "wool": ("caban", 0),

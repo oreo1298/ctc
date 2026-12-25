@@ -22,6 +22,8 @@ const ENDS := Vector2(-280.0, 340.0)
 var castle: CastleData
 var meadow_y: float = MEADOW
 var tier: StageLight.Tier = StageLight.Tier.HIGH
+## Where the land is rocks in a sea of cloud, those (see Cragland).
+var rocks: Array[Cragland.Crag] = []
 
 var _noise := FastNoiseLite.new()
 var _fine := FastNoiseLite.new()
@@ -32,6 +34,7 @@ var _xs := PackedFloat32Array()
 var _sandy: bool = false
 ## As flat as it can be got, and most of it under water.
 var _fen: bool = false
+var _crags: bool = false
 ## What moves when a pool fills up: its surface, and the slice through it.
 var _tops: Array[MeshInstance3D] = []
 var _sides: Array[ShaderMaterial] = []
@@ -50,6 +53,14 @@ func setup(data: CastleData, t: StageLight.Tier) -> void:
 	_look = Data.stage["land"]
 	_sandy = str(Data.look.get("terrain", "")) == "dunes"
 	_fen = str(Data.look.get("terrain", "")) == "fen"
+	_crags = str(Data.look.get("terrain", "")) == "crags"
+	if _crags:
+		rocks = Cragland.crags(data)
+		Cragland.raise(self)
+		_grass(int(5200 * _turf()), Vector2(-26.0, 60.0), Vector2(-12.0, FACE - 0.05), 0.85, 0.0)
+		_grass(int(2600 * _turf()), Vector2(-26.0, 60.0), Vector2(FACE - 0.22, FACE), 1.0, 0.0)
+		Battlefield.dress(self)
+		return
 	_make_columns()
 	_ground_sheet()
 	_cut_face()
@@ -113,6 +124,8 @@ func _round(x: float) -> float:
 
 ## Height of the land at (x, z).
 func height(x: float, z: float) -> float:
+	if _crags:
+		return Cragland.height(self, x, z)
 	var sim_y: float = castle.ground_y(x)
 	if z > -1.35:
 		return sim_y + _beyond(x)
@@ -232,7 +245,7 @@ func _ground_sheet() -> void:
 			var dug: float = clampf((_lid(x) - y) * 3.0, 0.0, 1.0) if zs[r] > -1.35 else 0.0
 			if _in_water(x, 0.0) and zs[r] > -34.0:
 				dug = maxf(dug, smoothstep(-0.1, -0.7, y))
-			var worn: float = _trodden(fx, zs[r])
+			var worn: float = trodden(fx, zs[r])
 			st.set_color(Color(dug, worn, smoothstep(30.0, 130.0, -zs[r]), 1.0))
 			st.set_uv(Vector2(_paced(fx), zs[r]))
 			var near: float = maxf(0.0, (zs[r] + 1.34) / (FACE + 1.34))
@@ -246,7 +259,7 @@ func _ground_sheet() -> void:
 	st.generate_tangents()
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	mi.material_override = _land_material()
+	mi.material_override = land_material()
 	add_child(mi)
 
 
@@ -266,7 +279,7 @@ func _paced(x: float) -> float:
 
 
 ## The path from the trebuchet to the gate, and the yard inside.
-func _trodden(x: float, z: float) -> float:
+func trodden(x: float, z: float) -> float:
 	var b: Rect2 = castle.bounds
 	var yard: float = (
 		smoothstep(b.position.x - 1.5, b.position.x + 0.5, x)
@@ -281,7 +294,7 @@ func _trodden(x: float, z: float) -> float:
 	return clampf(maxf(maxf(yard, path * 0.8), camp), 0.0, 1.0)
 
 
-func _land_material() -> ShaderMaterial:
+func land_material() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://stage/shaders/land.gdshader")
 	var from: Dictionary = {"turf": "grass", "soil": "mud", "drift": "snow"}
@@ -364,7 +377,7 @@ func _meadow() -> void:
 	st.generate_tangents()
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	var m: ShaderMaterial = _land_material()
+	var m: ShaderMaterial = land_material()
 	# Darker than the lawn: a quiet frame for the interface to sit on.
 	for tone: String in ["grass_dark", "grass", "grass_light"]:
 		m.set_shader_parameter(tone, Units.color(_look[tone]).darkened(0.3))
@@ -506,12 +519,17 @@ func set_level(i: int, y: float) -> void:
 func _open_ground(x: float, z: float) -> bool:
 	if _in_water(x, 0.35) and z > -32.0:
 		return false
-	return _trodden(x, z) < 0.35
+	return trodden(x, z) < 0.35
+
+
+## How much grass there is, out of all the grass there could be.
+func _turf() -> float:
+	var share: float = [0.35, 0.7, 1.0][tier] * (1.0 - 0.75 * float(Data.look.get("snow", 0.0)))
+	return share * float(Data.look.get("grass_share", 1.0))
 
 
 func _scatter() -> void:
-	var share: float = [0.35, 0.7, 1.0][tier] * (1.0 - 0.75 * float(Data.look.get("snow", 0.0)))
-	share *= float(Data.look.get("grass_share", 1.0))
+	var share: float = _turf()
 	_grass(int(9000 * share), Vector2(-14.0, 60.0), Vector2(-16.0, FACE - 0.05), 0.85, 0.0)
 	_grass(int(2600 * share), Vector2(-14.0, 60.0), Vector2(FACE - 0.22, FACE + 0.02), 1.0, 0.0)
 	_grass(int(6200 * share), Vector2(-24.0, 74.0), Vector2(2.4, 30.0), 1.7, 1.0)
@@ -567,6 +585,8 @@ func _grass(n: int, xr: Vector2, zr: Vector2, size: float, low: float) -> void:
 			if not _open_ground(x, z):
 				continue
 			y = height(x, z)
+			if _crags and Cragland.on(self, x, z) == null:
+				continue
 			if absf(castle.ground_y(x) - _lid(x)) > 0.05 and z > -1.4:
 				continue
 		var patch: float = _noise.get_noise_2d(x * 5.0, z * 5.0) * 0.5 + 0.5

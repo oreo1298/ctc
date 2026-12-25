@@ -150,3 +150,4 @@ func strike() -> void:
 func _glare(k: float) -> void:
 	_light.sun.light_energy = _sun * (1.0 + 2.6 * k)
 	(_light.env.sky.sky_material as ShaderMaterial).set_shader_parameter("flash", k)
+	RenderingServer.global_shader_parameter_set(&"flash", k)

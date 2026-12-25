@@ -123,6 +123,11 @@ static func part_mesh(
 			made.rng.seed = hash(eid * 31 + 7)
 			Cinderwork.build(made, spec, _outline(spec), depth_of(spec))
 			return made.commit()
+		if Skywork.knows(style):
+			var high := Bundle.new()
+			high.rng.seed = hash(eid * 31 + 7)
+			Skywork.build(high, spec, _outline(spec), depth_of(spec))
+			return high.commit()
 		if Fenwork.knows(style):
 			var fen := Bundle.new()
 			fen.rng.seed = hash(eid * 31 + 7)

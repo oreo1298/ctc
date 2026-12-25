@@ -219,9 +219,10 @@
 				"hills",
 				"dunes",
 				"fen",
-				"works"
+				"works",
+				"crags"
 			],
-			"description": "dunes also bring palms, tombs on the horizon and the storm wall; a fen brings pools, reeds, pollard willows, mist and lanterns"
+			"description": "dunes also bring palms, tombs on the horizon and the storm wall; a fen brings pools, reeds, pollard willows, mist and lanterns; crags stand in a sea of cloud"
 		},
 		"ground": {
 			"type": "object",
@@ -241,6 +242,16 @@
 				}
 			},
 			"additionalProperties": false
+		},
+		"sea": {
+			"type": "array",
+			"description": "The sea of cloud: lit by the moon, in its own shadow, lit by the sky",
+			"items": {
+				"type": "string",
+				"pattern": "^#[0-9a-fA-F]{6}$"
+			},
+			"minItems": 3,
+			"maxItems": 3
 		},
 		"storm": {
 			"type": "array",

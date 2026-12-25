@@ -9,9 +9,11 @@
 		"sun_side": -52,
 		"rim": "#7e9ad0",
 		"rim_energy": 0.55,
+		"limelight": "#ffcf9e",
+		"limelight_energy": 2.4,
 		"ambient": "#3d5072",
 		"ambient_energy": 1.0,
-		"horizon": "#2d3a4e",
+		"horizon": "#54688e",
 		"haze": "#33435a",
 		"haze_energy": 0.8,
 		"haze_density": 0.92,
@@ -51,6 +53,8 @@
 	"grime": 0.7,
 	"lamps": 3.4,
 	"weather": "rain",
+	"terrain": "crags",
+	"sea": ["#93a9d6", "#0b1019", "#3b4a69"],
 	"tree_share": 0.75,
 	"lightning": 1.0
 }

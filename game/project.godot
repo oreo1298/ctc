@@ -90,3 +90,7 @@ breeze={
 "type": "vec2",
 "value": Vector2(0, 0)
 }
+flash={
+"type": "float",
+"value": 0.0
+}

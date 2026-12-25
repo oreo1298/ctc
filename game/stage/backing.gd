@@ -556,6 +556,8 @@ func _fittings(
 		Lodge.furnish(self, r, box, look, holes, parts)
 	elif Data.look_id == "fog":
 		Parlour.furnish(self, r, box, look, holes, parts)
+	elif Data.look_id == "tempest":
+		Garret.furnish(self, r, box, look, holes, parts)
 	elif Data.look_id == "embers":
 		Workrooms.furnish(self, box, look, holes, parts)
 	elif look in Decor.ROOMS:
