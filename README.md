@@ -50,22 +50,21 @@ You need `git`, `bash`, `make` and about 6 GB of disk. Everything else is
 installed by the bootstrap script, which detects your distro:
 
 ```bash
-git clone -b siegefall-2.0 https://github.com/oreo1298/ctc.git siegefall-2.0
-cd siegefall-2.0
+git clone https://github.com/oreo1298/ctc.git siegefall
+cd siegefall
 make dev      # packages (sudo), pinned Godot (no root), once
 make run      # play
 ```
 
-`-b siegefall-2.0` matters while this is not the repository's default branch:
-without it you get the classic game of 1.0, whose `make dev` stops with
-"godot-rapier zip does not match the pinned SHA-256".
+`git pull && make run` brings it up to date later on.
 
 To have it in your menu, `make build && make install` puts it into `~/.local`
 (or `make install ARGS=--system` for `/usr/local`). `make uninstall` takes it
 out again and keeps your saves unless you add `ARGS=--purge`.
 
-How fast is it on your machine? `make benchmark` finds out and writes
-`build/benchmark.md`.
+How fast is it on your machine? `make benchmark` plays one siege on each
+quality setting, High at 4K, Medium at 1440p and Low at 1080p whatever the size
+of your screen, and writes `build/benchmark.md`. It takes about three minutes.
 
 ## How to play
 
@@ -116,7 +115,7 @@ None is published yet, and the AUR packages do not exist yet either.
 | Debian, Ubuntu, Mint | `siegefall_<ver>-1_<arch>.deb` | `sudo apt install ./siegefall_*.deb` |
 | Fedora, openSUSE | `siegefall-<ver>-1.<arch>.rpm` | `sudo dnf install ./siegefall-*.rpm` / `sudo zypper install ./siegefall-*.rpm` |
 | Flatpak | `Siegefall-<ver>.flatpak` | `flatpak install ./Siegefall-*.flatpak` |
-| NixOS / Nix | `flake.nix` | `nix run github:oreo1298/ctc/siegefall-2.0` |
+| NixOS / Nix | `flake.nix` | `nix run github:oreo1298/ctc` |
 | Windows 10/11 | `siegefall-<ver>-windows-x86_64-setup.exe` or `.zip` | run the installer (no admin rights), or unzip and play |
 | iPhone, iPad | Xcode project / unsigned `.ipa` | build and sign it yourself: [docs/IOS.md](docs/IOS.md) |
 

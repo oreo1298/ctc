@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Siegefall 2.0: design document
 
-This describes the game being built on the `siegefall-2.0` branch. The
+This describes the game on `siegefall-2.0`, the default branch. The
 finished 2D game it replaces is described in
 [`classic/DESIGN.md`](classic/DESIGN.md) and preserved at commit `84a36bb`.
 
@@ -551,14 +551,15 @@ One picture could not be drawn at all: the war table in Frostfang at High
 crashes Mesa's software Vulkan driver (LLVM 20.1.2), every time. It is a null
 read inside the driver's own shader code, it goes away with 2× smoothing
 instead of 4×, and Vulkan's validation layers find nothing wrong with what the
-game asks for. So it is put down to the driver, and is worth one look on a real
-card (`--no-save` keeps your own campaign out of it):
-`make run ARGS="-- --no-save --screen=table --won=20 --quality=high"`.
+game asks for. On a real card, an RTX 4090 with NVIDIA's driver, it draws as it
+should (2026-12-26), so it is put down to the software driver.
 
 **The goals are 4K at 120 fps on an RTX 4090 for High and 1080p at 60 fps on
 integrated graphics or an M1 for Low. Neither has been measured yet:** the
 build environment has no graphics card. `make benchmark` measures them on the
-machine it runs on and writes `build/benchmark.md`.
+machine it runs on and writes `build/benchmark.md`. It draws High at 4K and Low
+at 1080p on any screen, and only says "met" about a siege it has watched to the
+end, at that size. A strong graphics card leaves the goal for Low open.
 
 The simulation costs the same on every tier. Greenmantle Keep under fire:
 median 1.5 ms per tick, 99 % under 4.3 ms, worst 9.1 ms, on one 2.3 GHz server
@@ -721,3 +722,4 @@ that no single one wins too easily.
 | 2026-12-25 | **A phone gets larger print, not a different interface.** One unit is never less than 0.65 points (up to 1.3 times the desktop's size), which puts the smallest text at 10 to 11 points. Cards have to fit an iPhone SE from 2016, and a test holds them to it. `--phone=844x390` shows any screen that way on a desk, notch and keyboard included. |
 | 2026-12-25 | **Slow machines keep their camera.** The recoil of a hit was a stiff spring worked out once per picture, and under 18 pictures a second it threw the camera out of the world for good. Every film we had looked at ran at 60. |
 | 2026-12-25 | **Ammunition is judged by two shots, not one** (§3.2). Measured by a single shot without the third tap, the frost and void flasks were best at only two castles each. But frost breaks nothing by itself, and opening the void in the air is the whole trick. Judged by what stands after one of them and a boulder, every kind is best at three castles or more, and no castle had to change. |
+| 2026-12-26 | **The first benchmark from a real card measured nothing.** It said 0 fps and "met". From the second run on, it was watching the siege before, already over and still on the screen. Now it waits for the new one, counts its frames in the report, and a test plays it twice. |

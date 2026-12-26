@@ -47,8 +47,9 @@ editor: ## Open the Godot editor on the project
 test: import test-scripts test-unit test-sim smoke ## Run all tests
 
 .PHONY: test-sim
-test-sim: import ## Simulation determinism (repeat runs, slow motion)
+test-sim: import ## Simulation determinism (repeat runs, slow motion), and the benchmark
 	tests/sim/test_slowmo_determinism.sh
+	tests/sim/test_benchmark.sh
 
 .PHONY: test-unit
 test-unit: import ## GDScript unit tests (GUT, headless)

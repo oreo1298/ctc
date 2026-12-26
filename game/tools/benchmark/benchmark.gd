@@ -4,7 +4,7 @@ extends Node
 ## Plays the same recorded siege on every quality tier as fast as the machine
 ## can draw it, and writes down how long the frames took (scripts/benchmark.sh).
 ##   --tiers=high,medium,low   which to run
-##   --size=3840x2160          3D resolution, whatever the size of the screen
+##   --size=3840x2160          3D resolution for all of them, instead of SIZES
 ##   --seconds=N               stop each run early (for trying the tool out)
 ##   --out=FILE                where the report goes
 
@@ -14,6 +14,12 @@ const GOALS: Dictionary = {
 	"high": [120.0, "4K on an RTX 4090"],
 	"low": [60.0, "1080p on integrated graphics or an M1"],
 }
+## What each tier is drawn at, whatever the size of the screen.
+const SIZES: Dictionary[String, Vector2i] = {
+	"high": Vector2i(3840, 2160), "medium": Vector2i(2560, 1440), "low": Vector2i(1920, 1080)
+}
+## Fewer frames than this say nothing about a siege of twenty seconds.
+const ENOUGH: int = 200
 
 var _tiers: PackedStringArray = ["high", "medium", "low"]
 var _want: Vector2i = Vector2i.ZERO
@@ -24,6 +30,7 @@ var _gpu: PackedFloat32Array = []
 var _cpu: PackedFloat32Array = []
 var _measuring: bool = false
 var _last: int = 0
+var _failed: bool = false
 
 
 func _ready() -> void:
@@ -63,9 +70,12 @@ func _run() -> void:
 		var r: Dictionary = await _siege(tier, "measured")
 		rows.append(
 			(
-				"| %s | %.0f | %.0f | %.1f | %.1f | %.1f | %.1f | %.1f | %.0f |"
+				"| %s | %d×%d | %d | %.0f | %.0f | %.1f | %.1f | %.1f | %.1f | %.1f | %.0f |"
 				% [
 					tier,
+					r["size"].x,
+					r["size"].y,
+					r["frames"],
 					r["fps"],
 					r["low"],
 					r["p50"],
@@ -77,40 +87,72 @@ func _run() -> void:
 				]
 			)
 		)
-		if GOALS.has(tier):
-			var goal: float = GOALS[tier][0]
+		if not is_sound(r):
+			_failed = true
+		if GOALS.has(tier) or not is_sound(r):
+			verdicts.append("* " + verdict(tier, r, _strong()))
+		if is_capped(r["p50"], DisplayServer.screen_get_refresh_rate()):
 			verdicts.append(
-				(
-					"* %s tier, goal %.0f fps (%s): %s"
-					% [
-						tier,
-						goal,
-						GOALS[tier][1],
-						(
-							"**met**, 99 % of frames in time"
-							if float(r["p99"]) <= 1000.0 / goal
-							else "**not met** by the slowest 1 % of frames"
-						)
-					]
-				)
+				"* %s tier: that is the pace of the screen. Something waits for it." % tier
 			)
 	_write(rows, verdicts)
-	get_tree().quit()
+	get_tree().quit(1 if _failed else 0)
+
+
+## A graphics card of its own says nothing about machines without one.
+static func _strong() -> bool:
+	return RenderingServer.get_video_adapter_type() == RenderingDevice.DEVICE_TYPE_DISCRETE_GPU
+
+
+## Whether the siege was played to its end and seen.
+static func is_sound(r: Dictionary) -> bool:
+	return bool(r["whole"]) and int(r["frames"]) >= ENOUGH
+
+
+static func is_capped(typical_ms: float, hertz: float) -> bool:
+	return hertz > 0.0 and absf(typical_ms * hertz / 1000.0 - 1.0) < 0.02
+
+
+## What may be said about a goal, and nothing more than that.
+static func verdict(tier: String, r: Dictionary, strong: bool) -> String:
+	if not is_sound(r):
+		return (
+			"%s tier: **nothing measured** (%d frames%s)"
+			% [tier, r["frames"], "" if bool(r["whole"]) else ", and not to the end"]
+		)
+	var goal: float = GOALS[tier][0]
+	var said: String = "%s tier, goal %.0f fps (%s): " % [tier, goal, GOALS[tier][1]]
+	if (r["size"] as Vector2i).y < SIZES[tier].y:
+		return said + "**cannot be said**, it was drawn smaller than that"
+	var quick: bool = float(r["p99"]) <= 1000.0 / goal
+	if tier == "low" and strong and quick:
+		return said + "met here, but this machine is far stronger, so it is **still open**"
+	return (
+		said
+		+ (
+			"**met**, 99 % of frames in time"
+			if quick
+			else "**not met** by the slowest 1 % of frames"
+		)
+	)
 
 
 func _siege(tier: String, what: String) -> Dictionary:
 	var root: Window = get_tree().root
+	# The last one stays on the screen until the picture has faded, with its
+	# siege already over. It is not the one to watch.
+	var last: int = get_tree().current_scene.get_instance_id() if get_tree().current_scene else 0
 	Game.watch_replay(ReplayCode.decode(CODE))
 	var siege: Siege = null
 	while siege == null or siege.stage == null or siege.phase == Siege.Phase.ARRIVE:
 		await get_tree().process_frame
-		siege = get_tree().current_scene as Siege
+		var now: Node = get_tree().current_scene
+		siege = now as Siege if now != null and now.get_instance_id() != last else null
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	root.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	root.scaling_3d_scale = (
-		clampf(float(_want.y) / float(root.size.y), 0.25, 2.0) if _want.y > 0 else 1.0
-	)
+	var want: Vector2i = _want if _want.y > 0 else SIZES[tier]
+	root.scaling_3d_scale = clampf(float(want.y) / float(root.size.y), 0.25, 2.0)
 	_frames.clear()
 	_gpu.clear()
 	_cpu.clear()
@@ -126,6 +168,9 @@ func _siege(tier: String, what: String) -> Dictionary:
 	for f: float in _frames:
 		total += f
 	var out: Dictionary = {
+		"frames": _frames.size(),
+		"whole": is_instance_valid(siege) and siege.phase == Siege.Phase.RESULT,
+		"size": Vector2i((Vector2(root.size) * root.scaling_3d_scale).round()),
 		"fps": 1000.0 * _frames.size() / maxf(total, 0.001),
 		"low": 1000.0 / maxf(PerfProbe.percentile(_frames, 0.99), 0.001),
 		"p50": PerfProbe.percentile(_frames, 0.5),
@@ -162,7 +207,6 @@ func _process(_delta: float) -> void:
 
 func _write(rows: PackedStringArray, verdicts: PackedStringArray) -> void:
 	var root: Window = get_tree().root
-	var three_d := Vector2i(Vector2(root.size) * root.scaling_3d_scale)
 	var t := PackedStringArray(
 		[
 			"# Siegefall benchmark",
@@ -187,14 +231,17 @@ func _write(rows: PackedStringArray, verdicts: PackedStringArray) -> void:
 					ProjectSettings.get_setting("application/config/version")
 				]
 			),
-			"* Window %d×%d, 3D drawn at %d×%d" % [root.size.x, root.size.y, three_d.x, three_d.y],
+			(
+				"* Window %d×%d, screen %.0f Hz"
+				% [root.size.x, root.size.y, DisplayServer.screen_get_refresh_rate()]
+			),
 			"* Siege: `%s`" % CODE,
 			"",
 			(
-				"| Tier | fps | slowest 1 % fps | typical frame (ms) | slowest 1 % (ms) "
+				"| Tier | 3D drawn at | frames | fps | slowest 1 % fps | typical frame (ms) | slowest 1 % (ms) "
 				+ "| worst (ms) | GPU (ms) | render CPU (ms) | worst on first visit (ms) |"
 			),
-			"|---|---|---|---|---|---|---|---|---|",
+			"|---|---|---|---|---|---|---|---|---|---|---|",
 		]
 	)
 	t.append_array(rows)
