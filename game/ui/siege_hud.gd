@@ -363,6 +363,11 @@ func wipe() -> void:
 	_open_soon()
 
 
+## Nothing of the siege can be seen.
+func is_shut() -> bool:
+	return _curtain.amount == 1.0
+
+
 func _open_soon() -> void:
 	await get_tree().create_timer(0.18, true, false, true).timeout
 	_curtain.set_shut(false)

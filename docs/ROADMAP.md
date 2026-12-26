@@ -19,7 +19,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | 4e | Cinderreach (castles 33 to 40) | **done** |
 | 4f | Skyreach (castles 41 to 48) and the end of the campaign | **done** |
 | 5a | The drawing office: castles of your own, with the new look and parts | **done** |
-| 5b | Performance tiers | **done**, not measured on a graphics card |
+| 5b | Performance tiers | built; High at 4K on a 4090 holds 149 fps on average, but not yet 120 in its slowest moments; Low not measured on integrated graphics |
 | 5c | Packages for Linux and Windows | **done**, nothing published |
 | 5d | iOS | **done**, not run on a device |
 

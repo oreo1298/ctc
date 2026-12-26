@@ -38,3 +38,14 @@ func test_the_pace_of_the_screen_is_noticed() -> void:
 	assert_true(Benchmark.is_capped(6.95, 144.0))
 	assert_false(Benchmark.is_capped(4.0, 144.0))
 	assert_false(Benchmark.is_capped(4.0, -1.0), "nobody knows how fast the screen is")
+
+
+func test_no_clock_makes_no_table() -> void:
+	var zeros: Dictionary = {"whole": 0.0, "wobble": 0.0, "no blur": 0.0}
+	var some: Dictionary = {"whole": 7.0, "wobble": 0.1, "no blur": 0.5}
+	assert_string_contains(Benchmark.knob_table("high", zeros, zeros), "Nothing measured")
+	assert_string_contains(Benchmark.knob_table("high", some, {}), "Nothing measured")
+	assert_string_contains(Benchmark.knob_table("high", some, some), "| no blur | 0.50 | 0.50 |")
+	assert_string_contains(
+		Benchmark.step_table("high", [] as Array[Dictionary]), "Nothing measured"
+	)

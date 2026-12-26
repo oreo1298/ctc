@@ -555,11 +555,26 @@ game asks for. On a real card, an RTX 4090 with NVIDIA's driver, it draws as it
 should (2026-12-26), so it is put down to the software driver.
 
 **The goals are 4K at 120 fps on an RTX 4090 for High and 1080p at 60 fps on
-integrated graphics or an M1 for Low. Neither has been measured yet:** the
-build environment has no graphics card. `make benchmark` measures them on the
-machine it runs on and writes `build/benchmark.md`. It draws High at 4K and Low
-at 1080p on any screen, and only says "met" about a siege it has watched to the
-end, at that size. A strong graphics card leaves the goal for Low open.
+integrated graphics or an M1 for Low.** Measured on an RTX 4090 with a Ryzen 9
+9950X3D (2026-12-26, NVIDIA 620.85, Greenmantle Keep under fire):
+
+| Tier | 3D at | fps | typical frame | slowest 1 % |
+|---|---|---|---|---|
+| High | 4K | 149 | 6.6 ms | 11.0 ms |
+| Medium | 1440p | 479 | 2.0 ms | 4.3 ms |
+| Low | 1080p | 744 | 1.3 ms | 3.3 ms |
+
+So **High is not there yet**: 120 fps is 8.3 ms, and the slowest hundredth of
+the frames takes longer. The graphics card is what they wait for. In play the
+picture gets a little coarser for that moment instead. **Low is still open**,
+because a 4090 proves nothing about integrated graphics.
+
+`make benchmark` measures all this on the machine it runs on and writes
+`build/benchmark.md`. It draws High at 4K and Low at 1080p on any screen, says
+in which part of the siege the slow frames are, and only says "met" about a
+siege it has watched to the end, at that size. `make benchmark ARGS=--deep`
+stops the picture at a quiet moment and at the heaviest one, and measures what
+each ingredient of it costs.
 
 The simulation costs the same on every tier. Greenmantle Keep under fire:
 median 1.5 ms per tick, 99 % under 4.3 ms, worst 9.1 ms, on one 2.3 GHz server
